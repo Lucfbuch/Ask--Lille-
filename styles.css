@@ -301,6 +301,23 @@ a.foto-kort:hover .fk-billede img{transform:scale(1.06)}
 .fk-tekst p{font-size:14.5px;color:var(--graa)}
 .fk-tekst .pil{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--aeble);font-weight:500;margin-top:auto}
 
+/* Stemningsbånd: fuldbredde-foto med citat */
+.stemning{position:relative;min-height:54vh;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:0}
+.stemning::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,25,0) 30%,rgba(8,20,25,.62) 100%)}
+.stemning .wrap{position:relative;z-index:1;padding:130px 28px 54px;width:100%}
+.stemning .sted{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:12px}
+.stemning .citat{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.6vw,42px);font-weight:600;line-height:1.12;color:#fff;max-width:24ch;text-shadow:0 2px 22px rgba(0,0,0,.4)}
+@media(min-width:900px){.stemning--fast{background-attachment:fixed}}
+
+/* Mosaik-galleri */
+.mosaik{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:14px;margin-top:44px}
+.mosaik .m{border-radius:var(--radius);overflow:hidden;position:relative;background:#DCE9E4}
+.mosaik .m img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.mosaik .m:hover img{transform:scale(1.05)}
+.m--h2{grid-row:span 2}
+.m--b2{grid-column:span 2}
+@media(max-width:860px){.mosaik{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}}
+
 /* Foto-kort som knap (åbner info-modal) */
 button.foto-kort{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;padding:0;cursor:pointer}
 button.foto-kort .fk-tekst{text-align:left}

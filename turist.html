@@ -7,7 +7,7 @@
 <meta name="description" content="Oplev to øer på én dag: tag morgenfærgen fra Kragenæs til Askø og Lilleø, cykl begge øer rundt og vær hjemme til aften. Dagsprogram, seværdigheder og alt det praktiske.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
 
@@ -68,9 +68,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="kirkesti">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Kirkestien: markvej/eng med udsigt til vandet</span></div>
-        </div>
+        <div class="fk-billede"><img src="images/kirkesti.jpg" alt="Grøn sti mellem levende hegn på Askø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Askø Kirkesti</h3>
           <p>Afmærket vandrerute under Spor i Landskabet, gennem enge, marker og forbi de bedste udsigter.</p>
@@ -128,6 +126,13 @@
         </div>
       </button>
     </div>
+  </div>
+</section>
+
+<section class="stemning stemning--fast" style="background-image:url('images/valmuer.jpg')">
+  <div class="wrap">
+    <span class="sted">Valmuemarkerne · juni</span>
+    <p class="citat">Sæsonen bestemmer farverne. Du bestemmer tempoet.</p>
   </div>
 </section>
 
@@ -335,7 +340,7 @@
     },
     kirkesti: {
       titel: "Askø Kirkesti",
-      img: null, note: "Kirkestien med udsigt til vandet",
+      img: "images/kirkesti.jpg", alt: "Grøn sti mellem levende hegn på Askø",
       tekst: [
         "Kirkestien er en afmærket vandrerute under ordningen Spor i Landskabet. Den fører dig gennem enge og marker, forbi gamle gårde og ud til nogle af øens bedste udsigter over Smålandshavet.",
         "Ruten er flad og familievenlig. Husk fornuftigt fodtøj efter regn."
