@@ -50,9 +50,7 @@
     <h2 class="reveal">Det skal du ikke snyde dig selv for</h2>
     <div class="grid-3" style="margin-top:44px;gap:20px">
       <button type="button" class="foto-kort reveal" data-emne="kirke">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Askø Kirke udefra (gerne med kirkegårdens pest-tjørn)</span></div>
-        </div>
+        <div class="fk-billede"><img src="images/kirke.jpg" alt="Askø Kirke med trappegavle set over marken" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Askø Kirke</h3>
           <p>Den lille kirke med den gotiske altertavle er et besøg værd, og et af øens ældste samlingspunkter.</p>
@@ -80,9 +78,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="plantager">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Æbleplantagerne på Lilleø (blomstring eller frugt)</span></div>
-        </div>
+        <div class="fk-billede"><img src="images/plantage.jpg" alt="Frugttræer i en af øernes plantager" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Lilleøs plantager</h3>
           <p>Øerne er en del af Æbleøerne. Blomstring i maj, høst i september-oktober, og æblemost året rundt.</p>
@@ -106,9 +102,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="fugle">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Fugle over strandengen, gerne i aftenlys</span></div>
-        </div>
+        <div class="fk-billede"><img src="images/fugle-daemning.jpg" alt="Hættemåger letter fra dæmningen mellem Askø og Lilleø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Fugleparadiset</h3>
           <p>Vadefugle i de flade strandenge og rovfugle, der kredser efter bytte. Tag kikkerten med.</p>
@@ -116,7 +110,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="kajak">
-        <div class="fk-billede"><img src="images/galleri/jolle-2.jpg" alt="Små både og joller i det lave vand ved Askø Havn" loading="lazy"></div>
+        <div class="fk-billede"><img src="images/kajak.jpg" alt="Kajakroer på blikstille vand ud for Askø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Kajak rundt om øerne</h3>
           <p>På en rolig dag kan du padle begge øer rundt og se dem fra den side, de er smukkest fra: vandet.</p>
@@ -323,7 +317,7 @@
   const emner = {
     kirke: {
       titel: "Askø Kirke",
-      img: null, note: "Askø Kirke udefra",
+      img: "images/kirke.jpg", alt: "Askø Kirke med trappegavle set over marken",
       tekst: [
         "Den lille, hvidkalkede kirke blev opført omkring år 1500 i sengotisk stil og ligger kun to meter over havet, tæt ved den tørlagte Kirkevig. Indenfor finder du den gotiske altertavle og kirkeskibet \"Askø's Enighed\", en fuldrigget fregat skænket af en søn af øen i 1867.",
         "På kirkegården står pest-tjørnen, et levende minde om 1710-11, hvor Askø var karantænestation under den store pestepidemi. Kirken ligger på Askø Kirkevej 1."
@@ -350,7 +344,7 @@
     },
     plantager: {
       titel: "Lilleøs plantager",
-      img: null, note: "Æbleplantagerne på Lilleø",
+      img: "images/plantage.jpg", alt: "Frugttræer i en af øernes plantager",
       tekst: [
         "Askø og Lilleø er en del af Æbleøerne, og på Lilleø ligger plantagerne tæt: æbler, pærer og blommer så langt øjet rækker. I maj står øen i hvidt og lyserødt flor, og i september-oktober hænger træerne tunge af frugt.",
         "Cykl over dæmningen fra 1914 og køb frugt, most og andre lokale varer ved vejboderne, når sæsonen er til det."
@@ -377,7 +371,7 @@
     },
     fugle: {
       titel: "Fugleparadiset",
-      img: null, note: "Fugle over strandengen",
+      img: "images/fugle-daemning.jpg", alt: "Hættemåger letter fra dæmningen mellem Askø og Lilleø",
       tekst: [
         "De flade strandenge omkring øerne er et spisekammer for vadefugle, og over markerne kredser rovfuglene efter bytte. Forår og efterår passerer trækfuglene i store tal.",
         "Tag kikkerten med og find en bænk med udsigt. Det bedste lys er tidlig morgen og sen eftermiddag."
@@ -386,7 +380,7 @@
     },
     kajak: {
       titel: "Kajak rundt om øerne",
-      img: "images/galleri/jolle-2.jpg", alt: "Små både i det lave vand ved Askø Havn",
+      img: "images/kajak.jpg", alt: "Kajakroer på blikstille vand ud for Askø",
       tekst: [
         "På en rolig dag kan du padle hele vejen rundt om begge øer og opleve dem fra den side, de er smukkest fra: vandet. Undervejs passerer du strandenge, stenrev og måske en nysgerrig sæl.",
         "I havnen er der flydebro til kano og kajak, så isætning er nem. Hold øje med færgen ved ind- og udsejling."
