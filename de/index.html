@@ -11,7 +11,7 @@
 <meta name="description" content="Askø und Lilleø im Smålandsfahrwasser, Dänemark: Fähre ab Kragenæs, Apfelplantagen, Schweinswale und Inselleben. Die offizielle Seite des Bewohnervereins der Inseln.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=31">
+<link rel="stylesheet" href="../styles.css?v=32">
 </head>
 <body>
 
@@ -30,12 +30,8 @@
   </div>
 </nav>
 
-<header class="hero hero--foto hero--video">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="../images/hero-faerge.jpg" aria-hidden="true" tabindex="-1">
-    <source src="../images/hero-faerge-960.mp4" type="video/mp4" media="(max-width: 820px)">
-    <source src="../images/hero-faerge.mp4" type="video/mp4">
-  </video>
-  <div class="wrap hero-video-indhold">
+<header class="hero">
+  <div class="wrap hero-split">
     <div>
       <p class="eyebrow">Smålandsfahrwasser · 54.9° N</p>
       <h1 style="font-variant-numeric:tabular-nums">2 Inseln.<br>1 Damm.<br><em style="color:#AED98C">0 Stress.</em></h1>
@@ -45,16 +41,20 @@
         <a class="btn btn-ghost" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Fähre buchen</a>
       </div>
     </div>
+    <div class="hero-collage">
+      <figure class="hc-oer"><img src="../images/front-oer.jpg" alt="Luftbild von Askø und Lilleø, verbunden durch den Damm" loading="lazy"></figure>
+      <figure><img src="../images/front-badebro.jpg" alt="Badesteg in spiegelglattem Wasser zur blauen Stunde" loading="lazy"></figure>
+      <figure><img src="../images/front-svaner.jpg" alt="Schwäne bei Sonnenuntergang vor Askø" loading="lazy"></figure>
+      <figure><img src="../images/front-hest.jpg" alt="Ein Pferd auf einer Weide bei einem Hof auf Askø" loading="lazy"></figure>
+      <figure><img src="../images/front-blomster.jpg" alt="Orangerotes Habichtskraut auf einer Wiese bei Askø" loading="lazy"></figure>
+    </div>
   </div>
-  <button class="hero-pause" type="button" aria-label="Hintergrundvideo anhalten" aria-pressed="false" hidden>
-    <svg class="ikon-pause" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
-    <svg class="ikon-play" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>
-  </button>
   <div class="hero-scroll" aria-hidden="true">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
   </div>
   <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#EFF3F0"/>
+    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#1D3B64"/>
+    <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
   </svg>
 </header>
 
@@ -69,110 +69,60 @@
   </div>
 </section>
 
-<section class="overfart" id="overfarten" aria-labelledby="of-titel">
-  <div class="of-scene">
-    <div class="of-kort">
-      <svg class="of-svg" viewBox="0 0 1600 1263" preserveAspectRatio="xMidYMid meet" width="1600" height="1263" role="img" aria-label="Karte des Smålandsfahrwassers mit der Fährroute von Kragenæs auf Lolland zum Hafen von Askø">
-        <rect x="-2000" y="-2000" width="5600" height="5263" fill="#1D3B64"/>
-        <image href="../images/faerge-kort.png" x="0" y="0" width="1600" height="1263"/>
-        <g class="of-navne" font-family="IBM Plex Mono, monospace" font-weight="500" letter-spacing="2.5">
-          <text class="of-navn" data-fs="11" x="150" y="760" font-size="18" fill="#4E6E5D">LOLLAND</text>
-          <text class="of-navn" data-fs="11" x="470" y="110" font-size="18" fill="#4E6E5D">FEJØ</text>
-          <text class="of-navn" data-fs="10" x="760" y="470" font-size="16" fill="#FFFFFF" fill-opacity=".45" font-style="italic">SMÅLANDSFAHRWASSER</text>
-        </g>
-        <path class="of-spor" d="M258.2,438.9 L261.5,439.9 L279.8,439.6 L364.9,430.0 L539.9,553.4 L645.8,631.5 L825.1,692.4 L1006.5,800.9 L1150.6,937.9 L1250.0,938.2 L1278.9,925.1 L1288.2,918.2 L1291.5,908.0 L1290.4,899.4" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-        <path class="of-rute" d="M258.2,438.9 L261.5,439.9 L279.8,439.6 L364.9,430.0 L539.9,553.4 L645.8,631.5 L825.1,692.4 L1006.5,800.9 L1150.6,937.9 L1250.0,938.2 L1278.9,925.1 L1288.2,918.2 L1291.5,908.0 L1290.4,899.4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/>
-        <g class="of-marsvin" opacity="0" fill="none" stroke="#FFFFFF" stroke-linecap="round">
-          <path d="M700,690 q6,-9 12,0" stroke-width="2.2"/>
-          <path d="M716,702 q5,-7 10,0" stroke-width="1.8"/>
-          <path d="M694,692 h30" stroke-width="1" stroke-opacity=".5"/>
-        </g>
-        <g class="of-havne">
-          <circle cx="258.2" cy="438.9" r="6" fill="#C13B2A" stroke="#FFFFFF" stroke-width="2.5"/>
-          <circle cx="1290.4" cy="899.4" r="6" fill="#C13B2A" stroke="#FFFFFF" stroke-width="2.5"/>
-        </g>
-        <g class="of-navne" font-family="Bricolage Grotesque, sans-serif" font-weight="700">
-          <text class="of-navn" data-fs="15" x="236" y="478" font-size="26" fill="#14294C" text-anchor="end">Kragenæs</text>
-          <text class="of-navn" data-fs="18" x="1330" y="790" font-size="30" fill="#14294C">Askø</text>
-          <text class="of-navn" data-fs="14" x="1250" y="540" font-size="24" fill="#14294C">Lilleø</text>
-          <text class="of-navn" data-fs="10" x="1262" y="930" font-size="17" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-weight="500" text-anchor="end">Hafen Askø</text>
-        </g>
-        <g class="of-faerge" transform="translate(1290.4 899.4) rotate(-90)">
-          <g class="of-faerge-skala">
-            <path d="M-18,-3 L-36,-8 M-18,3 L-36,8" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            <path d="M-17,0 C-17,-4 -13,-6 -9,-6 L9,-6 C13,-6 17,-4 17,0 C17,4 13,6 9,6 L-9,6 C-13,6 -17,4 -17,0 Z" fill="#FFFFFF" stroke="#14294C" stroke-width="1"/>
-            <rect x="-11" y="-3.2" width="22" height="6.4" rx="1.5" fill="#D6DEE3"/>
-            <rect x="-3" y="-5" width="6" height="10" rx="1.6" fill="#C13B2A"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <div class="of-panel">
-      <p class="sek-label">Die Überfahrt</p>
-      <h2 id="of-titel">Von Kragenæs nach Askø</h2>
-      <ol class="of-trin">
-        <li class="of-trin-punkt" data-trin="0">
-          <span class="of-sted">Kragenæs · Lolland</span>
-          <p>Die Reise beginnt im Hafen an der Nordküste von Lolland. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Ticket buchen</a>, an Bord gehen und die Ruhe gleich hier beginnen lassen.</p>
-        </li>
-        <li class="of-trin-punkt" data-trin="1">
-          <span class="of-sted">Smålandsfahrwasser</span>
-          <p>Rund 45 Minuten über flaches, helles Wasser, im Norden liegt Fejø. Halten Sie Ausschau nach Schweinswalen, sie begleiten oft die Fähre.</p>
-        </li>
-        <li class="of-trin-punkt" data-trin="2">
-          <span class="of-sted">Hafen Askø</span>
-          <p>Sie legen an der Südwestspitze von Askø an. Lilleø wartet am Ende des Damms von 1914.</p>
-          <a class="btn btn-primary of-knap" href="turist.html">Besuch planen</a>
-        </li>
-      </ol>
-      <div class="of-maaler" aria-hidden="true">
-        <span>Kragenæs</span><span class="of-bar"><i></i></span><span>Askø</span>
-      </div>
-    </div>
-    <p class="of-kilde">Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende</p>
-  </div>
-</section>
-
 <section id="indgange" style="padding-top:24px">
   <div class="wrap">
     <p class="sek-label reveal">Ihr Einstieg</p>
     <h2 class="reveal">Wer sind Sie auf der Insel?</h2>
     <p class="sek-lede reveal">Diese Seite wird vom Bewohnerverein der Inseln gestaltet, ob Sie für einen Tag kommen, vorbeisegeln, ein Ferienhaus haben oder Ihr ganzes Leben hier wohnen.</p>
-    <div class="grid-4" style="gap:20px">
-      <a class="foto-kort reveal" href="turist.html">
-        <div class="fk-billede"><img src="../images/galleri/strand-1.jpg" alt="Pfad durch Strandgras hinunter zum Wasser auf Askø" loading="lazy"></div>
+    <div class="rejse">
+      <svg class="rejse-svg" aria-hidden="true" width="100%" height="100%">
+        <path class="rejse-spor" d="" fill="none" stroke="#1D3B64" stroke-opacity=".28" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path class="rejse-rute" d="" fill="none" stroke="#C13B2A" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <g class="rejse-pin rejse-pin--start"><circle r="6" fill="#1D3B64" stroke="#EFF3F0" stroke-width="3"/><text x="14" y="4" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#4E6E5D">KRAGENÆS</text></g>
+        <g class="rejse-pin rejse-pin--slut"><circle r="6" fill="#C13B2A" stroke="#EFF3F0" stroke-width="3"/><text x="14" y="4" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#4E6E5D">ASKØ HAVN</text></g>
+        <g class="rejse-faerge" transform="translate(-100 -100)">
+          <g class="rejse-faerge-skala">
+            <path d="M-18,-3 L-34,-8 M-18,3 L-34,8" stroke="#1D3B64" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M-17,0 C-17,-4 -13,-6 -9,-6 L9,-6 C13,-6 17,-4 17,0 C17,4 13,6 9,6 L-9,6 C-13,6 -17,4 -17,0 Z" fill="#FFFFFF" stroke="#14294C" stroke-width="1.2"/>
+            <rect x="-11" y="-3.2" width="22" height="6.4" rx="1.5" fill="#D6DEE3"/>
+            <rect x="-3" y="-5" width="6" height="10" rx="1.6" fill="#C13B2A"/>
+          </g>
+        </g>
+      </svg>
+      <div class="rejse-kort">
+      <a class="foto-kort rejse-stop reveal" href="turist.html">
+        <div class="fk-billede"><span class="rejse-nr" aria-hidden="true">01</span><img src="../images/galleri/strand-1.jpg" alt="Pfad durch Strandgras hinunter zum Wasser auf Askø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Besucher</h3>
           <p>Zwei Inseln an einem Tag. Tagesplan, Sehenswürdigkeiten und Radrouten.</p>
           <span class="pil">Besuch planen →</span>
         </div>
       </a>
-      <a class="foto-kort reveal" href="sejlere.html">
-        <div class="fk-billede"><img src="../images/hero-havn.jpg" alt="Spiegelglattes Wasser im Hafen von Askø" loading="lazy"></div>
+      <a class="foto-kort rejse-stop reveal" href="sejlere.html">
+        <div class="fk-billede"><span class="rejse-nr" aria-hidden="true">02</span><img src="../images/hero-havn.jpg" alt="Spiegelglattes Wasser im Hafen von Askø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Segler</h3>
           <p>Interaktive Hafenkarte, Preise, Ausstattung und alles Praktische vor dem Anlegen.</p>
           <span class="pil">Hier anlegen →</span>
         </div>
       </a>
-      <a class="foto-kort reveal" href="../oebo.html">
-        <div class="fk-billede">
-<img src="../images/landsby.jpg" alt="Altes weiß gekalktes Haus im Dorf auf Askø" loading="lazy"></div>
+      <a class="foto-kort rejse-stop reveal" href="../oebo.html">
+        <div class="fk-billede"><span class="rejse-nr" aria-hidden="true">03</span><img src="../images/landsby.jpg" alt="Altes weiß gekalktes Haus im Dorf auf Askø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Bewohner & Ferienhausbesitzer</h3>
           <p>Praktisches für Ganzjahres- und Ferienbewohner, von der Fährkarte bis zum Newsletter.</p>
           <span class="pil">Zu den Bewohnerseiten (auf Dänisch) →</span>
         </div>
       </a>
-      <a class="foto-kort reveal" href="../oe-liv.html">
-        <div class="fk-billede"><img src="../images/standerhejsning.jpg" alt="Flaggenhissen zum Saisonstart beim Segelclub von Askø" loading="lazy"></div>
+      <a class="foto-kort rejse-stop reveal" href="../oe-liv.html">
+        <div class="fk-billede"><span class="rejse-nr" aria-hidden="true">04</span><img src="../images/standerhejsning.jpg" alt="Flaggenhissen zum Saisonstart beim Segelclub von Askø" loading="lazy"></div>
         <div class="fk-tekst">
           <h3>Inselleben & Vereine</h3>
           <p>Der Bewohnerverein, Freiwillige und alles, was zwei kleine Inseln zusammenhält.</p>
           <span class="pil">Inselleben (auf Dänisch) →</span>
         </div>
       </a>
+      </div>
     </div>
   </div>
 </section>
@@ -336,26 +286,8 @@
 </footer>
 
 <script src="../script.js"></script>
-<script src="../faerge.js"></script>
+<script src="../rejse.js"></script>
 <script>
-(function(){
-  // Baggrundsvideo: stop ved "reducer bevægelse", pauseknap, og fald tilbage til stillbilledet hvis filen mangler
-  var v = document.querySelector('.hero-video');
-  var knap = document.querySelector('.hero-pause');
-  if(!v) return;
-  var rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function vis(spiller){
-    knap.setAttribute('aria-pressed', spiller ? 'false' : 'true');
-    knap.setAttribute('aria-label', spiller ? 'Hintergrundvideo anhalten' : 'Hintergrundvideo abspielen');
-    knap.classList.toggle('pauset', !spiller);
-  }
-  if(rolig){ v.removeAttribute('autoplay'); v.pause(); }
-  v.addEventListener('playing', function(){ knap.hidden = false; vis(true); });
-  v.addEventListener('pause', function(){ vis(false); });
-  knap.addEventListener('click', function(){ if(v.paused){ v.play(); } else { v.pause(); } });
-  if(rolig && v.readyState >= 1){ knap.hidden = false; vis(false); }
-  else if(rolig){ v.addEventListener('loadedmetadata', function(){ knap.hidden = false; vis(false); }); }
-})();
 (function(){
   var cue = document.querySelector('.hero-scroll');
   if(!cue) return;
