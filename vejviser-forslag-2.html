@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Forslag 2: Kortet først · Hvor vil du hen?</title>
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="vejviser-forslag/forslag.css?v=1">
+<style>
+
+#vf2 .hoved{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin:34px 0 26px}
+#vf2 .hoved h2{margin:0}
+#vf2 .hoved .sek-lede{margin:0;max-width:380px}
+#vf2 .vf-ramme{height:min(calc(100vh - 140px),700px)}
+.p2-panel{position:absolute;left:18px;top:18px;max-height:calc(100% - 36px);width:300px;background:rgba(255,255,255,.96);border-radius:6px;box-shadow:0 8px 28px rgba(20,51,60,.2);display:flex;flex-direction:column;overflow:hidden}
+.p2-panel .titel{padding:16px 18px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26}
+.p2-maal{list-style:none;margin:0;padding:0 8px;overflow:auto;flex:1}
+.p2-maal button{display:flex;gap:12px;align-items:center;width:100%;padding:9px 10px;border:0;background:none;border-radius:6px;cursor:pointer;text-align:left;color:var(--blaek)}
+.p2-maal button:hover{background:#F4EEE3}
+.p2-maal .tom{display:grid;place-items:center}
+.p2-maal img,.p2-maal .tom{width:46px;height:46px;border-radius:4px;object-fit:cover;flex-shrink:0;background:#E4DCCB}
+.p2-maal .n{font:600 15px Inter,sans-serif;display:block}
+.p2-maal .t{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--graa)}
+.p2-maal li.aktiv button{background:var(--aeble);color:#fff}
+.p2-maal li.aktiv .t{color:rgba(255,255,255,.85)}
+.p2-detalje{border-top:1px solid rgba(27,42,46,.12);padding:14px 18px;font-size:14px;line-height:1.45;color:var(--graa);min-height:76px}
+.p2-detalje strong{display:block;color:var(--blaek);font-family:'Fraunces',serif;font-size:19px;font-weight:500;margin-bottom:2px}
+.p2-detalje a{color:var(--aeble);font-weight:600;text-decoration:none}
+#vf2 .vf-lag{padding:12px 18px;border-top:1px solid rgba(27,42,46,.12);font-size:14px}
+@media(max-width:900px){
+ #vf2 .hoved{display:block;margin-bottom:18px}#vf2 .hoved .sek-lede{margin-top:10px}
+ #vf2 .vf-ramme{height:auto;overflow:visible;background:none;box-shadow:none}
+ #vf2 .kortflade{height:52svh;border-radius:4px;overflow:hidden;background:#AAD3DF;position:relative;box-shadow:0 8px 26px rgba(20,51,60,.15)}
+ .p2-panel{position:static;width:auto;background:none;box-shadow:none;border-radius:0;overflow:visible}
+ .p2-panel .titel{display:none}
+ .p2-maal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 6px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+ .p2-maal::-webkit-scrollbar{display:none}
+ .p2-maal li{scroll-snap-align:start;flex:0 0 auto}
+ .p2-maal button{background:#fff;box-shadow:0 2px 10px rgba(20,51,60,.1);padding:8px 14px 8px 8px;width:auto}
+ .p2-detalje{border:0;padding:8px 0 0;min-height:0}
+ #vf2 .vf-lag{padding:12px 0;border-top:1px solid rgba(27,42,46,.12);margin-top:10px}
+}
+@media(min-width:901px){#vf2 .kortflade{position:absolute;inset:0}}
+</style>
+</head>
+<body class="mag">
+<div class="vf-topbar"><div class="wrap"><strong>Forslag</strong><a href="vejviser-forslag-1.html">1 · Rejseplan</a><a href="vejviser-forslag-2.html" class=her>2 · Kortet først</a><a href="vejviser-forslag-3.html">3 · Tidslinje</a><a href="vejviser-forslag-4.html">4 · Postkort</a><a class="nu" href="sejlere.html#vejviser">Nuværende →</a></div></div>
+<section id="vf2" class="tight"><div class="wrap">
+<p class="vf-intro"><b>Forslag 2 · Kortet først.</b> Kortet er hele scenen i fuld bredde, med målene i et panel ovenpå, ligesom i Google og Apple Maps. På mobilen ligger målene som små kort, man swiper vandret under kortet.</p>
+<div class="hoved"><div><p class="sek-label">Find vej fra havnen</p><h2>Hvor vil du hen?</h2></div><p class="sek-lede">Vælg et mål, og se ruten tegne sig fra havnen. Alle tider er til fods.</p></div>
+<div class="vf-ramme"><div class="kortflade"><svg class="vf-svg" viewBox="0 0 1258 1463" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kort over Askø og Lilleø med gåruter fra havnen">
+  <rect x="-3000" y="-3000" width="7258" height="7463" fill="#AAD3DF"/>
+  <image href="images/kort-askoe.png" x="0" y="0" width="1258" height="1463"/>
+  <g class="vv-stier" id="vv-stier">
+          <path d="M315.2,1186.7 L570.1,1168.0 L697.6,1123.5 L728.0,1165.9 L735.4,1177.3"/>
+          <path d="M481.8,810.4 L483.0,814.6 L484.0,822.0 L485.0,833.5 L485.6,835.1 L487.3,836.0 L492.0,836.1 L495.1,836.5 L496.6,837.8 L497.7,840.3 L503.8,888.0 L504.4,890.6 L505.1,891.4 L507.1,893.0 L509.4,892.4 L522.7,889.6 L524.5,889.8 L526.6,891.0 L527.8,893.1 L560.9,960.5"/>
+          <path d="M561.6,960.5 L587.2,1017.3 L643.1,1142.9"/>
+          <path d="M761.7,1141.7 L798.5,1127.5 L844.7,1109.6 L870.3,1100.7 L887.1,1113.3 L901.9,1126.5 L912.3,1133.6 L923.7,1139.9 L929.0,1143.9 L943.2,1151.3 L964.2,1159.5 L976.6,1165.2 L986.2,1165.7 L995.4,1168.7 L1007.7,1173.1 L1014.5,1176.9 L1020.1,1181.5 L1027.2,1189.0 L1033.6,1197.5 L1040.1,1206.5 L1045.9,1211.5 L1054.6,1218.4 L1063.9,1224.7 L1072.7,1230.0 L1087.6,1236.9 L1098.9,1240.3 L1111.0,1244.5 L1124.1,1248.1 L1131.5,1248.5 L1138.0,1249.3 L1151.3,1255.0 L1157.1,1255.7 L1164.8,1253.6 L1166.5,1252.8 L1167.5,1248.0 L1166.0,1241.5 L1166.7,1237.4 L1171.8,1224.1 L1175.1,1217.3 L1178.2,1211.1 L1179.8,1203.5 L1180.0,1191.4 L1184.9,1176.0 L1181.2,1169.1 L1177.8,1159.8 L1171.2,1137.3 L1161.6,1117.5 L1153.1,1104.9 L1144.7,1093.6 L1139.0,1086.9 L1134.4,1079.5 L1126.1,1071.8 L1117.3,1065.6 L1105.9,1061.3 L1097.8,1060.6 L1091.1,1057.6 L1071.8,1054.4 L1059.2,1050.6 L1048.5,1046.9 L1025.1,1037.7 L1005.1,1026.9 L979.9,1016.0 L949.9,999.5 L918.4,978.8 L850.3,941.6 L822.1,924.5 L801.6,908.9 L787.5,897.7 L770.5,882.4"/>
+          <path d="M735.4,1177.3 L750.3,1159.1 L761.7,1141.7"/>
+        </g>
+  <path class="vv-rute" id="vv-r-koebmand" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L568.4,781.7"/>
+<path class="vv-rute" id="vv-r-kirke" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L550.4,797.5 L551.4,809.2 L551.2,815.6 L543.3,847.8 L542.7,849.7 L541.7,850.5 L539.3,850.5"/>
+<path class="vv-rute" id="vv-r-krukken" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L576.1,778.5 L579.1,751.2 L582.9,751.3 L592.7,750.3 L592.0,740.0"/>
+<path class="vv-rute" id="vv-r-shelter" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L557.7,771.5 L554.6,764.7 L551.8,759.5 L546.8,754.3 L538.8,757.4 L524.9,766.4 L520.4,766.7"/>
+<path class="vv-rute" id="vv-r-gaardbutik" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L557.7,771.5 L554.6,764.7 L551.8,759.5 L546.8,754.3 L544.8,750.3 L543.4,746.6 L538.1,721.3 L536.4,715.5 L534.1,709.7 L506.8,650.4 L501.3,640.7 L498.5,636.0 L496.8,630.4 L496.2,624.9 L496.3,613.6 L496.1,609.3 L493.9,601.8 L492.4,599.4 L370.6,395.4 L367.5,387.3 L367.5,383.3 L368.0,367.5 L369.1,362.9 L373.5,352.6 L374.0,350.8 L374.8,344.7 L359.8,273.3 L357.4,259.8"/>
+  <g class="vf-pins"></g>
+</svg></div>
+ <div class="p2-panel"><p class="titel">Fra Askø Havn</p><ul class="p2-maal"><li data-id="koebmand"><button type="button"><img src=images/koebmand.jpg alt=><span><span class="n">Købmanden</span><span class="t">25 min · 2,1 km</span></span></button></li><li data-id="kirke"><button type="button"><img src=images/kirke.jpg alt=><span><span class="n">Askø Kirke</span><span class="t">27 min · 2,2 km</span></span></button></li><li data-id="krukken"><button type="button"><img src=images/krukken.jpg alt=><span><span class="n">Askø-Krukken</span><span class="t">27 min · 2,3 km</span></span></button></li><li data-id="shelter"><button type="button"><span class=tom><svg viewBox='0 0 24 24' width=22 height=22 fill=none stroke=#7A6A55 stroke-width=1.6 stroke-linejoin=round><path d='M3 20 12 5l9 15z'/><path d='M12 5v15M9 20l3-5 3 5'/></svg></span><span><span class="n">Shelterpladsen</span><span class="t">27 min · 2,3 km</span></span></button></li><li data-id="gaardbutik"><button type="button"><img src=images/gaardbutik.jpg alt=><span><span class="n">Gårdbutikken, Lilleø</span><span class="t">44 min · 3,6 km</span></span></button></li></ul><div class="p2-detalje" id="p2d"><strong>Vælg et mål</strong>Ruten tegnes fra havnen, og kortet zoomer ind på turen.</div><button class="vf-lag" type="button" aria-pressed="false"><span class="streg"></span><span>Vandrestier<small>Vis øens stier og grønne genveje</small></span><span class="kontakt" aria-hidden="true"></span></button></div>
+</div><p class="vf-kilde">Kort: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Gåruter og afstande fra Askø Havn</p>
+</div></section>
+<script src="vejviser-forslag/motor.js?v=1"></script>
+<script>
+var INFO={};VV_MAAL.forEach(function(m){INFO[m.id]=m});
+var items=document.querySelectorAll('.p2-maal li'), d=document.getElementById('p2d'), panel=document.querySelector('.p2-panel');
+function bred(){return window.innerWidth>900}
+var vv=Vejviser(document.querySelector('#vf2 .kortflade'),{inset:function(){return bred()?336:0},onValg:function(id){
+ items.forEach(function(li){li.classList.toggle('aktiv',li.dataset.id===id)});
+ if(id){var m=INFO[id]; d.innerHTML='<strong>'+m.navn+'</strong>'+m.kort+' <a href="'+m.link+'">'+(m.linktekst||'Læs mere')+' →</a>';}
+ else d.innerHTML=vv&&vv.stierVist?'<strong>Vandrestier</strong>De grønne stiplede stier går langs kysten og mellem markerne.':'<strong>Vælg et mål</strong>Ruten tegnes fra havnen, og kortet zoomer ind på turen.';
+},onStier:function(v){lagSync(v); if(v) d.innerHTML='<strong>Vandrestier</strong>De grønne stiplede stier går langs kysten og mellem markerne.'; else if(!vv.aktiv) d.innerHTML='<strong>Vælg et mål</strong>Ruten tegnes fra havnen, og kortet zoomer ind på turen.';}});
+items.forEach(function(li){li.querySelector('button').addEventListener('click',function(){ vv.vaelg(li.dataset.id); })});
+var lag=document.querySelector('.vf-lag');
+lag.addEventListener('click',function(){ var v=lag.getAttribute('aria-pressed')!=='true'; vv.visStier(v); });
+function lagSync(v){ lag.setAttribute('aria-pressed', v?'true':'false'); }
+</script>
+</body>
+</html>
