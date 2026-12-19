@@ -146,9 +146,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="shelter">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Shelterpladsen ved den gamle skole</span></div>
-        </div>
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/shelter.webp" type="image/webp"><img src="images/shelter.jpg" alt="De to sheltere på græsset ved den gamle skole på Askø" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Shelterpladsen</h3>
           <p>Overnat i det fri ved den gamle skole, med Askø By og hele øen inden for gåafstand.</p>
@@ -432,7 +430,7 @@
     },
     shelter: {
       titel: "Shelterpladsen",
-      note: "Shelterpladsen ved den gamle skole",
+      img: "images/shelter.jpg", alt: "De to sheltere på græsset ved den gamle skole på Askø",
       tekst: [
         "Ved den gamle skole på Askø Skolevej ligger øens shelterplads. Her kan du overnatte i det fri med Askø By, købmanden og kirken lige om hjørnet, og hele øen inden for gåafstand.",
         "Pladsen er et fint basecamp, hvis endagsturen ikke føles lang nok. Medbring liggeunderlag og sovepose, og tag dit affald med hjem, så pladsen er klar til de næste gæster. Shelterne bookes og betales på forhånd via Book en Shelter."
@@ -503,7 +501,7 @@
     koebmand:   {titel:'Købmanden', tekst:'Dagligvarer, lokale produkter, kaffe og kage.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider →'},
     kirke:      {titel:'Askø Kirke', tekst:'Den lille kirke med den gotiske altertavle.', link:'turist.html#se-kirke'},
     krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'Øens café med frokost, kaffe og kage.', link:'turist.html#se-krukken'},
-    shelter:    {titel:'Shelterpladsen', tekst:'Overnat i det fri ved den gamle skole.', link:'turist.html#se-shelter'},
+    shelter:    {titel:'Shelterpladsen', img:'images/shelter.jpg', tekst:'Overnat i det fri ved den gamle skole.', link:'turist.html#se-shelter'},
     gaardbutik: {titel:'Gårdbutikken på Lilleø', img:'images/gaardbutik.jpg', tekst:'Æbler, most og vin fra plantagerne.', link:'turist.html#se-gaardbutik'}
   };
   var ruter = kort.querySelectorAll('.vv-rute');

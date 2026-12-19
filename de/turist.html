@@ -143,9 +143,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="shelter">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto folgt</span><span class="ph-note">Der Shelterplatz an der alten Schule</span></div>
-        </div>
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/shelter.webp" type="image/webp"><img src="../images/shelter.jpg" alt="Die zwei Shelter auf der Wiese an der alten Schule auf Askø" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Der Shelterplatz</h3>
           <p>Übernachten im einfachen Unterstand an der alten Schule, mit dem Dorf Askø und der ganzen Insel in Gehweite.</p>
@@ -427,7 +425,7 @@
     },
     shelter: {
       titel: "Der Shelterplatz",
-      note: "Der Shelterplatz an der alten Schule",
+      img: "../images/shelter.jpg", alt: "Die zwei Shelter auf der Wiese an der alten Schule auf Askø",
       tekst: [
         "An der alten Schule am Askø Skolevej liegt der Shelterplatz der Insel. Hier übernachten Sie unter freiem Himmel, mit dem Dorf Askø, dem Kaufmann und der Kirche gleich um die Ecke und der ganzen Insel in Gehweite.",
         "Der Platz ist ein gutes Basislager, wenn ein Tag nicht reicht. Bringen Sie Isomatte und Schlafsack mit und nehmen Sie Ihren Müll wieder mit, damit der Platz für die nächsten Gäste bereit ist. Die Shelter werden vorab über Book en Shelter gebucht und bezahlt."
@@ -498,7 +496,7 @@
     koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, regionale Produkte, Kaffee und Kuchen.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'},
     kirke:      {titel:'Kirche von Askø', tekst:'Die kleine Kirche mit dem gotischen Altarbild.', link:'turist.html#se-kirke'},
     krukken:    {titel:'Askø-Krukken', img:'../images/krukken.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und Kuchen.', link:'turist.html#se-krukken'},
-    shelter:    {titel:'Shelterplatz', tekst:'Übernachten unter freiem Himmel an der alten Schule.', link:'turist.html#se-shelter'},
+    shelter:    {titel:'Shelterplatz', img:'../images/shelter.jpg', tekst:'Übernachten unter freiem Himmel an der alten Schule.', link:'turist.html#se-shelter'},
     gaardbutik: {titel:'Hofladen auf Lilleø', img:'../images/gaardbutik.jpg', tekst:'Äpfel, Saft und Wein aus den Obstplantagen.', link:'turist.html#se-gaardbutik'}
   };
   var ruter = kort.querySelectorAll('.vv-rute');
