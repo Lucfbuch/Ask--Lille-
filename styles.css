@@ -653,8 +653,7 @@ footer a:hover{color:#fff}
 .oe-hjerte{display:block;width:100%;height:auto;overflow:visible;margin-bottom:40px;filter:drop-shadow(0 4px 18px rgba(6,18,28,.35))}
 .oh-oer path{fill:#AED98C}
 .oh-oer line{stroke:#AED98C;stroke-width:3;stroke-linecap:round}
-.oh-navne text{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;fill:var(--hav-dyb)}
-.oh-navne .oh-ude{fill:#fff}
+.oh-navne text{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;fill:var(--hav-dyb)}
 .oh-hjerte{fill:none;stroke:#fff;stroke-width:3.5;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 50%;animation:ohSlag 1.1s cubic-bezier(.22,.61,.36,1) .3s both}
 .oh-oer,.oh-navne{animation:ohFrem .9s ease .1s both}
 @keyframes ohSlag{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
