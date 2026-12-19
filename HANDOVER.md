@@ -146,7 +146,7 @@ Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverd
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
 - **Havnetakster 2026** (Lolland Havnes takstblad, bekræftet af Lucas): 0–7,99 m = 205 kr · 8–10,99 m = 225 kr · 11–13,99 m = 270 kr · 14–16,99 m = 320 kr · 17–19,99 m = 385 kr · 20 m+ = 22 kr/m · strøm 26 kr/døgn.
-- **Ingen overnatning** på øerne ud over telt. Derfor brander vi bevidst på endagsturen: **"Oplev to øer. På én dag."** Lucas var meget klar her — lov aldrig senge, vi ikke har.
+- **Overnatning** (dec 2026, Lucas vil vise det): intet hotel, men tre muligheder, vist i `#overnatning` på turist.html: teltpladsen ved havnehuset, to sheltere ved den gamle skole (Askepot og Lillepot, 5 pladser hver, book via Book en Shelter) og senge på den gamle skole, som Askø/Lilleø Beboerforening lejer ud (regler og kontakt: https://www.visitaskoe.dk/?page_id=225). Endagsturen er stadig hovedbudskabet. Skriv ingen priser, tlf. eller navne; link til kilden. Lov aldrig senge, vi ikke har.
 - **Færgen:** Kragenæs ⇄ Askø, ca. 45 min. **Færgetider må IKKE skrives på siden** — Lucas fik dem fjernet, fordi de ikke passede. Link altid til booking i stedet.
 - **Købmandens åbningstider:** link til http://www.askoe-koebmand.dk/åbningstider — aldrig skriv dem af.
 - Sejlerhero'ens slogan er **"Læg til. Mærk roen."** — *ikke* "Kast fortøjningen" (det betyder, at man sejler væk; Lucas fangede den).

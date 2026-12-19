@@ -985,3 +985,40 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
 a.kort[href*="facebook.com"] .ikon{font-size:0;line-height:0;margin-bottom:14px}
 a.kort[href*="facebook.com"] .ikon::before{content:"";display:inline-block;width:30px;height:30px;background:#1877F2;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
 a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
+
+/* ===== Overnatning (turist) ===== */
+.grid-sev{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.grid-sev{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid-sev{grid-template-columns:1fr}}
+.on-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.on-billeder{position:relative;padding-bottom:16%;margin-right:6%}
+.on-billeder figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#E8E0D0}
+.on-billeder img{width:100%;height:100%;object-fit:cover;display:block}
+.on-stor{aspect-ratio:4/3;box-shadow:0 24px 50px rgba(60,40,20,.14)}
+.on-lille{position:absolute!important;right:-12%;bottom:0;width:48%;aspect-ratio:4/3;border:6px solid #F5EFE4;box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.on-billeder figcaption{position:absolute;left:12px;bottom:10px;margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(18,28,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:6px 10px 5px;border-radius:3px;line-height:1.3}
+.on-lille figcaption{left:8px;bottom:8px}
+.on-tekst .sek-lede{margin-bottom:26px}
+.on-liste{list-style:none;margin:0;padding:0;counter-reset:on}
+.on-liste li{counter-increment:on;position:relative;padding:20px 0 20px 52px;border-top:1px solid rgba(120,90,50,.22)}
+.on-liste li:last-child{border-bottom:1px solid rgba(120,90,50,.22)}
+.on-liste li::before{content:counter(on);position:absolute;left:0;top:14px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:34px;line-height:1;color:var(--aeble)}
+.on-liste h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.on-liste p{font-size:15.5px;color:#3A4A4E;margin:0 0 8px;max-width:52ch}
+.on-liste a{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--aeble);text-decoration:none;font-weight:500}
+.on-liste a:hover{text-decoration:underline}
+@media(max-width:900px){
+  .on-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .on-tekst{display:contents}
+  .on-tekst .sek-label{order:1}.on-tekst h2{order:2}.on-tekst .sek-lede{order:3}
+  .on-billeder{order:4;margin:0 0 30px;padding-bottom:20%}
+  .on-liste{order:5}
+  .on-lille{right:0;width:42%;border-width:5px}
+  .on-stor figcaption{top:10px;bottom:auto}
+  .on-billeder figcaption{font-size:10px;letter-spacing:.12em;white-space:nowrap}
+}
+@media(max-width:620px){
+  .on-liste li{padding:16px 0 16px 40px}
+  .on-liste li::before{font-size:28px;top:12px}
+  .on-liste h3{font-size:20px}
+}
