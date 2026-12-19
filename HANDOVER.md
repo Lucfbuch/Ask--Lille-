@@ -61,7 +61,7 @@ Lucas vil **ikke selv skulle opdatere noget**. Derfor:
 - Askø-Krukken: åbningsdage slås op på https://www.facebook.com/Askoe.Krukken/
 
 ### Facebook-grupper og -sider (tjekket 19. dec 2026)
-Askø & Lilleø (offentlig, ~1.600) `groups/41350540776` · Askø - Lilleø 4942 Hygge og info `groups/274171836434132` · Askø/Lilleø Aktiviteter (side) `people/Ask%C3%B8Lille%C3%B8-Aktiviteter/100064299865239` · Nyheder fra Askø og Lilleø `groups/581956602891388` · Askø Købmandshandel `groups/2340616252724182` · Askø-Krukken `Askoe.Krukken` · Askø-Lilleø Loppemarked `groups/103579156489514` · Askø Strandvig Grundejerforening og Vandværk `groups/askoestrandviggrundejerforening` · flora og fauna `groups/146740974084389` · (ikke vist på siden: Støt færgefarten `groups/126718857351123`).
+Askø & Lilleø (offentlig, ~1.600) `groups/41350540776` · Askø - Lilleø 4942 Hygge og info `groups/274171836434132` · Nyheder fra Askø og Lilleø `groups/581956602891388` · Askø Købmandshandel `groups/2340616252724182` · Askø-Krukken `Askoe.Krukken` · Askø-Lilleø Loppemarked `groups/103579156489514` · Askø Strandvig Grundejerforening og Vandværk `groups/askoestrandviggrundejerforening` · flora og fauna `groups/146740974084389` · (ikke vist på siden: Støt færgefarten `groups/126718857351123`, og Askø/Lilleø Aktiviteter, som Lucas fjernede i dec 2026, fordi den er inaktiv).
 
 ### Billeder fra nettet
 Kun billeder med fri licens, med kreditering ved billedet. Wikimedia Commons har næsten intet fra Askø. Brugt: færgefoto (turist.html, stemningsbånd), Thomas Dahlstrøm Nielsen, CC BY 4.0, hotlinket fra upload.wikimedia.org. Visit Lolland-Falsters og Book en Shelters fotos har **ingen fri licens** og er ikke brugt.
