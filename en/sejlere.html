@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sailors · Askø harbour · Askø & Lilleø</title>
+<link rel="alternate" hreflang="da" href="https://lucfbuch.github.io/Ask--Lille-/sejlere.html">
+<link rel="alternate" hreflang="en" href="https://lucfbuch.github.io/Ask--Lille-/en/sejlere.html">
+<link rel="alternate" hreflang="de" href="https://lucfbuch.github.io/Ask--Lille-/de/sejlere.html">
+<link rel="alternate" hreflang="x-default" href="https://lucfbuch.github.io/Ask--Lille-/sejlere.html">
+<meta name="description" content="Askø harbour for visiting sailors: interactive harbour map, harbour house, prices and bikes for exploring the island. Sail in and feel the calm in Smålandsfarvandet, Denmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=28">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Askø <span>&</span> Lilleø</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="turist.html">Visitors</a></li>
+      <li><a href="sejlere.html">Sailors</a></li>
+      <li><a href="index.html#facebook">News</a></li>
+      <li class="nav-book"><a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book the ferry</a></li>
+    </ul>
+    <div class="sprog" aria-label="Language"><a href="../sejlere.html" hreflang="da" lang="da">DA</a><a href="sejlere.html" lang="en" aria-current="page">EN</a><a href="../de/sejlere.html" hreflang="de" lang="de">DE</a></div>
+    <a class="nav-cta" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book the ferry</a>
+  </div>
+</nav>
+
+<header class="hero hero--foto" style="background-image:url('../images/hero-havn.jpg')">
+  <div class="wrap" style="display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end" id="hero-grid">
+    <div>
+      <p class="brod"><a href="index.html">Home</a> / Sailors</p>
+      <p class="eyebrow">For visiting sailors</p>
+      <h1>Sail in.<br><em>Feel the calm.</em></h1>
+      <p class="hero-lede">One of the cosiest little harbours in Smålandsfarvandet. Rent a bike at the harbour and explore the islands, jump in from the pier or enjoy the sunset from the beach.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#havnekort">See the harbour map</a>
+        <a class="btn btn-ghost" href="#kontakt">Contact the harbour master</a>
+      </div>
+    </div>
+    <aside class="ferry-board" aria-label="Harbour facts" style="border-radius:16px 16px 0 0">
+      <h3>Askø harbour · at a glance</h3>
+      <div class="ferry-row"><span>Berths in total</span><span class="tid">60</span></div>
+      <div class="ferry-row"><span>Sailing-boat berths</span><span class="tid">17</span></div>
+      <div class="ferry-row"><span>Dinghy & small-boat berths</span><span class="tid">43</span></div>
+      <div class="ferry-row"><span>Harbour master</span><span class="tid">+45 51 64 79 68</span></div>
+      <p class="ferry-note">Position approx. 54.8965° N, 11.5015° E. The harbour house is open to all visiting sailors, not just members.</p>
+      <a class="book" href="#havnekort">See the harbour map →</a>
+    </aside>
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#1D3B64"/>
+    <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
+  </svg>
+</header>
+
+<section id="havnekort">
+  <div class="wrap">
+    <p class="sek-label reveal">Harbour map</p>
+    <h2 class="reveal">Where everything is</h2>
+    <p class="sek-lede reveal">Aerial photo of Askø harbour with the main facilities marked. Not a nautical chart. Always use an up-to-date chart and harbour pilot for the approach and depths.</p>
+    <div class="kort-hint reveal">
+      <svg class="kort-hint-ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+      <span><strong>Interactive map</strong> · tap a point to see photos from the harbour</span>
+    </div>
+    <div class="foto-annoteret reveal">
+      <img src="../images/havn-luftfoto.jpg" alt="Aerial photo of Askø harbour with berths, harbour house and pier" loading="lazy">
+      <button type="button" class="foto-tag foto-tag--klik" style="top:46%;left:6%" data-galleri="strand" aria-label="See photos of the beach">Beach<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <button type="button" class="foto-tag foto-tag--klik" style="top:20%;left:23%" data-galleri="camping" aria-label="See photos of the camping area">Camping area<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <span class="foto-tag" style="top:17%;left:41%">Bike rental</span>
+      <button type="button" class="foto-tag foto-tag--klik" style="top:26%;left:44%" data-galleri="havnehuset" aria-label="See photos of the harbour house">Harbour house<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <button type="button" class="foto-tag foto-tag--klik" style="top:39%;left:23%" data-galleri="jolle" aria-label="See photos of the dinghy and small-boat berths">Dinghy &amp; small-boat berths<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <button type="button" class="foto-tag foto-tag--klik" style="top:56%;left:37%" data-galleri="sejlbaad" aria-label="See photos of the sailing-boat berths">Sailing-boat berths<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <button type="button" class="foto-tag foto-tag--klik" style="top:43%;left:61%" data-galleri="faergeleje" aria-label="See a photo of the ferry berth">Ferry berth<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+      <button type="button" class="foto-tag foto-tag--klik" style="top:61%;left:83%" data-galleri="badested" aria-label="See photos of the bathing spot">Bathing spot<svg class="cam" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+    </div>
+    <p class="foto-tekst reveal">Askø harbour from the air. The 17 sailing-boat berths and 43 dinghy &amp; small-boat berths are in the enclosed basin on the left.</p>
+  </div>
+</section>
+
+<section class="tight" id="vejviser">
+  <div class="wrap">
+    <p class="sek-label reveal">Finding your way from the harbour</p>
+    <h2 class="reveal">Where would you like to go?</h2>
+    <p class="sek-lede reveal">Tap a destination and watch the route draw itself from the harbour, with real walking distances. Switch on the walking trails to find the island's green shortcuts.</p>
+    <div class="vv-kort reveal">
+      <img src="../images/kort-askoe.png" alt="Map of Askø and Lilleø showing the harbour, Askø village and the roads">
+      <svg class="vv-svg" viewBox="0 0 1258 1463" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g class="vv-stier" id="vv-stier">
+          <path d="M315.2,1186.7 L570.1,1168.0 L697.6,1123.5 L728.0,1165.9 L735.4,1177.3"/>
+          <path d="M481.8,810.4 L483.0,814.6 L484.0,822.0 L485.0,833.5 L485.6,835.1 L487.3,836.0 L492.0,836.1 L495.1,836.5 L496.6,837.8 L497.7,840.3 L503.8,888.0 L504.4,890.6 L505.1,891.4 L507.1,893.0 L509.4,892.4 L522.7,889.6 L524.5,889.8 L526.6,891.0 L527.8,893.1 L560.9,960.5"/>
+          <path d="M561.6,960.5 L587.2,1017.3 L643.1,1142.9"/>
+          <path d="M761.7,1141.7 L798.5,1127.5 L844.7,1109.6 L870.3,1100.7 L887.1,1113.3 L901.9,1126.5 L912.3,1133.6 L923.7,1139.9 L929.0,1143.9 L943.2,1151.3 L964.2,1159.5 L976.6,1165.2 L986.2,1165.7 L995.4,1168.7 L1007.7,1173.1 L1014.5,1176.9 L1020.1,1181.5 L1027.2,1189.0 L1033.6,1197.5 L1040.1,1206.5 L1045.9,1211.5 L1054.6,1218.4 L1063.9,1224.7 L1072.7,1230.0 L1087.6,1236.9 L1098.9,1240.3 L1111.0,1244.5 L1124.1,1248.1 L1131.5,1248.5 L1138.0,1249.3 L1151.3,1255.0 L1157.1,1255.7 L1164.8,1253.6 L1166.5,1252.8 L1167.5,1248.0 L1166.0,1241.5 L1166.7,1237.4 L1171.8,1224.1 L1175.1,1217.3 L1178.2,1211.1 L1179.8,1203.5 L1180.0,1191.4 L1184.9,1176.0 L1181.2,1169.1 L1177.8,1159.8 L1171.2,1137.3 L1161.6,1117.5 L1153.1,1104.9 L1144.7,1093.6 L1139.0,1086.9 L1134.4,1079.5 L1126.1,1071.8 L1117.3,1065.6 L1105.9,1061.3 L1097.8,1060.6 L1091.1,1057.6 L1071.8,1054.4 L1059.2,1050.6 L1048.5,1046.9 L1025.1,1037.7 L1005.1,1026.9 L979.9,1016.0 L949.9,999.5 L918.4,978.8 L850.3,941.6 L822.1,924.5 L801.6,908.9 L787.5,897.7 L770.5,882.4"/>
+          <path d="M735.4,1177.3 L750.3,1159.1 L761.7,1141.7"/>
+        </g>
+        <path class="vv-rute" id="vv-r-koebmand" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L568.4,781.7"/>
+        <path class="vv-rute" id="vv-r-kirke" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L550.4,797.5 L551.4,809.2 L551.2,815.6 L543.3,847.8 L542.7,849.7 L541.7,850.5 L539.3,850.5"/>
+        <path class="vv-rute" id="vv-r-krukken" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L576.1,778.5 L579.1,751.2 L582.9,751.3 L592.7,750.3 L592.0,740.0"/>
+        <path class="vv-rute" id="vv-r-shelter" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L557.7,771.5 L554.6,764.7 L551.8,759.5 L546.8,754.3 L538.8,757.4 L524.9,766.4 L520.4,766.7"/>
+        <path class="vv-rute" id="vv-r-gaardbutik" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L557.7,771.5 L554.6,764.7 L551.8,759.5 L546.8,754.3 L544.8,750.3 L543.4,746.6 L538.1,721.3 L536.4,715.5 L534.1,709.7 L506.8,650.4 L501.3,640.7 L498.5,636.0 L496.8,630.4 L496.2,624.9 L496.3,613.6 L496.1,609.3 L493.9,601.8 L492.4,599.4 L370.6,395.4 L367.5,387.3 L367.5,383.3 L368.0,367.5 L369.1,362.9 L373.5,352.6 L374.0,350.8 L374.8,344.7 L359.8,273.3 L357.4,259.8"/>
+        <g class="vv-pin vv-pin--havn"><circle cx="312.4" cy="1313.5" r="9"/></g>
+        <g class="vv-pin" id="vv-p-koebmand"><circle cx="566.9" cy="778.2" r="9"/></g>
+        <g class="vv-pin" id="vv-p-kirke"><circle cx="539.2" cy="864.1" r="9"/></g>
+        <g class="vv-pin" id="vv-p-krukken"><circle cx="590.2" cy="737.7" r="9"/></g>
+        <g class="vv-pin" id="vv-p-shelter"><circle cx="517.2" cy="760.1" r="9"/></g>
+        <g class="vv-pin" id="vv-p-gaardbutik"><circle cx="352.4" cy="260.7" r="9"/></g>
+      </svg>
+      <div class="vv-info" id="vv-info">
+        <button class="vi-luk" type="button" aria-label="Close">&times;</button>
+        <img id="vv-billede" src="" alt="" hidden>
+        <div class="vi-tekst"><strong id="vv-titel"></strong><span id="vv-brod"></span> <a id="vv-link" href="">Read more →</a></div>
+      </div>
+    </div>
+    <div class="vv-knapper reveal">
+      <button class="vv-knap" type="button" data-maal="koebmand">The grocery shop · 2.1 km</button>
+      <button class="vv-knap" type="button" data-maal="kirke">Askø Church · 2.3 km</button>
+      <button class="vv-knap" type="button" data-maal="krukken">Askø Krukken (café) · 2.3 km</button>
+      <button class="vv-knap" type="button" data-maal="shelter">Shelter site · 2.3 km</button>
+      <button class="vv-knap" type="button" data-maal="gaardbutik">Farm shop on Lilleø · 3.7 km</button>
+      <button class="vv-knap" type="button" id="vv-stiknap">Walking trails</button>
+    </div>
+    <p class="vv-kilde">Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Walking routes and distances from Askø harbour</p>
+  </div>
+</section>
+
+<section class="moerk" id="faciliteter">
+  <div class="wrap">
+    <p class="sek-label reveal">Facilities</p>
+    <h2 class="reveal">Everything you need in port</h2>
+    <p class="sek-lede reveal">The harbour house is open to all visiting sailors, not just members. Here is what you will find in and around the harbour.</p>
+    <div class="fac-grid reveal">
+      <div class="fac"><span class="ikon">🏠</span><h3>Harbour house</h3><p>Kitchen with cooker, fridge, freezer and dishwasher, a dining area, and books and toys for rainy hours.</p></div>
+      <div class="fac"><span class="ikon">🚿</span><h3>Showers & toilets</h3><p>Two toilets and an accessible toilet. Coin-operated showers: DKK 5 for 5 minutes of hot water.</p></div>
+      <div class="fac"><span class="ikon">🧺</span><h3>Washing machine</h3><p>Do your laundry on the way. Coin-operated, 2 × DKK 20.</p></div>
+      <div class="fac"><span class="ikon">💧</span><h3>Water & power</h3><p>Taps with clean drinking water and shore power at the berths.</p></div>
+      <div class="fac"><span class="ikon">📶</span><h3>Wi-Fi</h3><p>Wireless internet covers the whole harbour.</p></div>
+      <div class="fac"><span class="ikon">🚤</span><h3>Slipway</h3><p>Free to use. Floating jetty for canoes and kayaks next to the harbour.</p></div>
+      <div class="fac"><span class="ikon">⛺</span><h3>Tent site & barbecue</h3><p>Tent site north of the harbour house, barbecue area to the south.</p></div>
+      <div class="fac"><span class="ikon">❤️</span><h3>Defibrillator</h3><p>There is a defibrillator (AED) in the harbour house.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="priser">
+  <div class="wrap">
+    <p class="sek-label reveal">Prices & payment</p>
+    <h2 class="reveal">What does it cost to stay?</h2>
+    <p class="sek-lede reveal">Price per night for visiting boats. All prices include VAT and use of toilets and showers.</p>
+    <div class="pris-grid reveal">
+      <div class="pris-tabel">
+        <table>
+          <thead><tr><th>Boat length</th><th>Price per night</th></tr></thead>
+          <tbody>
+            <tr><td>0 – 7.99 m</td><td>DKK 205</td></tr>
+            <tr><td>8 – 10.99 m</td><td>DKK 225</td></tr>
+            <tr><td>11 – 13.99 m</td><td>DKK 270</td></tr>
+            <tr><td>14 – 16.99 m</td><td>DKK 320</td></tr>
+            <tr><td>17 – 19.99 m</td><td>DKK 385</td></tr>
+            <tr><td>20 m and over</td><td>DKK 22 per metre</td></tr>
+            <tr><td>Shore power</td><td>DKK 26 per night</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pris-guides">
+        <details class="guide">
+          <summary>How to pay</summary>
+          <div class="guide-krop">
+            <p>You pay for your berth online. Choose whichever way suits you:</p>
+            <ol>
+              <li>Download <strong>HarbaApp</strong> for free from the App Store or Google Play, find Askø Havn and follow the instructions on screen.</li>
+              <li>Go to <strong>harba.co/book</strong>, find Askø Havn and pay directly in your browser.</li>
+              <li>Scan the <strong>QR code</strong> at the harbour house with your phone camera and follow the instructions.</li>
+            </ol>
+            <p>Confirmation and receipt are sent to your email. You can also pay by credit card or MobilePay at the self-service terminal.</p>
+          </div>
+        </details>
+
+        <details class="guide">
+          <summary>Prices for seasonal berths and motorhomes</summary>
+          <div class="guide-krop">
+            <p><strong>Seasonal berths</strong>: annual price by berth width, incl. VAT:</p>
+            <ul class="pris-liste">
+              <li><span>Under 2.00 m</span><span>DKK 1,685</span></li>
+              <li><span>2.00 – 2.49 m</span><span>DKK 2,935</span></li>
+              <li><span>2.50 – 2.99 m</span><span>DKK 4,000</span></li>
+              <li><span>3.00 – 3.49 m</span><span>DKK 5,265</span></li>
+              <li><span>3.50 – 3.99 m</span><span>DKK 7,375</span></li>
+              <li><span>4.00 m and over</span><span>DKK 8,950</span></li>
+            </ul>
+            <p><strong>Motorhomes</strong>: DKK 205 per night incl. toilets and showers, power DKK 26 per night.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <p class="kort-note reveal">Prices are from the 2026 rate sheet of Lolland Havne, the municipal harbour authority. Last updated 14 July 2026.</p>
+  </div>
+</section>
+
+<section class="moerk" id="kom-i-land">
+  <div class="wrap">
+    <p class="sek-label reveal">Going ashore</p>
+    <h2 class="reveal">Bikes, shopping and the island</h2>
+    <p class="sek-lede reveal">Askø and Lilleø are flat and small enough to cycle around in an afternoon. Rent a bike at the harbour and shop at the island's grocery shop. Both are looked after by volunteers from the residents' association.</p>
+
+    <div class="grid-2 reveal">
+      <div class="ktl-boks">
+        <span class="ikon">🚲</span>
+        <h3>Bike rental</h3>
+        <p>Self-service at the harbour. The bikes have a small sign on the handlebars, and your payment goes towards upkeep and new bikes.</p>
+        <div class="ktl-fakta">
+          <div><span class="tal">DKK 50</span><span class="lab">Adult / day</span></div>
+          <div><span class="tal">DKK 40</span><span class="lab">Child / day</span></div>
+        </div>
+        <p class="ktl-note">Pay cash in the letterbox on the shed wall, or with MobilePay <strong>816345</strong>. Questions? Call <a href="tel:+4522637495">+45 22 63 74 95</a>.</p>
+      </div>
+
+      <div class="ktl-boks">
+        <span class="ikon">🛒</span>
+        <h3>The grocery shop</h3>
+        <p>Yes, you can shop on the island. Askø Købmand has groceries, local produce, coffee and cake, and you can order ahead by phone or email. About 2 km from the harbour: around 25 minutes on foot, or a few minutes by bike.</p>
+        <div class="ktl-fakta">
+          <div><span class="tal">~2 km</span><span class="lab">From the harbour</span></div>
+        </div>
+        <a class="ktl-link" href="http://www.askoe-koebmand.dk/%c3%a5bningstider">Opening hours (in Danish) →</a>
+      </div>
+    </div>
+
+    <p class="sek-lede reveal" style="margin-top:36px;margin-bottom:0">And once you are ashore, <a href="turist.html#sevaerdigheder" style="color:var(--blomst)">see the island's sights →</a></p>
+  </div>
+</section>
+
+<section class="stemning stemning--fast" style="background-image:url('../images/baad-siv.jpg')">
+  <div class="wrap">
+    <span class="sted">By the shore</span>
+    <p class="citat">Calm water. Calm mind.</p>
+  </div>
+</section>
+
+<section class="tight" id="kontakt">
+  <div class="wrap reveal">
+    <div class="cta-banner">
+      <div>
+        <h2>Questions about the harbour?</h2>
+        <p>You can reach the harbour master on <a href="tel:+4551647968" style="color:#fff;text-decoration:underline">+45 51 64 79 68</a>, or write to Askø Sejlklub, the local sailing club.</p>
+      </div>
+      <a class="btn" href="mailto:askoesejlklub@gmail.com">Email the sailing club</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">Askø & Lilleø</a>
+        <p>Published by Askø/Lilleø Beboerforening, the islands' residents' association.<br>Two small islands in Smålandsfarvandet, and we love visitors.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="turist.html">Visitors</a></li>
+          <li><a href="sejlere.html">Sailors</a></li>
+          <li><a href="../oebo.html" hreflang="da">Residents (in Danish)</a></li>
+          <li><a href="../oe-liv.html" hreflang="da">Island life (in Danish)</a></li>
+          <li><a href="../historie.html" hreflang="da">History (in Danish)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay in touch</h4>
+        <ul>
+          <li><a href="index.html#facebook">Facebook groups</a></li>
+          <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
+          <li><a href="https://æbleøerne.dk">Æbleøerne, the Apple Islands</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bund">
+      <span>© 2026 Askø/Lilleø Beboerforening</span>
+      <span>Photos: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo gallery">
+  <button class="lb-luk" type="button" aria-label="Close gallery">&times;</button>
+  <button class="lb-pil lb-forrige" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure class="lb-figur">
+    <img class="lb-billede" alt="">
+    <figcaption class="lb-tekst"><span class="lb-titel"></span><span class="lb-tal"></span></figcaption>
+  </figure>
+  <button class="lb-pil lb-naeste" type="button" aria-label="Next photo">&#8250;</button>
+</div>
+
+<style>@media(max-width:860px){#hero-grid{grid-template-columns:1fr!important}#hero-grid .ferry-board{border-radius:16px!important;margin-bottom:40px}}</style>
+<script src="../script.js"></script>
+<script>
+(function(){
+  const galleri = {
+    strand:     {titel:"Beach",              n:3},
+    camping:    {titel:"Camping area",       n:4},
+    havnehuset: {titel:"Harbour house",          n:9},
+    jolle:      {titel:"Dinghy & small-boat berths", n:3},
+    sejlbaad:   {titel:"Sailing-boat berths",     n:6},
+    faergeleje: {titel:"Ferry berth",           n:1},
+    badested:   {titel:"Bathing spot",            n:4}
+  };
+  Object.keys(galleri).forEach(k=>{
+    galleri[k].billeder = Array.from({length:galleri[k].n}, (_,i)=>`../images/galleri/${k}-${i+1}.jpg`);
+  });
+
+  const lb    = document.getElementById('lightbox');
+  const imgEl = lb.querySelector('.lb-billede');
+  const titel = lb.querySelector('.lb-titel');
+  const tal   = lb.querySelector('.lb-tal');
+  const prev  = lb.querySelector('.lb-forrige');
+  const next  = lb.querySelector('.lb-naeste');
+  let aktiv = null, idx = 0, sidsteFokus = null;
+
+  function vis(i){
+    const b = galleri[aktiv].billeder;
+    idx = (i + b.length) % b.length;
+    imgEl.src = b[idx];
+    imgEl.alt = galleri[aktiv].titel + " – photo " + (idx+1);
+    titel.textContent = galleri[aktiv].titel;
+    tal.textContent = b.length > 1 ? (idx+1) + " / " + b.length : "";
+    const flere = b.length > 1;
+    prev.style.display = flere ? "" : "none";
+    next.style.display = flere ? "" : "none";
+    // forudindlæs naboer
+    if(flere){ new Image().src = b[(idx+1)%b.length]; new Image().src = b[(idx-1+b.length)%b.length]; }
+  }
+  function aaben(key){
+    aktiv = key; sidsteFokus = document.activeElement;
+    lb.hidden = false; lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    vis(0);
+    lb.querySelector('.lb-luk').focus();
+  }
+  function luk(){
+    lb.hidden = true; lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    imgEl.src = ''; aktiv = null;
+    if(sidsteFokus) sidsteFokus.focus();
+  }
+
+  document.querySelectorAll('.foto-tag--klik').forEach(btn=>{
+    btn.addEventListener('click', ()=> aaben(btn.dataset.galleri));
+  });
+  lb.querySelector('.lb-luk').addEventListener('click', luk);
+  prev.addEventListener('click', ()=> vis(idx-1));
+  next.addEventListener('click', ()=> vis(idx+1));
+  lb.addEventListener('click', e=>{ if(e.target === lb) luk(); });
+  document.addEventListener('keydown', e=>{
+    if(lb.hidden) return;
+    if(e.key === 'Escape') luk();
+    else if(e.key === 'ArrowRight') vis(idx+1);
+    else if(e.key === 'ArrowLeft') vis(idx-1);
+  });
+  // swipe på touch
+  let x0 = null;
+  lb.addEventListener('touchstart', e=>{ x0 = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', e=>{
+    if(x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 40){ vis(dx < 0 ? idx+1 : idx-1); }
+    x0 = null;
+  }, {passive:true});
+})();
+</script>
+<script>
+/* Vejviser-kortet: tryk på et mål, og ruten tegner sig fra havnen */
+(function(){
+  var kort = document.querySelector('.vv-kort');
+  if(!kort) return;
+  var INFO = {
+    koebmand:   {titel:'The grocery shop', tekst:'Groceries, local produce, coffee and cake.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Opening hours (in Danish) →'},
+    kirke:      {titel:'Askø Church', tekst:'The little church with the Gothic altarpiece.', link:'turist.html#se-kirke'},
+    krukken:    {titel:'Askø-Krukken', img:'../images/krukken.jpg', tekst:'The island café: lunch, coffee and cake.', link:'turist.html#se-krukken'},
+    shelter:    {titel:'Shelter site', tekst:'Sleep under the open sky by the old school.', link:'turist.html#se-shelter'},
+    gaardbutik: {titel:'Farm shop on Lilleø', img:'../images/gaardbutik.jpg', tekst:'Apples, juice and wine from the orchards.', link:'turist.html#se-gaardbutik'}
+  };
+  var ruter = kort.querySelectorAll('.vv-rute');
+  ruter.forEach(function(r){ var L = r.getTotalLength(); r.style.strokeDasharray = L; r.style.strokeDashoffset = L; });
+  var info = document.getElementById('vv-info');
+  function visInfo(key){
+    var d = INFO[key]; if(!d) return;
+    document.getElementById('vv-titel').textContent = d.titel;
+    document.getElementById('vv-brod').textContent = d.tekst;
+    var img = document.getElementById('vv-billede');
+    if(d.img){ img.src = d.img; img.alt = d.titel; img.hidden = false; } else { img.hidden = true; }
+    var a = document.getElementById('vv-link');
+    if(d.link){ a.href = d.link; a.textContent = d.linktekst || 'Read more →'; a.hidden = false; } else { a.hidden = true; }
+    info.classList.add('vis');
+  }
+  function nulstil(){
+    ruter.forEach(function(r){ r.style.transition = 'none'; r.style.strokeDashoffset = r.getTotalLength(); r.style.opacity = '0'; });
+    kort.querySelectorAll('.vv-pin:not(.vv-pin--havn)').forEach(function(p){ p.classList.remove('vis'); });
+    document.querySelectorAll('.vv-knap[data-maal]').forEach(function(b){ b.classList.remove('aktiv'); });
+    info.classList.remove('vis');
+  }
+  document.querySelectorAll('.vv-knap[data-maal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      nulstil();
+      btn.classList.add('aktiv');
+      var rute = document.getElementById('vv-r-' + btn.dataset.maal);
+      rute.getBoundingClientRect(); // tving reflow, så tegningen starter forfra
+      rute.style.opacity = '1';
+      rute.style.transition = 'stroke-dashoffset 1.8s ease';
+      rute.style.strokeDashoffset = '0';
+      setTimeout(function(){
+        document.getElementById('vv-p-' + btn.dataset.maal).classList.add('vis');
+        visInfo(btn.dataset.maal);
+      }, 1600);
+    });
+  });
+  info.querySelector('.vi-luk').addEventListener('click', function(){ info.classList.remove('vis'); });
+  var stiknap = document.getElementById('vv-stiknap');
+  var stier = document.getElementById('vv-stier');
+  stiknap.addEventListener('click', function(){
+    stiknap.classList.toggle('aktiv', stier.classList.toggle('vis'));
+  });
+})();
+</script>
+</body>
+</html>
