@@ -49,8 +49,8 @@ def byg(fil, sprog):
     html = re.sub(r'<nav class="top">.*?</nav>', NAV[sprog].replace("{SPROG}", sprogskifter(fil, sprog, "../")), html, count=1, flags=re.S)
     html = re.sub(r'<footer>.*?</footer>', FOOT[sprog], html, count=1, flags=re.S)
     if fil == "index.html":
-        html, n = re.subn(r'<section class="tight" id="kalender-teaser">.*?</section>', FB_SEKTION[sprog], html, count=1, flags=re.S)
-        if n != 1: fejl.append(f"[{hvor}] kalender-teaser ikke fundet")
+        html, n = re.subn(r'<section class="tight" id="foelg-med">.*?</section>', FB_SEKTION[sprog], html, count=1, flags=re.S)
+        if n != 1: fejl.append(f"[{hvor}] foelg-med-sektion ikke fundet")
     for row in SIDE[fil]:
         html = erstat(html, row[0], row[i], hvor)
     for row in FAELLES:
