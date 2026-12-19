@@ -835,3 +835,27 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .mag header.hero.hero--foto h1{font-weight:500}
 .mag .fac,.mag .aarstid{background:#21352B}
 .mag .moerk .aar-stop::before{background:#21352B}
+
+/* ---------- Let menu: gennemsigtig i toppen, gemmer sig ved scroll ned, sprog i én knap ---------- */
+nav.top{transition:transform .35s cubic-bezier(.4,0,.2,1),background-color .25s,border-color .25s}
+nav.top.skjult{transform:translateY(-100%)}
+nav.top.ved-top{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.foto-top nav.top{margin-bottom:-65px}
+body.foto-top header.hero--foto{border-top:65px solid transparent}
+body.foto-top nav.top.ved-top{background:linear-gradient(180deg,rgba(8,20,25,.45),rgba(8,20,25,0))}
+body.foto-top nav.top.ved-top .brand,body.foto-top nav.top.ved-top .burger,body.foto-top nav.top.ved-top .sprog>a[aria-current]{color:#fff}
+body.foto-top nav.top.ved-top .sprog>a[aria-current]{background:rgba(255,255,255,.16)}
+@media(min-width:821px){body.foto-top nav.top.ved-top .nav-links a{color:#fff;opacity:.9}}
+@media(prefers-reduced-motion:reduce){nav.top{transition:none}}
+/* Færgen flyttes ud af menuen af script.js, så den bliver i toppen, når menuen gemmer sig */
+body>.overfart{position:fixed;top:43px;left:0;right:0;z-index:51;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+body>.overfart.op{transform:translateY(-43px)}
+@media(prefers-reduced-motion:reduce){body>.overfart{transition:none}}
+/* Sprogvælger som én lille knap (kun når script.js kører; ellers vises alle sprog som før) */
+.sprog.knap{position:relative;gap:0}
+.sprog.knap>a[aria-current]::after{content:"";width:6px;height:6px;margin-left:3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.sprog.knap.aaben>a[aria-current]::after{transform:translateY(1px) rotate(-135deg)}
+.sprog-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:96px;flex-direction:column;gap:2px;padding:6px;background:#FBF8F1;border:1px solid rgba(120,90,50,.18);border-radius:10px;box-shadow:0 14px 34px rgba(20,41,76,.16);z-index:60}
+.sprog.knap.aaben .sprog-menu{display:flex}
+.sprog-menu a{color:var(--blaek)!important}
+.sprog-menu a:hover,.sprog-menu a:focus-visible{background:rgba(29,59,100,.08)}

@@ -86,3 +86,52 @@ document.querySelectorAll('.nav-links a').forEach(a => {
   addEventListener('resize', opdater);
   opdater();
 })();
+
+// Let menu: gennemsigtig helt i toppen, gemmer sig når man scroller ned og kommer frem ved scroll op.
+// Færgen flyttes ud af menuen, så den bliver synlig i toppen, også når menuen er væk.
+(function () {
+  const nav = document.querySelector('nav.top');
+  if (!nav) return;
+  const nxt = nav.nextElementSibling;
+  if (nxt && nxt.matches('header.hero--foto')) document.body.classList.add('foto-top');
+  const faerge = nav.querySelector('.overfart');
+  if (faerge) document.body.appendChild(faerge);
+  const links = nav.querySelector('.nav-links');
+  let sidst = scrollY, venter = false;
+  function opdater() {
+    venter = false;
+    const y = scrollY;
+    nav.classList.toggle('ved-top', y < 10);
+    const aabenMenu = links && links.classList.contains('aaben');
+    const skjul = y > sidst && y > 140 && !aabenMenu;
+    if (Math.abs(y - sidst) > 4 || y < 140) {
+      nav.classList.toggle('skjult', skjul);
+      if (faerge) faerge.classList.toggle('op', skjul);
+      sidst = y;
+    }
+  }
+  addEventListener('scroll', () => { if (!venter) { venter = true; requestAnimationFrame(opdater); } }, { passive: true });
+  nav.addEventListener('focusin', () => { nav.classList.remove('skjult'); if (faerge) faerge.classList.remove('op'); });
+  opdater();
+})();
+
+// Sprogvælger: det aktuelle sprog er en knap ("DA ▾"), de andre ligger i en lille menu.
+(function () {
+  const s = document.querySelector('nav.top .sprog');
+  if (!s) return;
+  const nu = s.querySelector('a[aria-current]');
+  const andre = [...s.querySelectorAll('a:not([aria-current])')];
+  if (!nu || !andre.length) return;
+  const menu = document.createElement('div');
+  menu.className = 'sprog-menu';
+  andre.forEach(a => menu.appendChild(a));
+  s.appendChild(menu);
+  s.classList.add('knap');
+  nu.setAttribute('role', 'button');
+  nu.setAttribute('aria-haspopup', 'true');
+  nu.setAttribute('aria-expanded', 'false');
+  const saet = aaben => { s.classList.toggle('aaben', aaben); nu.setAttribute('aria-expanded', aaben); };
+  nu.addEventListener('click', e => { e.preventDefault(); saet(!s.classList.contains('aaben')); });
+  document.addEventListener('click', e => { if (!s.contains(e.target)) saet(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') saet(false); });
+})();
