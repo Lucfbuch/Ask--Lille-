@@ -962,3 +962,6 @@ section:not(.moerk):not(.s6-dag):not(.stemning)+section:not(.moerk):not(.s6-dag)
 section:has(>.gren){position:relative;overflow:hidden}
 section:has(>.gren)>.wrap{position:relative;z-index:1}
 .gren--h{top:10px}
+
+/* Footer i magasin-grøn */
+.mag footer{background:#1B2C23}
