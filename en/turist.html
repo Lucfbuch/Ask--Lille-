@@ -84,16 +84,6 @@
           <span class="pil">Read more →</span>
         </div>
       </button>
-      <button type="button" class="foto-kort reveal" data-emne="museum">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Photo coming soon</span><span class="ph-note">Askø Museum, outside or exhibition</span></div>
-        </div>
-        <div class="fk-tekst">
-          <h3>Askø Museum</h3>
-          <p>The island's history, collected by volunteers.</p>
-          <span class="pil">Read more →</span>
-        </div>
-      </button>
       <button type="button" class="foto-kort reveal" data-emne="kirkesti">
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/kirkesti.webp" type="image/webp"><img src="../images/kirkesti.jpg" alt="Green path between hedgerows on Askø" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -147,6 +137,14 @@
         <div class="fk-tekst">
           <h3>The shelter site</h3>
           <p>Sleep under the open sky in a simple shelter by the old school, with Askø village and the whole island within walking distance.</p>
+          <span class="pil">Read more →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="museum">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/museum.webp" type="image/webp"><img src="../images/museum.jpg" alt="Askø Museum in the yellow outbuilding by the rectory, with the door open and chairs outside" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Askø Museum</h3>
+          <p>Old photos, tools and stories from the island, collected by volunteers.</p>
           <span class="pil">Read more →</span>
         </div>
       </button>
@@ -362,12 +360,12 @@
     },
     museum: {
       titel: "Askø Museum",
-      img: null, note: "Askø Museum, outside or exhibition",
+      img: "../images/museum.jpg", alt: "Askø Museum in the yellow outbuilding by the rectory, with the door open and chairs outside",
       tekst: [
         "Askø Museum is run by volunteers and collects the island's history: photographs, tools and stories from the days when the island had a dairy, a school and dozens of farms.",
-        "The museum is close to the church, so the two are easy to combine on your route."
+        "The museum is in the outbuilding by the rectory, close to the church, and opens on some afternoons in summer. Opening days are posted in the island's Facebook group (in Danish)."
       ],
-      link: { url: "https://askoemuseum.dk/", txt: "Visit the museum's website (in Danish) →" }
+      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Opening days on Facebook →" }
     },
     kirkesti: {
       titel: "Askø Church Path",
