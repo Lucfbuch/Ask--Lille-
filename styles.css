@@ -985,3 +985,11 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
 a.kort[href*="facebook.com"] .ikon{font-size:0;line-height:0;margin-bottom:14px}
 a.kort[href*="facebook.com"] .ikon::before{content:"";display:inline-block;width:30px;height:30px;background:#1877F2;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
 a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
+
+/* Medlemskab af beboerforeningen (oe-liv #medlem) */
+.medlem{margin-top:44px;scroll-margin-top:110px}
+.medlem-tekst h3{font-size:24px;margin-bottom:12px}
+.medlem-tekst p{color:var(--graa);margin-bottom:12px;max-width:56ch}
+.medlem .pris-tabel thead th{text-align:left}
+.medlem .pris-tabel td:last-child{white-space:nowrap;line-height:1.5}
+.medlem-note{padding:14px 22px;font-size:14px;color:var(--graa);border-top:1px solid var(--linje);margin:0}
