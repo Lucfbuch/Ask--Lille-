@@ -136,21 +136,11 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 
 Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
 
-## 6d. Overfarten — scroll-styret færge på forsiden (dec 2026)
+## 6d. "Hvem er du på øen?" med færgen som rød tråd (dec 2026)
 
-Sektion `#overfarten` lige efter tal-båndet på `index.html`. Mens man scroller, sejler en lille færge (SVG) fra Kragenæs til Askø Havn, ruten tegnes op, kameraet (SVG-viewBox) zoomer ind/ud, og tekstpanelet skifter mellem tre trin (Kragenæs · Smålandshavet · Askø Havn). Kode: `faerge.js` + CSS-blokken "Overfarten" nederst i `styles.css`.
+De fire indgange på forsiden (`#indgange`) står i zigzag, og en lille SVG-færge sejler fra "Kragenæs" øverst til "Askø Havn" nederst langs en kurvet rute mellem kortene, mens man scroller. Siden scroller helt normalt (ingen sticky/fastlåsning, det var Lucas' kritik af første version). Når færgen er ud for et kort, får kortet rød kant og nummeret bliver rødt (`.anloebet`). Kode: `rejse.js` + CSS-blokken "Hvem er du på øen?" i `styles.css`. Med "reducer bevægelse" ligger færgen ved Askø Havn.
 
-- **Kortet** `images/faerge-kort.png` er ægte kystlinje: OSM-fliser (zoom 14) farvet om til to farver (navy hav, lys land); dæmningen er tegnet ind som en streg. Kildeangivelsen står i sektionen.
-- **Ruten** er OSM's færgerute "Kragenæs - Askø" (way 1372762764), omregnet til kortets pixels (1600×1263, NV-hjørne = z14-flise 8707/5185, beskåret fra px 150,380 til 2380,2140).
-- **Reducer bevægelse / ingen JS:** så vises et roligt kort med hele ruten og de tre trin under hinanden. Klassen `.of-live` slår animationen til.
-
-## 6e. Video-hero på forsiden (dec 2026)
-
-Forsidens hero er en fuldskærms baggrundsvideo af en færge set fra en drone (inspireret af Lucas' Naupact-side og CBS Shipping Union). Videoen er **midlertidig stockvideo** fra Pexels (Marc Espejo, video 39300595, Pexels-licens, ikke Askø-færgen). Lucas vil gerne have rigtig video af Askø-færgen senere.
-
-- Filer: `images/hero-faerge.mp4` (1080p), `images/hero-faerge-960.mp4` (mobil), `images/hero-faerge.jpg` (stillbillede/poster).
-- **Skift til egen video:** encod med `ffmpeg -i ny.mov -an -vf scale=1920:-2 -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart images/hero-faerge.mp4` (og 960 bred til mobilfilen), tag et nyt poster-billede, og ret kreditten "Video: …" i forsidens footer.
-- Pauseknap (WCAG) nederst til højre; med "reducer bevægelse" står videoen stille på første billede.
+- **Afvist (dec 2026):** en fastlåst fuldskærms-kortsektion med færgen på ægte søkort ("brugeroplevelsen er ikke god", især på mobil) og en hero-baggrundsvideo med stockfærge ("færgen er livsnerven, men det er ikke Askø og Lilleø" – collagen kom tilbage). Lucas: færgen skal være en finurlig designdetalje, hovedsagen er "hvem er du på øen".
 
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
