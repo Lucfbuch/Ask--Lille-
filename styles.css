@@ -922,3 +922,30 @@ nav.top.kompakt{transform:translateY(-14px);box-shadow:0 6px 18px rgba(60,40,20,
 nav.top .nav-inner{transition:transform .35s cubic-bezier(.4,0,.2,1)}
 nav.top.kompakt .nav-inner{transform:translateY(7px)}
 body>.overfart.op{transform:translateY(-14px)}
+
+/* ===== Billedtekster på billeder: altid læsbare (lille mørk etiket) ===== */
+.h-mag-collage figcaption,.s6-ankomst-foto figcaption{background:rgba(18,28,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:6px 10px 5px;border-radius:3px;text-shadow:none;line-height:1.3;color:#fff}
+
+/* ===== Havnekort og vejviser: to kolonner, aldrig højere end skærmen ===== */
+@media(min-width:901px){
+  #havnekort .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);column-gap:56px;align-items:start}
+  #havnekort .wrap>*{grid-column:1}
+  #havnekort .foto-annoteret{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0}
+  #havnekort .kort-hint{margin-top:8px}
+  #vejviser .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}
+  #vejviser .wrap>*{grid-column:1}
+  #vejviser .vv-kort{grid-column:2;grid-row:1 / span 6;width:min(560px,calc(78vh * 1258 / 1463))}
+  #vejviser .vv-knapper{flex-direction:column;align-items:flex-start}
+}
+.mag .foto-annoteret,.mag .vv-kort{border-radius:4px}
+.mag .kort-hint{background:transparent;color:var(--blaek);box-shadow:none;border:1px solid rgba(120,90,50,.25);border-radius:4px}
+.mag .kort-hint-ikon{stroke:#9A3B26}
+.mag .kort-hint strong{color:#9A3B26}
+
+/* ===== Strammere luft mellem sektionerne (Lucas: "meget mellemrum") ===== */
+section{padding:60px 0}
+section.tight{padding:44px 0}
+section:not(.moerk):not(.s6-dag):not(.stemning)+section:not(.moerk):not(.s6-dag):not(.stemning){padding-top:20px}
+.sek-lede{margin-bottom:32px}
+.h-sub{padding-bottom:40px}
+@media(max-width:620px){section{padding:44px 0}section.tight{padding:34px 0}section:not(.moerk):not(.s6-dag):not(.stemning)+section:not(.moerk):not(.s6-dag):not(.stemning){padding-top:12px}.sek-lede{margin-bottom:26px}}
