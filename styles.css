@@ -965,3 +965,9 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
 
 /* Footer i magasin-grøn */
 .mag footer{background:#1B2C23}
+
+/* ===== Vejviser: "Vandrestier" er et lag, ikke et mål. Egen stiplet knap med luft over ===== */
+#vv-stiknap{border-style:dashed;display:inline-flex;align-items:center;gap:9px}
+#vv-stiknap::before{content:"";width:22px;height:0;border-top:2.5px dashed currentColor;flex-shrink:0}
+#vv-stiknap.aktiv{border-style:solid}
+@media(min-width:901px){#vejviser #vv-stiknap{margin-top:10px}}
