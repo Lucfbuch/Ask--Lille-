@@ -932,10 +932,10 @@ body>.overfart.op{transform:translateY(-14px)}
   #havnekort .wrap>*{grid-column:1}
   #havnekort .foto-annoteret{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0}
   #havnekort .kort-hint{margin-top:8px}
-  #vejviser .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}
-  #vejviser .wrap>*{grid-column:1}
-  #vejviser .vv-kort{grid-column:2;grid-row:1 / span 6;width:min(560px,calc(78vh * 1258 / 1463))}
-  #vejviser .vv-knapper{flex-direction:column;align-items:flex-start}
+  :is(#vejviser,#kort) .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}
+  :is(#vejviser,#kort) .wrap>*{grid-column:1}
+  :is(#vejviser,#kort) .vv-kort{grid-column:2;grid-row:1 / span 6;width:min(560px,calc(78vh * 1258 / 1463))}
+  :is(#vejviser,#kort) .vv-knapper{flex-direction:column;align-items:flex-start}
 }
 .mag .foto-annoteret,.mag .vv-kort{border-radius:4px}
 .mag .kort-hint{background:transparent;color:var(--blaek);box-shadow:none;border:1px solid rgba(120,90,50,.25);border-radius:4px}
@@ -970,4 +970,12 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
 #vv-stiknap{border-style:dashed;display:inline-flex;align-items:center;gap:9px}
 #vv-stiknap::before{content:"";width:22px;height:0;border-top:2.5px dashed currentColor;flex-shrink:0}
 #vv-stiknap.aktiv{border-style:solid}
-@media(min-width:901px){#vejviser #vv-stiknap{margin-top:10px}}
+@media(min-width:901px){:is(#vejviser,#kort) #vv-stiknap{margin-top:10px}}
+
+/* ===== Vejviser på mobil: målene i én vandret række lige under kortet, så kort og knapper ses samtidig ===== */
+@media(max-width:900px){
+  .vv-knapper{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:-24px;margin-right:-24px;padding:2px 24px 4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  .vv-knapper::-webkit-scrollbar{display:none}
+  .vv-knap{flex-shrink:0;scroll-snap-align:start;white-space:nowrap}
+  .vv-kort{max-height:56svh;width:min(100%,calc(56svh * 1258 / 1463));margin-left:auto;margin-right:auto}
+}
