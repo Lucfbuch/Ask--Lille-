@@ -115,6 +115,14 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 - **Dybe links:** `turist.html#se-<emne>` åbner seværdigheds-modalen direkte (hash-handler + hashchange i turist.html).
 - Pas på: `.reveal` + rutetegning kræver synlig fane — i throttled/occluded browser-pane fryser animationer (0 rAF); det er miljøet, ikke koden.
 
+## 6c. Overfarten — scroll-styret færge på forsiden (dec 2026)
+
+Sektion `#overfarten` lige efter tal-båndet på `index.html`. Mens man scroller, sejler en lille færge (SVG) fra Kragenæs til Askø Havn, ruten tegnes op, kameraet (SVG-viewBox) zoomer ind/ud, og tekstpanelet skifter mellem tre trin (Kragenæs · Smålandshavet · Askø Havn). Kode: `faerge.js` + CSS-blokken "Overfarten" nederst i `styles.css`.
+
+- **Kortet** `images/faerge-kort.png` er ægte kystlinje: OSM-fliser (zoom 14) farvet om til to farver (navy hav, lys land); dæmningen er tegnet ind som en streg. Kildeangivelsen står i sektionen.
+- **Ruten** er OSM's færgerute "Kragenæs - Askø" (way 1372762764), omregnet til kortets pixels (1600×1263, NV-hjørne = z14-flise 8707/5185, beskåret fra px 150,380 til 2380,2140).
+- **Reducer bevægelse / ingen JS:** så vises et roligt kort med hele ruten og de tre trin under hinanden. Klassen `.of-live` slår animationen til.
+
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
 - **Havnetakster 2026** (Lolland Havnes takstblad, bekræftet af Lucas): 0–7,99 m = 205 kr · 8–10,99 m = 225 kr · 11–13,99 m = 270 kr · 14–16,99 m = 320 kr · 17–19,99 m = 385 kr · 20 m+ = 22 kr/m · strøm 26 kr/døgn.
