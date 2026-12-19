@@ -62,10 +62,16 @@ nav.top{
   padding:9px 16px;border-radius:999px;transition:background .15s;
 }
 .nav-cta:hover{background:var(--hav-dyb)}
-.sprog{display:flex;gap:2px;margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.04em}
-.sprog a{text-decoration:none;padding:5px 7px;border-radius:6px;opacity:.6;transition:opacity .15s,background .15s}
-.sprog a:hover,.sprog a:focus-visible{opacity:1}
-.sprog a[aria-current]{opacity:1;background:rgba(29,59,100,.1);font-weight:600}
+.sprog{display:flex;gap:2px;margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.04em;
+  --flag-da:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2037%2028%22%3E%3Cpath%20fill=%22%23C8102E%22%20d=%22M0%200h37v28H0z%22/%3E%3Cpath%20fill=%22%23fff%22%20d=%22M12%200h4v28h-4zM0%2012h37v4H0z%22/%3E%3C/svg%3E"); --flag-en:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2060%2030%22%3E%3CclipPath%20id=%22t%22%3E%3Cpath%20d=%22M30%2015h30v15zv15H0zH0V0zV0h30z%22/%3E%3C/clipPath%3E%3Cpath%20fill=%22%23012169%22%20d=%22M0%200v30h60V0z%22/%3E%3Cpath%20stroke=%22%23fff%22%20stroke-width=%226%22%20d=%22M0%200l60%2030m0-30L0%2030%22/%3E%3Cpath%20stroke=%22%23C8102E%22%20stroke-width=%224%22%20d=%22M0%200l60%2030m0-30L0%2030%22%20clip-path=%22url%28%23t%29%22/%3E%3Cpath%20stroke=%22%23fff%22%20stroke-width=%2210%22%20d=%22M30%200v30M0%2015h60%22/%3E%3Cpath%20stroke=%22%23C8102E%22%20stroke-width=%226%22%20d=%22M30%200v30M0%2015h60%22/%3E%3C/svg%3E"); --flag-de:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%205%203%22%3E%3Cpath%20d=%22M0%200h5v3H0z%22/%3E%3Cpath%20fill=%22%23DD0000%22%20d=%22M0%201h5v2H0z%22/%3E%3Cpath%20fill=%22%23FFCE00%22%20d=%22M0%202h5v1H0z%22/%3E%3C/svg%3E");}
+.sprog a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;padding:5px 7px;border-radius:6px;color:rgba(27,42,46,.55);transition:color .15s,background .15s}
+.sprog a:hover,.sprog a:focus-visible{color:var(--blaek)}
+.sprog a[aria-current]{color:var(--blaek);background:rgba(29,59,100,.1);font-weight:600}
+/* Små runde flag foran sprogkoden (ren CSS, ingen ændring i HTML) */
+.sprog a::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--flag) center/cover no-repeat;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.sprog a[lang=da]{--flag:var(--flag-da)}
+.sprog a[lang=en]{--flag:var(--flag-en)}
+.sprog a[lang=de]{--flag:var(--flag-de)}
 .nav-book{display:none}
 @media(max-width:560px){
   .nav-cta{display:none}
