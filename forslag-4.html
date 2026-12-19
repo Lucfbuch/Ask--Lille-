@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Askø & Lilleø · Smålandshavets perler</title>
+<link rel="alternate" hreflang="da" href="https://lucfbuch.github.io/Ask--Lille-/">
+<link rel="alternate" hreflang="en" href="https://lucfbuch.github.io/Ask--Lille-/en/">
+<link rel="alternate" hreflang="de" href="https://lucfbuch.github.io/Ask--Lille-/de/">
+<link rel="alternate" hreflang="x-default" href="https://lucfbuch.github.io/Ask--Lille-/">
+<meta name="description" content="Askø og Lilleø i Smålandshavet: færge fra Kragenæs, æbleplantager, marsvin og ø-liv. Officiel side fra Askø/Lilleø Beboerforening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=36">
+<style>
+.k4{padding:72px 0 96px}
+.k4-vaelger{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.k4-jeg{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:600;color:var(--hav);margin:0;padding-top:9px}
+.k4-faner{position:relative;display:flex;gap:8px;flex-wrap:wrap;padding-bottom:26px}
+.k4-valg{appearance:none;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(29,59,100,.25);background:var(--skum);color:var(--hav);transition:background .2s,color .2s,border-color .2s}
+.k4-valg:hover{border-color:var(--hav)}
+.k4-valg[aria-selected="true"]{background:var(--hav);border-color:var(--hav);color:#fff}
+.k4-valg:focus-visible{outline:3px solid var(--aeble);outline-offset:2px}
+.k4-spor{position:absolute;left:0;right:0;bottom:0;height:20px;border-bottom:1px dashed rgba(29,59,100,.3)}
+.k4-spor .k-faerge{position:absolute;bottom:-5px;left:var(--x,0px);width:56px;height:21px;transition:left .9s cubic-bezier(.45,.05,.25,1)}
+.k4-spor::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--x,0px) + 8px);background:var(--aeble);transition:width .9s cubic-bezier(.45,.05,.25,1)}
+@media(prefers-reduced-motion:reduce){.k4-spor .k-faerge,.k4-spor::after{transition:none}}
+.k4-panel{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:stretch;background:var(--skum);border:1px solid var(--linje);border-radius:var(--radius);overflow:hidden;animation:k4ind .35s ease}
+.k4-panel[hidden]{display:none}
+@keyframes k4ind{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.k4-panel{animation:none}}
+.k4-foto{display:block;position:relative;min-height:380px;background:#DCE9E4;overflow:hidden}
+.k4-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.k4-foto:hover img{transform:scale(1.04)}
+.k4-tekst{padding:34px 36px 34px 0;display:flex;flex-direction:column}
+.k4-for{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tang);margin-bottom:8px}
+.k4-tekst h3{font-size:34px;margin-bottom:10px}
+.k4-lede{color:var(--graa);font-size:16px;margin-bottom:18px}
+.k4-links{list-style:none;margin:0 0 24px;padding:0;border-top:1px solid var(--linje)}
+.k4-links li{border-bottom:1px solid var(--linje)}
+.k4-links a{display:flex;justify-content:space-between;padding:11px 2px;text-decoration:none;color:var(--hav);font-weight:500;font-size:15px}
+.k4-links a::after{content:"→";color:var(--aeble);font-family:'IBM Plex Mono',monospace}
+.k4-links a:hover{color:var(--aeble)}
+.k4-knap{align-self:flex-start;margin-top:auto}
+@media(max-width:760px){
+  .k4{padding:48px 0 64px}
+  .k4 .sek-lede{font-size:15.5px;margin-bottom:22px}
+  .k4-vaelger{display:block;margin-bottom:16px}
+  .k4-jeg{font-size:18px;margin-bottom:10px;padding-top:0}
+  .k4-faner{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:24px}
+  .k4-valg{font-size:14px;padding:11px 10px;line-height:1.2}
+  .k4-spor .k-faerge{width:46px;height:17px}
+  .k4-panel{grid-template-columns:1fr;gap:0}
+  .k4-foto{min-height:0;aspect-ratio:16/9}
+  .k4-tekst{padding:20px 20px 22px}
+  .k4-tekst h3{font-size:26px}
+  .k4-lede{font-size:14.5px;margin-bottom:12px}
+  .k4-links{margin-bottom:18px}
+  .k4-links a{font-size:14.5px;padding:10px 2px}
+}
+</style>
+<style>.forslag-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;display:flex;gap:4px;padding:5px;background:rgba(20,41,76,.92);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 20px);overflow-x:auto}.forslag-bar a{color:#fff;text-decoration:none;font:500 12.5px Inter,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;opacity:.8}.forslag-bar a[aria-current]{background:#C13B2A;opacity:1}@media(max-width:600px){.forslag-bar a{font-size:11.5px;padding:7px 9px}}</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="turist.html">Turist</a></li>
+      <li><a href="sejlere.html">Sejlere</a></li>
+      <li><a href="oebo.html">Øbo</a></li>
+      <li><a href="oe-liv.html">Ø-liv</a></li>
+      <li><a href="historie.html">Historie</a></li>
+      <li><a href="kalender.html">Følg med</a></li>
+      <li class="nav-book"><a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a></li>
+    </ul>
+    <div class="sprog" aria-label="Sprog"><a href="index.html" lang="da" aria-current="page">DA</a><a href="en/index.html" hreflang="en" lang="en">EN</a><a href="de/index.html" hreflang="de" lang="de">DE</a></div>
+    <a class="nav-cta" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-split">
+    <div>
+      <p class="eyebrow">Smålandshavet · 54.9° N</p>
+      <h1 style="font-variant-numeric:tabular-nums">2 øer.<br>1 dæmning.<br><em style="color:#AED98C">0 stress.</em></h1>
+      <p class="hero-lede" style="max-width:56ch">Velkommen til Askø og Lilleø, stedet hvor man vinker til alle, man møder på sin vej, og hvor tiden står stille. Øerne er kendt for deres æbleproduktion og er perfekte til en endagstur. Her finder du både købmand, café og gårdbutik, og der bliver sågar produceret vin på Lilleø.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="turist.html">Planlæg dit besøg</a>
+        <a class="btn btn-ghost" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a>
+      </div>
+    </div>
+    <div class="hero-collage">
+      <figure class="hc-oer"><img src="images/front-oer.jpg" alt="Luftfoto af Askø og Lilleø i Smålandshavet, forbundet af dæmningen" loading="lazy"></figure>
+      <figure><img src="images/front-badebro.jpg" alt="Badebro i spejlblankt vand i den blå time" loading="lazy"></figure>
+      <figure><img src="images/front-svaner.jpg" alt="Svaner på vandet i solnedgang ved Askø" loading="lazy"></figure>
+      <figure><img src="images/front-hest.jpg" alt="En hest på en græsmark ved en gård på Askø" loading="lazy"></figure>
+      <figure><img src="images/front-blomster.jpg" alt="Orange høgeurt i blomst på en eng ved Askø" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#1D3B64"/>
+    <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
+  </svg>
+</header>
+
+<section class="tight">
+  <div class="wrap reveal">
+    <div class="stats">
+      <div class="stat"><span class="tal">2</span><span class="tekst">øer forbundet af én dæmning</span></div>
+      <div class="stat"><span class="tal">~45</span><span class="tekst">minutters overfart fra Kragenæs</span></div>
+      <div class="stat"><span class="tal">1</span><span class="tekst">købmand drevet af frivillige</span></div>
+      <div class="stat"><span class="tal">∞</span><span class="tekst">bænke med vandudsigt</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="indgange" class="k4">
+  <div class="wrap">
+    <p class="sek-label">Fire indgange</p>
+    <h2>Hvem er du på øen?</h2>
+    <p class="sek-lede">Siden her samles af Askø/Lilleø Beboerforening, hvad enten du kommer for en dag, sejler forbi, har et sommerhus eller bor her hele livet.</p>
+    <div class="k4-vaelger">
+      <p class="k4-jeg" id="k4-jeg">Jeg er</p>
+      <div class="k4-faner" role="tablist" aria-labelledby="k4-jeg"><button class="k4-valg" role="tab" id="k4-t0" aria-controls="k4-p0" aria-selected="true">Turist</button><button class="k4-valg" role="tab" id="k4-t1" aria-controls="k4-p1" aria-selected="false" tabindex="-1">Sejler</button><button class="k4-valg" role="tab" id="k4-t2" aria-controls="k4-p2" aria-selected="false" tabindex="-1">Øbo & fritidsbeboer</button><button class="k4-valg" role="tab" id="k4-t3" aria-controls="k4-p3" aria-selected="false" tabindex="-1">Ø-liv & foreninger</button>
+        <span class="k4-spor" aria-hidden="true"><svg class="k-faerge" viewBox="0 0 80 30" width="80" height="30" aria-hidden="true"><line x1="42" y1="0.5" x2="42" y2="4" stroke="#1D3B64" stroke-width="1"/><rect x="29" y="3.5" width="26" height="2.2" rx=".8" fill="#E8892B"/><rect x="30.5" y="5.4" width="23" height="6" fill="#fff" stroke="#1D3B64" stroke-width=".7"/><rect x="33" y="6.8" width="18" height="1.9" fill="#1D3B64"/><rect x="6" y="11" width="68" height="5.2" fill="#fff" stroke="#1D3B64" stroke-width=".7"/><path d="M1.5 16 H78.5 L74.5 24.5 H5.5 Z" fill="#2C6FA8" stroke="#1D3B64" stroke-width=".7"/><path d="M3.6 20.5 H76.4 L74.5 24.5 H5.5 Z" fill="#1D3B64"/><line x1="5.5" y1="24.6" x2="74.5" y2="24.6" stroke="#C13B2A" stroke-width="1.4"/><path d="M6 11 L2 15.5 M74 11 L78 15.5" stroke="#1D3B64" stroke-width=".8"/></svg></span>
+      </div>
+    </div>
+    <div class="k4-paneler">
+      <div class="k4-panel" role="tabpanel" id="k4-p0" aria-labelledby="k4-t0">
+        <a class="k4-foto" href="turist.html"><img src="images/galleri/strand-1.jpg" alt="Sti gennem strandgræs ned til vandet på Askø" loading="lazy"></a>
+        <div class="k4-tekst">
+          <p class="k4-for">For dig, der kommer på besøg</p>
+          <h3>Turist</h3>
+          <p class="k4-lede">To øer på én dag. Dagsprogram, seværdigheder og cykelruter.</p>
+          <ul class="k4-links"><li><a href="turist.html#sevaerdigheder">Det skal du ikke snyde dig selv for</a></li><li><a href="turist.html#kort">Find rundt på øerne</a></li><li><a href="turist.html#sejlere">Kommer du sejlende?</a></li></ul>
+          <a class="btn btn-primary k4-knap" href="turist.html">Planlæg besøget →</a>
+        </div>
+      </div>
+      <div class="k4-panel" role="tabpanel" id="k4-p1" aria-labelledby="k4-t1" hidden>
+        <a class="k4-foto" href="sejlere.html"><img src="images/hero-havn.jpg" alt="Spejlblankt vand i Askø Havn" loading="lazy"></a>
+        <div class="k4-tekst">
+          <p class="k4-for">For dig, der lægger til i havnen</p>
+          <h3>Sejler</h3>
+          <p class="k4-lede">Interaktivt havnekort, priser, faciliteter og alt det praktiske før du lægger til.</p>
+          <ul class="k4-links"><li><a href="sejlere.html#havnekort">Havnekortet</a></li><li><a href="sejlere.html#faciliteter">Faciliteter i havnen</a></li><li><a href="sejlere.html#priser">Priser</a></li><li><a href="sejlere.html#kom-i-land">Cykler, indkøb og øen rundt</a></li></ul>
+          <a class="btn btn-primary k4-knap" href="sejlere.html">Læg til her →</a>
+        </div>
+      </div>
+      <div class="k4-panel" role="tabpanel" id="k4-p2" aria-labelledby="k4-t2" hidden>
+        <a class="k4-foto" href="oebo.html"><img src="images/landsby.jpg" alt="Gammelt hvidkalket hus i landsbyen på Askø" loading="lazy"></a>
+        <div class="k4-tekst">
+          <p class="k4-for">For dig, der bor her eller har sommerhus</p>
+          <h3>Øbo & fritidsbeboer</h3>
+          <p class="k4-lede">Praktisk info for helårs- og sommerhusbeboere, fra færgekort til nyhedsmail.</p>
+          <ul class="k4-links"><li><a href="oebo.html">Det praktiske, samlet ét sted</a></li><li><a href="oebo.html#livet">Hverdag med hav på alle sider</a></li><li><a href="oebo.html#nyhedsmail">Nyhedsmail fra øerne</a></li></ul>
+          <a class="btn btn-primary k4-knap" href="oebo.html">Til beboersiderne →</a>
+        </div>
+      </div>
+      <div class="k4-panel" role="tabpanel" id="k4-p3" aria-labelledby="k4-t3" hidden>
+        <a class="k4-foto" href="oe-liv.html"><img src="images/standerhejsning.jpg" alt="Standerhejsning ved Askø Sejlklub med flag og fællesskab" loading="lazy"></a>
+        <div class="k4-tekst">
+          <p class="k4-for">For alle, der vil være med</p>
+          <h3>Ø-liv & foreninger</h3>
+          <p class="k4-lede">Beboerforeningen, frivillige og alt det, der får to små øer til at hænge sammen.</p>
+          <ul class="k4-links"><li><a href="oe-liv.html#hverdag">Sådan lever man på øerne</a></li><li><a href="oe-liv.html#foreninger">Foreningerne</a></li><li><a href="oe-liv.html#facebook">Facebook-grupperne</a></li></ul>
+          <a class="btn btn-primary k4-knap" href="oe-liv.html">Mød foreningslivet →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stemning stemning--fast" style="background-image:url('images/daemning-aften.jpg')">
+  <div class="wrap">
+    <span class="sted">Dæmningen · en sommeraften</span>
+    <p class="citat">Her vinker man til alle, man møder på sin vej.</p>
+  </div>
+</section>
+
+<section class="tight" id="havnekort-teaser">
+  <div class="wrap">
+    <p class="sek-label reveal">Prøv vores signatur</p>
+    <h2 class="reveal">Udforsk havnen, før du kommer</h2>
+    <p class="sek-lede reveal">Vi har bygget et interaktivt kort over Askø Havn. Tryk på punkterne og se billeder af havnehuset, bådpladserne, stranden og badestedet.</p>
+    <a class="kort-teaser reveal" href="sejlere.html#havnekort">
+      <img src="images/havn-luftfoto.jpg" alt="Luftfoto af Askø Havn" loading="lazy">
+      <span class="foto-tag" style="top:26%;left:44%">Havnehuset</span>
+      <span class="foto-tag" style="top:46%;left:8%">Strand</span>
+      <span class="foto-tag" style="top:61%;left:82%">Badested</span>
+      <div class="kt-indhold">
+        <span class="kt-tekst"><strong>Interaktivt havnekort</strong>Tryk på et punkt og se billeder fra havnen</span>
+        <span class="btn btn-primary">Prøv kortet →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="natur">
+  <div class="wrap">
+    <p class="sek-label reveal">Naturen · året rundt</p>
+    <h2 class="reveal">Fire årstider, fire forskellige øer</h2>
+    <p class="sek-lede reveal">Flade strandenge med vadefugle, rovfugle over markerne, marsvin ved færgen og sæler i havnen. Øerne skifter karakter med årstiden, og de er aldrig ens to besøg i træk.</p>
+    <div class="grid-4" style="gap:20px">
+      <div class="foto-kort reveal">
+        <div class="fk-billede">
+<img src="images/krokus.jpg" alt="Krokus i blomst mellem visne blade" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Forår</h3>
+          <p>Krokus i vejkanterne, og når plantagerne springer ud i maj, står øerne i hvidt og lyserødt.</p>
+        </div>
+      </div>
+      <div class="foto-kort reveal">
+        <div class="fk-billede"><img src="images/galleri/badested-2.jpg" alt="Badestedet ved molen en sommerdag" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Sommer</h3>
+          <p>Marsvin følger tit færgen, sælerne hviler i havnen. Perfekt til kajak og badning.</p>
+        </div>
+      </div>
+      <div class="foto-kort reveal">
+        <div class="fk-billede">
+<img src="images/aeblehoest.jpg" alt="Frugtplantage i røde og orange efterårsfarver" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Efterår</h3>
+          <p>Vilde brombær, hyld og havtorn, og æblepluk i frugtplantagerne, når sæsonen tillader det.</p>
+        </div>
+      </div>
+      <div class="foto-kort reveal">
+        <div class="fk-billede">
+<img src="images/vinter.jpg" alt="Vinterstille strand med sten og roligt vand" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Vinter</h3>
+          <p>Stilheden er total. Strandengene fyldes af trækfugle, og stierne er helt dine egne.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sek-label reveal">Galleri</p>
+    <h2 class="reveal">Øjeblikke fra øerne</h2>
+    <p class="sek-lede reveal">Alle billeder på siden er taget af øernes egne beboere.</p>
+    <div class="mosaik reveal">
+      <div class="m m--h2"><img src="images/mosaik-kvaeg.jpg" alt="Højlandskvæg i nærbillede" loading="lazy"></div>
+      <div class="m m--b2"><img src="images/mosaik-solnedgang.jpg" alt="Svaner i solnedgangen" loading="lazy"></div>
+      <div class="m"><img src="images/mosaik-fasan.jpg" alt="Fasan i det høje græs" loading="lazy"></div>
+      <div class="m"><img src="images/mosaik-birke.jpg" alt="Birkeskov i sne" loading="lazy"></div>
+      <div class="m m--h2"><img src="images/mosaik-bro.jpg" alt="Badebro under dramatiske skyer" loading="lazy"></div>
+      <div class="m"><img src="images/mosaik-svaner.jpg" alt="Svanefamilie på blåt vand" loading="lazy"></div>
+      <div class="m"><img src="images/mosaik-baenk.jpg" alt="Bænk under birketræet ved vandet" loading="lazy"></div>
+      <div class="m m--b2"><img src="images/mosaik-kajakker.jpg" alt="Kajakroere ved havnen" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="foelg-med">
+  <div class="wrap">
+    <p class="sek-label reveal">Følg med</p>
+    <h2 class="reveal">Det sker på Facebook</h2>
+    <p class="sek-lede reveal">Sommerudflugt, æblepluk, julebanko og alt det andet bliver slået op i øernes Facebook-grupper, så snart datoen ligger fast. Her finder du altid det seneste, direkte fra dem der står bag.</p>
+    <div class="grid-3">
+      <a class="kort reveal" href="https://www.facebook.com/groups/41350540776">
+        <span class="ikon">💬</span>
+        <h3>Askø &amp; Lilleø</h3>
+        <p>Den store, offentlige gruppe for alle med tilknytning til øerne.</p>
+        <span class="pil">Åbn gruppen →</span>
+      </a>
+      <a class="kort reveal" href="https://www.facebook.com/groups/274171836434132">
+        <span class="ikon">🏘</span>
+        <h3>Hygge og info</h3>
+        <p>Hverdagsopslag om natur, dyr, hjælp og alt det, der handler om øerne.</p>
+        <span class="pil">Åbn gruppen →</span>
+      </a>
+      <a class="kort reveal" href="https://www.facebook.com/Askoe.Krukken/">
+        <span class="ikon">☕</span>
+        <h3>Askø-Krukken</h3>
+        <p>Caféens åbningsdage og pop op-arrangementer annonceres her.</p>
+        <span class="pil">Åbn siden →</span>
+      </a>
+    </div>
+    <p style="margin-top:28px" class="reveal"><a class="btn btn-ghost" href="kalender.html#grupper">Se alle øernes grupper</a></p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap reveal">
+    <div class="cta-banner">
+      <div>
+        <h2>Og vi elsker turister</h2>
+        <p>Kom over vandet: marsvinene følger tit med færgen, og kaffen står klar hos købmanden.</p>
+      </div>
+      <a class="btn" href="turist.html">Planlæg din tur</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
+        <p>Udgivet af Askø/Lilleø Beboerforening.<br>Smålandshavets perler, og vi elsker turister.</p>
+      </div>
+      <div>
+        <h4>Sider</h4>
+        <ul>
+          <li><a href="turist.html">Turist</a></li>
+          <li><a href="sejlere.html">Sejlere</a></li>
+          <li><a href="oebo.html">Øbo & fritidsbeboer</a></li>
+          <li><a href="oe-liv.html">Ø-liv & foreninger</a></li>
+          <li><a href="historie.html">Historie</a></li>
+          <li><a href="kalender.html">Følg med</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Følg med</h4>
+        <ul>
+          <li><a href="kalender.html#grupper">Facebook-grupper</a></li>
+          <li><a href="oebo.html#nyhedsmail">Nyhedsmail</a></li>
+          <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
+          <li><a href="https://æbleøerne.dk">Æbleøerne</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bund">
+      <span>© Askø/Lilleø Beboerforening</span>
+      <span>Foto: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+(function(){var faner=[].slice.call(document.querySelectorAll('.k4-valg'));var spor=document.querySelector('.k4-spor');var boks=document.querySelector('.k4-faner');
+function flyt(t){var fb=boks.getBoundingClientRect(),tb=t.getBoundingClientRect();var f=spor.querySelector('.k-faerge').getBoundingClientRect().width;var y=tb.bottom-fb.top;
+ /* på mobil (2 rækker) sejler den langs bunden til knappens vandrette midte */
+ spor.style.setProperty('--x',Math.max(0,Math.min(fb.width-f,tb.left-fb.left+tb.width/2-f/2))+'px');}
+function vaelg(t,fokus){faner.forEach(function(x){var s=x===t;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!s;});if(fokus)t.focus();flyt(t);}
+faner.forEach(function(t,i){t.addEventListener('click',function(){vaelg(t)});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=faner[(i+1)%faner.length];if(e.key==='ArrowLeft')n=faner[(i+faner.length-1)%faner.length];if(n){e.preventDefault();vaelg(n,true);}});});
+addEventListener('resize',function(){flyt(document.querySelector('.k4-valg[aria-selected="true"]'))});flyt(faner[0]);})();</script>
+<script>
+(function(){
+  var cue = document.querySelector('.hero-scroll');
+  if(!cue) return;
+  addEventListener('scroll', function(){
+    cue.classList.toggle('skjul', scrollY > 80);
+  }, {passive:true});
+})();
+</script>
+<nav class="forslag-bar" aria-label="Forslag"><a href="forslag-1.html#indgange">1. Fire kort, én overfart</a><a href="forslag-2.html#indgange">2. Rute med stop</a><a href="forslag-3.html#indgange">3. Færgebilletter</a><a href="forslag-4.html#indgange" aria-current=page>4. Jeg er …</a></nav>
+</body>
+</html>
