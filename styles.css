@@ -979,3 +979,9 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
   .vv-knap{flex-shrink:0;scroll-snap-align:start;white-space:nowrap}
   .vv-kort{max-height:56svh;width:min(100%,calc(56svh * 1258 / 1463));margin-left:auto;margin-right:auto}
 }
+
+/* ===== Facebook-ikon på alle Facebook-links ===== */
+:root{--fb-ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z'/%3E%3C/svg%3E")}
+a.kort[href*="facebook.com"] .ikon{font-size:0;line-height:0;margin-bottom:14px}
+a.kort[href*="facebook.com"] .ikon::before{content:"";display:inline-block;width:30px;height:30px;background:#1877F2;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
+a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
