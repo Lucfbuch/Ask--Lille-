@@ -849,7 +849,7 @@ body.foto-top nav.top.ved-top .sprog>a[aria-current]{background:rgba(255,255,255
 @media(prefers-reduced-motion:reduce){nav.top{transition:none}}
 /* Færgen flyttes ud af menuen af script.js, så den bliver i toppen, når menuen gemmer sig */
 body>.overfart{position:fixed;top:43px;left:0;right:0;z-index:51;transition:transform .35s cubic-bezier(.4,0,.2,1)}
-body>.overfart.op{transform:translateY(-43px)}
+body>.overfart.op{transform:translateY(-70px)}
 @media(prefers-reduced-motion:reduce){body>.overfart{transition:none}}
 /* Sprogvælger som én lille knap (kun når script.js kører; ellers vises alle sprog som før) */
 .sprog.knap{position:relative;gap:0}
