@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=55">
+<link rel="stylesheet" href="../styles.css?v=57">
 </head>
 <body class="mag">
 
@@ -75,7 +75,7 @@
   <div class="wrap">
     <p class="sek-label reveal">Sehenswertes</p>
     <h2 class="reveal">Was es zu sehen und zu erleben gibt</h2>
-    <div class="grid-3" style="margin-top:44px;gap:20px">
+    <div class="grid-3 grid-sev" style="margin-top:44px;gap:20px">
       <button type="button" class="foto-kort reveal" data-emne="kirke">
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/kirke.webp" type="image/webp"><img src="../images/kirke.jpg" alt="Die Kirche von Askø mit Treppengiebeln, über das Feld gesehen" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -132,14 +132,6 @@
           <span class="pil">Mehr lesen →</span>
         </div>
       </button>
-      <button type="button" class="foto-kort reveal" data-emne="shelter">
-        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/shelter.webp" type="image/webp"><img src="../images/shelter.jpg" alt="Die zwei Shelter auf der Wiese an der alten Schule auf Askø" loading="lazy"></picture></div>
-        <div class="fk-tekst">
-          <h3>Der Shelterplatz</h3>
-          <p>Übernachten im einfachen Unterstand an der alten Schule, mit dem Dorf Askø und der ganzen Insel in Gehweite.</p>
-          <span class="pil">Mehr lesen →</span>
-        </div>
-      </button>
       <button type="button" class="foto-kort reveal" data-emne="museum">
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/museum.webp" type="image/webp"><img src="../images/museum.jpg" alt="Das Askø Museum im gelben Nebengebäude am Pfarrhof, mit offener Tür und Stühlen davor" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -190,6 +182,37 @@
         <h3>Eine Bank mit Meerblick</h3>
         <p>Überall auf den Inseln stehen Tische und Bänke, die meisten mit Blick aufs Meer. Suchen Sie sich Ihre, bevor die Fähre zurückfährt.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="overnatning">
+  <div class="wrap on-grid">
+    <div class="on-billeder reveal">
+      <figure class="on-stor"><picture style="display:contents"><source srcset="../images/teltplads.webp" type="image/webp"><img src="../images/teltplads.jpg" alt="Picknicktische auf dem Zeltplatz am Hafenhaus auf Askø" loading="lazy"></picture><figcaption>Zeltplatz am Hafen</figcaption></figure>
+      <figure class="on-lille"><picture style="display:contents"><source srcset="../images/shelter.webp" type="image/webp"><img src="../images/shelter.jpg" alt="Die zwei Shelter auf der Wiese an der alten Schule auf Askø" loading="lazy"></picture><figcaption>Die Shelter</figcaption></figure>
+    </div>
+    <div class="on-tekst">
+      <p class="sek-label reveal">Übernachten</p>
+      <h2 class="reveal">Bleiben Sie eine Nacht oder zwei</h2>
+      <p class="sek-lede reveal">Das meiste schaffen Sie an einem Tag, aber Sie können auch bleiben. Ein Hotel gibt es auf den Inseln nicht, aber drei Orte zum Schlafen.</p>
+      <ol class="on-liste">
+        <li class="reveal">
+          <h3><button type="button" class="on-knap" aria-expanded="false">Zelt am Hafen</button></h3>
+          <p>Der Zeltplatz liegt auf der Wiese am Hafenhaus, ein paar Minuten von der Fähre. Es gibt Tische und Bänke, und Sie können Duschen und Toiletten im Hafenhaus nutzen.</p>
+          <a href="sejlere.html#havnekort">Auf dem Hafenplan ansehen →</a>
+        </li>
+        <li class="reveal" data-emne="shelter">
+          <h3><button type="button" class="on-knap" aria-expanded="false">Shelter an der alten Schule</button></h3>
+          <p>Zwei Shelter für je fünf Personen, mit Feuerstelle, Trinkwasser und Zugang zur Toilette der Schule. Die Shelter werden im Voraus gebucht.</p>
+          <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">Shelter buchen (auf Dänisch) →</a>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="on-knap" aria-expanded="false">Ein Bett in der alten Schule</button></h3>
+          <p>Der Bewohnerverein vermietet Betten in der Schule, in Zimmern mit Zugang zu Dusche und Toilette. Gruppen können auch Küche und Speiseraum mieten.</p>
+          <a href="../dokumenter/vermietung-askoe-schule-de.pdf">So mieten Sie die Schule (PDF) →</a>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -282,7 +305,7 @@
       </div>
       <div class="info-punkt reveal">
         <h3>Kann ich übernachten?</h3>
-        <p>Auf den Inseln gibt es weder Hotels noch Pensionen, und die Inseln sind am schönsten als Tagesausflug. Wer ein Zelt dabeihat, kann es auf dem Zeltplatz am Hafen aufschlagen und Duschen und Toiletten im Hafenhaus nutzen, und der Shelterplatz an der alten Schule lässt sich <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">über Book en Shelter buchen</a>. Private Unterkünfte werden, wenn überhaupt, meist in den <a href="index.html#facebook">Facebook-Gruppen der Inseln</a> erwähnt.</p>
+        <p>Ja. Ein Hotel gibt es nicht, aber Sie können im Zelt am Hafen, in einem der zwei Shelter an der alten Schule oder in einem Bett in der Schule schlafen. <a href="#overnatning">Die drei Möglichkeiten ansehen</a>.</p>
       </div>
     </div>
   </div>
@@ -477,7 +500,7 @@
     if(!location.hash.startsWith('#se-')) return;
     const key = location.hash.slice(4);
     if(emner[key]){
-      document.getElementById('sevaerdigheder').scrollIntoView();
+      (document.querySelector('[data-emne="' + key + '"]') || document.getElementById('sevaerdigheder')).scrollIntoView({block:'center'});
       aaben(key);
     }
   }
@@ -540,6 +563,22 @@
     var vis = !stier.classList.contains('vis');
     if(vis) nulstil(); // vandrestierne står alene, uden en valgt rute
     visStier(vis);
+  });
+})();
+</script>
+<script>
+/* Overnatning: tryk på et punkt for at folde det ud */
+(function(){
+  var liste = document.querySelector('.on-liste');
+  if(!liste) return;
+  liste.classList.add('on-js');
+  liste.querySelectorAll('.on-knap').forEach(function(k){
+    var li = k.closest('li');
+    k.addEventListener('click', function(){
+      var aaben = !li.classList.contains('aaben');
+      li.classList.toggle('aaben', aaben);
+      k.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+    });
   });
 })();
 </script>

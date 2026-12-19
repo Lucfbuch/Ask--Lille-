@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=55">
+<link rel="stylesheet" href="styles.css?v=57">
 </head>
 <body class="mag">
 
@@ -78,7 +78,7 @@
   <div class="wrap">
     <p class="sek-label reveal">Seværdigheder</p>
     <h2 class="reveal">Det kan du se og opleve</h2>
-    <div class="grid-3" style="margin-top:44px;gap:20px">
+    <div class="grid-3 grid-sev" style="margin-top:44px;gap:20px">
       <button type="button" class="foto-kort reveal" data-emne="kirke">
         <div class="fk-billede"><picture style="display:contents"><source srcset="images/kirke.webp" type="image/webp"><img src="images/kirke.jpg" alt="Askø Kirke med trappegavle set over marken" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -135,14 +135,6 @@
           <span class="pil">Læs mere →</span>
         </div>
       </button>
-      <button type="button" class="foto-kort reveal" data-emne="shelter">
-        <div class="fk-billede"><picture style="display:contents"><source srcset="images/shelter.webp" type="image/webp"><img src="images/shelter.jpg" alt="De to sheltere på græsset ved den gamle skole på Askø" loading="lazy"></picture></div>
-        <div class="fk-tekst">
-          <h3>Shelterpladsen</h3>
-          <p>Overnat i det fri ved den gamle skole, med Askø By og hele øen inden for gåafstand.</p>
-          <span class="pil">Læs mere →</span>
-        </div>
-      </button>
       <button type="button" class="foto-kort reveal" data-emne="museum">
         <div class="fk-billede"><picture style="display:contents"><source srcset="images/museum.webp" type="image/webp"><img src="images/museum.jpg" alt="Askø Museum i den gule sidebygning ved Præstegården, med åben dør og stole udenfor" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -193,6 +185,37 @@
         <h3>En bænk med vandudsigt</h3>
         <p>Overalt på øerne står borde og bænke, de fleste med udsigt over Smålandshavet. Find din, inden færgen sejler retur.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="overnatning">
+  <div class="wrap on-grid">
+    <div class="on-billeder reveal">
+      <figure class="on-stor"><picture style="display:contents"><source srcset="images/teltplads.webp" type="image/webp"><img src="images/teltplads.jpg" alt="Borde og bænke på teltpladsen ved havnehuset på Askø" loading="lazy"></picture><figcaption>Teltpladsen ved havnen</figcaption></figure>
+      <figure class="on-lille"><picture style="display:contents"><source srcset="images/shelter.webp" type="image/webp"><img src="images/shelter.jpg" alt="De to sheltere på græsset ved den gamle skole på Askø" loading="lazy"></picture><figcaption>Shelterne</figcaption></figure>
+    </div>
+    <div class="on-tekst">
+      <p class="sek-label reveal">Overnatning</p>
+      <h2 class="reveal">Bliv en nat eller to</h2>
+      <p class="sek-lede reveal">Du kan nå det meste på en dag, men du kan også godt blive. Der er ikke noget hotel på øerne, men der er tre steder at sove.</p>
+      <ol class="on-liste">
+        <li class="reveal">
+          <h3><button type="button" class="on-knap" aria-expanded="false">Telt ved havnen</button></h3>
+          <p>Teltpladsen ligger på græsset ved havnehuset, et par minutter fra færgen. Der er borde og bænke, og du kan bruge bad og toilet i havnehuset.</p>
+          <a href="sejlere.html#havnekort">Se pladsen på havnekortet →</a>
+        </li>
+        <li class="reveal" data-emne="shelter">
+          <h3><button type="button" class="on-knap" aria-expanded="false">Shelter ved den gamle skole</button></h3>
+          <p>To sheltere med plads til fem i hver. Der er bålplads, drikkevand og adgang til skolens toilet. Shelterne bookes på forhånd.</p>
+          <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">Book en shelter →</a>
+        </li>
+        <li class="reveal">
+          <h3><button type="button" class="on-knap" aria-expanded="false">Seng på den gamle skole</button></h3>
+          <p>Beboerforeningen lejer senge ud på skolen, i værelser med adgang til bad og toilet. Er I en gruppe, kan I også leje køkken og spisestue.</p>
+          <a href="dokumenter/udlejning-askoe-skole-da.pdf">Sådan lejer du skolen (PDF) →</a>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -285,7 +308,7 @@
       </div>
       <div class="info-punkt reveal">
         <h3>Kan jeg overnatte?</h3>
-        <p>Der er ingen hoteller eller B&amp;B på øerne, og øerne er bedst som dagstur. Har du telt med, kan du slå det op på teltpladsen ved havnen med adgang til havnehusets bad og toilet, og shelterpladsen ved den gamle skole kan <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">bookes via Book en Shelter</a>. Hører du om private udlejningsmuligheder, er det typisk i <a href="kalender.html#grupper">øernes Facebook-grupper</a>.</p>
+        <p>Ja. Der er ikke noget hotel, men du kan sove i telt ved havnen, i en af de to sheltere ved den gamle skole eller i en seng på skolen. <a href="#overnatning">Se de tre muligheder</a>.</p>
       </div>
     </div>
   </div>
@@ -482,7 +505,7 @@
     if(!location.hash.startsWith('#se-')) return;
     const key = location.hash.slice(4);
     if(emner[key]){
-      document.getElementById('sevaerdigheder').scrollIntoView();
+      (document.querySelector('[data-emne="' + key + '"]') || document.getElementById('sevaerdigheder')).scrollIntoView({block:'center'});
       aaben(key);
     }
   }
@@ -545,6 +568,22 @@
     var vis = !stier.classList.contains('vis');
     if(vis) nulstil(); // vandrestierne står alene, uden en valgt rute
     visStier(vis);
+  });
+})();
+</script>
+<script>
+/* Overnatning: tryk på et punkt for at folde det ud */
+(function(){
+  var liste = document.querySelector('.on-liste');
+  if(!liste) return;
+  liste.classList.add('on-js');
+  liste.querySelectorAll('.on-knap').forEach(function(k){
+    var li = k.closest('li');
+    k.addEventListener('click', function(){
+      var aaben = !li.classList.contains('aaben');
+      li.classList.toggle('aaben', aaben);
+      k.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+    });
   });
 })();
 </script>
