@@ -822,3 +822,16 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 @media(max-width:900px){.h-mag-grid{grid-template-columns:1fr;gap:30px}}
 
 @media(max-width:620px){.h-mag{padding:44px 0 36px}.h-mag-valg{grid-template-columns:1fr 1fr;margin-top:30px}.h-mag-valg a{font-size:20px;padding:12px 0 10px 12px;border-bottom:1px solid rgba(120,90,50,.18)}.h-mag-valg a:nth-child(2n){border-right:0}.h-mag-valg a:nth-child(2n+1){padding-left:0}}
+
+
+/* ---------- Magasin-tema på undersiderne (body.mag) ---------- */
+.mag h3,.mag .fk-tekst h3,.mag .kort h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.mag .foto-kort,.mag .kort,.mag .stats,.mag .pris-tabel,.mag .guide{background:#FBF8F1;border-color:rgba(120,90,50,.18);border-radius:6px}
+.mag .fk-billede{border-radius:0}
+.mag .moerk{background:#21352B}
+.mag .moerk .sek-label{color:#E9C9A0}
+.mag .mosaik .m,.mag .kort-teaser{border-radius:4px}
+.mag .cta-banner{border-radius:6px}
+.mag header.hero.hero--foto h1{font-weight:500}
+.mag .fac,.mag .aarstid{background:#21352B}
+.mag .moerk .aar-stop::before{background:#21352B}
