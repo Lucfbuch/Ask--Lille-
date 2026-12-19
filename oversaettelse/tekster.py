@@ -4,7 +4,7 @@ BOOK = "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK"
 NAV = {}
 NAV["en"] = f'''<nav class="top">
   <div class="wrap nav-inner">
-    <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.4a4.3 4.4 0 1 0 0 8.8 4.3 4.4 0 1 0 0-8.8Z"/></svg>g</span> Lilleø</a>
+    <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
     <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
     <ul class="nav-links">
       <li><a href="turist.html">Visitors</a></li>
@@ -18,7 +18,7 @@ NAV["en"] = f'''<nav class="top">
 </nav>'''
 NAV["de"] = f'''<nav class="top">
   <div class="wrap nav-inner">
-    <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.4a4.3 4.4 0 1 0 0 8.8 4.3 4.4 0 1 0 0-8.8Z"/></svg>g</span> Lilleø</a>
+    <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
     <button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
     <ul class="nav-links">
       <li><a href="turist.html">Besucher</a></li>
@@ -37,7 +37,7 @@ FOOT["en"] = f'''<footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.4a4.3 4.4 0 1 0 0 8.8 4.3 4.4 0 1 0 0-8.8Z"/></svg>g</span> Lilleø</a>
+        <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
         <p>Published by Askø/Lilleø Beboerforening, the islands' residents' association.<br>Two small islands in Smålandsfarvandet, and we love visitors.</p>
       </div>
       <div>
@@ -69,7 +69,7 @@ FOOT["de"] = f'''<footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.4a4.3 4.4 0 1 0 0 8.8 4.3 4.4 0 1 0 0-8.8Z"/></svg>g</span> Lilleø</a>
+        <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
         <p>Herausgegeben von Askø/Lilleø Beboerforening, dem Bewohnerverein der Inseln.<br>Zwei kleine Inseln im Smålandsfahrwasser, und wir lieben Besucher.</p>
       </div>
       <div>

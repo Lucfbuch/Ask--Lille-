@@ -47,7 +47,7 @@ nav.top{
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{font-family:'Bricolage Grotesque';font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .brand .og{white-space:nowrap}
-.aeble-o{display:inline-block;width:.6em;height:.66em;margin:0 .03em;vertical-align:-.01em;overflow:visible;transform-origin:50% 90%;transition:transform .3s ease}
+.aeble-o{display:inline-block;width:.64em;height:.75em;margin:0 .01em;vertical-align:-.035em;overflow:visible;transform-origin:50% 90%;transition:transform .3s ease}
 .aeble-o .krop{fill:var(--aeble)}
 .aeble-o .blad{fill:#5E9E46}
 .brand:hover .aeble-o,.brand:focus-visible .aeble-o{transform:rotate(-10deg)}
