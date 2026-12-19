@@ -1,0 +1,39 @@
+/* Fælles for vejviser-forslagene (noindex) */
+.vf-topbar{position:sticky;top:0;z-index:50;background:rgba(245,239,228,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(120,90,50,.18);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
+.vf-topbar .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.vf-topbar strong{color:#9A3B26;font-weight:500;text-transform:uppercase;letter-spacing:.14em}
+.vf-topbar a{color:var(--graa);text-decoration:none;padding:3px 0;border-bottom:1.5px solid transparent}
+.vf-topbar a.her{color:var(--blaek);border-bottom-color:var(--aeble)}
+.vf-topbar a:hover{color:var(--blaek)}
+.vf-topbar .nu{margin-left:auto}
+@media(max-width:700px){.vf-topbar{position:static}.vf-topbar .wrap{gap:4px 12px;font-size:11px}.vf-topbar .nu{margin-left:0}}
+.vf-intro{font-size:14px;color:var(--graa);max-width:640px;margin:28px 0 0}
+.vf-intro b{color:var(--blaek)}
+
+.vf-ramme{position:relative;background:#AAD3DF;overflow:hidden;border-radius:4px;box-shadow:0 10px 34px rgba(20,51,60,.16)}
+.vf-svg{display:block;width:100%;height:100%;touch-action:pan-y}
+.vf-svg .vv-rute{fill:none;stroke:var(--aeble);stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.vf-svg .vv-stier{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.vf-svg .vv-stier.vis{opacity:1}
+.vf-svg .vv-stier path{fill:none;stroke:#2F6B3F;stroke-linecap:round}
+.vf-pin circle{fill:#fff;stroke:var(--hav);stroke-width:2.5;transition:fill .25s,stroke .25s}
+.vf-pin text{font:600 11.5px Inter,sans-serif;fill:var(--hav);pointer-events:none}
+.vf-pin:hover circle{fill:#F2E9D8}
+.vf-pin.aktiv circle{fill:var(--aeble);stroke:#fff}
+.vf-pin.aktiv text{fill:#fff}
+.vf-pin--havn circle{fill:var(--hav);stroke:#fff}
+.vf-pin--havn text{fill:#fff;font-size:10px}
+.vf-tegnforklaring{position:absolute;left:12px;bottom:10px;display:flex;gap:12px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--blaek);background:rgba(255,255,255,.86);padding:5px 9px;border-radius:3px}
+.vf-tegnforklaring i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--hav);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);vertical-align:-2px;margin-right:5px}
+.vf-kilde{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--graa);margin-top:12px}
+.vf-kilde a{color:inherit}
+
+/* Kontakt til vandrestier: et lag, ikke et mål */
+.vf-lag{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 0;cursor:pointer;font:500 15px Inter,sans-serif;color:var(--blaek);text-align:left}
+.vf-lag .streg{width:26px;border-top:2.5px dashed #2F6B3F;flex-shrink:0}
+.vf-lag .kontakt{margin-left:auto;width:40px;height:23px;border-radius:999px;background:rgba(27,42,46,.18);position:relative;transition:background .2s;flex-shrink:0}
+.vf-lag .kontakt::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.vf-lag[aria-pressed="true"] .kontakt{background:#2F6B3F}
+.vf-lag[aria-pressed="true"] .kontakt::after{transform:translateX(17px)}
+.vf-lag small{display:block;font-size:12.5px;color:var(--graa);font-weight:400}
+@media(max-width:900px){.vf-pin circle{r:9px}.vf-pin text{font-size:9.5px}.vf-tegnforklaring{display:none}}

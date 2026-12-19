@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Forslag 4: Postkort · Hvor vil du hen?</title>
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="vejviser-forslag/forslag.css?v=1">
+<style>
+
+#vf4{background:#21352B;color:#EFE7D6}
+#vf4 .vf-intro{color:rgba(239,231,214,.75)}#vf4 .vf-intro b{color:#fff}
+#vf4 .sek-label{color:#E0B48A}
+#vf4 h2{color:#F5EFE4}
+#vf4 .vf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start;margin-top:34px}
+@media(min-width:901px){#vf4 .p4-print{grid-column:1;grid-row:1 / span 2;align-self:center}#vf4 .p4-hoved{grid-column:2;grid-row:1}#vf4 .p4-valg{grid-column:2;grid-row:2}}
+.p4-print{background:#F5EFE4;padding:14px 14px 40px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-1.2deg);position:relative}
+.p4-print .vf-ramme{height:min(calc(100vh - 170px),640px);box-shadow:none;border-radius:0}
+.p4-print image{filter:saturate(.55) sepia(.18) contrast(1.04)}
+.p4-print figcaption{position:absolute;left:18px;right:18px;bottom:11px;font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:#3A4A44;display:flex;justify-content:space-between}
+.p4-print figcaption span{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:11px;color:#7A6A55;align-self:center}
+.p4-kort{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.p4-kort button{display:block;position:relative;width:100%;padding:0;border:0;background:#2C4337;border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;color:#F5EFE4;aspect-ratio:4/3;transition:transform .2s,box-shadow .2s}
+.p4-kort button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.p4-kort img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .25s}
+.p4-kort button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(15,25,20,.85))}
+.p4-kort .tekst{position:absolute;left:12px;right:12px;bottom:10px;z-index:1}
+.p4-kort .n{display:block;font-family:'Fraunces',serif;font-size:19px;line-height:1.1}
+.p4-kort .t{font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:.85}
+.p4-kort .nr{position:absolute;top:10px;left:10px;z-index:1;width:24px;height:24px;border-radius:50%;background:#F5EFE4;color:#21352B;display:grid;place-items:center;font:600 12px Inter,sans-serif}
+.p4-kort li.aktiv button{box-shadow:0 0 0 3px var(--aeble)}
+.p4-kort li.aktiv .nr{background:var(--aeble);color:#fff}
+.p4-kort li.aktiv img{opacity:1}
+.p4-kort ul,.p4-kort{list-style:none;padding:0}
+.p4-kort .telt{position:absolute;left:50%;top:40%;width:54px;height:54px;transform:translate(-50%,-50%);opacity:.7}
+.p4-kort .stikort button{background:repeating-linear-gradient(135deg,#2C4337 0 10px,#2A4034 10px 20px)}
+.p4-kort .stikort button::after{display:none}
+.p4-kort .stikort .streg{position:absolute;top:16px;left:14px;width:34px;border-top:3px dashed #8FC79A}
+.p4-info{margin-top:16px;font-size:14.5px;line-height:1.5;color:rgba(239,231,214,.8);min-height:44px}
+.p4-info a{color:#F0A38F;font-weight:600;text-decoration:none}
+#vf4 .vf-kilde{color:rgba(239,231,214,.55)}
+#vf4 .vf-svg .vv-stier path{stroke:#2F6B3F}
+@media(max-width:900px){
+ #vf4 .vf-grid{grid-template-columns:1fr;gap:26px}
+
+ .p4-print{transform:rotate(-.6deg);padding:10px 10px 34px}
+ .p4-print .vf-ramme{height:38svh}
+ .p4-kort{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+ .p4-kort::-webkit-scrollbar{display:none}
+ .p4-kort li{flex:0 0 46%;scroll-snap-align:start}
+}
+</style>
+</head>
+<body class="mag">
+<div class="vf-topbar"><div class="wrap"><strong>Forslag</strong><a href="vejviser-forslag-1.html">1 · Rejseplan</a><a href="vejviser-forslag-2.html">2 · Kortet først</a><a href="vejviser-forslag-3.html">3 · Tidslinje</a><a href="vejviser-forslag-4.html" class=her>4 · Postkort</a><a class="nu" href="sejlere.html#vejviser">Nuværende →</a></div></div>
+<section id="vf4"><div class="wrap">
+<p class="vf-intro"><b>Forslag 4 · Postkort.</b> Mørkegrøn sektion i magasinstil. Kortet er et dæmpet tryk med en lille skævhed, og målene er billedkort. Det er det mest stemningsfulde forslag, og billederne gør det lettere at vælge.</p>
+<div class="vf-grid">
+ <div class="p4-hoved"><p class="sek-label">Find vej fra havnen</p><h2>Hvor vil du hen?</h2><p class="sek-lede" style="color:rgba(239,231,214,.8);margin-bottom:0">Vælg et sted, og følg ruten fra havnen.</p></div>
+ <figure class="p4-print" style="margin:0"><div class="vf-ramme"><svg class="vf-svg" viewBox="0 0 1258 1463" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kort over Askø og Lilleø med gåruter fra havnen">
+  <rect x="-3000" y="-3000" width="7258" height="7463" fill="#AAD3DF"/>
+  <image href="images/kort-askoe.png" x="0" y="0" width="1258" height="1463"/>
+  <g class="vv-stier" id="vv-stier">
+          <path d="M315.2,1186.7 L570.1,1168.0 L697.6,1123.5 L728.0,1165.9 L735.4,1177.3"/>
+          <path d="M481.8,810.4 L483.0,814.6 L484.0,822.0 L485.0,833.5 L485.6,835.1 L487.3,836.0 L492.0,836.1 L495.1,836.5 L496.6,837.8 L497.7,840.3 L503.8,888.0 L504.4,890.6 L505.1,891.4 L507.1,893.0 L509.4,892.4 L522.7,889.6 L524.5,889.8 L526.6,891.0 L527.8,893.1 L560.9,960.5"/>
+          <path d="M561.6,960.5 L587.2,1017.3 L643.1,1142.9"/>
+          <path d="M761.7,1141.7 L798.5,1127.5 L844.7,1109.6 L870.3,1100.7 L887.1,1113.3 L901.9,1126.5 L912.3,1133.6 L923.7,1139.9 L929.0,1143.9 L943.2,1151.3 L964.2,1159.5 L976.6,1165.2 L986.2,1165.7 L995.4,1168.7 L1007.7,1173.1 L1014.5,1176.9 L1020.1,1181.5 L1027.2,1189.0 L1033.6,1197.5 L1040.1,1206.5 L1045.9,1211.5 L1054.6,1218.4 L1063.9,1224.7 L1072.7,1230.0 L1087.6,1236.9 L1098.9,1240.3 L1111.0,1244.5 L1124.1,1248.1 L1131.5,1248.5 L1138.0,1249.3 L1151.3,1255.0 L1157.1,1255.7 L1164.8,1253.6 L1166.5,1252.8 L1167.5,1248.0 L1166.0,1241.5 L1166.7,1237.4 L1171.8,1224.1 L1175.1,1217.3 L1178.2,1211.1 L1179.8,1203.5 L1180.0,1191.4 L1184.9,1176.0 L1181.2,1169.1 L1177.8,1159.8 L1171.2,1137.3 L1161.6,1117.5 L1153.1,1104.9 L1144.7,1093.6 L1139.0,1086.9 L1134.4,1079.5 L1126.1,1071.8 L1117.3,1065.6 L1105.9,1061.3 L1097.8,1060.6 L1091.1,1057.6 L1071.8,1054.4 L1059.2,1050.6 L1048.5,1046.9 L1025.1,1037.7 L1005.1,1026.9 L979.9,1016.0 L949.9,999.5 L918.4,978.8 L850.3,941.6 L822.1,924.5 L801.6,908.9 L787.5,897.7 L770.5,882.4"/>
+          <path d="M735.4,1177.3 L750.3,1159.1 L761.7,1141.7"/>
+        </g>
+  <path class="vv-rute" id="vv-r-koebmand" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L568.4,781.7"/>
+<path class="vv-rute" id="vv-r-kirke" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L550.4,797.5 L551.4,809.2 L551.2,815.6 L543.3,847.8 L542.7,849.7 L541.7,850.5 L539.3,850.5"/>
+<path class="vv-rute" id="vv-r-krukken" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L576.1,778.5 L579.1,751.2 L582.9,751.3 L592.7,750.3 L592.0,740.0"/>
+<path class="vv-rute" id="vv-r-shelter" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L557.7,771.5 L554.6,764.7 L551.8,759.5 L546.8,754.3 L538.8,757.4 L524.9,766.4 L520.4,766.7"/>
+<path class="vv-rute" id="vv-r-gaardbutik" d="M322.8,1308.2 L327.5,1308.9 L330.2,1309.8 L331.2,1296.6 L330.6,1290.9 L330.0,1286.9 L323.8,1241.7 L315.2,1186.7 L305.5,1131.2 L303.8,1120.3 L302.1,1110.8 L299.7,1096.6 L298.3,1088.7 L295.3,1070.9 L279.5,977.5 L274.9,950.1 L274.8,949.6 L274.3,946.8 L272.9,939.7 L267.5,906.6 L264.8,890.5 L260.3,865.1 L259.8,862.2 L261.5,860.2 L264.8,859.5 L301.5,850.8 L451.9,816.9 L481.8,810.4 L494.5,807.3 L511.0,802.2 L525.6,798.8 L538.5,795.8 L548.9,790.9 L562.6,784.2 L557.7,771.5 L554.6,764.7 L551.8,759.5 L546.8,754.3 L544.8,750.3 L543.4,746.6 L538.1,721.3 L536.4,715.5 L534.1,709.7 L506.8,650.4 L501.3,640.7 L498.5,636.0 L496.8,630.4 L496.2,624.9 L496.3,613.6 L496.1,609.3 L493.9,601.8 L492.4,599.4 L370.6,395.4 L367.5,387.3 L367.5,383.3 L368.0,367.5 L369.1,362.9 L373.5,352.6 L374.0,350.8 L374.8,344.7 L359.8,273.3 L357.4,259.8"/>
+  <g class="vf-pins"></g>
+</svg></div><figcaption>Askø &amp; Lilleø <span>til fods fra havnen</span></figcaption></figure>
+ <div class="p4-valg"><ul class="p4-kort"><li data-id="koebmand"><button type="button"><span class="nr">1</span><img src=images/koebmand.jpg alt=><span class="tekst"><span class="n">Købmanden</span><span class="t">25 min · 2,1 km</span></span></button></li><li data-id="kirke"><button type="button"><span class="nr">2</span><img src=images/kirke.jpg alt=><span class="tekst"><span class="n">Askø Kirke</span><span class="t">27 min · 2,2 km</span></span></button></li><li data-id="krukken"><button type="button"><span class="nr">3</span><img src=images/krukken.jpg alt=><span class="tekst"><span class="n">Askø-Krukken</span><span class="t">27 min · 2,3 km</span></span></button></li><li data-id="shelter"><button type="button"><span class="nr">4</span><svg class=telt viewBox='0 0 24 24' fill=none stroke=#8FC79A stroke-width=1.2 stroke-linejoin=round><path d='M3 20 12 5l9 15z'/><path d='M12 5v15M9 20l3-5 3 5'/></svg><span class="tekst"><span class="n">Shelterpladsen</span><span class="t">27 min · 2,3 km</span></span></button></li><li data-id="gaardbutik"><button type="button"><span class="nr">5</span><img src=images/gaardbutik.jpg alt=><span class="tekst"><span class="n">Gårdbutikken</span><span class="t">44 min · 3,6 km</span></span></button></li><li class="stikort" data-id="stier"><button type="button"><span class="streg"></span><span class="tekst"><span class="n">Vandrestier</span><span class="t">Øens grønne genveje</span></span></button></li></ul><p class="p4-info" id="p4i"></p><p class="vf-kilde">Kort: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Gåruter og afstande fra Askø Havn</p></div>
+</div></div></section>
+<script src="vejviser-forslag/motor.js?v=1"></script>
+<script>
+var INFO={};VV_MAAL.forEach(function(m){INFO[m.id]=m});
+var items=document.querySelectorAll('.p4-kort li'), info=document.getElementById('p4i');
+var vv=Vejviser(document.querySelector('#vf4 .vf-ramme'),{onValg:function(id){
+ items.forEach(function(li){li.classList.toggle('aktiv',li.dataset.id===id)});
+ if(id){var m=INFO[id]; info.innerHTML='<b style="color:#fff">'+m.navn+'.</b> '+m.kort+' <a href="'+m.link+'">'+(m.linktekst||'Læs mere')+' →</a>';}
+},onStier:function(v){ items.forEach(function(li){ if(li.dataset.id==='stier') li.classList.toggle('aktiv',v)}); if(v) info.innerHTML='<b style="color:#fff">Vandrestier.</b> De grønne stiplede stier går langs kysten og over markerne.'; }});
+items.forEach(function(li){li.querySelector('button').addEventListener('click',function(){ if(li.dataset.id==='stier') vv.visStier(!vv.stierVist); else vv.vaelg(li.dataset.id); })});
+</script>
+</body>
+</html>
