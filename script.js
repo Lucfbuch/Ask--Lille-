@@ -19,3 +19,53 @@ const side = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav-links a').forEach(a => {
   if (a.getAttribute('href') === side) a.classList.add('aktiv');
 });
+
+// Læs mere-modal til billedkort (ø-liv, øbo, historie).
+// Siden lægger sine tekster i <script type="application/json" id="emne-data">.
+// turist.html har sin egen modal-kode og bruger ikke denne.
+(function(){
+  const data = document.getElementById('emne-data');
+  const modal = document.getElementById('infoModal');
+  if (!data || !modal) return;
+  const emner = JSON.parse(data.textContent);
+  const billede = modal.querySelector('.im-billede');
+  const titel = modal.querySelector('h3');
+  const tekst = modal.querySelector('.im-tekst');
+  const link = modal.querySelector('.im-link');
+  let sidsteFokus = null;
+
+  function aaben(key){
+    const e = emner[key];
+    if (!e) return;
+    sidsteFokus = document.activeElement;
+    titel.textContent = e.titel;
+    tekst.replaceChildren(...e.tekst.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+    billede.replaceChildren();
+    if (e.img){
+      const img = document.createElement('img');
+      img.src = e.img; img.alt = e.alt || '';
+      if (e.pos) img.style.objectPosition = e.pos;
+      billede.appendChild(img);
+    } else {
+      billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note"></span></div>';
+      billede.querySelector('.ph-note').textContent = e.note || '';
+    }
+    if (e.link){ link.href = e.link.url; link.textContent = e.link.txt; link.hidden = false; }
+    else link.hidden = true;
+    modal.hidden = false; modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.im-luk').focus();
+  }
+  function luk(){
+    modal.hidden = true; modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if (sidsteFokus) sidsteFokus.focus();
+  }
+  document.querySelectorAll('.foto-kort[data-emne]').forEach(btn => {
+    btn.addEventListener('click', () => aaben(btn.dataset.emne));
+  });
+  modal.querySelector('.im-luk').addEventListener('click', luk);
+  modal.addEventListener('click', e => { if (e.target === modal) luk(); });
+  document.addEventListener('keydown', e => { if (!modal.hidden && e.key === 'Escape') luk(); });
+  link.addEventListener('click', () => { if (link.getAttribute('href').startsWith('#')) luk(); });
+})();

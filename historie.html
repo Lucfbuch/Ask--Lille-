@@ -7,7 +7,7 @@
 <meta name="description" content="Askø og Lilleøs historie fra øerne nævnes første gang i 1231 til i dag: kirken, stormfloderne, dæmningen til Lilleø, museet og livet på øerne i 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 
@@ -185,6 +185,68 @@
   </div>
 </section>
 
+<section id="steder">
+  <div class="wrap">
+    <p class="sek-label reveal">Historien i landskabet</p>
+    <h2 class="reveal">Steder, hvor du stadig kan se den</h2>
+    <p class="sek-lede reveal">Meget af tidslinjen står der endnu. Her er stederne, hvor historien bliver til noget, du kan gå hen og se.</p>
+    <div class="grid-3" style="margin-top:44px;gap:20px">
+      <button type="button" class="foto-kort reveal" data-emne="kirke">
+        <div class="fk-billede"><img src="images/kirke.jpg" alt="Askø Kirke med trappegavle set over marken" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Askø Kirke</h3>
+          <p>Bygget omkring år 1500, med kirkeskib fra 1867 og en pest-tjørn på kirkegården.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="daemning">
+        <div class="fk-billede"><img src="images/daemning-aften.jpg" alt="To mennesker går på dæmningen mellem Askø og Lilleø i aftensol" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Dæmningen til Lilleø</h3>
+          <p>Siden 1914 har knap 750 meter dæmning bundet de to øer sammen.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="kirkevig">
+        <div class="fk-billede"><img src="images/vinter-sommerhuse.jpg" alt="Sommerhuse i sne på den inddæmmede Kirkevig" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Kirkevigen</h3>
+          <p>En vig, der blev tørlagt i 1868 og blev til sommerhusområde 100 år senere.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="mejeri">
+        <div class="fk-billede">
+          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Gammelt foto af mejeriet, fx fra Askø Museum</span></div>
+        </div>
+        <div class="fk-tekst">
+          <h3>Mejerierne</h3>
+          <p>To andelsmejerier fortæller om dengang, øen var fuld af landbrug.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="museum">
+        <div class="fk-billede">
+          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Askø Museum, facade eller udstilling</span></div>
+        </div>
+        <div class="fk-tekst">
+          <h3>Askø Museum</h3>
+          <p>Stiftet i 1994 af to øboer, og stadig drevet af frivillige, der samler øens historie.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="landsby">
+        <div class="fk-billede"><img src="images/landsby.jpg" alt="Gammelt hvidt hus bag et stort træ i Askø By" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Landsbyen og gårdene</h3>
+          <p>Udskiftningen i 1832 flyttede gårdene ud på markerne. Mønsteret ses stadig.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
 <section class="moerk tight">
   <div class="wrap">
     <p class="sek-label reveal">Grav dybere</p>
@@ -243,7 +305,96 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<div class="info-modal" id="infoModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="im-kort">
+    <button class="im-luk" type="button" aria-label="Luk">&times;</button>
+    <div class="im-billede"></div>
+    <div class="im-indhold">
+      <h3></h3>
+      <div class="im-tekst"></div>
+      <a class="im-link" href="#" hidden></a>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="emne-data">
+{
+ "kirke": {
+  "titel": "Askø Kirke",
+  "img": "images/kirke.jpg",
+  "alt": "Askø Kirke med trappegavle set over marken",
+  "tekst": [
+   "Den lille, hvidkalkede kirke blev opført omkring år 1500 i sengotisk stil, som anneks til Fejø Kirke og kun to meter over havet. Indenfor hænger kirkeskibet \"Askø's Enighed\", en fuldrigget fregat, som skipper Jørgen Gotfred Thustrup, født på Askø, byggede og skænkede i 1867.",
+   "På kirkegården står pest-tjørnen, et levende minde om 1710-11, da Askø var karantænestation for Lolland-Falster under den store pestepidemi."
+  ],
+  "link": {
+   "url": "turist.html#se-kirke",
+   "txt": "Besøg kirken →"
+  }
+ },
+ "daemning": {
+  "titel": "Dæmningen til Lilleø",
+  "img": "images/daemning-aften.jpg",
+  "alt": "To mennesker går på dæmningen mellem Askø og Lilleø i aftensol",
+  "tekst": [
+   "I 1914 blev den knap 750 meter lange dæmning mellem Askø og Lilleø anlagt, og de to øer blev for alvor forbundet. Lilleø havde kun haft fastboende siden 1845; før det var øen sommergræsning for kreaturer.",
+   "Dæmningen har været sat på prøve mange gange. Under stormfloden i 2006 pressede vandet hårdt mod diget, og kun en hurtig indsats fra lokale landmænd om natten reddede sommerhusområdet. I dag cykler og går man over den, som var den altid der."
+  ],
+  "link": null
+ },
+ "kirkevig": {
+  "titel": "Kirkevigen",
+  "img": "images/vinter-sommerhuse.jpg",
+  "alt": "Sommerhuse i sne på den inddæmmede Kirkevig",
+  "tekst": [
+   "Efter store oversvømmelser i 1852 og 1855 blev den 75,5 hektar store Kirkevig dæmmet op og lagt tør i 1868. Pumpelaget Askø Kirkevig står stadig for at holde de lavtliggende arealer tørre.",
+   "I 1966 blev halvdelen af den inddæmmede vig solgt fra og blev til sommerhusområdet med 261 parceller. Så når du går mellem sommerhusene, går du på det, der engang var havbund."
+  ],
+  "link": {
+   "url": "oe-liv.html#foreninger",
+   "txt": "Om pumpelaget og grundejerne →"
+  }
+ },
+ "mejeri": {
+  "titel": "Mejerierne",
+  "note": "Gammelt foto af mejeriet, fx fra Askø Museum",
+  "tekst": [
+   "I 1900 fik Askø sit første andelsmejeri med Marius Petersen som bestyrer. Landbruget organiserede sig i fællesskab, sådan som det stadig kendetegner øen.",
+   "I 1923 blev et nyt andelsmejeri bygget på Østerhovedvej og moderniseret i 1943 med ny dampkedel og centrifuge. Askø Museum har billeder og fortællinger fra mejeritiden."
+  ],
+  "link": {
+   "url": "https://askø-museum.dk",
+   "txt": "Se museets arkiv →"
+  }
+ },
+ "museum": {
+  "titel": "Askø Museum",
+  "note": "Askø Museum, facade eller udstilling",
+  "tekst": [
+   "Elise Nielsen og Anni Thage stiftede Askø Museum i 1994. Siden har museet samlet øens historie: fotografier, redskaber, folketællinger, stormflodsberetninger og lydfilm med lokale fortællere.",
+   "I dag drives museet videre af nye frivillige. Det ligger tæt på kirken, så de to besøg kombineres nemt."
+  ],
+  "link": {
+   "url": "https://askø-museum.dk",
+   "txt": "Besøg museets side →"
+  }
+ },
+ "landsby": {
+  "titel": "Landsbyen og gårdene",
+  "img": "images/landsby.jpg",
+  "alt": "Gammelt hvidt hus bag et stort træ i Askø By",
+  "tekst": [
+   "Ved den første folketælling i 1787 boede 135 mennesker på Askø, de fleste i den gamle landsby. I 1832 blev jorden udskiftet, og mange gårde blev flyttet ud og spredt over markerne.",
+   "Kig ud over landskabet fra Kirkestien, og du kan stadig se mønsteret: landsbyen samlet om kirken og gårdene liggende hver for sig ude på jorderne."
+  ],
+  "link": {
+   "url": "turist.html#se-kirkesti",
+   "txt": "Gå Kirkestien →"
+  }
+ }
+}
+</script>
+<script src="script.js?v=28"></script>
 <script>
   // Fyld historiens "skinne" i takt med at man scroller ned gennem tidslinjen
   (function(){

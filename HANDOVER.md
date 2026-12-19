@@ -115,7 +115,11 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 - **Dybe links:** `turist.html#se-<emne>` åbner seværdigheds-modalen direkte (hash-handler + hashchange i turist.html).
 - Pas på: `.reveal` + rutetegning kræver synlig fane — i throttled/occluded browser-pane fryser animationer (0 rAF); det er miljøet, ikke koden.
 
-## 6c. Overfarten — scroll-styret færge på forsiden (dec 2026)
+## 6c. Billedkort på ø-liv, øbo og historie (dec 2026)
+
+Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
+
+## 6d. Overfarten — scroll-styret færge på forsiden (dec 2026)
 
 Sektion `#overfarten` lige efter tal-båndet på `index.html`. Mens man scroller, sejler en lille færge (SVG) fra Kragenæs til Askø Havn, ruten tegnes op, kameraet (SVG-viewBox) zoomer ind/ud, og tekstpanelet skifter mellem tre trin (Kragenæs · Smålandshavet · Askø Havn). Kode: `faerge.js` + CSS-blokken "Overfarten" nederst i `styles.css`.
 

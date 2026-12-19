@@ -7,7 +7,7 @@
 <meta name="description" content="Foreningslivet på Askø og Lilleø: Askø/Lilleø Beboerforening, frivillige, fællesarrangementer og øernes Facebook-grupper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 
@@ -39,6 +39,68 @@
     <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
   </svg>
 </header>
+
+<section id="hverdag">
+  <div class="wrap">
+    <p class="sek-label reveal">Hverdagen herovre</p>
+    <h2 class="reveal">Sådan lever man på øerne</h2>
+    <p class="sek-lede reveal">Butikken, havnen, plantagerne og naboerne. Tryk på et kort for at læse mere.</p>
+    <div class="grid-3" style="margin-top:44px;gap:20px">
+      <button type="button" class="foto-kort reveal" data-emne="koebmand">
+        <div class="fk-billede">
+          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Købmanden med frivillige bag disken</span></div>
+        </div>
+        <div class="fk-tekst">
+          <h3>Købmanden</h3>
+          <p>Øens samlingspunkt, holdt åben af frivillige hænder. Kaffe, kage og dagens snak.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="havnen">
+        <div class="fk-billede"><img src="images/havnehuset.jpg" alt="Havnehuset på Askø med sejlbåde ved broen" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Havnen og sejlklubben</h3>
+          <p>Sejlklubben driver havnen på øens sydspids, med havnehus, 60 bådpladser og et fast årshjul.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="faellesskab">
+        <div class="fk-billede">
+          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Fællesspisning, banko eller sommerudflugt</span></div>
+        </div>
+        <div class="fk-tekst">
+          <h3>Fællesskabet om bordet</h3>
+          <p>Sommerudflugt, julebanko og fællesspisning. Her mødes helårs- og fritidsbeboere.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="aebler">
+        <div class="fk-billede"><img src="images/aeblehoest.jpg" alt="Frugttræer i røde efterårsfarver i en plantage" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Æbleøerne</h3>
+          <p>Plantagerne på Lilleø sætter rytmen: blomstring i maj, høst i september og oktober.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="vandet">
+        <div class="fk-billede"><img src="images/mosaik-kajakker.jpg" alt="Kajakroere i farverige kajakker ved en bro" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Ud på vandet</h3>
+          <p>Med hav på alle sider er kajakken, jollen og badebroen aldrig langt væk.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="dyr">
+        <div class="fk-billede"><img src="images/mosaik-kvaeg.jpg" alt="Langhåret kvæg kigger nysgerrigt ind i kameraet" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Naboer på fire ben</h3>
+          <p>Heste, kvæg og fasaner. På to små øer kender man også naboerne, der ikke kan tale.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -233,6 +295,95 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<div class="info-modal" id="infoModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="im-kort">
+    <button class="im-luk" type="button" aria-label="Luk">&times;</button>
+    <div class="im-billede"></div>
+    <div class="im-indhold">
+      <h3></h3>
+      <div class="im-tekst"></div>
+      <a class="im-link" href="#" hidden></a>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="emne-data">
+{
+ "koebmand": {
+  "titel": "Købmanden",
+  "note": "Købmanden med frivillige bag disken",
+  "tekst": [
+   "Den frivilligdrevne andelskøbmand åbnede i 2010 og blev hurtigt øens sociale samlingspunkt. Andelsforeningen driver butikken med frivillige kræfter, og Butiksforeningen ejer og vedligeholder bygningen.",
+   "Her handler man dagligvarer og lokale produkter, men mange kommer lige så meget for kaffen, kagen og en snak. Vil du give en hånd med, så kig forbi og sig hej."
+  ],
+  "link": {
+   "url": "http://www.askoe-koebmand.dk",
+   "txt": "Se købmandens åbningstider →"
+  }
+ },
+ "havnen": {
+  "titel": "Havnen og sejlklubben",
+  "img": "images/havnehuset.jpg",
+  "alt": "Havnehuset på Askø med sejlbåde ved broen",
+  "tekst": [
+   "Askø Sejlklub blev stiftet i 1980 og har siden 2013 varetaget havnefogedfunktionen i Askø Havn. Klubben holder havnehuset klar til både medlemmer og tilsejlende gæster.",
+   "Året i havnen har sin egen rytme: standerhejsning om foråret, standerstrygning med gule ærter om efteråret og fælles arbejdsdage indimellem. Medlemskab koster 150 kr om året."
+  ],
+  "link": {
+   "url": "sejlere.html",
+   "txt": "Praktisk for gæstesejlere →"
+  }
+ },
+ "faellesskab": {
+  "titel": "Fællesskabet om bordet",
+  "note": "Fællesspisning, banko eller sommerudflugt",
+  "tekst": [
+   "Beboerforeningen står bag de fælles arrangementer, der samler øerne: sommerudflugten, æblepluk, julebankoen og fællesspisningerne. Det er her, nye og gamle øboer lærer hinanden at kende.",
+   "Hvornår det næste arrangement er, bliver slået op i Facebook-grupperne og i beboerforeningens nyhedsmail."
+  ],
+  "link": {
+   "url": "#facebook",
+   "txt": "Find Facebook-grupperne →"
+  }
+ },
+ "aebler": {
+  "titel": "Æbleøerne",
+  "img": "images/aeblehoest.jpg",
+  "alt": "Frugttræer i røde efterårsfarver i en plantage",
+  "tekst": [
+   "Askø og Lilleø er en del af Æbleøerne, og på Lilleø ligger plantagerne tæt med æbler, pærer og blommer. Træerne sætter årets rytme: hvidt og lyserødt flor i maj, tunge grene i september og oktober.",
+   "Når sæsonen er til det, kan man købe frugt og most ved vejboderne, og Lilleø-vinen fra øens egne druer fås i gårdbutikken."
+  ],
+  "link": {
+   "url": "https://æbleøerne.dk",
+   "txt": "Læs om Æbleøerne →"
+  }
+ },
+ "vandet": {
+  "titel": "Ud på vandet",
+  "img": "images/mosaik-kajakker.jpg",
+  "alt": "Kajakroere i farverige kajakker ved en bro",
+  "tekst": [
+   "Når man bor på en ø, er vandet en del af hverdagen. På en rolig dag kan man padle begge øer rundt, og i havnen er der flydebro til kano og kajak, så det er nemt at komme i vandet.",
+   "Om sommeren er badebroerne øernes udendørs mødested, og mange finder deres faste aftenbadested ved molen."
+  ],
+  "link": {
+   "url": "turist.html#se-kajak",
+   "txt": "Om kajak rundt om øerne →"
+  }
+ },
+ "dyr": {
+  "titel": "Naboer på fire ben",
+  "img": "images/mosaik-kvaeg.jpg",
+  "alt": "Langhåret kvæg kigger nysgerrigt ind i kameraet",
+  "tekst": [
+   "Ude på markerne og engene går heste og langhåret kvæg, og fasanerne spankulerer gennem græsset. For mange øboer er en tur forbi indhegningen en fast del af gåturen.",
+   "Hold afstand til dyrene, luk lågerne efter dig, og fodr ikke, hvor der står skilte om det."
+  ],
+  "link": null
+ }
+}
+</script>
+<script src="script.js?v=28"></script>
 </body>
 </html>
