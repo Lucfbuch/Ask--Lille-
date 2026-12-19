@@ -119,11 +119,15 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 
 Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
 
-## 6d. "Hvem er du på øen?" med færgen som rød tråd (dec 2026)
+## 6d. "Hvem er du på øen?" på et søkort med færgen (dec 2026)
 
-De fire indgange på forsiden (`#indgange`) står i zigzag, og en lille SVG-færge sejler fra "Kragenæs" øverst til "Askø Havn" nederst langs en kurvet rute mellem kortene, mens man scroller. Siden scroller helt normalt (ingen sticky/fastlåsning, det var Lucas' kritik af første version). Når færgen er ud for et kort, får kortet rød kant og nummeret bliver rødt (`.anloebet`). Kode: `rejse.js` + CSS-blokken "Hvem er du på øen?" i `styles.css`. Med "reducer bevægelse" ligger færgen ved Askø Havn.
+`#indgange` på forsiden: et søkort ligger fast bagved (position: sticky), og de fire indgangskort glider hen over det, mens M/F Askø sejler fra Kragenæs (øverst t.v.) til Askø Havn (nederst t.h.) i takt med scroll. Scroll låses aldrig. Kort, der har passeret midten, får rød kant (`.anloebet`). Kode: `rejse.js` + CSS-blokken "Hvem er du på øen?" i `styles.css`.
 
-- **Afvist (dec 2026):** en fastlåst fuldskærms-kortsektion med færgen på ægte søkort ("brugeroplevelsen er ikke god", især på mobil) og en hero-baggrundsvideo med stockfærge ("færgen er livsnerven, men det er ikke Askø og Lilleø" – collagen kom tilbage). Lucas: færgen skal være en finurlig designdetalje, hovedsagen er "hvem er du på øen".
+- **Søkortet** `images/rejse-kort.jpg` er ægte kystlinje fra OSM (z14-fliser, farvet om: navy hav med dybdekurver, lyst land; dæmningen tegnet ind). Koordinatsystem 1600×1263 (= z14-pixels 150–2380 × 380–2140 fra flise 8707/5185). Kildeangivelse står på kortet.
+- **Ruten** er OSM's færgerute "Kragenæs - Askø" (way 1372762764).
+- **Færgen** er tegnet i SVG efter fotos af M/F Askø: blåt skrog, hvid overbygning langs den ene side med orange styrehus, ramper i begge ender, biler på dækket.
+- Kortenes placering: intro + kort 1-2 til højre, kort 3-4 til venstre, så de ikke dækker færgen (den sejler venstre → højre).
+- **Afvist (dec 2026):** fastlåst fuldskærms-kortsektion (dårlig på mobil), hero-video med stockfærge (collagen bevares), og en tynd rute uden kort mellem kortene ("dårligt tegnet", for lidt design). Lucas: færgen er den røde tråd, hovedsagen er "hvem er du på øen".
 
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 

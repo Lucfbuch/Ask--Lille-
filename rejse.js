@@ -1,83 +1,90 @@
-// "Hvem er du på øen?": en lille færge sejler fra Kragenæs til Askø Havn langs en rute,
-// der snor sig mellem de fire indgange, mens man scroller. Siden scroller helt normalt;
-// færgen følger bare med. Med "reducer bevægelse" ligger færgen stille ved Askø Havn.
+// "Hvem er du på øen?": de fire indgangskort glider hen over et søkort (ægte kystlinje fra OSM),
+// mens M/F Askø sejler fra Kragenæs (øverst t.v.) til Askø Havn (nederst t.h.) i takt med scroll.
+// Siden scroller helt normalt; kortet ligger bare stille bagved (position: sticky).
+// Med "reducer bevægelse" ligger færgen ved Askø Havn, og kortet står stille.
 (function () {
-  var rejse = document.querySelector('.rejse');
-  if (!rejse) return;
-  var svg = rejse.querySelector('.rejse-svg');
-  var spor = rejse.querySelector('.rejse-spor');
-  var rute = rejse.querySelector('.rejse-rute');
-  var faerge = rejse.querySelector('.rejse-faerge');
-  var skala = rejse.querySelector('.rejse-faerge-skala');
-  var start = rejse.querySelector('.rejse-pin--start');
-  var slut = rejse.querySelector('.rejse-pin--slut');
-  var stop = [].slice.call(rejse.querySelectorAll('.rejse-stop'));
+  var sek = document.querySelector('.rejse-sek');
+  if (!sek) return;
+  var svg = sek.querySelector('.rejse-svg');
+  var spor = sek.querySelector('.rejse-spor');
+  var rute = sek.querySelector('.rejse-rute');
+  var faerge = sek.querySelector('.rejse-faerge');
+  var skala = sek.querySelector('.rejse-faerge-skala');
+  var marsvin = sek.querySelector('.rejse-marsvin');
+  var havne = sek.querySelectorAll('.rejse-havne circle');
+  var navne = sek.querySelectorAll('.rejse-navn');
+  var koelvand = sek.querySelectorAll('.rejse-koelvand');
+  var stop = [].slice.call(sek.querySelectorAll('.rejse-stop'));
+  if (!svg || !spor || !spor.getTotalLength) return;
+
   var rolig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var L = 0, stopL = [], venter = false;
+  var KW = 1600, KH = 1263, L = spor.getTotalLength();
+  var midt = { x: 774, y: 669 };           // midt på ruten
+  var venter = false;
 
-  // Glat kurve gennem punkter (Catmull-Rom omsat til Bézier)
-  function kurve(p) {
-    var d = 'M' + p[0][0] + ',' + p[0][1];
-    for (var i = 0; i < p.length - 1; i++) {
-      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ',' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) +
-           ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ',' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) +
-           ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
-    }
-    return d;
-  }
-
-  function byg() {
-    var W = rejse.clientWidth, H = rejse.clientHeight;
-    var smal = W < 600;
-    var midt = smal ? 16 : W / 2;
-    var pts = [[midt, 22]], ys = [];
-    stop.forEach(function (k, i) {
-      var y = k.offsetTop + k.offsetHeight / 2 + 48;   // 48 = .rejse padding-top
-      ys.push(y);
-      var mod = smal ? 8 : (i % 2 === 0 ? -36 : 36);  // bøj ind mod kortet
-      pts.push([midt + mod, y]);
-    });
-    pts.push([midt, H - 24]);
-    var d = kurve(pts);
-    spor.setAttribute('d', d);
-    rute.setAttribute('d', d);
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    start.setAttribute('transform', 'translate(' + midt + ' 22)');
-    slut.setAttribute('transform', 'translate(' + midt + ' ' + (H - 24) + ')');
-    L = spor.getTotalLength();
-    // find længden langs ruten, hvor færgen er ud for hvert kort
-    stopL = ys.map(function (y) {
-      var lo = 0, hi = L;
-      for (var n = 0; n < 24; n++) { var m = (lo + hi) / 2; if (spor.getPointAtLength(m).y < y) lo = m; else hi = m; }
-      return lo;
-    });
-    skala.setAttribute('transform', 'scale(' + (smal ? 0.8 : 1.05) + ')');
-    tegn();
-  }
+  function klem(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function blend(a, b, t) { return a + (b - a) * t; }
+  function glat(t) { return t * t * (3 - 2 * t); }
 
   function tegn() {
     venter = false;
-    if (!L) return;
-    var r = rejse.getBoundingClientRect();
-    var vh = window.innerHeight;
-    // færgen ligger ca. 60 % nede på skærmen og følger rutens højde
-    var p = rolig ? 1 : Math.max(0, Math.min(1, (vh * 0.6 - r.top - 22) / (r.height - 46)));
-    var yMaal = 22 + p * (r.height - 46);
-    var lo = 0, hi = L;
-    for (var n = 0; n < 22; n++) { var m = (lo + hi) / 2; if (spor.getPointAtLength(m).y < yMaal) lo = m; else hi = m; }
-    var l = lo;
+    var r = sek.getBoundingClientRect();
+    var vh = window.innerHeight, nav = 64;
+    var s = klem((nav - r.top) / Math.max(1, r.height - (vh - nav)), 0, 1);
+    var p = rolig ? 1 : glat(klem((s - 0.04) / 0.86, 0, 1));
+
+    var l = L * p;
     var pt = spor.getPointAtLength(l);
-    var a = spor.getPointAtLength(Math.max(0, l - 3)), b = spor.getPointAtLength(Math.min(L, l + 3));
+    var a = spor.getPointAtLength(Math.max(0, l - 4)), b = spor.getPointAtLength(Math.min(L, l + 4));
     var kurs = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+
+    // Kamera
+    var w = svg.clientWidth || 1, h = svg.clientHeight || 1, A = w / h;
+    var VW, VH, cx, cy;
+    if (A >= 1) {
+      // bred skærm: hele ruten i billedet, kameraet glider en smule med færgen
+      VH = Math.max(700, 1300 / A); VW = VH * A;
+      if (VW > KW) { VW = KW; VH = VW / A; }
+      if (VH > KH) { VH = KH; VW = VH * A; }
+      cx = blend(midt.x, pt.x, 0.25); cy = blend(midt.y, pt.y, 0.25);
+    } else {
+      // smal skærm: følg færgen tæt
+      VH = 700; VW = VH * A;
+      cx = pt.x; cy = pt.y + VH * 0.32;   // færgen øverst, så kortene ikke dækker den
+    }
+    var x = klem(cx - VW / 2, 0, KW - VW), y = klem(cy - VH / 2, 0, KH - VH);
+    svg.setAttribute('viewBox', x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + VW.toFixed(1) + ' ' + VH.toFixed(1));
+
+    // Tekst, streger og færge i fast skærmstørrelse
+    var u = VW / w;
+    for (var i = 0; i < navne.length; i++) {
+      navne[i].setAttribute('font-size', (parseFloat(navne[i].getAttribute('data-fs')) * u).toFixed(2));
+    }
+    rute.setAttribute('stroke-width', (2.5 * u).toFixed(2));
+    spor.setAttribute('stroke-width', (1.6 * u).toFixed(2));
+    spor.setAttribute('stroke-dasharray', (1.5 * u).toFixed(2) + ' ' + (6 * u).toFixed(2));
+    rute.setAttribute('stroke-dashoffset', (1 - p).toFixed(4));
+    for (var j = 0; j < havne.length; j++) {
+      havne[j].setAttribute('r', (5 * u).toFixed(2));
+      havne[j].setAttribute('stroke-width', (2 * u).toFixed(2));
+    }
+    var px = w < 640 ? 84 : 132;   // færgens længde på skærmen
     faerge.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ') rotate(' + kurs.toFixed(1) + ')');
-    rute.setAttribute('stroke-dashoffset', (1 - l / L).toFixed(4));
-    stop.forEach(function (k, i) { k.classList.toggle('anloebet', l >= stopL[i] - 4); });
+    skala.setAttribute('transform', 'scale(' + (px / 128 * u).toFixed(3) + ')');
+    var fart = klem((1 - p) / 0.06, 0, 1) * klem(p / 0.03, 0, 1);   // intet kølvand ved kaj
+    for (var q = 0; q < koelvand.length; q++) koelvand[q].setAttribute('opacity', fart.toFixed(2));
+    marsvin.setAttribute('opacity', rolig ? 0 : klem(1 - Math.abs(p - 0.5) / 0.12, 0, 1).toFixed(2));
+
+    // Kortet "anløbes", når det passerer midten af skærmen
+    var linje = vh * 0.7;
+    stop.forEach(function (k) {
+      var kr = k.getBoundingClientRect();
+      k.classList.toggle('anloebet', rolig || kr.top + kr.height / 2 < linje);
+    });
   }
 
   function bed() { if (!venter) { venter = true; requestAnimationFrame(tegn); } }
   addEventListener('scroll', bed, { passive: true });
-  if (window.ResizeObserver) new ResizeObserver(byg).observe(rejse); else addEventListener('resize', byg);
-  addEventListener('load', byg);
-  byg();
+  addEventListener('resize', bed);
+  tegn();
 })();
