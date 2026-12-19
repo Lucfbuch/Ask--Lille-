@@ -115,6 +115,10 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 - **Dybe links:** `turist.html#se-<emne>` åbner seværdigheds-modalen direkte (hash-handler + hashchange i turist.html).
 - Pas på: `.reveal` + rutetegning kræver synlig fane — i throttled/occluded browser-pane fryser animationer (0 rAF); det er miljøet, ikke koden.
 
+## 6c. Billedkort på ø-liv, øbo og historie (dec 2026)
+
+Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
+
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
 - **Havnetakster 2026** (Lolland Havnes takstblad, bekræftet af Lucas): 0–7,99 m = 205 kr · 8–10,99 m = 225 kr · 11–13,99 m = 270 kr · 14–16,99 m = 320 kr · 17–19,99 m = 385 kr · 20 m+ = 22 kr/m · strøm 26 kr/døgn.
