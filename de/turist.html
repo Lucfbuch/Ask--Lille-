@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=56">
+<link rel="stylesheet" href="../styles.css?v=57">
 </head>
 <body class="mag">
 
@@ -198,17 +198,17 @@
       <p class="sek-lede reveal">Das meiste schaffen Sie an einem Tag, aber Sie können auch bleiben. Ein Hotel gibt es auf den Inseln nicht, aber drei Orte zum Schlafen.</p>
       <ol class="on-liste">
         <li class="reveal">
-          <h3>Zelt am Hafen</h3>
+          <h3><button type="button" class="on-knap" aria-expanded="false">Zelt am Hafen</button></h3>
           <p>Der Zeltplatz liegt auf der Wiese am Hafenhaus, ein paar Minuten von der Fähre. Es gibt Tische und Bänke, und Sie können Duschen und Toiletten im Hafenhaus nutzen.</p>
           <a href="sejlere.html#havnekort">Auf dem Hafenplan ansehen →</a>
         </li>
         <li class="reveal" data-emne="shelter">
-          <h3>Shelter an der alten Schule</h3>
+          <h3><button type="button" class="on-knap" aria-expanded="false">Shelter an der alten Schule</button></h3>
           <p>Zwei Shelter für je fünf Personen, mit Feuerstelle, Trinkwasser und Zugang zur Toilette der Schule. Die Shelter werden im Voraus gebucht.</p>
           <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">Shelter buchen (auf Dänisch) →</a>
         </li>
         <li class="reveal">
-          <h3>Ein Bett in der alten Schule</h3>
+          <h3><button type="button" class="on-knap" aria-expanded="false">Ein Bett in der alten Schule</button></h3>
           <p>Der Bewohnerverein vermietet Betten in der Schule, in Zimmern mit Zugang zu Dusche und Toilette. Gruppen können auch Küche und Speiseraum mieten.</p>
           <a href="../dokumenter/vermietung-askoe-schule-de.pdf">So mieten Sie die Schule (PDF) →</a>
         </li>
@@ -563,6 +563,22 @@
     var vis = !stier.classList.contains('vis');
     if(vis) nulstil(); // vandrestierne står alene, uden en valgt rute
     visStier(vis);
+  });
+})();
+</script>
+<script>
+/* Overnatning: tryk på et punkt for at folde det ud */
+(function(){
+  var liste = document.querySelector('.on-liste');
+  if(!liste) return;
+  liste.classList.add('on-js');
+  liste.querySelectorAll('.on-knap').forEach(function(k){
+    var li = k.closest('li');
+    k.addEventListener('click', function(){
+      var aaben = !li.classList.contains('aaben');
+      li.classList.toggle('aaben', aaben);
+      k.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+    });
   });
 })();
 </script>

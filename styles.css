@@ -1022,3 +1022,14 @@ a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width
   .on-liste li::before{font-size:28px;top:12px}
   .on-liste h3{font-size:20px}
 }
+.on-knap{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;font:inherit;color:inherit}
+.on-knap::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--aeble);border-bottom:1.5px solid var(--aeble);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease;margin-right:6px}
+.on-knap:hover{color:var(--aeble)}
+.on-knap:focus-visible{outline:2px solid var(--aeble);outline-offset:4px;border-radius:2px}
+.on-js li{padding-top:18px;padding-bottom:18px}
+.on-js li h3{margin-bottom:0}
+.on-js li > p,.on-js li > a{display:none}
+.on-js li.aaben > p{display:block;margin-top:8px}
+.on-js li.aaben > a{display:inline-block}
+.on-js li.aaben .on-knap::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.on-js li::before{top:12px}
