@@ -123,7 +123,14 @@ header.hero.hero--foto{
 }
 header.hero.hero--foto::before{
   content:"";position:absolute;inset:0;z-index:0;
-  background:linear-gradient(180deg,rgba(8,20,25,.5) 0%,rgba(8,20,25,.28) 40%,rgba(8,20,25,.82) 100%);
+  /* venstre side mørkere bag teksten, højre side lader billedet stå klart */
+  background:
+    linear-gradient(90deg,rgba(8,20,25,.66) 0%,rgba(8,20,25,.54) 40%,rgba(8,20,25,.3) 64%,rgba(8,20,25,.06) 84%,rgba(8,20,25,0) 94%),
+    linear-gradient(180deg,rgba(8,20,25,.32) 0%,rgba(8,20,25,0) 35%,rgba(8,20,25,0) 60%,rgba(8,20,25,.6) 100%);
+}
+@media(max-width:860px){
+  /* mobil: teksten fylder hele bredden, så skyggen ligger jævnt bag den */
+  header.hero.hero--foto::before{background:linear-gradient(180deg,rgba(8,20,25,.58) 0%,rgba(8,20,25,.58) 55%,rgba(8,20,25,.66) 80%,rgba(8,20,25,.8) 100%)}
 }
 header.hero.hero--foto > .wrap{position:relative;z-index:1}
 header.hero.hero--foto .horizon{position:relative;z-index:1}
@@ -132,7 +139,7 @@ header.hero.hero--foto .brod a{color:#fff}
 header.hero.hero--foto .eyebrow{color:rgba(255,255,255,.85)}
 header.hero.hero--foto h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 header.hero.hero--foto h1 em{color:#AED98C}
-header.hero.hero--foto .hero-lede{color:rgba(255,255,255,.92)}
+header.hero.hero--foto .hero-lede{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4),0 0 22px rgba(0,0,0,.38)}
 header.hero.hero--foto .btn-ghost{border-color:rgba(255,255,255,.9);color:#fff}
 header.hero.hero--foto .btn-ghost:hover{background:#fff;color:var(--hav)}
 
@@ -671,8 +678,11 @@ footer a:hover{color:#fff}
 /* Ø-liv-heroen: vis folkene og klubhuset under teksten */
 header.hero.hero--oeliv{background-position:center 100%}
 header.hero.hero--oeliv > .wrap{padding-bottom:clamp(130px,16vw,240px)}
-header.hero.hero--oeliv::before{background:linear-gradient(180deg,rgba(8,20,25,.55) 0%,rgba(8,20,25,.35) 45%,rgba(8,20,25,.05) 78%,rgba(8,20,25,.25) 100%)}
+header.hero.hero--oeliv::before{background:
+  linear-gradient(90deg,rgba(8,20,25,.7) 0%,rgba(8,20,25,.52) 36%,rgba(8,20,25,.12) 62%,rgba(8,20,25,0) 80%),
+  linear-gradient(180deg,rgba(8,20,25,.3) 0%,rgba(8,20,25,0) 50%,rgba(8,20,25,0) 80%,rgba(8,20,25,.25) 100%)}
 @media(max-width:860px){
+  header.hero.hero--oeliv::before{background:linear-gradient(180deg,rgba(8,20,25,.55) 0%,rgba(8,20,25,.6) 58%,rgba(8,20,25,.5) 70%,rgba(8,20,25,.05) 84%,rgba(8,20,25,.2) 100%)}
   header.hero.hero--oeliv{background-position:72% 100%}
   header.hero.hero--oeliv > .wrap{padding-bottom:170px}
 }
