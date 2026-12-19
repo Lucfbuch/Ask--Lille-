@@ -104,8 +104,8 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
   opdater();
 })();
 
-// Let menu: gennemsigtig helt i toppen, gemmer sig når man scroller ned og kommer frem ved scroll op.
-// Færgen flyttes ud af menuen, så den bliver synlig i toppen, også når menuen er væk.
+// Let menu: gennemsigtig helt i toppen og slankere, når man scroller. Den gemmer sig aldrig.
+// Færgen ligger fast langs menuens underkant og følger med, når menuen bliver slank.
 (function () {
   const nav = document.querySelector('nav.top');
   if (!nav) return;
@@ -113,21 +113,17 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
   if (nxt && nxt.matches('header.hero--foto')) document.body.classList.add('foto-top');
   const faerge = nav.querySelector('.overfart');
   if (faerge) document.body.appendChild(faerge);
-  let sidst = scrollY, venter = false;
+  let venter = false;
   function opdater() {
     venter = false;
     const y = scrollY;
     nav.classList.toggle('ved-top', y < 10);
-    const aabenMenu = document.body.classList.contains('menu-aaben');
-    const skjul = y > sidst && y > 140 && !aabenMenu;
-    if (Math.abs(y - sidst) > 4 || y < 140) {
-      nav.classList.toggle('skjult', skjul);
-      if (faerge) faerge.classList.toggle('op', skjul);
-      sidst = y;
-    }
+    // Menuen bliver altid stående, så færgen kan sejle hele vejen; den bliver bare slankere, når man er scrollet ned.
+    const kompakt = y > 80;
+    nav.classList.toggle('kompakt', kompakt);
+    if (faerge) faerge.classList.toggle('op', kompakt);
   }
   addEventListener('scroll', () => { if (!venter) { venter = true; requestAnimationFrame(opdater); } }, { passive: true });
-  nav.addEventListener('focusin', () => { nav.classList.remove('skjult'); if (faerge) faerge.classList.remove('op'); });
   opdater();
 })();
 
