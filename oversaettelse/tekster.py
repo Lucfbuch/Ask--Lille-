@@ -262,7 +262,7 @@ SIDE["index.html"] = [
  ('<h2>Og vi elsker turister</h2>\n        <p>Kom over vandet: marsvinene følger tit med færgen, og kaffen står klar hos købmanden.</p>\n      </div>\n      <a class="btn" href="turist.html">Planlæg din tur</a>',
   '<h2>And we love visitors</h2>\n        <p>Come across the water: the porpoises often swim along with the ferry, and the coffee is ready at the grocery shop.</p>\n      </div>\n      <a class="btn" href="turist.html">Plan your trip</a>',
   '<h2>Und wir lieben Besucher</h2>\n        <p>Kommen Sie übers Wasser: Die Schweinswale begleiten oft die Fähre, und beim Kaufmann steht der Kaffee bereit.</p>\n      </div>\n      <a class="btn" href="turist.html">Ausflug planen</a>'),
- ('<script src="rejse.js"></script>', '<script src="../rejse.js"></script>', '<script src="../rejse.js"></script>'),
+ ('<script src="rejse.js?v=3"></script>', '<script src="../rejse.js?v=3"></script>', '<script src="../rejse.js?v=3"></script>'),
 ]
 
 SIDE["turist.html"] = [
