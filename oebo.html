@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body class="mag">
 
@@ -48,17 +48,23 @@
   </div>
 </nav>
 
-<header class="hero sub hero--foto" style="background-image:url('images/landsby.jpg');background-image:image-set(url('images/landsby.webp') type('image/webp'),url('images/landsby.jpg') type('image/jpeg'));background-position:center 60%">
+<header class="h-mag h-sub">
   <div class="wrap">
-    <p class="brod"><a href="index.html">Forside</a> / Øbo & fritidsbeboer</p>
-    <p class="eyebrow">For helårs- og fritidsbeboere</p>
-    <h1>Hjemme<br><em>på øen.</em></h1>
-    <p class="hero-lede">Samlet praktisk information for dig, der bor på Askø eller Lilleø, hele året eller i weekender og ferier.</p>
+    <div class="h-mag-grid">
+      <div class="h-sub-tekst">
+        <p class="brod"><a href="index.html">Forside</a> / Øbo & fritidsbeboer</p>
+        <p class="sek-label">For helårs- og fritidsbeboere</p>
+        <h1>Hjemme<br><em>på øen.</em></h1>
+        <p class="hero-lede">Samlet praktisk information for dig, der bor på Askø eller Lilleø, hele året eller i weekender og ferier.</p>
+        
+      </div>
+      <div class="h-mag-collage h-sub-collage">
+        <figure class="hm-stor"><picture style="display:contents"><source srcset="images/landsby.webp" type="image/webp"><img src="images/landsby.jpg" alt="Gammelt bindingsværkshus under et stort træ i landsbyen"></picture><figcaption>Landsbyen på Askø</figcaption></figure>
+        <figure><picture style="display:contents"><source srcset="images/mosaik-baenk.webp" type="image/webp"><img src="images/mosaik-baenk.jpg" alt="En stol under birketræer ved vandet"></picture></figure>
+        <figure><picture style="display:contents"><source srcset="images/vinter.webp" type="image/webp"><img src="images/vinter.jpg" alt="Kysten ved Askø en stille vinterdag"></picture></figure>
+      </div>
+    </div>
   </div>
-  <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#1D3B64"/>
-    <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
-  </svg>
 </header>
 
 <section>

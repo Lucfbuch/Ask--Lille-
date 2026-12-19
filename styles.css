@@ -896,3 +896,23 @@ body>.overfart.op{transform:translateY(-70px)}
 .mag .mobilmenu-book{background:#9A3B26;border-color:#9A3B26}
 .nav-delt .nav-links a,.nav-hoejre .nav-cta{white-space:nowrap}
 @media(min-width:1101px) and (max-width:1280px){.nav-delt .nav-links{gap:18px}.nav-hoejre{gap:16px}}
+
+/* ===== Magasin-top på undersiderne (dec 2026) ===== */
+.h-sub{padding:56px 0 64px}
+.h-sub .brod{margin-bottom:26px}
+.h-sub h1{font-size:clamp(40px,4.8vw,68px);line-height:1}
+.h-sub .hero-lede{max-width:44ch;color:var(--graa);font-size:18px;line-height:1.6}
+.h-sub .hero-actions{margin-top:28px}
+.h-sub .btn-ghost{color:var(--hav);border-color:rgba(20,41,76,.35);background:transparent}
+.h-sub .btn-ghost:hover{border-color:var(--hav)}
+.h-sub-collage .hm-stor{aspect-ratio:16/9.5}
+.h-sub-collage figure:not(.hm-stor){aspect-ratio:4/3}
+.h-mag-collage .hm-hjerte{background:#21352B;display:flex;align-items:center;justify-content:center}
+.hm-hjerte .oe-hjerte{display:block;width:72%;margin:0;filter:none}
+.h-sub-fakta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(120,90,50,.25);margin-top:48px}
+.h-sub-fakta div{padding:16px 16px 4px;font-family:'Fraunces',Georgia,serif;font-size:28px;color:var(--hav);border-right:1px solid rgba(120,90,50,.18)}
+.h-sub-fakta div:first-child{padding-left:0}.h-sub-fakta div:last-child{border-right:0}
+.h-sub-fakta small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:4px}
+.h-sub-fakta a{color:inherit;text-decoration:none;font-size:22px}
+@media(max-width:900px){.h-sub-fakta{grid-template-columns:1fr 1fr}.h-sub-fakta div{border-bottom:1px solid rgba(120,90,50,.18)}.h-sub-fakta div:nth-child(2n){border-right:0}.h-sub-fakta div:nth-child(2n+1){padding-left:0}}
+@media(max-width:620px){.h-sub{padding:36px 0 44px}.h-sub .hero-lede{font-size:17px}.h-sub-fakta div{font-size:24px;padding:12px 0 10px 12px}.h-sub-fakta a{font-size:17px}}

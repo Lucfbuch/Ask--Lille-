@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body class="mag">
 
@@ -48,17 +48,23 @@
   </div>
 </nav>
 
-<header class="hero sub hero--foto" style="background-image:url('images/historie-cykel.jpg');background-image:image-set(url('images/historie-cykel.webp') type('image/webp'),url('images/historie-cykel.jpg') type('image/jpeg'));background-position:center 55%">
+<header class="h-mag h-sub">
   <div class="wrap">
-    <p class="brod"><a href="index.html">Forside</a> / Historie</p>
-    <p class="eyebrow">795 år på to øer</p>
-    <h1>Fra 1231.<br><em>Til i dag.</em></h1>
-    <p class="hero-lede">Askø nævnes første gang, da Kong Valdemar Sejr lod sine ejendomme skrive ned. Siden er der kommet en kirke, en dæmning, mejerier, stormfloder, en købmand drevet af frivillige, og et lille museum, der samler det hele. Scroll ned og følg øerne år for år.</p>
+    <div class="h-mag-grid">
+      <div class="h-sub-tekst">
+        <p class="brod"><a href="index.html">Forside</a> / Historie</p>
+        <p class="sek-label">795 år på to øer</p>
+        <h1>Fra 1231.<br><em>Til i dag.</em></h1>
+        <p class="hero-lede">Askø nævnes første gang, da Kong Valdemar Sejr lod sine ejendomme skrive ned. Siden er der kommet en kirke, en dæmning, mejerier, stormfloder, en købmand drevet af frivillige, og et lille museum, der samler det hele. Scroll ned og følg øerne år for år.</p>
+        
+      </div>
+      <div class="h-mag-collage h-sub-collage">
+        <figure class="hm-stor"><picture style="display:contents"><source srcset="images/historie-cykel.webp" type="image/webp"><img src="images/historie-cykel.jpg" alt="Gammel cykel lænet op ad et stakit i sort-hvid"></picture><figcaption>Øerne siden 1231</figcaption></figure>
+        <figure><picture style="display:contents"><source srcset="images/kirke.webp" type="image/webp"><img src="images/kirke.jpg" alt="Askø Kirke mellem træerne"></picture></figure>
+        <figure><picture style="display:contents"><source srcset="images/daemning-aften.webp" type="image/webp"><img src="images/daemning-aften.jpg" alt="To mennesker går på dæmningen i aftensolen"></picture></figure>
+      </div>
+    </div>
   </div>
-  <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#1D3B64"/>
-    <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
-  </svg>
 </header>
 
 <section>

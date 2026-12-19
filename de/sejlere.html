@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=46">
+<link rel="stylesheet" href="../styles.css?v=47">
 </head>
 <body class="mag">
 
@@ -49,32 +49,32 @@
   </div>
 </nav>
 
-<header class="hero hero--foto" style="background-image:url('../images/hero-havn.jpg');background-image:image-set(url('../images/hero-havn.webp') type('image/webp'),url('../images/hero-havn.jpg') type('image/jpeg'))">
-  <div class="wrap" style="display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end" id="hero-grid">
-    <div>
-      <p class="brod"><a href="index.html">Startseite</a> / Segler</p>
-      <p class="eyebrow">Für Gastsegler</p>
-      <h1>Einlaufen.<br><em>Ruhe spüren.</em></h1>
-      <p class="hero-lede">Einer der gemütlichsten Häfen im Smålandsfahrwasser. Leihen Sie am Hafen ein Fahrrad und erkunden Sie die Inseln, springen Sie von der Mole ins Wasser oder genießen Sie den Sonnenuntergang am Strand.</p>
-      <div class="hero-actions">
+<header class="h-mag h-sub">
+  <div class="wrap">
+    <div class="h-mag-grid">
+      <div class="h-sub-tekst">
+        <p class="brod"><a href="index.html">Startseite</a> / Segler</p>
+        <p class="sek-label">Für Gastsegler</p>
+        <h1>Einlaufen.<br><em>Ruhe spüren.</em></h1>
+        <p class="hero-lede">Einer der gemütlichsten Häfen im Smålandsfahrwasser. Leihen Sie am Hafen ein Fahrrad und erkunden Sie die Inseln, springen Sie von der Mole ins Wasser oder genießen Sie den Sonnenuntergang am Strand.</p>
+        <div class="hero-actions">
         <a class="btn btn-primary" href="#havnekort">Hafenkarte ansehen</a>
         <a class="btn btn-ghost" href="#kontakt">Hafenmeister kontaktieren</a>
       </div>
+      </div>
+      <div class="h-mag-collage h-sub-collage">
+        <figure class="hm-stor"><picture style="display:contents"><source srcset="../images/hero-havn.webp" type="image/webp"><img src="../images/hero-havn.jpg" alt="Hafen Askø bei ruhigem Wetter mit Stegen und Booten"></picture><figcaption>Hafen Askø</figcaption></figure>
+        <figure><picture style="display:contents"><source srcset="../images/havnehuset.webp" type="image/webp"><img src="../images/havnehuset.jpg" alt="Das Hafenhaus mit Booten am Steg"></picture></figure>
+        <figure><picture style="display:contents"><source srcset="../images/baad-siv.webp" type="image/webp"><img src="../images/baad-siv.jpg" alt="Ein kleines grünes Boot im Schilf"></picture></figure>
+      </div>
     </div>
-    <aside class="ferry-board" aria-label="Hafenfakten" style="border-radius:16px 16px 0 0">
-      <h3>Hafen Askø · auf einen Blick</h3>
-      <div class="ferry-row"><span>Liegeplätze gesamt</span><span class="tid">60</span></div>
-      <div class="ferry-row"><span>Plätze für Segelboote</span><span class="tid">17</span></div>
-      <div class="ferry-row"><span>Plätze für Jollen & kleine Boote</span><span class="tid">43</span></div>
-      <div class="ferry-row"><span>Hafenmeister</span><span class="tid">+45 51 64 79 68</span></div>
-      <p class="ferry-note">Position ca. 54.8965° N, 11.5015° O. Das Hafenhaus steht allen Gastseglern offen, nicht nur Mitgliedern.</p>
-      <a class="book" href="#havnekort">Hafenkarte ansehen →</a>
-    </aside>
+    <div class="h-sub-fakta" aria-label="Hafenfakten">
+      <div><small>Liegeplätze gesamt</small>60</div>
+      <div><small>Plätze für Segelboote</small>17</div>
+      <div><small>Jollen & kleine Boote</small>43</div>
+      <div><small>Hafenmeister</small><a href="tel:+4551647968">+45 51 64 79 68</a></div>
+    </div>
   </div>
-  <svg class="horizon" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,90 L180,90 C240,90 260,74 340,72 C420,70 460,64 540,66 C600,67 640,80 700,82 L760,84 C790,85 810,88 840,88 L900,88 C960,88 990,70 1060,68 C1130,66 1170,60 1240,64 C1300,67 1340,82 1440,84 L1440,120 L0,120 Z" fill="#1D3B64"/>
-    <path d="M0,98 L1440,96 L1440,120 L0,120 Z" fill="#14294C" opacity=".6"/>
-  </svg>
 </header>
 
 <section id="havnekort">
@@ -288,7 +288,7 @@
   <button class="lb-pil lb-naeste" type="button" aria-label="Nächstes Bild">&#8250;</button>
 </div>
 
-<style>@media(max-width:860px){#hero-grid{grid-template-columns:1fr!important}#hero-grid .ferry-board{border-radius:16px!important;margin-bottom:40px}}</style>
+
 <script src="../script.js?v=31"></script>
 <script>
 (function(){
