@@ -64,6 +64,12 @@ def byg(fil, sprog):
         html = re.sub(r'href="' + re.escape(dk), 'href="../' + dk, html)
     if "hreflang=\"x-default\"" not in html:
         html = html.replace("</title>", "</title>\n" + hreflang(fil), 1)
+    # delingskort (Open Graph): titel, adresse og sprog følger den oversatte side
+    titel = re.search(r"<title>(.*?)</title>", html).group(1)
+    side = "" if fil == "index.html" else fil
+    html = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{titel}">', html)
+    html = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{BASE}{sprog}/{side}">', html)
+    html = html.replace('<meta property="og:locale" content="da_DK">', f'<meta property="og:locale" content="{"en_GB" if sprog == "en" else "de_DE"}">')
     ud = pathlib.Path(sprog) / fil
     ud.parent.mkdir(exist_ok=True)
     ud.write_text(html, encoding="utf-8")
