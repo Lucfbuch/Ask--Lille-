@@ -57,6 +57,17 @@ nav.top{
   padding:9px 16px;border-radius:999px;transition:background .15s;
 }
 .nav-cta:hover{background:var(--hav-dyb)}
+.sprog{display:flex;gap:2px;margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.04em}
+.sprog a{text-decoration:none;padding:5px 7px;border-radius:6px;opacity:.6;transition:opacity .15s,background .15s}
+.sprog a:hover,.sprog a:focus-visible{opacity:1}
+.sprog a[aria-current]{opacity:1;background:rgba(29,59,100,.1);font-weight:600}
+.nav-book{display:none}
+@media(max-width:560px){
+  .nav-cta{display:none}
+  .nav-links .nav-book{display:block}
+  .burger{order:3}
+  .nav-book a{font-weight:600;color:var(--aeble);opacity:1}
+}
 .burger{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:var(--hav)}
 @media(max-width:820px){
   .nav-links{
@@ -594,4 +605,51 @@ footer a:hover{color:#fff}
   .vv-info .vi-tekst strong{font-size:12.5px}
   .vv-info .vi-luk{top:2px;right:5px;font-size:14px}
   .vv-kilde{font-size:10px}
+}
+
+/* ---------- Overfarten: scroll-styret færge (forsiden) ---------- */
+.overfart{background:var(--hav);color:#E8F0EC;position:relative;padding:0}
+.of-scene{max-width:var(--maxw);margin:0 auto;padding:72px 24px 24px}
+.of-kort{border-radius:var(--radius);overflow:hidden;background:var(--hav)}
+.of-svg{display:block;width:100%;height:auto}
+.of-panel{margin-top:32px}
+.of-panel .sek-label{color:var(--blomst)}
+.of-panel h2{color:#fff;font-size:clamp(30px,4vw,48px);margin-bottom:22px}
+.of-trin{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.of-sted{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blomst);margin-bottom:8px}
+.of-trin p{color:rgba(232,240,236,.82);font-size:15.5px;max-width:38ch}
+.of-trin a:not(.btn){color:#fff;text-underline-offset:3px}
+.of-knap{margin-top:16px}
+.of-maaler{display:none}
+.of-scene{padding-bottom:48px}
+.of-kilde{margin-top:28px;font-size:11px;color:rgba(232,240,236,.5);font-family:'IBM Plex Mono',monospace}
+.of-kilde a{color:inherit}
+@media(max-width:760px){.of-trin{grid-template-columns:1fr;gap:20px}}
+
+/* Animeret udgave: kun når JS kører og brugeren ikke har bedt om mindre bevægelse */
+.overfart.of-live{height:360vh}
+.of-live .of-scene{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);max-width:none;padding:0;overflow:hidden}
+.of-live .of-kort{position:absolute;inset:0;border-radius:0}
+.of-live .of-svg{width:100%;height:100%}
+.of-live .of-scene::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(20,41,76,.4) 100%)}
+.of-live .of-panel{position:absolute;z-index:2;left:max(24px,calc((100vw - var(--maxw))/2 + 24px));bottom:32px;margin:0;
+  width:min(420px,calc(100vw - 48px));padding:26px 28px 22px;border-radius:var(--radius);
+  background:rgba(20,41,76,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.of-live .of-panel h2{font-size:clamp(26px,3vw,36px);margin-bottom:16px}
+.of-live .of-trin{display:grid;grid-template-columns:1fr}
+.of-live .of-trin-punkt{grid-area:1/1;opacity:0;transform:translateY(10px);visibility:hidden;
+  transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.of-live .of-trin-punkt.aktiv{opacity:1;transform:none;visibility:visible;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.of-live .of-maaler{display:flex;align-items:center;gap:10px;margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,240,236,.6)}
+.of-bar{flex:1;height:2px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
+.of-bar i{display:block;height:100%;width:100%;background:var(--aeble);transform-origin:left;transform:scaleX(0)}
+.of-live .of-kilde{position:absolute;z-index:3;right:14px;bottom:8px;margin:0;font-size:10px}
+@media(max-width:640px){
+  .of-live .of-panel{left:12px;right:12px;width:auto;bottom:14px;padding:18px 20px 16px}
+  .of-live .of-panel .sek-label{margin-bottom:6px}
+  .of-live .of-panel h2{font-size:24px;margin-bottom:10px}
+  .of-live .of-trin p{font-size:14.5px}
+  .of-live .of-kilde{bottom:auto;top:8px}
 }

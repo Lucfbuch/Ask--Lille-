@@ -1,0 +1,77 @@
+# Bygger en/ og de/ versioner af index, turist og sejlere ud fra de danske filer.
+# Kør fra repo-roden:  python3 oversaettelse/oversaet.py
+import re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+
+BASE = "https://lucfbuch.github.io/Ask--Lille-/"
+BOOK = "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK"
+SIDER = ["index.html", "turist.html", "sejlere.html"]
+
+from tekster import FAELLES, SIDE, NAV, FOOT, FB_SEKTION
+
+def hreflang(fil):
+    p = "" if fil == "index.html" else fil
+    return ("\n".join([
+        f'<link rel="alternate" hreflang="da" href="{BASE}{p}">',
+        f'<link rel="alternate" hreflang="en" href="{BASE}en/{p}">',
+        f'<link rel="alternate" hreflang="de" href="{BASE}de/{p}">',
+        f'<link rel="alternate" hreflang="x-default" href="{BASE}{p}">',
+    ]))
+
+def sprogskifter(fil, sprog, prefix):
+    # prefix: sti fra den aktuelle side til roden ("" for dansk, "../" for en/de)
+    out = []
+    for kode, sti in (("da", ""), ("en", "en/"), ("de", "de/")):
+        if kode == sprog:
+            out.append(f'<a href="{fil}" lang="{kode}" aria-current="page">{kode.upper()}</a>')
+        else:
+            href = prefix + sti + fil
+            if sprog != "da" and kode != "da" and kode != sprog:
+                href = f"../{kode}/{fil}"
+            out.append(f'<a href="{href}" hreflang="{kode}" lang="{kode}">{kode.upper()}</a>')
+    navne = {"da": "Sprog", "en": "Language", "de": "Sprache"}
+    return f'<div class="sprog" aria-label="{navne[sprog]}">' + "".join(out) + "</div>"
+
+fejl = []
+
+def erstat(html, da, ny, hvor):
+    n = html.count(da)
+    if n == 0:
+        fejl.append(f"[{hvor}] ikke fundet: {da[:70]!r}")
+        return html
+    return html.replace(da, ny)
+
+def byg(fil, sprog):
+    i = 1 if sprog == "en" else 2
+    html = pathlib.Path(fil).read_text(encoding="utf-8")
+    hvor = f"{sprog}/{fil}"
+    # nav og footer skiftes helt ud
+    html = re.sub(r'<nav class="top">.*?</nav>', NAV[sprog].replace("{SPROG}", sprogskifter(fil, sprog, "../")), html, count=1, flags=re.S)
+    html = re.sub(r'<footer>.*?</footer>', FOOT[sprog], html, count=1, flags=re.S)
+    if fil == "index.html":
+        html, n = re.subn(r'<section class="tight" id="foelg-med">.*?</section>', FB_SEKTION[sprog], html, count=1, flags=re.S)
+        if n != 1: fejl.append(f"[{hvor}] foelg-med-sektion ikke fundet")
+    for row in SIDE[fil]:
+        html = erstat(html, row[0], row[i], hvor)
+    for row in FAELLES:
+        html = html.replace(row[0], row[i])
+    html = html.replace('<html lang="da">', f'<html lang="{sprog}">')
+    # stier til fælles filer
+    html = html.replace('href="styles.css', 'href="../styles.css').replace('src="script.js"', 'src="../script.js"')
+    html = re.sub(r"(?<![./\w])images/", "../images/", html)
+    # links til sider, der kun findes på dansk
+    for dk in ("oebo.html", "oe-liv.html", "historie.html", "kalender.html"):
+        html = re.sub(r'href="' + re.escape(dk), 'href="../' + dk, html)
+    if "hreflang=\"x-default\"" not in html:
+        html = html.replace("</title>", "</title>\n" + hreflang(fil), 1)
+    ud = pathlib.Path(sprog) / fil
+    ud.parent.mkdir(exist_ok=True)
+    ud.write_text(html, encoding="utf-8")
+
+for s in ("en", "de"):
+    for f in SIDER:
+        byg(f, s)
+
+if fejl:
+    print("\n".join(fejl)); sys.exit(1)
+print("ok")

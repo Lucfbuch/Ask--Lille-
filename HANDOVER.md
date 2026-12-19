@@ -132,6 +132,18 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 - **Dybe links:** `turist.html#se-<emne>` åbner seværdigheds-modalen direkte (hash-handler + hashchange i turist.html).
 - Pas på: `.reveal` + rutetegning kræver synlig fane — i throttled/occluded browser-pane fryser animationer (0 rAF); det er miljøet, ikke koden.
 
+## 6c. Billedkort på ø-liv, øbo og historie (dec 2026)
+
+Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
+
+## 6d. Overfarten — scroll-styret færge på forsiden (dec 2026)
+
+Sektion `#overfarten` lige efter tal-båndet på `index.html`. Mens man scroller, sejler en lille færge (SVG) fra Kragenæs til Askø Havn, ruten tegnes op, kameraet (SVG-viewBox) zoomer ind/ud, og tekstpanelet skifter mellem tre trin (Kragenæs · Smålandshavet · Askø Havn). Kode: `faerge.js` + CSS-blokken "Overfarten" nederst i `styles.css`.
+
+- **Kortet** `images/faerge-kort.png` er ægte kystlinje: OSM-fliser (zoom 14) farvet om til to farver (navy hav, lys land); dæmningen er tegnet ind som en streg. Kildeangivelsen står i sektionen.
+- **Ruten** er OSM's færgerute "Kragenæs - Askø" (way 1372762764), omregnet til kortets pixels (1600×1263, NV-hjørne = z14-flise 8707/5185, beskåret fra px 150,380 til 2380,2140).
+- **Reducer bevægelse / ingen JS:** så vises et roligt kort med hele ruten og de tre trin under hinanden. Klassen `.of-live` slår animationen til.
+
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
 - **Havnetakster 2026** (Lolland Havnes takstblad, bekræftet af Lucas): 0–7,99 m = 205 kr · 8–10,99 m = 225 kr · 11–13,99 m = 270 kr · 14–16,99 m = 320 kr · 17–19,99 m = 385 kr · 20 m+ = 22 kr/m · strøm 26 kr/døgn.
@@ -145,7 +157,6 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 ## 8. Ideer på hylden (Lucas' egne, ikke afvist — bare udskudt)
 
 - **Live-webcam i havnen** — *"det var bare en god ide. Den gemmer vi til senere."*
-- Engelsk/tysk version
 - Cykeløerne (68 km øhop)-kort
 - Til sejlersiden: dybgang ~2,5 m · kun indsejling i dagslys (Lindholm Dyb er ubelyst) · sæler på "Den Toppede Sten"
 
@@ -178,3 +189,12 @@ git add -A && git commit -m "..." && git push origin main
 Commit-beskeder er på dansk, i bydeform: *"Gør seværdighedskort klikbare med læs mere-modal"*.
 
 Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits` + brede allows, så der ikke skal trykkes "allow" hele tiden. Det var et udtrykkeligt ønske.
+
+---
+
+## 11. Engelsk og tysk version (dec 2026)
+
+- `en/` og `de/` har oversatte udgaver af **index, turist og sejlere**. Øvrige sider findes kun på dansk; de engelske/tyske sider linker til dem med "(in Danish)" / "(auf Dänisch)".
+- Siderne **genereres** fra de danske filer: `python3 oversaettelse/oversaet.py` (kør fra repo-roden). Teksterne står i `oversaettelse/tekster.py` som (dansk, engelsk, tysk). Scriptet stopper med en fejl, hvis en dansk tekst ikke længere findes, så ret oversættelsen dér og kør igen. **Ret aldrig direkte i en/ eller de/**, det bliver overskrevet.
+- Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
+- Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.

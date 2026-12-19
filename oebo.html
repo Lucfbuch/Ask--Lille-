@@ -7,7 +7,7 @@
 <meta name="description" content="Praktisk information for helårs- og fritidsbeboere på Askø og Lilleø: nyhedsmail, beboerforening, færge og boliger til salg.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 
@@ -22,7 +22,9 @@
       <li><a href="oe-liv.html">Ø-liv</a></li>
       <li><a href="historie.html">Historie</a></li>
       <li><a href="kalender.html">Følg med</a></li>
+      <li class="nav-book"><a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a></li>
     </ul>
+    <div class="sprog" aria-label="Sprog"><a href="oebo.html" lang="da" aria-current="page">DA</a><a href="en/index.html" hreflang="en" lang="en">EN</a><a href="de/index.html" hreflang="de" lang="de">DE</a></div>
     <a class="nav-cta" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a>
   </div>
 </nav>
@@ -69,6 +71,66 @@
       <a class="p-kort reveal" href="kalender.html#grupper">
         <span class="mono">Dialog</span><strong>Facebook-grupper</strong><span>Øernes uofficielle opslagstavle</span>
       </a>
+    </div>
+  </div>
+</section>
+
+<section id="livet">
+  <div class="wrap">
+    <p class="sek-label reveal">Livet som øbo</p>
+    <h2 class="reveal">Hverdag med hav på alle sider</h2>
+    <p class="sek-lede reveal">Færgen, fritidshuset, fibernettet og stilheden om vinteren. Tryk på et kort for at læse mere.</p>
+    <div class="grid-3" style="margin-top:44px;gap:20px">
+      <button type="button" class="foto-kort reveal" data-emne="faergen">
+        <div class="fk-billede"><img src="images/galleri/faergeleje-1.jpg" alt="Færgelejet på Askø en solskinsdag" loading="lazy" style="object-position:center 78%"></div>
+        <div class="fk-tekst">
+          <h3>Færgen er din vej</h3>
+          <p>Kragenæs ⇄ Askø på cirka 45 minutter. Hverdagen indrettes efter færgen.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="sommerhus">
+        <div class="fk-billede">
+          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Et sommerhus i Strandvig-området</span></div>
+        </div>
+        <div class="fk-tekst">
+          <h3>Fritidshuset</h3>
+          <p>Omkring 250 sommerhusgrunde, med egen grundejerforening, vandværk og blad.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="fiber">
+        <div class="fk-billede"><img src="images/mosaik-baenk.jpg" alt="Havestol under en birk med udsigt over vandet" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Arbejd med havudsigt</h3>
+          <p>Askø var den første af Danmarks småøer med fibernet. Hjemmekontoret kan ligge her.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="natur">
+        <div class="fk-billede"><img src="images/mosaik-fasan.jpg" alt="Fasan i højt græs på Askø" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Naturen lige uden for døren</h3>
+          <p>Fasaner i grøftekanten, svaner i vigen og trækfugle over strandengene.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="vinter">
+        <div class="fk-billede"><img src="images/vinter.jpg" alt="Stenet strand og stille vand på Askø om vinteren" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Øen om vinteren</h3>
+          <p>Når sommergæsterne er taget hjem, bliver øerne stille. Det er de fleste helårsbeboeres yndlingstid.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="nyt">
+        <div class="fk-billede"><img src="images/mosaik-bro.jpg" alt="Lille træbro ud i vandet under en grå himmel" loading="lazy"></div>
+        <div class="fk-tekst">
+          <h3>Nyt fra øerne</h3>
+          <p>Det, der sker herovre, står ikke i avisen. Det står i Facebook-grupperne og nyhedsmailen.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
     </div>
   </div>
 </section>
@@ -164,6 +226,94 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<div class="info-modal" id="infoModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="im-kort">
+    <button class="im-luk" type="button" aria-label="Luk">&times;</button>
+    <div class="im-billede"></div>
+    <div class="im-indhold">
+      <h3></h3>
+      <div class="im-tekst"></div>
+      <a class="im-link" href="#" hidden></a>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="emne-data">
+{
+ "faergen": {
+  "titel": "Færgen er din vej",
+  "img": "images/galleri/faergeleje-1.jpg",
+  "alt": "Færgelejet på Askø en solskinsdag",
+  "pos": "center 78%",
+  "tekst": [
+   "Færgen forbinder øerne med Kragenæs på cirka 45 minutter, og flere øboer pendler dagligt. Livet herovre indrettes efter færgen: indkøb, læge, arbejde og besøg.",
+   "Tjek den aktuelle sejlplan hos Lolland Færgefart, og book fast plads, hvis du skal have bil med."
+  ],
+  "link": {
+   "url": "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK",
+   "txt": "Book færgen →"
+  }
+ },
+ "sommerhus": {
+  "titel": "Fritidshuset",
+  "note": "Et sommerhus i Strandvig-området",
+  "tekst": [
+   "Sommerhusområdet ligger på den inddæmmede Kirkevig. Askø Strandvig Grundejerforening & Vandværk står for veje, rensningsanlæg og vandforsyning til hele Askø, og udgiver bladet AskøNyt.",
+   "Som fritidsbeboer er du lige så meget en del af øerne som helårsbeboerne. Meld dig ind i beboerforeningen, så du får nyhedsmailen og kan være med til arrangementerne."
+  ],
+  "link": {
+   "url": "http://www.askoe-nyt.dk",
+   "txt": "Gå til askoe-nyt.dk →"
+  }
+ },
+ "fiber": {
+  "titel": "Arbejd med havudsigt",
+  "img": "images/mosaik-baenk.jpg",
+  "alt": "Havestol under en birk med udsigt over vandet",
+  "tekst": [
+   "I 2014 blev Askø den første af Danmarks 27 småøer med fibernet. Det betyder, at hjemmearbejde og videomøder fungerer herovre som alle andre steder.",
+   "Mange fritidsbeboere bruger det til at blive et par dage længere, og for nogle er det netop det, der gør det muligt at flytte hertil."
+  ],
+  "link": null
+ },
+ "natur": {
+  "titel": "Naturen lige uden for døren",
+  "img": "images/mosaik-fasan.jpg",
+  "alt": "Fasan i højt græs på Askø",
+  "tekst": [
+   "Som øbo har du naturen helt tæt på: fasaner i grøftekanten, svaner i vigerne og vadefugle på strandengene. Forår og efterår passerer trækfuglene i store tal.",
+   "Kirkestien og kystruten ligger lige til en gåtur efter aftensmaden, og dæmningen til Lilleø er en af øernes fineste cykelture."
+  ],
+  "link": {
+   "url": "turist.html#kort",
+   "txt": "Se stierne på kortet →"
+  }
+ },
+ "vinter": {
+  "titel": "Øen om vinteren",
+  "img": "images/vinter.jpg",
+  "alt": "Stenet strand og stille vand på Askø om vinteren",
+  "tekst": [
+   "Når sommerhusene lukker ned, falder der ro over øerne. Strandene er tomme, lyset er lavt, og man hilser på alle, man møder på vejen.",
+   "Om vinteren er fællesskabet ekstra vigtigt. Købmanden, julebankoen og fællesspisningerne er der, man mødes."
+  ],
+  "link": null
+ },
+ "nyt": {
+  "titel": "Nyt fra øerne",
+  "img": "images/mosaik-bro.jpg",
+  "alt": "Lille træbro ud i vandet under en grå himmel",
+  "tekst": [
+   "Nyheder, aflysninger, samkørsel til færgen og ting til salg: meget af øernes hverdagssnak foregår i Facebook-grupperne.",
+   "Beboerforeningen sender desuden en nyhedsmail med praktiske beskeder og arrangementer. Begge dele er det bedste sted at holde sig opdateret."
+  ],
+  "link": {
+   "url": "oe-liv.html#facebook",
+   "txt": "Find Facebook-grupperne →"
+  }
+ }
+}
+</script>
+<script src="script.js?v=28"></script>
 </body>
 </html>

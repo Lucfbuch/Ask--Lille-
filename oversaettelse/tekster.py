@@ -1,0 +1,553 @@
+# (dansk, engelsk, tysk)
+BOOK = "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK"
+
+NAV = {}
+NAV["en"] = f'''<nav class="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Askø <span>&</span> Lilleø</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="turist.html">Visitors</a></li>
+      <li><a href="sejlere.html">Sailors</a></li>
+      <li><a href="index.html#facebook">News</a></li>
+      <li class="nav-book"><a href="{BOOK}">Book the ferry</a></li>
+    </ul>
+    {{SPROG}}
+    <a class="nav-cta" href="{BOOK}">Book the ferry</a>
+  </div>
+</nav>'''
+NAV["de"] = f'''<nav class="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Askø <span>&</span> Lilleø</a>
+    <button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="turist.html">Besucher</a></li>
+      <li><a href="sejlere.html">Segler</a></li>
+      <li><a href="index.html#facebook">Neuigkeiten</a></li>
+      <li class="nav-book"><a href="{BOOK}">Fähre buchen</a></li>
+    </ul>
+    {{SPROG}}
+    <a class="nav-cta" href="{BOOK}">Fähre buchen</a>
+  </div>
+</nav>'''
+
+FOTO = '<span>Foto: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>'
+FOOT = {}
+FOOT["en"] = f'''<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">Askø & Lilleø</a>
+        <p>Published by Askø/Lilleø Beboerforening, the islands' residents' association.<br>Two small islands in Smålandsfarvandet, and we love visitors.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="turist.html">Visitors</a></li>
+          <li><a href="sejlere.html">Sailors</a></li>
+          <li><a href="oebo.html" hreflang="da">Residents (in Danish)</a></li>
+          <li><a href="oe-liv.html" hreflang="da">Island life (in Danish)</a></li>
+          <li><a href="historie.html" hreflang="da">History (in Danish)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay in touch</h4>
+        <ul>
+          <li><a href="index.html#facebook">Facebook groups</a></li>
+          <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
+          <li><a href="https://æbleøerne.dk">Æbleøerne, the Apple Islands</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bund">
+      <span>© Askø/Lilleø Beboerforening</span>
+      <span>Photos: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
+    </div>
+  </div>
+</footer>'''
+FOOT["de"] = f'''<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">Askø & Lilleø</a>
+        <p>Herausgegeben von Askø/Lilleø Beboerforening, dem Bewohnerverein der Inseln.<br>Zwei kleine Inseln im Smålandsfahrwasser, und wir lieben Besucher.</p>
+      </div>
+      <div>
+        <h4>Seiten</h4>
+        <ul>
+          <li><a href="turist.html">Besucher</a></li>
+          <li><a href="sejlere.html">Segler</a></li>
+          <li><a href="oebo.html" hreflang="da">Bewohner (auf Dänisch)</a></li>
+          <li><a href="oe-liv.html" hreflang="da">Inselleben (auf Dänisch)</a></li>
+          <li><a href="historie.html" hreflang="da">Geschichte (auf Dänisch)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Auf dem Laufenden</h4>
+        <ul>
+          <li><a href="index.html#facebook">Facebook-Gruppen</a></li>
+          <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
+          <li><a href="https://æbleøerne.dk">Æbleøerne, die Apfelinseln</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bund">
+      <span>© Askø/Lilleø Beboerforening</span>
+      <span>Fotos: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
+    </div>
+  </div>
+</footer>'''
+
+def _fb(label, h2, lede, kort, aabn, note):
+    urls = ["https://www.facebook.com/groups/41350540776",
+            "https://www.facebook.com/groups/274171836434132",
+            "https://www.facebook.com/groups/146740974084389"]
+    ikoner = ["💬", "🏘", "📷"]
+    k = "\n".join(f'''      <a class="kort reveal" href="{u}">
+        <span class="ikon">{ik}</span>
+        <h3>{t}</h3>
+        <p>{p}</p>
+        <span class="pil">{aabn}</span>
+      </a>''' for u, ik, (t, p) in zip(urls, ikoner, kort))
+    return f'''<section class="tight" id="facebook">
+  <div class="wrap">
+    <p class="sek-label reveal">{label}</p>
+    <h2 class="reveal">{h2}</h2>
+    <p class="sek-lede reveal">{lede}</p>
+    <div class="grid-3">
+{k}
+    </div>
+    <p class="kort-note reveal" style="margin-top:20px">{note}</p>
+  </div>
+</section>'''
+
+FB_SEKTION = {
+ "en": _fb("News & events", "What's happening on the islands",
+           "Events, news and everyday island chat are posted in the islands' Facebook groups. The posts are mostly in Danish, but everyone is welcome to ask questions in English.",
+           [("Askø & Lilleø", "The big shared group for everyone with a connection to the islands."),
+            ("Hygge og info", "Everyday posts about nature, animals, help and everything else on the islands."),
+            ("Island nature", "Share sightings and photos of the wildlife and plants on Askø, Lilleø, Fejø, Femø and Møn.")],
+           "Open the group →",
+           "The groups are run by their own admins, so the descriptions here are only a guide."),
+ "de": _fb("Neuigkeiten & Veranstaltungen", "Was auf den Inseln los ist",
+           "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
+           [("Askø & Lilleø", "Die große gemeinsame Gruppe für alle, die mit den Inseln verbunden sind."),
+            ("Hygge og info", "Alltagsbeiträge über Natur, Tiere, Hilfe und alles andere auf den Inseln."),
+            ("Natur der Inseln", "Beobachtungen und Fotos von Tieren und Pflanzen auf Askø, Lilleø, Fejø, Femø und Møn teilen.")],
+           "Gruppe öffnen →",
+           "Die Gruppen werden von ihren eigenen Administratoren betreut, die Beschreibungen hier sind daher nur ein Anhaltspunkt."),
+}
+
+# Fælles tekster (vejviser-kortet findes på både turist og sejlere). Køres EFTER sidens egne par.
+VV = [
+ ('<button class="vi-luk" type="button" aria-label="Luk">', '<button class="vi-luk" type="button" aria-label="Close">', '<button class="vi-luk" type="button" aria-label="Schließen">'),
+ ('alt="Kort over Askø og Lilleø med havnen, Askø By og vejnettet"', 'alt="Map of Askø and Lilleø showing the harbour, Askø village and the roads"', 'alt="Karte von Askø und Lilleø mit Hafen, dem Dorf Askø und dem Straßennetz"'),
+ ('data-maal="koebmand">Købmanden · 2,1 km', 'data-maal="koebmand">The grocery shop · 2.1 km', 'data-maal="koebmand">Kaufmannsladen · 2,1 km'),
+ ('data-maal="kirke">Askø Kirke · 2,3 km', 'data-maal="kirke">Askø Church · 2.3 km', 'data-maal="kirke">Kirche von Askø · 2,3 km'),
+ ('data-maal="krukken">Askø-Krukken (café) · 2,3 km', 'data-maal="krukken">Askø Krukken (café) · 2.3 km', 'data-maal="krukken">Askø Krukken (Café) · 2,3 km'),
+ ('data-maal="shelter">Shelterpladsen · 2,3 km', 'data-maal="shelter">Shelter site · 2.3 km', 'data-maal="shelter">Shelterplatz · 2,3 km'),
+ ('data-maal="gaardbutik">Gårdbutikken på Lilleø · 3,7 km', 'data-maal="gaardbutik">Farm shop on Lilleø · 3.7 km', 'data-maal="gaardbutik">Hofladen auf Lilleø · 3,7 km'),
+ ('id="vv-stiknap">Vandrestier', 'id="vv-stiknap">Walking trails', 'id="vv-stiknap">Wanderwege'),
+ ('· Gåruter og afstande fra Askø Havn', '· Walking routes and distances from Askø harbour', '· Fußwege und Entfernungen ab dem Hafen von Askø'),
+ ('Kort: © <a', 'Map: © <a', 'Karte: © <a'),
+ ("koebmand:   {titel:'Købmanden', tekst:'Dagligvarer, lokale produkter, kaffe og kage.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider →'}",
+  "koebmand:   {titel:'The grocery shop', tekst:'Groceries, local produce, coffee and cake.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Opening hours (in Danish) →'}",
+  "koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, regionale Produkte, Kaffee und Kuchen.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'}"),
+ ("kirke:      {titel:'Askø Kirke', tekst:'Den lille kirke med den gotiske altertavle.'",
+  "kirke:      {titel:'Askø Church', tekst:'The little church with the Gothic altarpiece.'",
+  "kirke:      {titel:'Kirche von Askø', tekst:'Die kleine Kirche mit dem gotischen Altarbild.'"),
+ ("tekst:'Øens café — frokost, kaffe og kage.'", "tekst:'The island café: lunch, coffee and cake.'", "tekst:'Das Inselcafé: Mittagessen, Kaffee und Kuchen.'"),
+ ("{titel:'Shelterpladsen', tekst:'Overnat i det fri ved den gamle skole.'", "{titel:'Shelter site', tekst:'Sleep under the open sky by the old school.'", "{titel:'Shelterplatz', tekst:'Übernachten unter freiem Himmel an der alten Schule.'"),
+ ("{titel:'Gårdbutikken på Lilleø', img:'images/gaardbutik.jpg', tekst:'Æbler, most og vin fra plantagerne.'", "{titel:'Farm shop on Lilleø', img:'images/gaardbutik.jpg', tekst:'Apples, juice and wine from the orchards.'", "{titel:'Hofladen auf Lilleø', img:'images/gaardbutik.jpg', tekst:'Äpfel, Saft und Wein aus den Obstplantagen.'"),
+ ("a.textContent = d.linktekst || 'Læs mere →'", "a.textContent = d.linktekst || 'Read more →'", "a.textContent = d.linktekst || 'Mehr lesen →'"),
+ ('<a id="vv-link" href="">Læs mere →</a>', '<a id="vv-link" href="">Read more →</a>', '<a id="vv-link" href="">Mehr lesen →</a>'),
+]
+
+FAELLES = [
+ ('?lang=da-DK">Book færgen nu</a>', '?lang=da-DK">Book the ferry now</a>', '?lang=da-DK">Jetzt Fähre buchen</a>'),
+ ('?lang=da-DK">Book færgen</a>', '?lang=da-DK">Book the ferry</a>', '?lang=da-DK">Fähre buchen</a>'),
+ ('<p class="brod"><a href="index.html">Forside</a>', '<p class="brod"><a href="index.html">Home</a>', '<p class="brod"><a href="index.html">Startseite</a>'),
+]
+
+SIDE = {}
+
+SIDE["index.html"] = [
+ ('<title>Askø & Lilleø · Smålandshavets perler</title>', '<title>Askø & Lilleø · Two islands in Smålandsfarvandet, Denmark</title>', '<title>Askø & Lilleø · Zwei Inseln im Smålandsfahrwasser, Dänemark</title>'),
+ ('content="Askø og Lilleø i Smålandshavet: færge fra Kragenæs, æbleplantager, marsvin og ø-liv. Officiel side fra Askø/Lilleø Beboerforening."',
+  'content="Askø and Lilleø in Smålandsfarvandet, Denmark: ferry from Kragenæs, apple orchards, porpoises and island life. The official site of the islands\' residents\' association."',
+  'content="Askø und Lilleø im Smålandsfahrwasser, Dänemark: Fähre ab Kragenæs, Apfelplantagen, Schweinswale und Inselleben. Die offizielle Seite des Bewohnervereins der Inseln."'),
+ ('<p class="eyebrow">Smålandshavet · 54.9° N</p>', '<p class="eyebrow">Smålandsfarvandet · 54.9° N</p>', '<p class="eyebrow">Smålandsfahrwasser · 54.9° N</p>'),
+ ('2 øer.<br>1 dæmning.<br><em style="color:#AED98C">0 stress.</em>', '2 islands.<br>1 causeway.<br><em style="color:#AED98C">0 stress.</em>', '2 Inseln.<br>1 Damm.<br><em style="color:#AED98C">0 Stress.</em>'),
+ ('Velkommen til Askø og Lilleø, stedet hvor man vinker til alle, man møder på sin vej, og hvor tiden står stille. Øerne er kendt for deres æbleproduktion og er perfekte til en endagstur. Her finder du både købmand, café og gårdbutik, og der bliver sågar produceret vin på Lilleø.',
+  'Welcome to Askø and Lilleø, where people wave to everyone they pass and time seems to stand still. The islands are known for their apples and are perfect for a day trip. You will find a grocery shop, a café and a farm shop, and there is even wine made on Lilleø.',
+  'Willkommen auf Askø und Lilleø, wo man jedem zuwinkt, dem man begegnet, und wo die Zeit stillzustehen scheint. Die Inseln sind für ihre Äpfel bekannt und wie gemacht für einen Tagesausflug. Es gibt einen Kaufmannsladen, ein Café und einen Hofladen, und auf Lilleø wird sogar Wein gemacht.'),
+ ('href="turist.html">Planlæg dit besøg</a>', 'href="turist.html">Plan your visit</a>', 'href="turist.html">Besuch planen</a>'),
+ ('alt="Luftfoto af Askø og Lilleø i Smålandshavet, forbundet af dæmningen"', 'alt="Aerial photo of Askø and Lilleø, joined by the causeway"', 'alt="Luftbild von Askø und Lilleø, verbunden durch den Damm"'),
+ ('alt="Badebro i spejlblankt vand i den blå time"', 'alt="Bathing jetty in mirror-calm water at blue hour"', 'alt="Badesteg in spiegelglattem Wasser zur blauen Stunde"'),
+ ('alt="Svaner på vandet i solnedgang ved Askø"', 'alt="Swans on the water at sunset off Askø"', 'alt="Schwäne bei Sonnenuntergang vor Askø"'),
+ ('alt="En hest på en græsmark ved en gård på Askø"', 'alt="A horse in a field by a farm on Askø"', 'alt="Ein Pferd auf einer Weide bei einem Hof auf Askø"'),
+ ('alt="Orange høgeurt i blomst på en eng ved Askø"', 'alt="Orange hawkweed flowering in a meadow on Askø"', 'alt="Orangerotes Habichtskraut auf einer Wiese bei Askø"'),
+ ('<span class="tekst">øer forbundet af én dæmning</span>', '<span class="tekst">islands joined by one causeway</span>', '<span class="tekst">Inseln, verbunden durch einen Damm</span>'),
+ ('<span class="tekst">minutters overfart fra Kragenæs</span>', '<span class="tekst">minutes by ferry from Kragenæs</span>', '<span class="tekst">Minuten Überfahrt ab Kragenæs</span>'),
+ ('<span class="tekst">købmand drevet af frivillige</span>', '<span class="tekst">grocery shop run by volunteers</span>', '<span class="tekst">Kaufmannsladen, von Freiwilligen geführt</span>'),
+ ('<span class="tekst">bænke med vandudsigt</span>', '<span class="tekst">benches with a sea view</span>', '<span class="tekst">Bänke mit Meerblick</span>'),
+ ('<p class="sek-label reveal">Fire indgange</p>', '<p class="sek-label reveal">Find your way in</p>', '<p class="sek-label reveal">Ihr Einstieg</p>'),
+ ('<h2 class="reveal">Hvem er du på øen?</h2>', '<h2 class="reveal">Who are you on the island?</h2>', '<h2 class="reveal">Wer sind Sie auf der Insel?</h2>'),
+ ('Siden her samles af Askø/Lilleø Beboerforening, hvad enten du kommer for en dag, sejler forbi, har et sommerhus eller bor her hele livet.',
+  'This site is put together by the islands\' residents\' association, whether you are coming for the day, sailing past, own a summer house or have lived here all your life.',
+  'Diese Seite wird vom Bewohnerverein der Inseln gestaltet, ob Sie für einen Tag kommen, vorbeisegeln, ein Ferienhaus haben oder Ihr ganzes Leben hier wohnen.'),
+ ('alt="Sti gennem strandgræs ned til vandet på Askø"', 'alt="Path through beach grass down to the water on Askø"', 'alt="Pfad durch Strandgras hinunter zum Wasser auf Askø"'),
+ ('<h3>Turist</h3>\n          <p>To øer på én dag. Dagsprogram, seværdigheder og cykelruter.</p>\n          <span class="pil">Planlæg besøget →</span>',
+  '<h3>Visitors</h3>\n          <p>Two islands in one day. A day plan, sights and cycling routes.</p>\n          <span class="pil">Plan your visit →</span>',
+  '<h3>Besucher</h3>\n          <p>Zwei Inseln an einem Tag. Tagesplan, Sehenswürdigkeiten und Radrouten.</p>\n          <span class="pil">Besuch planen →</span>'),
+ ('alt="Spejlblankt vand i Askø Havn"', 'alt="Mirror-calm water in Askø harbour"', 'alt="Spiegelglattes Wasser im Hafen von Askø"'),
+ ('<h3>Sejler</h3>\n          <p>Interaktivt havnekort, priser, faciliteter og alt det praktiske før du lægger til.</p>\n          <span class="pil">Læg til her →</span>',
+  '<h3>Sailors</h3>\n          <p>Interactive harbour map, prices, facilities and everything practical before you moor.</p>\n          <span class="pil">Moor here →</span>',
+  '<h3>Segler</h3>\n          <p>Interaktive Hafenkarte, Preise, Ausstattung und alles Praktische vor dem Anlegen.</p>\n          <span class="pil">Hier anlegen →</span>'),
+ ('alt="Gammelt hvidkalket hus i landsbyen på Askø"', 'alt="Old whitewashed house in the village on Askø"', 'alt="Altes weiß gekalktes Haus im Dorf auf Askø"'),
+ ('<h3>Øbo & fritidsbeboer</h3>\n          <p>Praktisk info for helårs- og sommerhusbeboere, fra færgekort til nyhedsmail.</p>\n          <span class="pil">Til beboersiderne →</span>',
+  '<h3>Residents & summer-house owners</h3>\n          <p>Practical information for year-round and holiday residents, from ferry cards to the newsletter.</p>\n          <span class="pil">Residents\' pages (in Danish) →</span>',
+  '<h3>Bewohner & Ferienhausbesitzer</h3>\n          <p>Praktisches für Ganzjahres- und Ferienbewohner, von der Fährkarte bis zum Newsletter.</p>\n          <span class="pil">Zu den Bewohnerseiten (auf Dänisch) →</span>'),
+ ('alt="Standerhejsning ved Askø Sejlklub med flag og fællesskab"', 'alt="Flag-raising at the start of the season at Askø sailing club"', 'alt="Flaggenhissen zum Saisonstart beim Segelclub von Askø"'),
+ ('<h3>Ø-liv & foreninger</h3>\n          <p>Beboerforeningen, frivillige og alt det, der får to små øer til at hænge sammen.</p>\n          <span class="pil">Mød foreningslivet →</span>',
+  '<h3>Island life & clubs</h3>\n          <p>The residents\' association, volunteers and everything that holds two small islands together.</p>\n          <span class="pil">Island life (in Danish) →</span>',
+  '<h3>Inselleben & Vereine</h3>\n          <p>Der Bewohnerverein, Freiwillige und alles, was zwei kleine Inseln zusammenhält.</p>\n          <span class="pil">Inselleben (auf Dänisch) →</span>'),
+ ('<span class="sted">Dæmningen · en sommeraften</span>\n    <p class="citat">Her vinker man til alle, man møder på sin vej.</p>',
+  '<span class="sted">The causeway · a summer evening</span>\n    <p class="citat">Here, you wave to everyone you meet.</p>',
+  '<span class="sted">Der Damm · ein Sommerabend</span>\n    <p class="citat">Hier winkt man jedem zu, dem man begegnet.</p>'),
+ ('<p class="sek-label reveal">Prøv vores signatur</p>', '<p class="sek-label reveal">Try our signature feature</p>', '<p class="sek-label reveal">Unser Herzstück</p>'),
+ ('<h2 class="reveal">Udforsk havnen, før du kommer</h2>', '<h2 class="reveal">Explore the harbour before you arrive</h2>', '<h2 class="reveal">Den Hafen erkunden, bevor Sie ankommen</h2>'),
+ ('Vi har bygget et interaktivt kort over Askø Havn. Tryk på punkterne og se billeder af havnehuset, bådpladserne, stranden og badestedet.',
+  'We have built an interactive map of Askø harbour. Tap the points to see photos of the harbour house, the berths, the beach and the bathing spot.',
+  'Wir haben eine interaktive Karte des Hafens von Askø gebaut. Tippen Sie auf die Punkte und sehen Sie Bilder vom Hafenhaus, den Liegeplätzen, dem Strand und der Badestelle.'),
+ ('alt="Luftfoto af Askø Havn" loading', 'alt="Aerial photo of Askø harbour" loading', 'alt="Luftbild des Hafens von Askø" loading'),
+ ('<span class="foto-tag" style="top:26%;left:44%">Havnehuset</span>\n      <span class="foto-tag" style="top:46%;left:8%">Strand</span>\n      <span class="foto-tag" style="top:61%;left:82%">Badested</span>',
+  '<span class="foto-tag" style="top:26%;left:44%">Harbour house</span>\n      <span class="foto-tag" style="top:46%;left:8%">Beach</span>\n      <span class="foto-tag" style="top:61%;left:82%">Bathing spot</span>',
+  '<span class="foto-tag" style="top:26%;left:44%">Hafenhaus</span>\n      <span class="foto-tag" style="top:46%;left:8%">Strand</span>\n      <span class="foto-tag" style="top:61%;left:82%">Badestelle</span>'),
+ ('<strong>Interaktivt havnekort</strong>Tryk på et punkt og se billeder fra havnen</span>\n        <span class="btn btn-primary">Prøv kortet →</span>',
+  '<strong>Interactive harbour map</strong>Tap a point to see photos from the harbour</span>\n        <span class="btn btn-primary">Try the map →</span>',
+  '<strong>Interaktive Hafenkarte</strong>Tippen Sie auf einen Punkt und sehen Sie Bilder vom Hafen</span>\n        <span class="btn btn-primary">Zur Karte →</span>'),
+ ('<p class="sek-label reveal">Naturen · året rundt</p>', '<p class="sek-label reveal">Nature · all year round</p>', '<p class="sek-label reveal">Natur · das ganze Jahr</p>'),
+ ('<h2 class="reveal">Fire årstider, fire forskellige øer</h2>', '<h2 class="reveal">Four seasons, four different islands</h2>', '<h2 class="reveal">Vier Jahreszeiten, vier verschiedene Inseln</h2>'),
+ ('Flade strandenge med vadefugle, rovfugle over markerne, marsvin ved færgen og sæler i havnen. Øerne skifter karakter med årstiden, og de er aldrig ens to besøg i træk.',
+  'Flat salt meadows full of waders, birds of prey over the fields, porpoises by the ferry and seals in the harbour. The islands change with the seasons and are never the same two visits in a row.',
+  'Flache Salzwiesen mit Watvögeln, Greifvögel über den Feldern, Schweinswale an der Fähre und Robben im Hafen. Die Inseln ändern ihr Gesicht mit den Jahreszeiten und sind bei keinem Besuch gleich.'),
+ ('alt="Krokus i blomst mellem visne blade"', 'alt="Crocuses flowering among dry leaves"', 'alt="Blühende Krokusse zwischen welkem Laub"'),
+ ('<h3>Forår</h3>\n          <p>Krokus i vejkanterne, og når plantagerne springer ud i maj, står øerne i hvidt og lyserødt.</p>',
+  '<h3>Spring</h3>\n          <p>Crocuses along the roadsides, and when the orchards burst into blossom in May, the islands turn white and pink.</p>',
+  '<h3>Frühling</h3>\n          <p>Krokusse am Wegesrand, und wenn im Mai die Plantagen aufblühen, leuchten die Inseln weiß und rosa.</p>'),
+ ('alt="Badestedet ved molen en sommerdag"', 'alt="The bathing spot by the pier on a summer day"', 'alt="Die Badestelle an der Mole an einem Sommertag"'),
+ ('<h3>Sommer</h3>\n          <p>Marsvin følger tit færgen, sælerne hviler i havnen. Perfekt til kajak og badning.</p>',
+  '<h3>Summer</h3>\n          <p>Porpoises often follow the ferry and seals rest in the harbour. Perfect for kayaking and swimming.</p>',
+  '<h3>Sommer</h3>\n          <p>Schweinswale begleiten oft die Fähre, Robben ruhen im Hafen. Ideal zum Kajakfahren und Baden.</p>'),
+ ('alt="Frugtplantage i røde og orange efterårsfarver"', 'alt="Orchard in red and orange autumn colours"', 'alt="Obstplantage in roten und orangen Herbstfarben"'),
+ ('<h3>Efterår</h3>\n          <p>Vilde brombær, hyld og havtorn, og æblepluk i frugtplantagerne, når sæsonen tillader det.</p>',
+  '<h3>Autumn</h3>\n          <p>Wild blackberries, elder and sea buckthorn, and apple picking in the orchards when the season allows.</p>',
+  '<h3>Herbst</h3>\n          <p>Wilde Brombeeren, Holunder und Sanddorn, und Äpfelpflücken in den Plantagen, wenn die Saison es erlaubt.</p>'),
+ ('alt="Vinterstille strand med sten og roligt vand"', 'alt="Quiet winter beach with stones and calm water"', 'alt="Stiller Winterstrand mit Steinen und ruhigem Wasser"'),
+ ('<h3>Vinter</h3>\n          <p>Stilheden er total. Strandengene fyldes af trækfugle, og stierne er helt dine egne.</p>',
+  '<h3>Winter</h3>\n          <p>The silence is complete. Migrating birds fill the salt meadows, and the paths are all yours.</p>',
+  '<h3>Winter</h3>\n          <p>Vollkommene Stille. Zugvögel füllen die Salzwiesen, und die Wege gehören ganz Ihnen.</p>'),
+ ('<p class="sek-label reveal">Galleri</p>', '<p class="sek-label reveal">Gallery</p>', '<p class="sek-label reveal">Galerie</p>'),
+ ('<h2 class="reveal">Øjeblikke fra øerne</h2>', '<h2 class="reveal">Moments from the islands</h2>', '<h2 class="reveal">Augenblicke von den Inseln</h2>'),
+ ('Alle billeder på siden er taget af øernes egne beboere.', 'Every photo on this site was taken by the islands\' own residents.', 'Alle Fotos auf dieser Seite stammen von den Inselbewohnern selbst.'),
+ ('alt="Højlandskvæg i nærbillede"', 'alt="Close-up of Highland cattle"', 'alt="Hochlandrind in Nahaufnahme"'),
+ ('alt="Svaner i solnedgangen"', 'alt="Swans at sunset"', 'alt="Schwäne im Sonnenuntergang"'),
+ ('alt="Fasan i det høje græs"', 'alt="Pheasant in tall grass"', 'alt="Fasan im hohen Gras"'),
+ ('alt="Birkeskov i sne"', 'alt="Birch wood in snow"', 'alt="Birkenwald im Schnee"'),
+ ('alt="Badebro under dramatiske skyer"', 'alt="Bathing jetty under dramatic clouds"', 'alt="Badesteg unter dramatischen Wolken"'),
+ ('alt="Svanefamilie på blåt vand"', 'alt="Swan family on blue water"', 'alt="Schwanenfamilie auf blauem Wasser"'),
+ ('alt="Bænk under birketræet ved vandet"', 'alt="Bench under a birch tree by the water"', 'alt="Bank unter einer Birke am Wasser"'),
+ ('alt="Kajakroere ved havnen"', 'alt="Kayakers by the harbour"', 'alt="Kajakfahrer am Hafen"'),
+ ('<h2>Og vi elsker turister</h2>\n        <p>Kom over vandet: marsvinene følger tit med færgen, og kaffen står klar hos købmanden.</p>\n      </div>\n      <a class="btn" href="turist.html">Planlæg din tur</a>',
+  '<h2>And we love visitors</h2>\n        <p>Come across the water: the porpoises often swim along with the ferry, and the coffee is ready at the grocery shop.</p>\n      </div>\n      <a class="btn" href="turist.html">Plan your trip</a>',
+  '<h2>Und wir lieben Besucher</h2>\n        <p>Kommen Sie übers Wasser: Die Schweinswale begleiten oft die Fähre, und beim Kaufmann steht der Kaffee bereit.</p>\n      </div>\n      <a class="btn" href="turist.html">Ausflug planen</a>'),
+ # --- Overfarten (færgeturen) ---
+ ('aria-label="Kort over Smålandshavet med færgeruten fra Kragenæs på Lolland til Askø Havn"', 'aria-label="Map of Smålandsfarvandet showing the ferry route from Kragenæs on Lolland to Askø harbour"', 'aria-label="Karte des Smålandsfahrwassers mit der Fährroute von Kragenæs auf Lolland zum Hafen von Askø"'),
+ ('font-style="italic">SMÅLANDSHAVET</text>', 'font-style="italic">SMÅLANDSFARVANDET</text>', 'font-style="italic">SMÅLANDSFAHRWASSER</text>'),
+ ('text-anchor="end">Askø Havn</text>', 'text-anchor="end">Askø Harbour</text>', 'text-anchor="end">Hafen Askø</text>'),
+ ('<p class="sek-label">Overfarten</p>', '<p class="sek-label">The crossing</p>', '<p class="sek-label">Die Überfahrt</p>'),
+ ('<h2 id="of-titel">Fra Kragenæs til Askø</h2>', '<h2 id="of-titel">From Kragenæs to Askø</h2>', '<h2 id="of-titel">Von Kragenæs nach Askø</h2>'),
+ ('<span class="of-sted">Smålandshavet</span>', '<span class="of-sted">Smålandsfarvandet</span>', '<span class="of-sted">Smålandsfahrwasser</span>'),
+ ('<span class="of-sted">Askø Havn</span>', '<span class="of-sted">Askø Harbour</span>', '<span class="of-sted">Hafen Askø</span>'),
+ ('<p>Turen starter i havnen på Lollands nordkyst. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book billetten</a>, gå om bord, og lad roen begynde allerede her.</p>',
+  '<p>The trip starts in the harbour on the north coast of Lolland. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book your ticket</a>, step aboard and let the calm begin right here.</p>',
+  '<p>Die Reise beginnt im Hafen an der Nordküste von Lolland. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Ticket buchen</a>, an Bord gehen und die Ruhe gleich hier beginnen lassen.</p>'),
+ ('<p>Omkring 45 minutter over lavt, lyst vand med Fejø mod nord. Kig efter marsvinene, de følger tit færgen.</p>',
+  '<p>About 45 minutes across shallow, bright water with Fejø to the north. Look out for the porpoises, they often follow the ferry.</p>',
+  '<p>Rund 45 Minuten über flaches, helles Wasser, im Norden liegt Fejø. Halten Sie Ausschau nach Schweinswalen, sie begleiten oft die Fähre.</p>'),
+ ('<p>Du lægger til på Askøs sydvestspids. Lilleø venter for enden af dæmningen fra 1914.</p>',
+  '<p>You dock at the south-western tip of Askø. Lilleø waits at the end of the causeway from 1914.</p>',
+  '<p>Sie legen an der Südwestspitze von Askø an. Lilleø wartet am Ende des Damms von 1914.</p>'),
+ ('<p class="of-kilde">Kort: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragydere</p>', '<p class="of-kilde">Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>', '<p class="of-kilde">Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende</p>'),
+ ('<script src="faerge.js"></script>', '<script src="../faerge.js"></script>', '<script src="../faerge.js"></script>'),
+]
+
+SIDE["turist.html"] = [
+ ('<title>Turist · Askø & Lilleø</title>', '<title>Visitors · Askø & Lilleø</title>', '<title>Besucher · Askø & Lilleø</title>'),
+ ('content="Oplev to øer på én dag: tag morgenfærgen fra Kragenæs til Askø og Lilleø, cykl begge øer rundt og vær hjemme til aften. Dagsprogram, seværdigheder og alt det praktiske."',
+  'content="Two islands in one day: take the morning ferry from Kragenæs to Askø and Lilleø, cycle around both islands and be home by evening. Day plan, sights and practical information."',
+  'content="Zwei Inseln an einem Tag: mit der Morgenfähre von Kragenæs nach Askø und Lilleø, beide Inseln mit dem Rad umrunden und abends wieder zu Hause sein. Tagesplan, Sehenswürdigkeiten und Praktisches."'),
+ ('Forside</a> / Turist</p>', 'Home</a> / Visitors</p>', 'Startseite</a> / Besucher</p>'),
+ ('<p class="eyebrow">For dagsturister</p>', '<p class="eyebrow">For day visitors</p>', '<p class="eyebrow">Für Tagesbesucher</p>'),
+ ('<h1>Oplev to øer.<br><em>På én dag.</em></h1>', '<h1>Two islands.<br><em>In one day.</em></h1>', '<h1>Zwei Inseln.<br><em>An einem Tag.</em></h1>'),
+ ('Tag morgenfærgen fra Kragenæs og vær hjemme igen til aften. Askø og Lilleø er skabt til endagsturen: cykl begge øer rundt, se kirken og museet, og nå kaffen hos købmanden inden færgen retur.',
+  'Take the morning ferry from Kragenæs and be home again by evening. Askø and Lilleø are made for a day trip: cycle around both islands, see the church and the museum, and have coffee at the grocery shop before the ferry back.',
+  'Nehmen Sie die Morgenfähre ab Kragenæs und seien Sie abends wieder zurück. Askø und Lilleø sind wie gemacht für einen Tagesausflug: beide Inseln mit dem Rad umrunden, Kirche und Museum ansehen und vor der Rückfähre noch einen Kaffee beim Kaufmann trinken.'),
+ ('href="#kort">Se kortet</a>', 'href="#kort">See the map</a>', 'href="#kort">Zur Karte</a>'),
+ ('<span class="pil">Læs mere →</span>', '<span class="pil">Read more →</span>', '<span class="pil">Mehr lesen →</span>'),
+ ('<p class="sek-label reveal">Seværdigheder</p>', '<p class="sek-label reveal">Sights</p>', '<p class="sek-label reveal">Sehenswertes</p>'),
+ ('<h2 class="reveal">Det skal du ikke snyde dig selv for</h2>', '<h2 class="reveal">Things you shouldn\'t miss</h2>', '<h2 class="reveal">Das sollten Sie nicht verpassen</h2>'),
+ ('alt="Askø Kirke med trappegavle set over marken" loading', 'alt="Askø Church with its stepped gables, seen across the field" loading', 'alt="Die Kirche von Askø mit Treppengiebeln, über das Feld gesehen" loading'),
+ ('<h3>Askø Kirke</h3>\n          <p>Den lille kirke med den gotiske altertavle er et besøg værd, og et af øens ældste samlingspunkter.</p>',
+  '<h3>Askø Church</h3>\n          <p>The little church with its Gothic altarpiece is well worth a visit, and one of the island\'s oldest gathering places.</p>',
+  '<h3>Kirche von Askø</h3>\n          <p>Die kleine Kirche mit dem gotischen Altarbild ist einen Besuch wert und einer der ältesten Treffpunkte der Insel.</p>'),
+ ('<span class="ph-navn">Foto mangler</span><span class="ph-note">Askø Museum, facade eller udstilling</span>', '<span class="ph-navn">Photo coming soon</span><span class="ph-note">Askø Museum, outside or exhibition</span>', '<span class="ph-navn">Foto folgt</span><span class="ph-note">Askø Museum, außen oder Ausstellung</span>'),
+ ('<h3>Askø Museum</h3>\n          <p>Svundne tider på Smålandshavets perler, fortalt af dem, der kender øens historie bedst.</p>',
+  '<h3>Askø Museum</h3>\n          <p>Island life in times gone by, told by the people who know its history best.</p>',
+  '<h3>Askø Museum</h3>\n          <p>Das Inselleben vergangener Zeiten, erzählt von denen, die die Geschichte der Insel am besten kennen.</p>'),
+ ('alt="Grøn sti mellem levende hegn på Askø" loading', 'alt="Green path between hedgerows on Askø" loading', 'alt="Grüner Pfad zwischen Hecken auf Askø" loading'),
+ ('<h3>Askø Kirkesti</h3>\n          <p>Afmærket vandrerute under Spor i Landskabet, gennem enge, marker og forbi de bedste udsigter.</p>',
+  '<h3>Askø Church Path</h3>\n          <p>A waymarked walking route in the Danish "Spor i Landskabet" network, through meadows and fields and past the best views.</p>',
+  '<h3>Kirchenpfad von Askø</h3>\n          <p>Markierter Wanderweg des dänischen Netzes „Spor i Landskabet“, durch Wiesen und Felder und vorbei an den schönsten Aussichten.</p>'),
+ ('alt="Frugttræer i en af øernes plantager" loading', 'alt="Fruit trees in one of the islands\' orchards" loading', 'alt="Obstbäume in einer der Plantagen der Inseln" loading'),
+ ('<h3>Lilleøs plantager</h3>\n          <p>Øerne er en del af Æbleøerne. Blomstring i maj, høst i september-oktober, og æblemost året rundt.</p>',
+  '<h3>The orchards of Lilleø</h3>\n          <p>The islands are part of Æbleøerne, the Apple Islands. Blossom in May, harvest in September and October, and apple juice all year round.</p>',
+  '<h3>Die Plantagen von Lilleø</h3>\n          <p>Die Inseln gehören zu den Æbleøerne, den Apfelinseln. Blüte im Mai, Ernte im September und Oktober und Apfelsaft das ganze Jahr.</p>'),
+ ('alt="Værterne foran Café Askø Krukkens gule gavl" loading', 'alt="The hosts in front of the yellow gable of Café Askø Krukken" loading', 'alt="Die Gastgeber vor dem gelben Giebel des Café Askø Krukken" loading'),
+ ('<h3>Café Askø Krukken</h3>\n          <p>Øens café serverer frokost, kaffe og kage, og laver fin marmelade, du kan købe med hjem.</p>',
+  '<h3>Café Askø Krukken</h3>\n          <p>The island café serves lunch, coffee and cake, and makes lovely jam you can take home.</p>',
+  '<h3>Café Askø Krukken</h3>\n          <p>Das Inselcafé serviert Mittagessen, Kaffee und Kuchen und macht feine Marmelade zum Mitnehmen.</p>'),
+ ('alt="Askøs gårdbutik indenfor, med Lilleø-vin i trækasser" loading', 'alt="Inside the farm shop, with Lilleø wine in wooden crates" loading', 'alt="Im Hofladen, mit Lilleø-Wein in Holzkisten" loading'),
+ ('<h3>Askøs gårdbutik</h3>\n          <p>Lokale varer fra øerne, og eneste forhandler af Lilleø-vinen, der produceres på Lilleø.</p>',
+  '<h3>The farm shop</h3>\n          <p>Local produce from the islands, and the only place to buy Lilleø wine, made right here on Lilleø.</p>',
+  '<h3>Der Hofladen</h3>\n          <p>Regionale Produkte von den Inseln und der einzige Ort, an dem es Lilleø-Wein gibt, gemacht hier auf Lilleø.</p>'),
+ ('alt="Hættemåger letter fra dæmningen mellem Askø og Lilleø" loading', 'alt="Black-headed gulls taking off from the causeway between Askø and Lilleø" loading', 'alt="Lachmöwen fliegen vom Damm zwischen Askø und Lilleø auf" loading'),
+ ('<h3>Fugleparadiset</h3>\n          <p>Vadefugle i de flade strandenge og rovfugle, der kredser efter bytte. Tag kikkerten med.</p>',
+  '<h3>Birdlife</h3>\n          <p>Waders on the flat salt meadows and birds of prey circling for food. Bring your binoculars.</p>',
+  '<h3>Vogelparadies</h3>\n          <p>Watvögel auf den flachen Salzwiesen und kreisende Greifvögel. Fernglas nicht vergessen.</p>'),
+ ('alt="Kajakroer på blikstille vand ud for Askø" loading', 'alt="Kayaker on glassy water off Askø" loading', 'alt="Kajakfahrer auf spiegelglattem Wasser vor Askø" loading'),
+ ('<h3>Kajak rundt om øerne</h3>\n          <p>På en rolig dag kan du padle begge øer rundt og se dem fra den side, de er smukkest fra: vandet.</p>',
+  '<h3>Kayak around the islands</h3>\n          <p>On a calm day you can paddle around both islands and see them from their most beautiful side: the water.</p>',
+  '<h3>Mit dem Kajak um die Inseln</h3>\n          <p>An einem ruhigen Tag können Sie beide Inseln umpaddeln und sie von ihrer schönsten Seite sehen: vom Wasser aus.</p>'),
+ ('<span class="ph-navn">Foto mangler</span><span class="ph-note">Shelterpladsen ved den gamle skole</span>', '<span class="ph-navn">Photo coming soon</span><span class="ph-note">The shelter site by the old school</span>', '<span class="ph-navn">Foto folgt</span><span class="ph-note">Der Shelterplatz an der alten Schule</span>'),
+ ('<h3>Shelterpladsen</h3>\n          <p>Overnat i det fri ved den gamle skole, med Askø By og hele øen inden for gåafstand.</p>',
+  '<h3>The shelter site</h3>\n          <p>Sleep under the open sky in a simple shelter by the old school, with Askø village and the whole island within walking distance.</p>',
+  '<h3>Der Shelterplatz</h3>\n          <p>Übernachten im einfachen Unterstand an der alten Schule, mit dem Dorf Askø und der ganzen Insel in Gehweite.</p>'),
+ ('<span class="sted">Valmuemarkerne · juni</span>\n    <p class="citat">Sæsonen bestemmer farverne. Du bestemmer tempoet.</p>',
+  '<span class="sted">Poppy fields · June</span>\n    <p class="citat">The season sets the colours. You set the pace.</p>',
+  '<span class="sted">Mohnfelder · Juni</span>\n    <p class="citat">Die Jahreszeit bestimmt die Farben. Sie bestimmen das Tempo.</p>'),
+ ('<p class="sek-label reveal">Dagsprogram</p>', '<p class="sek-label reveal">Day plan</p>', '<p class="sek-label reveal">Tagesplan</p>'),
+ ('<h2 class="reveal">Sådan kunne din dag se ud</h2>', '<h2 class="reveal">What your day could look like</h2>', '<h2 class="reveal">So könnte Ihr Tag aussehen</h2>'),
+ ('Et forslag til en klassisk endagstur med cykel. Tiderne afhænger af sejlplanen, så tjek den aktuelle, inden du tager afsted.',
+  'A suggestion for a classic day trip by bike. Times depend on the ferry timetable, so check the current one before you set off.',
+  'Ein Vorschlag für einen klassischen Tagesausflug mit dem Rad. Die Zeiten hängen vom Fahrplan ab, prüfen Sie also den aktuellen, bevor Sie losfahren.'),
+ ('<span class="klok">Morgen · Kragenæs Havn</span>\n        <h3>Ombord på færgen</h3>\n        <p>Tag cyklen med: det er den bedste måde at se øerne på. Hold øje med vandet undervejs: marsvinene følger tit med, og sælerne hviler sig ofte i havnen.</p>',
+  '<span class="klok">Morning · Kragenæs harbour</span>\n        <h3>On board the ferry</h3>\n        <p>Bring your bike: it is the best way to see the islands. Keep an eye on the water on the way over: porpoises often swim alongside, and seals like to rest in the harbour.</p>',
+  '<span class="klok">Morgens · Hafen Kragenæs</span>\n        <h3>An Bord der Fähre</h3>\n        <p>Nehmen Sie das Fahrrad mit: So sieht man die Inseln am besten. Behalten Sie unterwegs das Wasser im Blick: Schweinswale schwimmen oft mit, und Robben ruhen gern im Hafen.</p>'),
+ ('<span class="klok">Formiddag · Askø Havn</span>\n        <h3>Kaffe hos købmanden</h3>\n        <p>Start hos øens købmand, hvor frivillige står klar med kaffe, kage, lokale produkter og et godt råd om dagens rute.</p>',
+  '<span class="klok">Late morning · Askø harbour</span>\n        <h3>Coffee at the grocery shop</h3>\n        <p>Start at the island\'s grocery shop, where volunteers are ready with coffee, cake, local produce and good advice on the day\'s route.</p>',
+  '<span class="klok">Vormittags · Hafen Askø</span>\n        <h3>Kaffee beim Kaufmann</h3>\n        <p>Beginnen Sie beim Kaufmannsladen der Insel, wo Freiwillige mit Kaffee, Kuchen, regionalen Produkten und einem guten Tipp für die Route bereitstehen.</p>'),
+ ('<span class="klok">Middag · Askø</span>\n        <h3>Kirken, museet og kirkestien</h3>\n        <p>Den lille kirke med den gotiske altertavle og Askø Museum ligger tæt på hinanden. Følg bagefter Askø Kirkesti, en afmærket rute under Spor i Landskabet.</p>',
+  '<span class="klok">Midday · Askø</span>\n        <h3>The church, the museum and the church path</h3>\n        <p>The little church with its Gothic altarpiece and Askø Museum are close to each other. Afterwards, follow Askø Church Path, a waymarked route in the "Spor i Landskabet" network.</p>',
+  '<span class="klok">Mittags · Askø</span>\n        <h3>Kirche, Museum und Kirchenpfad</h3>\n        <p>Die kleine Kirche mit dem gotischen Altarbild und das Askø Museum liegen nah beieinander. Folgen Sie danach dem Kirchenpfad von Askø, einem markierten Weg des Netzes „Spor i Landskabet“.</p>'),
+ ('<span class="klok">Eftermiddag · Dæmningen</span>\n        <h3>Over til Lilleø</h3>\n        <p>Cykl over dæmningen til Lilleø og gennem æbleplantagerne. I foråret blomstrer alt; i efteråret hænger træerne tunge af frugt.</p>',
+  '<span class="klok">Afternoon · The causeway</span>\n        <h3>Over to Lilleø</h3>\n        <p>Cycle across the causeway to Lilleø and through the apple orchards. In spring everything is in blossom; in autumn the trees hang heavy with fruit.</p>',
+  '<span class="klok">Nachmittags · Der Damm</span>\n        <h3>Hinüber nach Lilleø</h3>\n        <p>Radeln Sie über den Damm nach Lilleø und durch die Apfelplantagen. Im Frühling blüht alles, im Herbst hängen die Bäume voller Früchte.</p>'),
+ ('<span class="klok">Sen eftermiddag</span>\n        <h3>En bænk med vandudsigt</h3>\n        <p>Overalt på øerne står borde og bænke, de fleste med udsigt over Smålandshavet. Find din, inden færgen sejler retur.</p>',
+  '<span class="klok">Late afternoon</span>\n        <h3>A bench with a sea view</h3>\n        <p>All over the islands you will find tables and benches, most of them looking out over the sea. Find yours before the ferry sails back.</p>',
+  '<span class="klok">Später Nachmittag</span>\n        <h3>Eine Bank mit Meerblick</h3>\n        <p>Überall auf den Inseln stehen Tische und Bänke, die meisten mit Blick aufs Meer. Suchen Sie sich Ihre, bevor die Fähre zurückfährt.</p>'),
+ ('<p class="sek-label reveal">Kortet</p>', '<p class="sek-label reveal">The map</p>', '<p class="sek-label reveal">Die Karte</p>'),
+ ('<h2 class="reveal">Find rundt på øerne</h2>', '<h2 class="reveal">Find your way around</h2>', '<h2 class="reveal">Orientierung auf den Inseln</h2>'),
+ ('Færgen lander ved havnen på Askøs sydspids. Tryk på et mål, og se ruten tegne sig — med rigtige gåafstande. Tænd vandrestierne, og find øens grønne genveje.',
+  'The ferry arrives at the harbour on the southern tip of Askø. Tap a destination and watch the route draw itself, with real walking distances. Switch on the walking trails to find the island\'s green shortcuts.',
+  'Die Fähre legt im Hafen an der Südspitze von Askø an. Tippen Sie auf ein Ziel und sehen Sie, wie sich die Route zeichnet, mit echten Gehentfernungen. Blenden Sie die Wanderwege ein und entdecken Sie die grünen Abkürzungen der Insel.'),
+ ('<p>60 bådpladser, eget havnehus, gratis mastekran og cykler klar til at tage dig rundt på øen. Se alt det praktiske på sejlernes egen side.</p>\n      </div>\n      <a class="btn" href="sejlere.html">Til sejlersiden →</a>',
+  '<p>60 berths, a harbour house, a free mast crane and bikes ready to take you around the island. Everything practical is on the sailors\' page.</p>\n      </div>\n      <a class="btn" href="sejlere.html">To the sailors\' page →</a>',
+  '<p>60 Liegeplätze, ein eigenes Hafenhaus, ein kostenloser Mastkran und Fahrräder für die Inselrunde. Alles Praktische steht auf der Seglerseite.</p>\n      </div>\n      <a class="btn" href="sejlere.html">Zur Seglerseite →</a>'),
+ ('<h2>Kommer du sejlende?</h2>', '<h2>Arriving by boat?</h2>', '<h2>Kommen Sie mit dem Boot?</h2>'),
+ ('<p class="sek-label reveal">Praktisk for turister</p>', '<p class="sek-label reveal">Practical information</p>', '<p class="sek-label reveal">Praktisches</p>'),
+ ('<h2 class="reveal">Godt at vide inden turen</h2>', '<h2 class="reveal">Good to know before you go</h2>', '<h2 class="reveal">Gut zu wissen vor der Reise</h2>'),
+ ('<h3>Hvordan kommer jeg derover?</h3>\n        <p>Færgen sejler fra Kragenæs Havn på Lolland og tager cirka 45 minutter. Se den gældende <a href="https://lolland-ferry.teambooking.dk/timetable">sejlplan hos Lolland Færgefart</a>, og <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">book plads på forhånd</a>, især i højsæsonen og hvis du har bil med.</p>',
+  '<h3>How do I get there?</h3>\n        <p>The ferry sails from Kragenæs harbour on Lolland and takes about 45 minutes. See the current <a href="https://lolland-ferry.teambooking.dk/timetable">timetable from Lolland Færgefart</a>, and <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">book in advance</a>, especially in high season and if you are bringing a car.</p>',
+  '<h3>Wie komme ich hin?</h3>\n        <p>Die Fähre fährt vom Hafen Kragenæs auf Lolland und braucht etwa 45 Minuten. Den aktuellen <a href="https://lolland-ferry.teambooking.dk/timetable">Fahrplan finden Sie bei Lolland Færgefart</a>. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Buchen Sie vorab</a>, besonders in der Hochsaison und wenn Sie mit dem Auto kommen.</p>'),
+ ('<h3>Skal jeg have bil med?</h3>\n        <p>Nej. Øerne er små og flade, så cyklen er det perfekte transportmiddel, og du kan nå begge øer rundt på en eftermiddag.</p>',
+  '<h3>Do I need a car?</h3>\n        <p>No. The islands are small and flat, so a bike is the perfect way to get around, and you can cycle around both islands in an afternoon.</p>',
+  '<h3>Brauche ich ein Auto?</h3>\n        <p>Nein. Die Inseln sind klein und flach, das Fahrrad ist also ideal, und beide Inseln lassen sich an einem Nachmittag umrunden.</p>'),
+ ('<h3>Kan jeg købe mad og drikke?</h3>\n        <p>Ja, hos <a href="http://www.askoe-koebmand.dk">øens købmand</a>, der drives af frivillige. Her er lokale produkter, kaffe, kage, og postkort og T-shirts, hvis du vil have et minde med hjem. Tjek åbningstiderne inden afgang.</p>',
+  '<h3>Can I buy food and drink?</h3>\n        <p>Yes, at <a href="http://www.askoe-koebmand.dk">the island\'s grocery shop</a>, which is run by volunteers. It has local produce, coffee, cake, and postcards and T-shirts if you want a souvenir. Check the opening hours before you leave.</p>',
+  '<h3>Kann ich Essen und Getränke kaufen?</h3>\n        <p>Ja, beim <a href="http://www.askoe-koebmand.dk">Kaufmannsladen der Insel</a>, der von Freiwilligen geführt wird. Es gibt regionale Produkte, Kaffee, Kuchen sowie Postkarten und T-Shirts als Andenken. Prüfen Sie vor der Abfahrt die Öffnungszeiten.</p>'),
+ ('<h3>Hvornår er øerne smukkest?</h3>\n        <p>Når æbletræerne blomstrer i maj er øerne allersmukkest, men efteråret byder på vilde brombær, hyld og havtorn, og vinteren på total ro og fugletræk.</p>',
+  '<h3>When are the islands at their best?</h3>\n        <p>The islands are at their most beautiful when the apple trees blossom in May, but autumn brings wild blackberries, elder and sea buckthorn, and winter offers complete calm and migrating birds.</p>',
+  '<h3>Wann sind die Inseln am schönsten?</h3>\n        <p>Am schönsten sind die Inseln zur Apfelblüte im Mai, aber der Herbst bietet wilde Brombeeren, Holunder und Sanddorn, und der Winter vollkommene Ruhe und Vogelzug.</p>'),
+ ('<h3>Kan jeg overnatte?</h3>\n        <p>Der er ingen hoteller eller B&amp;B på øerne, og det er netop pointen: Askø og Lilleø opleves på én dag. Har du telt med, kan du slå det op på teltpladsen ved havnen med adgang til havnehusets bad og toilet, og shelterpladsen ved den gamle skole kan <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">bookes via Book en Shelter</a>. Hører du om private udlejningsmuligheder, er det typisk i <a href="kalender.html#grupper">øernes Facebook-grupper</a>.</p>',
+  '<h3>Can I stay overnight?</h3>\n        <p>There are no hotels or B&amp;Bs on the islands, and that is exactly the point: Askø and Lilleø are a day trip. If you bring a tent, you can pitch it at the tent site by the harbour, with access to the showers and toilets in the harbour house, and the shelter site by the old school can be <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">booked through Book en Shelter</a>. Private rentals, if any, are usually mentioned in <a href="index.html#facebook">the islands\' Facebook groups</a>.</p>',
+  '<h3>Kann ich übernachten?</h3>\n        <p>Auf den Inseln gibt es weder Hotels noch Pensionen, und genau das ist der Punkt: Askø und Lilleø erlebt man an einem Tag. Wer ein Zelt dabeihat, kann es auf dem Zeltplatz am Hafen aufschlagen und Duschen und Toiletten im Hafenhaus nutzen, und der Shelterplatz an der alten Schule lässt sich <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">über Book en Shelter buchen</a>. Private Unterkünfte werden, wenn überhaupt, meist in den <a href="index.html#facebook">Facebook-Gruppen der Inseln</a> erwähnt.</p>'),
+ ('<h2>Klar til at tage afsted?</h2>\n        <p>Book færgen, pak cyklen, og sig hej til marsvinene fra os.</p>',
+  '<h2>Ready to go?</h2>\n        <p>Book the ferry, pack your bike, and say hello to the porpoises from us.</p>',
+  '<h2>Bereit für die Reise?</h2>\n        <p>Fähre buchen, Fahrrad einpacken und den Schweinswalen einen Gruß von uns ausrichten.</p>'),
+ ('<button class="im-luk" type="button" aria-label="Luk">', '<button class="im-luk" type="button" aria-label="Close">', '<button class="im-luk" type="button" aria-label="Schließen">'),
+ # modal-data
+ ('titel: "Askø Kirke",\n      img: "images/kirke.jpg", alt: "Askø Kirke med trappegavle set over marken"',
+  'titel: "Askø Church",\n      img: "images/kirke.jpg", alt: "Askø Church with its stepped gables, seen across the field"',
+  'titel: "Kirche von Askø",\n      img: "images/kirke.jpg", alt: "Die Kirche von Askø mit Treppengiebeln, über das Feld gesehen"'),
+ ('"Den lille, hvidkalkede kirke blev opført omkring år 1500 i sengotisk stil og ligger kun to meter over havet, tæt ved den tørlagte Kirkevig. Indenfor finder du den gotiske altertavle og kirkeskibet \\"Askø\'s Enighed\\", en fuldrigget fregat skænket af en søn af øen i 1867.",\n        "På kirkegården står pest-tjørnen, et levende minde om 1710-11, hvor Askø var karantænestation under den store pestepidemi. Kirken ligger på Askø Kirkevej 1."',
+  '"The small whitewashed church was built around 1500 in late Gothic style and stands just two metres above sea level, close to the drained inlet of Kirkevig. Inside you will find the Gothic altarpiece and the votive ship \\"Askø\'s Enighed\\", a fully rigged frigate given by a son of the island in 1867.",\n        "In the churchyard stands the plague hawthorn, a living reminder of 1710-11, when Askø served as a quarantine station during the great plague epidemic. The church is at Askø Kirkevej 1."',
+  '"Die kleine, weiß gekalkte Kirche wurde um 1500 im spätgotischen Stil erbaut und liegt nur zwei Meter über dem Meer, nahe der trockengelegten Bucht Kirkevig. Im Inneren finden Sie das gotische Altarbild und das Kirchenschiff \\"Askø\'s Enighed\\", eine vollgetakelte Fregatte, die ein Sohn der Insel 1867 stiftete.",\n        "Auf dem Friedhof steht der Pest-Weißdorn, eine lebende Erinnerung an 1710-11, als Askø während der großen Pestepidemie Quarantänestation war. Die Kirche liegt am Askø Kirkevej 1."'),
+ ('link: { url: "https://sogn.dk/askoe", txt: "Se gudstjenester hos Askø Sogn →" }', 'link: { url: "https://sogn.dk/askoe", txt: "Church services, Askø parish (in Danish) →" }', 'link: { url: "https://sogn.dk/askoe", txt: "Gottesdienste der Gemeinde Askø (auf Dänisch) →" }'),
+ ('img: null, note: "Askø Museum, facade eller udstilling"', 'img: null, note: "Askø Museum, outside or exhibition"', 'img: null, note: "Askø Museum, außen oder Ausstellung"'),
+ ('"Askø Museum drives af frivillige og samler øens historie: fotografier, redskaber og fortællinger fra dengang øen havde mejeri, skole og snesevis af landbrug.",\n        "Museet ligger tæt på kirken, så de to besøg kombineres nemt på ruten."',
+  '"Askø Museum is run by volunteers and collects the island\'s history: photographs, tools and stories from the days when the island had a dairy, a school and dozens of farms.",\n        "The museum is close to the church, so the two are easy to combine on your route."',
+  '"Das Askø Museum wird von Freiwilligen betrieben und bewahrt die Geschichte der Insel: Fotos, Werkzeuge und Erzählungen aus der Zeit, als die Insel eine Meierei, eine Schule und Dutzende Höfe hatte.",\n        "Das Museum liegt nah an der Kirche, beides lässt sich also leicht verbinden."'),
+ ('txt: "Besøg museets side →"', 'txt: "Visit the museum\'s website (in Danish) →"', 'txt: "Zur Website des Museums (auf Dänisch) →"'),
+ ('titel: "Askø Kirkesti",\n      img: "images/kirkesti.jpg", alt: "Grøn sti mellem levende hegn på Askø"', 'titel: "Askø Church Path",\n      img: "images/kirkesti.jpg", alt: "Green path between hedgerows on Askø"', 'titel: "Kirchenpfad von Askø",\n      img: "images/kirkesti.jpg", alt: "Grüner Pfad zwischen Hecken auf Askø"'),
+ ('"Kirkestien er en afmærket vandrerute under ordningen Spor i Landskabet. Den fører dig gennem enge og marker, forbi gamle gårde og ud til nogle af øens bedste udsigter over Smålandshavet.",\n        "Ruten er flad og familievenlig. Husk fornuftigt fodtøj efter regn."',
+  '"The Church Path is a waymarked walking route in the Danish \\"Spor i Landskabet\\" network. It takes you through meadows and fields, past old farms and out to some of the island\'s best views over the sea.",\n        "The route is flat and family-friendly. Wear sensible shoes after rain."',
+  '"Der Kirchenpfad ist ein markierter Wanderweg des dänischen Netzes \\"Spor i Landskabet\\". Er führt durch Wiesen und Felder, vorbei an alten Höfen und zu einigen der schönsten Aussichten der Insel aufs Meer.",\n        "Der Weg ist flach und familienfreundlich. Nach Regen festes Schuhwerk tragen."'),
+ ('txt: "Find den på kortet →"', 'txt: "Find it on the map →"', 'txt: "Auf der Karte zeigen →"'),
+ ('titel: "Lilleøs plantager",\n      img: "images/plantage.jpg", alt: "Frugttræer i en af øernes plantager"', 'titel: "The orchards of Lilleø",\n      img: "images/plantage.jpg", alt: "Fruit trees in one of the islands\' orchards"', 'titel: "Die Plantagen von Lilleø",\n      img: "images/plantage.jpg", alt: "Obstbäume in einer der Plantagen der Inseln"'),
+ ('"Askø og Lilleø er en del af Æbleøerne, og på Lilleø ligger plantagerne tæt: æbler, pærer og blommer så langt øjet rækker. I maj står øen i hvidt og lyserødt flor, og i september-oktober hænger træerne tunge af frugt.",\n        "Cykl over dæmningen fra 1914 og køb frugt, most og andre lokale varer ved vejboderne, når sæsonen er til det."',
+  '"Askø and Lilleø are part of Æbleøerne, the Apple Islands, and on Lilleø the orchards are everywhere: apples, pears and plums as far as the eye can see. In May the island is a sea of white and pink blossom, and in September and October the trees hang heavy with fruit.",\n        "Cycle across the causeway from 1914 and buy fruit, juice and other local produce at the roadside stalls when the season allows."',
+  '"Askø und Lilleø gehören zu den Æbleøerne, den Apfelinseln, und auf Lilleø reiht sich Plantage an Plantage: Äpfel, Birnen und Pflaumen, so weit das Auge reicht. Im Mai steht die Insel in weißer und rosa Blüte, im September und Oktober hängen die Bäume voller Früchte.",\n        "Radeln Sie über den Damm von 1914 und kaufen Sie in der Saison Obst, Saft und andere regionale Produkte an den Verkaufsständen am Straßenrand."'),
+ ('txt: "Læs om Æbleøerne →"', 'txt: "About the Apple Islands →"', 'txt: "Über die Apfelinseln →"'),
+ ('img: "images/krukken.jpg", alt: "Værterne foran Café Askø Krukkens gule gavl"', 'img: "images/krukken.jpg", alt: "The hosts in front of the yellow gable of Café Askø Krukken"', 'img: "images/krukken.jpg", alt: "Die Gastgeber vor dem gelben Giebel des Café Askø Krukken"'),
+ ('"Øens café ligger på Askø Mellevej og serverer frokost, kaffe og hjemmebagt kage i hyggelige rammer. Værterne laver også deres egen fine marmelade og syltetøj, som du kan købe med hjem, og der er takeaway, hvis du hellere vil nyde det på en bænk med vandudsigt.",\n        "Åbningsdagene skifter med sæsonen og slås op på caféens Facebook-side, så tjek den, inden du lægger vejen forbi."',
+  '"The island café is on Askø Mellevej and serves lunch, coffee and home-baked cake in cosy surroundings. The hosts also make their own jams and preserves to take home, and there is takeaway if you would rather enjoy it on a bench with a sea view.",\n        "Opening days change with the season and are posted on the café\'s Facebook page, so check it before you drop by."',
+  '"Das Inselcafé liegt am Askø Mellevej und serviert in gemütlicher Atmosphäre Mittagessen, Kaffee und selbstgebackenen Kuchen. Die Gastgeber machen auch eigene Marmeladen und Konfitüren zum Mitnehmen, und es gibt alles auch zum Mitnehmen, falls Sie lieber auf einer Bank mit Meerblick genießen.",\n        "Die Öffnungstage wechseln mit der Saison und werden auf der Facebook-Seite des Cafés angekündigt. Schauen Sie dort nach, bevor Sie vorbeikommen."'),
+ ('link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Se åbningsdage på Facebook →" }',
+  'link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Opening days on Facebook →" }',
+  'link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Öffnungstage auf Facebook →" }'),
+ ('titel: "Askøs gårdbutik",\n      img: "images/gaardbutik.jpg", alt: "Askøs gårdbutik med Lilleø-vin i trækasser"', 'titel: "The farm shop",\n      img: "images/gaardbutik.jpg", alt: "The farm shop with Lilleø wine in wooden crates"', 'titel: "Der Hofladen",\n      img: "images/gaardbutik.jpg", alt: "Der Hofladen mit Lilleø-Wein in Holzkisten"'),
+ ('"I gårdbutikken finder du lokale varer fra øerne, og så er den eneste forhandler af Lilleø-vinen: vin lavet på druer dyrket på Lilleø, midt i Smålandshavet.",\n        "En flaske Lilleø-vin er nok øernes bedste souvenir. Kig forbi og smag, hvad to små øer kan."',
+  '"The farm shop sells local produce from the islands, and it is the only place that sells Lilleø wine: wine made from grapes grown on Lilleø, out in the middle of the sea.",\n        "A bottle of Lilleø wine is probably the best souvenir the islands have. Drop by and taste what two small islands can do."',
+  '"Im Hofladen finden Sie regionale Produkte von den Inseln, und er ist der einzige Händler des Lilleø-Weins: Wein aus Trauben, die auf Lilleø mitten im Meer wachsen.",\n        "Eine Flasche Lilleø-Wein ist wohl das schönste Andenken der Inseln. Schauen Sie vorbei und probieren Sie, was zwei kleine Inseln können."'),
+ ('txt: "Læs om Lilleø-vinen →"', 'txt: "About Lilleø wine →"', 'txt: "Über den Lilleø-Wein →"'),
+ ('titel: "Fugleparadiset",\n      img: "images/fugle-daemning.jpg", alt: "Hættemåger letter fra dæmningen mellem Askø og Lilleø"', 'titel: "Birdlife",\n      img: "images/fugle-daemning.jpg", alt: "Black-headed gulls taking off from the causeway between Askø and Lilleø"', 'titel: "Vogelparadies",\n      img: "images/fugle-daemning.jpg", alt: "Lachmöwen fliegen vom Damm zwischen Askø und Lilleø auf"'),
+ ('"De flade strandenge omkring øerne er et spisekammer for vadefugle, og over markerne kredser rovfuglene efter bytte. Forår og efterår passerer trækfuglene i store tal.",\n        "Tag kikkerten med og find en bænk med udsigt. Det bedste lys er tidlig morgen og sen eftermiddag."',
+  '"The flat salt meadows around the islands are a larder for waders, and birds of prey circle over the fields. In spring and autumn, migrating birds pass through in large numbers.",\n        "Bring binoculars and find a bench with a view. The best light is early morning and late afternoon."',
+  '"Die flachen Salzwiesen rund um die Inseln sind eine Speisekammer für Watvögel, und über den Feldern kreisen Greifvögel. Im Frühjahr und Herbst ziehen Zugvögel in großer Zahl durch.",\n        "Nehmen Sie ein Fernglas mit und suchen Sie sich eine Bank mit Aussicht. Das schönste Licht gibt es frühmorgens und am späten Nachmittag."'),
+ ('titel: "Kajak rundt om øerne",\n      img: "images/kajak.jpg", alt: "Kajakroer på blikstille vand ud for Askø"', 'titel: "Kayak around the islands",\n      img: "images/kajak.jpg", alt: "Kayaker on glassy water off Askø"', 'titel: "Mit dem Kajak um die Inseln",\n      img: "images/kajak.jpg", alt: "Kajakfahrer auf spiegelglattem Wasser vor Askø"'),
+ ('"På en rolig dag kan du padle hele vejen rundt om begge øer og opleve dem fra den side, de er smukkest fra: vandet. Undervejs passerer du strandenge, stenrev og måske en nysgerrig sæl.",\n        "I havnen er der flydebro til kano og kajak, så isætning er nem. Hold øje med færgen ved ind- og udsejling."',
+  '"On a calm day you can paddle all the way around both islands and see them from their most beautiful side: the water. Along the way you pass salt meadows, stony reefs and perhaps a curious seal.",\n        "The harbour has a floating jetty for canoes and kayaks, so launching is easy. Watch out for the ferry when entering and leaving the harbour."',
+  '"An einem ruhigen Tag können Sie einmal ganz um beide Inseln paddeln und sie von ihrer schönsten Seite erleben: vom Wasser aus. Unterwegs passieren Sie Salzwiesen, Steinriffe und vielleicht eine neugierige Robbe.",\n        "Im Hafen gibt es einen Schwimmsteg für Kanus und Kajaks, das Einsetzen ist also einfach. Achten Sie bei der Ein- und Ausfahrt auf die Fähre."'),
+ ('txt: "Om havnen →"', 'txt: "About the harbour →"', 'txt: "Über den Hafen →"'),
+ ('titel: "Shelterpladsen",\n      note: "Shelterpladsen ved den gamle skole"', 'titel: "The shelter site",\n      note: "The shelter site by the old school"', 'titel: "Der Shelterplatz",\n      note: "Der Shelterplatz an der alten Schule"'),
+ ('"Ved den gamle skole på Askø Skolevej ligger øens shelterplads. Her kan du overnatte i det fri med Askø By, købmanden og kirken lige om hjørnet — og hele øen inden for gåafstand.",\n        "Pladsen er et fint basecamp, hvis endagsturen ikke føles lang nok. Medbring liggeunderlag og sovepose, og tag dit affald med hjem, så pladsen er klar til de næste gæster. Shelterne bookes og betales på forhånd via Book en Shelter."',
+  '"The island\'s shelter site is by the old school on Askø Skolevej. Here you can sleep under the open sky with Askø village, the grocery shop and the church just around the corner, and the whole island within walking distance.",\n        "It makes a good base if a day trip doesn\'t feel long enough. Bring a sleeping mat and sleeping bag, and take your rubbish home so the site is ready for the next guests. The shelters are booked and paid for in advance through Book en Shelter."',
+  '"An der alten Schule am Askø Skolevej liegt der Shelterplatz der Insel. Hier übernachten Sie unter freiem Himmel, mit dem Dorf Askø, dem Kaufmann und der Kirche gleich um die Ecke und der ganzen Insel in Gehweite.",\n        "Der Platz ist ein gutes Basislager, wenn ein Tag nicht reicht. Bringen Sie Isomatte und Schlafsack mit und nehmen Sie Ihren Müll wieder mit, damit der Platz für die nächsten Gäste bereit ist. Die Shelter werden vorab über Book en Shelter gebucht und bezahlt."'),
+ ("<span class=\"ph-navn\">Foto mangler</span><span class=\"ph-note\">' + (e.note || '') + '</span>", "<span class=\"ph-navn\">Photo coming soon</span><span class=\"ph-note\">' + (e.note || '') + '</span>", "<span class=\"ph-navn\">Foto folgt</span><span class=\"ph-note\">' + (e.note || '') + '</span>"),
+ ('txt: "Book shelteren →"',
+  'txt: "Book the shelter (in Danish) →"',
+  'txt: "Shelter buchen (auf Dänisch) →"'),
+ ('<span class="sted">Færgen Askø</span>\n    <p class="citat">Det sidste stykke tager man ad søvejen.</p>',
+  '<span class="sted">The Askø ferry</span>\n    <p class="citat">The last stretch is always by sea.</p>',
+  '<span class="sted">Die Askø-Fähre</span>\n    <p class="citat">Das letzte Stück geht immer übers Wasser.</p>'),
+ ('>Foto: Thomas Dahlstrøm Nielsen, <a',
+  '>Photo: Thomas Dahlstrøm Nielsen, <a',
+  '>Foto: Thomas Dahlstrøm Nielsen, <a'),
+] + VV
+
+SIDE["sejlere.html"] = [
+ ('<title>Sejlere · Askø & Lilleø</title>', '<title>Sailors · Askø harbour · Askø & Lilleø</title>', '<title>Segler · Hafen Askø · Askø & Lilleø</title>'),
+ ('content="Askø Havn for gæstesejlere: interaktivt havnekort, havnehus og cykler til øen. Sejl i havn og mærk roen i Smålandshavet."',
+  'content="Askø harbour for visiting sailors: interactive harbour map, harbour house, prices and bikes for exploring the island. Sail in and feel the calm in Smålandsfarvandet, Denmark."',
+  'content="Der Hafen von Askø für Gastsegler: interaktive Hafenkarte, Hafenhaus, Preise und Fahrräder für die Insel. Einlaufen und die Ruhe im Smålandsfahrwasser genießen."'),
+ ('Forside</a> / Sejlere</p>', 'Home</a> / Sailors</p>', 'Startseite</a> / Segler</p>'),
+ ('<p class="eyebrow">For gæstesejlere</p>', '<p class="eyebrow">For visiting sailors</p>', '<p class="eyebrow">Für Gastsegler</p>'),
+ ('<h1>Sejl i havn.<br><em>Mærk roen.</em></h1>', '<h1>Sail in.<br><em>Feel the calm.</em></h1>', '<h1>Einlaufen.<br><em>Ruhe spüren.</em></h1>'),
+ ('Et af Smålandsfarvandets hyggeligste havnemiljøer. Lej en cykel på havnen og udforsk øerne, hop i vandet fra molen eller nyd solnedgangen fra stranden.',
+  'One of the cosiest little harbours in Smålandsfarvandet. Rent a bike at the harbour and explore the islands, jump in from the pier or enjoy the sunset from the beach.',
+  'Einer der gemütlichsten Häfen im Smålandsfahrwasser. Leihen Sie am Hafen ein Fahrrad und erkunden Sie die Inseln, springen Sie von der Mole ins Wasser oder genießen Sie den Sonnenuntergang am Strand.'),
+ ('href="#havnekort">Se havnen på kort</a>', 'href="#havnekort">See the harbour map</a>', 'href="#havnekort">Hafenkarte ansehen</a>'),
+ ('href="#kontakt">Kontakt havnefoged</a>', 'href="#kontakt">Contact the harbour master</a>', 'href="#kontakt">Hafenmeister kontaktieren</a>'),
+ ('aria-label="Havnefakta"', 'aria-label="Harbour facts"', 'aria-label="Hafenfakten"'),
+ ('<h3>Askø Havn · på et øjeblik</h3>', '<h3>Askø harbour · at a glance</h3>', '<h3>Hafen Askø · auf einen Blick</h3>'),
+ ('<span>Bådpladser i alt</span>', '<span>Berths in total</span>', '<span>Liegeplätze gesamt</span>'),
+ ('<span>Sejlbådspladser</span>', '<span>Sailing-boat berths</span>', '<span>Plätze für Segelboote</span>'),
+ ('<span>Jolle- & bådpladser</span>', '<span>Dinghy & small-boat berths</span>', '<span>Plätze für Jollen & kleine Boote</span>'),
+ ('<span>Havnefoged</span>', '<span>Harbour master</span>', '<span>Hafenmeister</span>'),
+ ('Position ca. 54.8965° N, 11.5015° Ø. Havnehuset står åbent for alle tilsejlende gæster, ikke kun medlemmer.', 'Position approx. 54.8965° N, 11.5015° E. The harbour house is open to all visiting sailors, not just members.', 'Position ca. 54.8965° N, 11.5015° O. Das Hafenhaus steht allen Gastseglern offen, nicht nur Mitgliedern.'),
+ ('<a class="book" href="#havnekort">Se havnen på kort →</a>', '<a class="book" href="#havnekort">See the harbour map →</a>', '<a class="book" href="#havnekort">Hafenkarte ansehen →</a>'),
+ ('<p class="sek-label reveal">Havnen på kort</p>', '<p class="sek-label reveal">Harbour map</p>', '<p class="sek-label reveal">Hafenkarte</p>'),
+ ('<h2 class="reveal">Sådan ligger tingene</h2>', '<h2 class="reveal">Where everything is</h2>', '<h2 class="reveal">Wo was liegt</h2>'),
+ ('Luftfoto af Askø Havn med de vigtigste faciliteter markeret. Ikke et søkort. Brug altid et opdateret søkort og havnelods til selve indsejlingen og dybgangsforhold.',
+  'Aerial photo of Askø harbour with the main facilities marked. Not a nautical chart. Always use an up-to-date chart and harbour pilot for the approach and depths.',
+  'Luftbild des Hafens von Askø mit den wichtigsten Einrichtungen. Keine Seekarte. Verwenden Sie für die Ansteuerung und Wassertiefen immer eine aktuelle Seekarte und ein Hafenhandbuch.'),
+ ('<span><strong>Interaktivt kort</strong> · tryk på et punkt og se billeder fra havnen</span>', '<span><strong>Interactive map</strong> · tap a point to see photos from the harbour</span>', '<span><strong>Interaktive Karte</strong> · tippen Sie auf einen Punkt und sehen Sie Bilder vom Hafen</span>'),
+ ('alt="Luftfoto af Askø Havn med bådpladser, havnehus og mole"', 'alt="Aerial photo of Askø harbour with berths, harbour house and pier"', 'alt="Luftbild des Hafens von Askø mit Liegeplätzen, Hafenhaus und Mole"'),
+ ('aria-label="Se billeder af stranden">Strand<svg', 'aria-label="See photos of the beach">Beach<svg', 'aria-label="Bilder vom Strand ansehen">Strand<svg'),
+ ('aria-label="Se billeder af campingområdet">Campingområde<svg', 'aria-label="See photos of the camping area">Camping area<svg', 'aria-label="Bilder vom Zeltplatz ansehen">Zeltplatz<svg'),
+ ('<span class="foto-tag" style="top:17%;left:41%">Cykeludlejning</span>', '<span class="foto-tag" style="top:17%;left:41%">Bike rental</span>', '<span class="foto-tag" style="top:17%;left:41%">Fahrradverleih</span>'),
+ ('aria-label="Se billeder af havnehuset">Havnehuset<svg', 'aria-label="See photos of the harbour house">Harbour house<svg', 'aria-label="Bilder vom Hafenhaus ansehen">Hafenhaus<svg'),
+ ('aria-label="Se billeder af jolle- og bådpladserne">Jolle- &amp; bådpladser<svg', 'aria-label="See photos of the dinghy and small-boat berths">Dinghy &amp; small-boat berths<svg', 'aria-label="Bilder der Jollen- und Bootsplätze ansehen">Jollen- &amp; Bootsplätze<svg'),
+ ('aria-label="Se billeder af sejlbådspladserne">Sejlbådspladser<svg', 'aria-label="See photos of the sailing-boat berths">Sailing-boat berths<svg', 'aria-label="Bilder der Segelbootplätze ansehen">Segelbootplätze<svg'),
+ ('aria-label="Se billede af færgelejet">Færgeleje<svg', 'aria-label="See a photo of the ferry berth">Ferry berth<svg', 'aria-label="Bild vom Fähranleger ansehen">Fähranleger<svg'),
+ ('aria-label="Se billeder af badestedet">Badested<svg', 'aria-label="See photos of the bathing spot">Bathing spot<svg', 'aria-label="Bilder der Badestelle ansehen">Badestelle<svg'),
+ ('Askø Havn set fra luften. 17 sejlbådspladser og 43 jolle- &amp; bådpladser ligger i den lukkede bassin til venstre.', 'Askø harbour from the air. The 17 sailing-boat berths and 43 dinghy &amp; small-boat berths are in the enclosed basin on the left.', 'Der Hafen von Askø aus der Luft. Die 17 Segelbootplätze und 43 Jollen- &amp; Bootsplätze liegen im geschlossenen Becken links.'),
+ ('<p class="sek-label reveal">Find vej fra havnen</p>', '<p class="sek-label reveal">Finding your way from the harbour</p>', '<p class="sek-label reveal">Vom Hafen aus</p>'),
+ ('<h2 class="reveal">Hvor vil du hen?</h2>', '<h2 class="reveal">Where would you like to go?</h2>', '<h2 class="reveal">Wohin möchten Sie?</h2>'),
+ ('Tryk på et mål, og se ruten tegne sig fra havnen — med rigtige gåafstande. Tænd vandrestierne, og find øens grønne genveje.',
+  'Tap a destination and watch the route draw itself from the harbour, with real walking distances. Switch on the walking trails to find the island\'s green shortcuts.',
+  'Tippen Sie auf ein Ziel und sehen Sie, wie sich die Route vom Hafen aus zeichnet, mit echten Gehentfernungen. Blenden Sie die Wanderwege ein und entdecken Sie die grünen Abkürzungen der Insel.'),
+ ('<p class="sek-label reveal">Faciliteter</p>', '<p class="sek-label reveal">Facilities</p>', '<p class="sek-label reveal">Ausstattung</p>'),
+ ('<h2 class="reveal">Alt hvad du skal bruge i havn</h2>', '<h2 class="reveal">Everything you need in port</h2>', '<h2 class="reveal">Alles, was Sie im Hafen brauchen</h2>'),
+ ('Havnehuset står åbent for alle tilsejlende gæster — ikke kun medlemmer. Her er, hvad du finder i og omkring havnen.', 'The harbour house is open to all visiting sailors, not just members. Here is what you will find in and around the harbour.', 'Das Hafenhaus steht allen Gastseglern offen, nicht nur Mitgliedern. Das finden Sie im und rund um den Hafen.'),
+ ('<h3>Havnehuset</h3><p>Køkken med komfur, køle- og fryseskab og opvaskemaskine, spisepladser — og bøger og legetøj til ventetiden.</p>', '<h3>Harbour house</h3><p>Kitchen with cooker, fridge, freezer and dishwasher, a dining area, and books and toys for rainy hours.</p>', '<h3>Hafenhaus</h3><p>Küche mit Herd, Kühl- und Gefrierschrank und Spülmaschine, Essplätze sowie Bücher und Spielzeug für Regenstunden.</p>'),
+ ('<h3>Bad & toilet</h3><p>To toiletter og et handicaptoilet. Bad med møntindkast.</p>',
+  '<h3>Showers & toilets</h3><p>Two toilets and an accessible toilet. Coin-operated showers.</p>',
+  '<h3>Duschen & WC</h3><p>Zwei Toiletten und eine barrierefreie Toilette. Münzduschen.</p>'),
+ ('<h3>Vaskemaskine</h3><p>Vask tøjet undervejs. Betales med mønter.</p>',
+  '<h3>Washing machine</h3><p>Do your laundry on the way. Coin-operated.</p>',
+  '<h3>Waschmaschine</h3><p>Wäsche waschen unterwegs. Mit Münzbetrieb.</p>'),
+ ('<h3>Vand & strøm</h3><p>Aftapningshaner med rent drikkevand og strøm ved bådpladserne.</p>', '<h3>Water & power</h3><p>Taps with clean drinking water and shore power at the berths.</p>', '<h3>Wasser & Strom</h3><p>Zapfstellen mit sauberem Trinkwasser und Landstrom an den Liegeplätzen.</p>'),
+ ('<h3>Wifi</h3><p>Trådløst netværk dækker hele havnen.</p>', '<h3>Wi-Fi</h3><p>Wireless internet covers the whole harbour.</p>', '<h3>WLAN</h3><p>Das WLAN deckt den ganzen Hafen ab.</p>'),
+ ('<h3>Ophalerplads</h3><p>Gratis at benytte. Flydebro til kano og kajak i tilknytning til havnen.</p>', '<h3>Slipway</h3><p>Free to use. Floating jetty for canoes and kayaks next to the harbour.</p>', '<h3>Slipanlage</h3><p>Kostenlos nutzbar. Schwimmsteg für Kanus und Kajaks direkt am Hafen.</p>'),
+ ('<h3>Teltplads & grill</h3><p>Teltplads nord for havnehuset, grillplads mod syd.</p>', '<h3>Tent site & barbecue</h3><p>Tent site north of the harbour house, barbecue area to the south.</p>', '<h3>Zeltplatz & Grill</h3><p>Zeltplatz nördlich des Hafenhauses, Grillplatz im Süden.</p>'),
+ ('<h3>Hjertestarter</h3><p>Hjertestarter forefindes i havnehuset.</p>', '<h3>Defibrillator</h3><p>There is a defibrillator (AED) in the harbour house.</p>', '<h3>Defibrillator</h3><p>Im Hafenhaus gibt es einen Defibrillator (AED).</p>'),
+ ('<p class="sek-label reveal">Priser & betaling</p>', '<p class="sek-label reveal">Prices & payment</p>', '<p class="sek-label reveal">Preise & Bezahlung</p>'),
+ ('<h2 class="reveal">Hvad koster det at ligge her?</h2>', '<h2 class="reveal">What does it cost to stay?</h2>', '<h2 class="reveal">Was kostet ein Liegeplatz?</h2>'),
+ ('Taksterne fastsættes hvert år af Lolland Havne. Se de gældende priser for gæstesejlere, fastliggere og autocampere direkte hos dem, så er du sikker på, at tallene passer.',
+  'Harbour fees are set each year by Lolland Havne, the municipal harbour authority. See the current prices for visiting boats, seasonal berths and motorhomes on their website, so you know the figures are right.',
+  'Die Hafengebühren legt Lolland Havne, die kommunale Hafenverwaltung, jedes Jahr fest. Die aktuellen Preise für Gastlieger, Dauerlieger und Wohnmobile finden Sie direkt dort, so stimmen die Zahlen garantiert.'),
+ ('<h3 style="margin-bottom:10px">Gældende havnetakster</h3>\n        <p style="color:var(--graa);margin-bottom:20px">Prisen afhænger af bådens længde. Strøm betales pr. døgn, og havnepengene giver adgang til havnehusets toilet og bad.</p>\n        <a class="btn btn-primary" href="https://lollandhavne.lolland.dk/lystbaadehavne">Se taksterne hos Lolland Havne</a>',
+  '<h3 style="margin-bottom:10px">Current harbour fees</h3>\n        <p style="color:var(--graa);margin-bottom:20px">The price depends on the length of your boat. Shore power is charged per night, and the harbour fee includes use of the toilets and showers in the harbour house.</p>\n        <a class="btn btn-primary" href="https://lollandhavne.lolland.dk/lystbaadehavne">See the fees (in Danish)</a>',
+  '<h3 style="margin-bottom:10px">Aktuelle Hafengebühren</h3>\n        <p style="color:var(--graa);margin-bottom:20px">Der Preis richtet sich nach der Bootslänge. Strom wird pro Nacht berechnet, und die Hafengebühr umfasst Toiletten und Duschen im Hafenhaus.</p>\n        <a class="btn btn-primary" href="https://lollandhavne.lolland.dk/lystbaadehavne">Zu den Gebühren (auf Dänisch)</a>'),
+ ('<summary>Sådan betaler du</summary>', '<summary>How to pay</summary>', '<summary>So bezahlen Sie</summary>'),
+ ('<p>Du betaler for din plads online — vælg den måde, der passer dig:</p>', '<p>You pay for your berth online. Choose whichever way suits you:</p>', '<p>Sie bezahlen Ihren Liegeplatz online. Wählen Sie den Weg, der Ihnen passt:</p>'),
+ ('<li>Hent <strong>HarbaApp</strong> gratis i App Store eller Google Play, find Askø Havn og følg vejledningen på skærmen.</li>', '<li>Download <strong>HarbaApp</strong> for free from the App Store or Google Play, find Askø Havn and follow the instructions on screen.</li>', '<li>Laden Sie die <strong>HarbaApp</strong> kostenlos im App Store oder bei Google Play, suchen Sie Askø Havn und folgen Sie den Anweisungen.</li>'),
+ ('<li>Gå til <strong>harba.co/book</strong>, find Askø Havn og betal direkte i browseren.</li>', '<li>Go to <strong>harba.co/book</strong>, find Askø Havn and pay directly in your browser.</li>', '<li>Gehen Sie auf <strong>harba.co/book</strong>, suchen Sie Askø Havn und bezahlen Sie direkt im Browser.</li>'),
+ ('<li>Scan <strong>QR-koden</strong> ved havnehuset med telefonens kamera og følg vejledningen.</li>', '<li>Scan the <strong>QR code</strong> at the harbour house with your phone camera and follow the instructions.</li>', '<li>Scannen Sie den <strong>QR-Code</strong> am Hafenhaus mit der Handykamera und folgen Sie den Anweisungen.</li>'),
+ ('<p>Bekræftelse og kvittering sendes til din e-mail. Der kan også betales med kreditkort og MobilePay ved selvbetjeningsterminalen.</p>', '<p>Confirmation and receipt are sent to your email. You can also pay by credit card or MobilePay at the self-service terminal.</p>', '<p>Bestätigung und Quittung kommen per E-Mail. Am Selbstbedienungsterminal können Sie auch mit Kreditkarte oder MobilePay zahlen.</p>'),
+ ('Spørgsmål om havnen? Havnefogeden er <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe">Askø Sejlklub</a>.',
+  'Questions about the harbour? The harbour master is <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe">Askø Sejlklub</a>, the local sailing club.',
+  'Fragen zum Hafen? Hafenmeister ist <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe">Askø Sejlklub</a>, der örtliche Segelclub.'),
+ ('<p class="sek-label reveal">Kom i land</p>', '<p class="sek-label reveal">Going ashore</p>', '<p class="sek-label reveal">An Land</p>'),
+ ('<h2 class="reveal">Cykler, indkøb og øen rundt</h2>', '<h2 class="reveal">Bikes, shopping and the island</h2>', '<h2 class="reveal">Fahrräder, Einkaufen und die Insel</h2>'),
+ ('Askø og Lilleø er flade og små nok til at cykle rundt på en eftermiddag. Lej en cykel ved havnen, og handl ind hos øens købmand — begge dele passes af beboerforeningens frivillige.',
+  'Askø and Lilleø are flat and small enough to cycle around in an afternoon. Rent a bike at the harbour and shop at the island\'s grocery shop. Both are looked after by volunteers from the residents\' association.',
+  'Askø und Lilleø sind flach und klein genug, um sie an einem Nachmittag mit dem Rad zu umrunden. Leihen Sie am Hafen ein Fahrrad und kaufen Sie beim Kaufmann der Insel ein. Um beides kümmern sich Freiwillige des Bewohnervereins.'),
+ ('<h3>Cykeludlejning</h3>\n        <p>Selvbetjening ved havnen. Cyklerne er mærket med et lille skilt på styret, og din betaling går til vedligehold og nye cykler.</p>',
+  '<h3>Bike rental</h3>\n        <p>Self-service at the harbour. The bikes have a small sign on the handlebars, and your payment goes towards upkeep and new bikes.</p>',
+  '<h3>Fahrradverleih</h3>\n        <p>Selbstbedienung am Hafen. Die Räder tragen ein kleines Schild am Lenker, und Ihre Zahlung fließt in Wartung und neue Räder.</p>'),
+ ('Pris og betaling står på skuret ved havnen. Du kan betale kontant i postkassen på skurets væg eller med MobilePay.',
+  'Prices and payment details are on the shed at the harbour. You can pay cash in the letterbox on the shed wall or with MobilePay.',
+  'Preise und Zahlungshinweise stehen am Schuppen am Hafen. Sie können bar im Briefkasten an der Schuppenwand oder per MobilePay bezahlen.'),
+ ('<h3>Købmanden</h3>\n        <p>Ja, du kan handle på øen. Askø Købmand har dagligvarer, lokale produkter, kaffe og kage — og varer kan forudbestilles på telefon eller mail. Cirka 2 km fra havnen: ca. 25 min at gå, eller få minutter på cykel.</p>',
+  '<h3>The grocery shop</h3>\n        <p>Yes, you can shop on the island. Askø Købmand has groceries, local produce, coffee and cake, and you can order ahead by phone or email. About 2 km from the harbour: around 25 minutes on foot, or a few minutes by bike.</p>',
+  '<h3>Der Kaufmannsladen</h3>\n        <p>Ja, man kann auf der Insel einkaufen. Askø Købmand hat Lebensmittel, regionale Produkte, Kaffee und Kuchen, und Waren lassen sich telefonisch oder per E-Mail vorbestellen. Etwa 2 km vom Hafen: rund 25 Minuten zu Fuß oder wenige Minuten mit dem Rad.</p>'),
+ ('<span class="lab">Fra havnen</span>', '<span class="lab">From the harbour</span>', '<span class="lab">Vom Hafen</span>'),
+ ('<a class="ktl-link" href="http://www.askoe-koebmand.dk/%c3%a5bningstider">Se åbningstider →</a>', '<a class="ktl-link" href="http://www.askoe-koebmand.dk/%c3%a5bningstider">Opening hours (in Danish) →</a>', '<a class="ktl-link" href="http://www.askoe-koebmand.dk/%c3%a5bningstider">Öffnungszeiten (auf Dänisch) →</a>'),
+ ('Og når du er i land, så <a href="turist.html#sevaerdigheder" style="color:var(--blomst)">se øens seværdigheder →</a>', 'And once you are ashore, <a href="turist.html#sevaerdigheder" style="color:var(--blomst)">see the island\'s sights →</a>', 'Und wenn Sie an Land sind: <a href="turist.html#sevaerdigheder" style="color:var(--blomst)">die Sehenswürdigkeiten der Insel →</a>'),
+ ('<span class="sted">Ved kysten</span>\n    <p class="citat">Ro. I begge betydninger af ordet.</p>', '<span class="sted">By the shore</span>\n    <p class="citat">Calm water. Calm mind.</p>', '<span class="sted">An der Küste</span>\n    <p class="citat">Ruhiges Wasser. Ruhige Gedanken.</p>'),
+ ('<h2>Spørgsmål til havnen?</h2>\n        <p>Askø Sejlklub er havnefoged. Skriv til klubben, eller find det aktuelle telefonnummer hos <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe" style="color:#fff;text-decoration:underline">Lolland Havne</a>.</p>\n      </div>\n      <a class="btn" href="mailto:askoesejlklub@gmail.com">Skriv til sejlklubben</a>',
+  '<h2>Questions about the harbour?</h2>\n        <p>Askø Sejlklub, the local sailing club, is the harbour master. Email the club, or find the current phone number at <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe" style="color:#fff;text-decoration:underline">Lolland Havne</a>.</p>\n      </div>\n      <a class="btn" href="mailto:askoesejlklub@gmail.com">Email the sailing club</a>',
+  '<h2>Fragen zum Hafen?</h2>\n        <p>Hafenmeister ist Askø Sejlklub, der örtliche Segelclub. Schreiben Sie dem Club, oder finden Sie die aktuelle Telefonnummer bei <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe" style="color:#fff;text-decoration:underline">Lolland Havne</a>.</p>\n      </div>\n      <a class="btn" href="mailto:askoesejlklub@gmail.com">Dem Segelclub schreiben</a>'),
+ ('aria-label="Billedgalleri"', 'aria-label="Photo gallery"', 'aria-label="Bildergalerie"'),
+ ('aria-label="Luk galleri"', 'aria-label="Close gallery"', 'aria-label="Galerie schließen"'),
+ ('aria-label="Forrige billede"', 'aria-label="Previous photo"', 'aria-label="Vorheriges Bild"'),
+ ('aria-label="Næste billede"', 'aria-label="Next photo"', 'aria-label="Nächstes Bild"'),
+ ('strand:     {titel:"Strand",              n:3},\n    camping:    {titel:"Campingområde",       n:4},\n    havnehuset: {titel:"Havnehuset",          n:9},\n    jolle:      {titel:"Jolle- & bådpladser", n:3},\n    sejlbaad:   {titel:"Sejlbådspladser",     n:6},\n    faergeleje: {titel:"Færgeleje",           n:1},\n    badested:   {titel:"Badested",            n:4}',
+  'strand:     {titel:"Beach",              n:3},\n    camping:    {titel:"Camping area",       n:4},\n    havnehuset: {titel:"Harbour house",          n:9},\n    jolle:      {titel:"Dinghy & small-boat berths", n:3},\n    sejlbaad:   {titel:"Sailing-boat berths",     n:6},\n    faergeleje: {titel:"Ferry berth",           n:1},\n    badested:   {titel:"Bathing spot",            n:4}',
+  'strand:     {titel:"Strand",              n:3},\n    camping:    {titel:"Zeltplatz",       n:4},\n    havnehuset: {titel:"Hafenhaus",          n:9},\n    jolle:      {titel:"Jollen- & Bootsplätze", n:3},\n    sejlbaad:   {titel:"Segelbootplätze",     n:6},\n    faergeleje: {titel:"Fähranleger",           n:1},\n    badested:   {titel:"Badestelle",            n:4}'),
+ ('imgEl.alt = galleri[aktiv].titel + " – billede " + (idx+1);', 'imgEl.alt = galleri[aktiv].titel + " – photo " + (idx+1);', 'imgEl.alt = galleri[aktiv].titel + " – Bild " + (idx+1);'),
+] + VV
