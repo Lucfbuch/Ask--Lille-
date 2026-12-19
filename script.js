@@ -4,19 +4,36 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Mobil-menu
-const burger = document.querySelector('.burger');
-const links = document.querySelector('.nav-links');
-if (burger && links) {
-  burger.addEventListener('click', () => {
-    const aaben = links.classList.toggle('aaben');
-    burger.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+// Mobil-menu: fuldskærm med store ord og "Book færgen" fast i bunden
+(function () {
+  const burger = document.querySelector('nav.top .burger');
+  const nav = document.querySelector('nav.top');
+  if (!burger || !nav) return;
+  const panel = document.createElement('div');
+  panel.className = 'mobilmenu';
+  panel.id = 'mobilmenu';
+  const liste = document.createElement('ul');
+  nav.querySelectorAll('.nav-links a').forEach(a => {
+    const li = document.createElement('li'); li.appendChild(a.cloneNode(true)); liste.appendChild(li);
   });
-}
+  panel.appendChild(liste);
+  const cta = nav.querySelector('.nav-cta');
+  if (cta) { const b = cta.cloneNode(true); b.className = 'btn btn-primary mobilmenu-book'; panel.appendChild(b); }
+  document.body.appendChild(panel);
+  burger.setAttribute('aria-controls', 'mobilmenu');
+  const saet = aaben => {
+    document.body.classList.toggle('menu-aaben', aaben);
+    burger.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+    burger.textContent = aaben ? '✕' : '☰';
+  };
+  burger.addEventListener('click', () => saet(!document.body.classList.contains('menu-aaben')));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) saet(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') saet(false); });
+})();
 
 // Aktivt nav-link ud fra filnavn
 const side = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.nav-links a').forEach(a => {
+document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
   if (a.getAttribute('href') === side) a.classList.add('aktiv');
 });
 
@@ -96,13 +113,12 @@ document.querySelectorAll('.nav-links a').forEach(a => {
   if (nxt && nxt.matches('header.hero--foto')) document.body.classList.add('foto-top');
   const faerge = nav.querySelector('.overfart');
   if (faerge) document.body.appendChild(faerge);
-  const links = nav.querySelector('.nav-links');
   let sidst = scrollY, venter = false;
   function opdater() {
     venter = false;
     const y = scrollY;
     nav.classList.toggle('ved-top', y < 10);
-    const aabenMenu = links && links.classList.contains('aaben');
+    const aabenMenu = document.body.classList.contains('menu-aaben');
     const skjul = y > sidst && y > 140 && !aabenMenu;
     if (Math.abs(y - sidst) > 4 || y < 140) {
       nav.classList.toggle('skjult', skjul);
