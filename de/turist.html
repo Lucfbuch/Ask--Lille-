@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=52">
+<link rel="stylesheet" href="../styles.css?v=53">
 </head>
 <body class="mag">
 
@@ -523,6 +523,7 @@
   document.querySelectorAll('.vv-knap[data-maal]').forEach(function(btn){
     btn.addEventListener('click', function(){
       nulstil();
+      visStier(false); // et mål og vandrestierne vises hver for sig
       btn.classList.add('aktiv');
       var rute = document.getElementById('vv-r-' + btn.dataset.maal);
       rute.getBoundingClientRect(); // tving reflow, så tegningen starter forfra
@@ -538,8 +539,11 @@
   info.querySelector('.vi-luk').addEventListener('click', function(){ info.classList.remove('vis'); });
   var stiknap = document.getElementById('vv-stiknap');
   var stier = document.getElementById('vv-stier');
+  function visStier(vis){ stier.classList.toggle('vis', vis); stiknap.classList.toggle('aktiv', vis); }
   stiknap.addEventListener('click', function(){
-    stiknap.classList.toggle('aktiv', stier.classList.toggle('vis'));
+    var vis = !stier.classList.contains('vis');
+    if(vis) nulstil(); // vandrestierne står alene, uden en valgt rute
+    visStier(vis);
   });
 })();
 </script>
