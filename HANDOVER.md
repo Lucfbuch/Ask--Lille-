@@ -140,7 +140,6 @@ Sektion `#overfarten` lige efter tal-båndet på `index.html`. Mens man scroller
 ## 8. Ideer på hylden (Lucas' egne, ikke afvist — bare udskudt)
 
 - **Live-webcam i havnen** — *"det var bare en god ide. Den gemmer vi til senere."*
-- Engelsk/tysk version
 - Cykeløerne (68 km øhop)-kort
 - Til sejlersiden: dybgang ~2,5 m · kun indsejling i dagslys (Lindholm Dyb er ubelyst) · sæler på "Den Toppede Sten"
 
@@ -173,3 +172,12 @@ git add -A && git commit -m "..." && git push origin main
 Commit-beskeder er på dansk, i bydeform: *"Gør seværdighedskort klikbare med læs mere-modal"*.
 
 Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits` + brede allows, så der ikke skal trykkes "allow" hele tiden. Det var et udtrykkeligt ønske.
+
+---
+
+## 11. Engelsk og tysk version (dec 2026)
+
+- `en/` og `de/` har oversatte udgaver af **index, turist og sejlere**. Øvrige sider findes kun på dansk; de engelske/tyske sider linker til dem med "(in Danish)" / "(auf Dänisch)".
+- Siderne **genereres** fra de danske filer: `python3 oversaettelse/oversaet.py` (kør fra repo-roden). Teksterne står i `oversaettelse/tekster.py` som (dansk, engelsk, tysk). Scriptet stopper med en fejl, hvis en dansk tekst ikke længere findes, så ret oversættelsen dér og kør igen. **Ret aldrig direkte i en/ eller de/**, det bliver overskrevet.
+- Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
+- Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.
