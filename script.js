@@ -69,3 +69,20 @@ document.querySelectorAll('.nav-links a').forEach(a => {
   document.addEventListener('keydown', e => { if (!modal.hidden && e.key === 'Escape') luk(); });
   link.addEventListener('click', () => { if (link.getAttribute('href').startsWith('#')) luk(); });
 })();
+
+
+// Færgen langs menuen: --p er hvor langt man er nået ned ad siden (0 til 1). Ændrer aldrig selve scrollen.
+(function () {
+  const o = document.querySelector('nav.top .overfart');
+  if (!o) return;
+  let venter = false;
+  function opdater() {
+    venter = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+    o.style.setProperty('--p', p.toFixed(4));
+  }
+  addEventListener('scroll', () => { if (!venter) { venter = true; requestAnimationFrame(opdater); } }, { passive: true });
+  addEventListener('resize', opdater);
+  opdater();
+})();

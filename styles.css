@@ -692,3 +692,13 @@ header.hero.hero--oeliv::before{background:
   header.hero.hero--oeliv{background-position:72% 100%}
   header.hero.hero--oeliv > .wrap{padding-bottom:170px}
 }
+
+
+/* ---------- Færgen langs menuen: sejler fra venstre mod højre, mens man scroller ned ---------- */
+.overfart{position:absolute;left:0;right:0;bottom:-1px;height:22px;pointer-events:none}
+.overfart::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0) * (100% - 44px) + 8px);background:var(--aeble)}
+.overfart .k-faerge{position:absolute;bottom:-2px;left:calc(var(--p,0) * (100% - 44px));width:44px;height:16.5px}
+@media(max-width:620px){
+  .overfart .k-faerge{width:34px;height:12.75px;left:calc(var(--p,0) * (100% - 34px))}
+  .overfart::before{width:calc(var(--p,0) * (100% - 34px) + 6px)}
+}

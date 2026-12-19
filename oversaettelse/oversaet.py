@@ -57,7 +57,7 @@ def byg(fil, sprog):
         html = html.replace(row[0], row[i])
     html = html.replace('<html lang="da">', f'<html lang="{sprog}">')
     # stier til fælles filer
-    html = html.replace('href="styles.css', 'href="../styles.css').replace('src="script.js"', 'src="../script.js"')
+    html = html.replace('href="styles.css', 'href="../styles.css').replace('src="script.js', 'src="../script.js')
     html = re.sub(r"(?<![./\w])images/", "../images/", html)
     # links til sider, der kun findes på dansk
     for dk in ("oebo.html", "oe-liv.html", "historie.html", "kalender.html"):
