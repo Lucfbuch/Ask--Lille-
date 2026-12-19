@@ -116,6 +116,7 @@
   .overfart::before{width:calc(var(--p,0) * (100% - 34px) + 6px)}
 }
 </style>
+<style>.forslag-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;display:flex;gap:4px;padding:5px;background:rgba(20,41,76,.92);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 20px);overflow-x:auto}.forslag-bar a{color:#fff;text-decoration:none;font:500 12.5px Inter,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;opacity:.8}.forslag-bar a[aria-current]{background:#C13B2A;opacity:1}@media(max-width:600px){.forslag-bar a{font-size:11.5px;padding:7px 9px}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
 <style>
 .forslag-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;display:flex;gap:4px;padding:5px;background:rgba(20,41,76,.92);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 20px);overflow-x:auto}.forslag-bar a{color:#fff;text-decoration:none;font:500 12.5px Inter,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;opacity:.8}.forslag-bar a[aria-current]{background:#C13B2A;opacity:1}@media(max-width:600px){.forslag-bar a{font-size:11.5px;padding:7px 9px}}
@@ -170,18 +171,22 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 @media(min-width:981px){.mag .s6-opl-grid>a:nth-child(3),.mag .s6-opl-grid>a:nth-child(5){transform:translateY(28px)}.mag .s6-opl{padding-bottom:124px}}
 @media(max-width:620px){.gren{width:260px}}
 .h-mag{padding:72px 0 56px}
-.h-mag-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:end}
+.h-mag-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .h-mag h1{font-size:clamp(44px,5.6vw,80px);line-height:.98;margin-bottom:22px}
 .h-mag h1 em{font-style:italic;color:#9A3B26}
-.h-mag figure{margin:0;position:relative}
-.h-mag figure img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:4px;display:block}
-.h-mag figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--graa);margin-top:10px}
+.h-mag-collage{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:4px;overflow:hidden;box-shadow:0 24px 50px rgba(60,40,20,.14)}
+.h-mag-collage figure{margin:0;position:relative;overflow:hidden;border-radius:0;background:#E8E0D0;aspect-ratio:4/3}
+.h-mag-collage .hm-stor{grid-column:span 2;aspect-ratio:16/8.2}
+.h-mag-collage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.h-mag-collage figure:hover img{transform:scale(1.04)}
+.h-mag-collage figcaption{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .h-mag-valg{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(120,90,50,.25);margin-top:48px}
 .h-mag-valg a{padding:16px 0 4px;text-decoration:none;font-family:'Fraunces',Georgia,serif;font-size:24px;color:var(--hav);border-right:1px solid rgba(120,90,50,.18);padding-left:16px}
 .h-mag-valg a:first-child{padding-left:0}.h-mag-valg a:last-child{border-right:0}
 .h-mag-valg small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:2px}
 .h-mag-valg a:hover{color:#9A3B26}
-@media(max-width:900px){.h-mag-grid{grid-template-columns:1fr;gap:30px}.h-mag figure img{aspect-ratio:4/3}}
+@media(max-width:900px){.h-mag-grid{grid-template-columns:1fr;gap:30px}}
+
 @media(max-width:620px){.h-mag{padding:44px 0 36px}.h-mag-valg{grid-template-columns:1fr 1fr;margin-top:30px}.h-mag-valg a{font-size:20px;padding:12px 0 10px 12px;border-bottom:1px solid rgba(120,90,50,.18)}.h-mag-valg a:nth-child(2n){border-right:0}.h-mag-valg a:nth-child(2n+1){padding-left:0}}
 </style>
 </head>
@@ -215,7 +220,13 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
         <p class="hero-lede" style="max-width:46ch;color:var(--graa)">Velkommen til Askø og Lilleø, hvor man vinker til alle, man møder, og hvor tiden står stille. Æbleplantager, købmand og café, og vin fra Lilleø.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="turist.html">Planlæg dit besøg</a><a class="btn btn-ghost" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a></div>
       </div>
-      <figure><img src="images/daemning-aften.jpg" alt="To mennesker går på dæmningen mellem Askø og Lilleø en sommeraften"><figcaption>Dæmningen · en sommeraften</figcaption></figure>
+      <div class="h-mag-collage">
+        <figure class="hm-stor"><img src="images/front-oer.jpg" alt="Luftfoto af Askø og Lilleø i Smålandshavet, forbundet af dæmningen"><figcaption>Askø og Lilleø fra luften</figcaption></figure>
+        <figure><img src="images/front-badebro.jpg" alt="Badebro i spejlblankt vand i den blå time"></figure>
+        <figure><img src="images/front-svaner.jpg" alt="Svaner på vandet i solnedgang ved Askø"></figure>
+        <figure><img src="images/front-hest.jpg" alt="En hest på en græsmark ved en gård på Askø"></figure>
+        <figure><img src="images/front-blomster.jpg" alt="Orange høgeurt i blomst på en eng ved Askø"></figure>
+      </div>
     </div>
     <nav class="h-mag-valg" aria-label="Find din side">
       <a href="turist.html"><small>For gæster</small>Turist</a>
@@ -398,6 +409,7 @@ addEventListener('scroll',function(){if(!k){k=true;requestAnimationFrame(t)}},{p
   }, {passive:true});
 })();
 </script>
+
 <nav class="forslag-bar" aria-label="Forslag"><a href="forslag-6.html">Forside (6)</a><a href="forslag-7.html">Årstid</a><a href="forslag-8.html" aria-current=page>Magasin</a><a href="forslag-9.html">Ét billede</a><a href="forslag-10.html">Alt i ét</a></nav>
 </body>
 </html>
