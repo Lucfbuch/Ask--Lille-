@@ -136,15 +136,12 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 
 Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
 
-## 6d. "Hvem er du på øen?" på et søkort med færgen (dec 2026)
-
-`#indgange` på forsiden: et søkort ligger fast bagved (position: sticky), og de fire indgangskort glider hen over det, mens M/F Askø sejler fra Kragenæs (øverst t.v.) til Askø Havn (nederst t.h.) i takt med scroll. Scroll låses aldrig. Kort, der har passeret midten, får rød kant (`.anloebet`). Kode: `rejse.js` + CSS-blokken "Hvem er du på øen?" i `styles.css`.
-
-- **Søkortet** `images/rejse-kort.jpg` er ægte kystlinje fra OSM (z14-fliser, farvet om: navy hav med dybdekurver, lyst land; dæmningen tegnet ind). Koordinatsystem 1600×1263 (= z14-pixels 150–2380 × 380–2140 fra flise 8707/5185). Kildeangivelse står på kortet.
-- **Ruten** er OSM's færgerute "Kragenæs - Askø" (way 1372762764).
-- **Færgen** er tegnet i SVG efter fotos af M/F Askø: blåt skrog, hvid overbygning langs den ene side med orange styrehus, ramper i begge ender, biler på dækket.
-- Kortenes placering: intro + kort 1-2 til højre, kort 3-4 til venstre, så de ikke dækker færgen (den sejler venstre → højre).
-- **Afvist (dec 2026):** fastlåst fuldskærms-kortsektion (dårlig på mobil), hero-video med stockfærge (collagen bevares), og en tynd rute uden kort mellem kortene ("dårligt tegnet", for lidt design). Lucas: færgen er den røde tråd, hovedsagen er "hvem er du på øen".
+## 6d. Forsiden i magasin-look + færgen langs menuen (dec 2026)
+- Forsiden (index.html, `body.mag`) sælger øerne i stedet for at være en menu: collage (5 fotos tæt sammen) → "Du ankommer sejlende" → oplevelser i magasinstil → "Fra færge til færge" (dagstur) → dæmnings-stemning → "Der er styr på det praktiske" → havnekort → fællesskab → Facebook. Cremet papir (#F5EFE4), Fraunces-serif til overskrifter, svage stregtegnede æblegrene (`.gren`). CSS-blok "Forside (magasin)" sidst i styles.css.
+- De fire målgrupper står kun som en lille række under collagen (`.h-mag-valg`). Lucas: den store "Hvem er du på øen?"-blok dublerede bare menuen.
+- Færgen langs menuen: `.overfart` i `nav.top` på alle sider (også en/de via NAV i tekster.py); JS i script.js sætter `--p` = sideprogression. Lucas elsker den: behold den.
+- Afvist undervejs: fastlåst fuldskærms-søkort, hero-video med stockfærge, rute-streg uden kort, detaljeret søkort ("alt for meget"), 4 "Hvem er du?"-varianter (kort/rute/billetter/faner) og dæmningsfotoet som topbillede. Forslagssiderne forslag-1..10.html er kun til sammenligning (noindex) og kan slettes.
+- rejse.js og images/rejse-kort.jpg samt CSS-blokken for søkortet bruges ikke længere.
 
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
