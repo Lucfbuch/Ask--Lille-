@@ -28,10 +28,10 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `oebo.html` | Øboer og fritidsbeboere: praktisk, nyhedsmail, "overvejer du at flytte hertil" |
 | `oe-liv.html` | Ø-liv **og** foreninger (blev slået sammen — de overlappede) |
 | `historie.html` | Øernes historie |
-| `kalender.html` | Arrangementer |
+| `kalender.html` | **"Følg med"** (dec 2026): ingen datoer, kun links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
 | `foreninger.html` | **Kun en viderestilling** til `oe-liv.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
-Navigationen har 6 punkter: Turist · Sejlere · Øbo · Ø-liv · Historie · Kalender.
+Navigationen har 6 punkter: Turist · Sejlere · Øbo · Ø-liv · Historie · Følg med.
 
 ---
 
@@ -48,6 +48,23 @@ Navigationen har 6 punkter: Turist · Sejlere · Øbo · Ø-liv · Historie · K
 6. **Verificér fakta mod kilden, og gæt aldrig på tal.** Vi har spurgt Lucas direkte, når vi var i tvivl (fx havnetaksterne).
 7. **Kopiér ikke Askø Sejlklubs fotos** — vi har bevidst ladet være uden tilladelse.
 8. Alt indhold er på **dansk**, i en varm og ligefrem tone. Ingen udråbstegn-salg.
+
+## 3b. Vedligeholdelsesfri side (Lucas' regel, dec 2026)
+
+Lucas vil **ikke selv skulle opdatere noget**. Derfor:
+- **Ingen datoer, kalendere, priser, åbningstider, telefonnumre eller navne på formænd** på siden. Link i stedet til kilden, der selv holder det opdateret.
+- Arrangementer: henvis tydeligt til Facebook (`kalender.html#grupper`). Faste traditioner må nævnes med årstid, aldrig dato.
+- Havnetakster: link til https://lollandhavne.lolland.dk/lystbaadehavne (de laver en ny takstside hvert år). Havnefoged-kontakt: https://lollandhavne.lolland.dk/lystbaadehavne/askoe
+- Færgen: sejlplan https://lolland-ferry.teambooking.dk/timetable · booking https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK
+- Shelter: book via https://bookenshelter.dk/naturlandet/shelterplads/askoe/
+- Askø Museum: https://askoemuseum.dk/ (den gamle `askø-museum.dk` er udløbet, og **`askoe-museum.dk` er overtaget af en casinoside — link aldrig dertil**).
+- Askø-Krukken: åbningsdage slås op på https://www.facebook.com/Askoe.Krukken/
+
+### Facebook-grupper og -sider (tjekket 19. dec 2026)
+Askø & Lilleø (offentlig, ~1.600) `groups/41350540776` · Askø - Lilleø 4942 Hygge og info `groups/274171836434132` · Askø/Lilleø Aktiviteter (side) `people/Ask%C3%B8Lille%C3%B8-Aktiviteter/100064299865239` · Nyheder fra Askø og Lilleø `groups/581956602891388` · Askø Købmandshandel `groups/2340616252724182` · Askø-Krukken `Askoe.Krukken` · Askø-Lilleø Loppemarked `groups/103579156489514` · Askø Strandvig Grundejerforening og Vandværk `groups/askoestrandviggrundejerforening` · flora og fauna `groups/146740974084389` · (ikke vist på siden: Støt færgefarten `groups/126718857351123`).
+
+### Billeder fra nettet
+Kun billeder med fri licens, med kreditering ved billedet. Wikimedia Commons har næsten intet fra Askø. Brugt: færgefoto (turist.html, stemningsbånd), Thomas Dahlstrøm Nielsen, CC BY 4.0, hotlinket fra upload.wikimedia.org. Visit Lolland-Falsters og Book en Shelters fotos har **ingen fri licens** og er ikke brugt.
 
 ---
 
