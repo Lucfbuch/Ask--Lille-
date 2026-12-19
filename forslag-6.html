@@ -116,6 +116,7 @@
   .overfart::before{width:calc(var(--p,0) * (100% - 34px) + 6px)}
 }
 </style>
+<style>.forslag-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:999;display:flex;gap:4px;padding:5px;background:rgba(20,41,76,.92);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 20px);overflow-x:auto}.forslag-bar a{color:#fff;text-decoration:none;font:500 12.5px Inter,sans-serif;padding:7px 12px;border-radius:999px;white-space:nowrap;opacity:.8}.forslag-bar a[aria-current]{background:#C13B2A;opacity:1}@media(max-width:600px){.forslag-bar a{font-size:11.5px;padding:7px 9px}}</style>
 </head>
 <body>
 
@@ -349,5 +350,6 @@ addEventListener('scroll',function(){if(!k){k=true;requestAnimationFrame(t)}},{p
   }, {passive:true});
 })();
 </script>
+<nav class="forslag-bar" aria-label="Forslag"><a href="forslag-6.html" aria-current=page>Forside (6)</a><a href="forslag-7.html">Årstid</a><a href="forslag-8.html">Magasin</a><a href="forslag-9.html">Ét billede</a><a href="forslag-10.html">Alt i ét</a></nav>
 </body>
 </html>
