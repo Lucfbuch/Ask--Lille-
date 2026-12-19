@@ -127,6 +127,14 @@ Sektion `#overfarten` lige efter tal-båndet på `index.html`. Mens man scroller
 - **Ruten** er OSM's færgerute "Kragenæs - Askø" (way 1372762764), omregnet til kortets pixels (1600×1263, NV-hjørne = z14-flise 8707/5185, beskåret fra px 150,380 til 2380,2140).
 - **Reducer bevægelse / ingen JS:** så vises et roligt kort med hele ruten og de tre trin under hinanden. Klassen `.of-live` slår animationen til.
 
+## 6e. Video-hero på forsiden (dec 2026)
+
+Forsidens hero er en fuldskærms baggrundsvideo af en færge set fra en drone (inspireret af Lucas' Naupact-side og CBS Shipping Union). Videoen er **midlertidig stockvideo** fra Pexels (Marc Espejo, video 39300595, Pexels-licens, ikke Askø-færgen). Lucas vil gerne have rigtig video af Askø-færgen senere.
+
+- Filer: `images/hero-faerge.mp4` (1080p), `images/hero-faerge-960.mp4` (mobil), `images/hero-faerge.jpg` (stillbillede/poster).
+- **Skift til egen video:** encod med `ffmpeg -i ny.mov -an -vf scale=1920:-2 -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart images/hero-faerge.mp4` (og 960 bred til mobilfilen), tag et nyt poster-billede, og ret kreditten "Video: …" i forsidens footer.
+- Pauseknap (WCAG) nederst til højre; med "reducer bevægelse" står videoen stille på første billede.
+
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
 - **Havnetakster 2026** (Lolland Havnes takstblad, bekræftet af Lucas): 0–7,99 m = 205 kr · 8–10,99 m = 225 kr · 11–13,99 m = 270 kr · 14–16,99 m = 320 kr · 17–19,99 m = 385 kr · 20 m+ = 22 kr/m · strøm 26 kr/døgn.
