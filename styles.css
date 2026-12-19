@@ -663,3 +663,11 @@ footer a:hover{color:#fff}
   .oe-hjerte{display:none}
 }
 
+/* Ø-liv-heroen: vis folkene og klubhuset under teksten */
+header.hero.hero--oeliv{background-position:center 100%}
+header.hero.hero--oeliv > .wrap{padding-bottom:clamp(130px,16vw,240px)}
+header.hero.hero--oeliv::before{background:linear-gradient(180deg,rgba(8,20,25,.55) 0%,rgba(8,20,25,.35) 45%,rgba(8,20,25,.05) 78%,rgba(8,20,25,.25) 100%)}
+@media(max-width:860px){
+  header.hero.hero--oeliv{background-position:72% 100%}
+  header.hero.hero--oeliv > .wrap{padding-bottom:170px}
+}
