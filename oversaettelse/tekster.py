@@ -262,6 +262,25 @@ SIDE["index.html"] = [
  ('<h2>Og vi elsker turister</h2>\n        <p>Kom over vandet: marsvinene følger tit med færgen, og kaffen står klar hos købmanden.</p>\n      </div>\n      <a class="btn" href="turist.html">Planlæg din tur</a>',
   '<h2>And we love visitors</h2>\n        <p>Come across the water: the porpoises often swim along with the ferry, and the coffee is ready at the grocery shop.</p>\n      </div>\n      <a class="btn" href="turist.html">Plan your trip</a>',
   '<h2>Und wir lieben Besucher</h2>\n        <p>Kommen Sie übers Wasser: Die Schweinswale begleiten oft die Fähre, und beim Kaufmann steht der Kaffee bereit.</p>\n      </div>\n      <a class="btn" href="turist.html">Ausflug planen</a>'),
+ # --- Overfarten (færgeturen) ---
+ ('aria-label="Kort over Smålandshavet med færgeruten fra Kragenæs på Lolland til Askø Havn"', 'aria-label="Map of Smålandsfarvandet showing the ferry route from Kragenæs on Lolland to Askø harbour"', 'aria-label="Karte des Smålandsfahrwassers mit der Fährroute von Kragenæs auf Lolland zum Hafen von Askø"'),
+ ('font-style="italic">SMÅLANDSHAVET</text>', 'font-style="italic">SMÅLANDSFARVANDET</text>', 'font-style="italic">SMÅLANDSFAHRWASSER</text>'),
+ ('text-anchor="end">Askø Havn</text>', 'text-anchor="end">Askø Harbour</text>', 'text-anchor="end">Hafen Askø</text>'),
+ ('<p class="sek-label">Overfarten</p>', '<p class="sek-label">The crossing</p>', '<p class="sek-label">Die Überfahrt</p>'),
+ ('<h2 id="of-titel">Fra Kragenæs til Askø</h2>', '<h2 id="of-titel">From Kragenæs to Askø</h2>', '<h2 id="of-titel">Von Kragenæs nach Askø</h2>'),
+ ('<span class="of-sted">Smålandshavet</span>', '<span class="of-sted">Smålandsfarvandet</span>', '<span class="of-sted">Smålandsfahrwasser</span>'),
+ ('<span class="of-sted">Askø Havn</span>', '<span class="of-sted">Askø Harbour</span>', '<span class="of-sted">Hafen Askø</span>'),
+ ('<p>Turen starter i havnen på Lollands nordkyst. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book billetten</a>, gå om bord, og lad roen begynde allerede her.</p>',
+  '<p>The trip starts in the harbour on the north coast of Lolland. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book your ticket</a>, step aboard and let the calm begin right here.</p>',
+  '<p>Die Reise beginnt im Hafen an der Nordküste von Lolland. <a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Ticket buchen</a>, an Bord gehen und die Ruhe gleich hier beginnen lassen.</p>'),
+ ('<p>Omkring 45 minutter over lavt, lyst vand med Fejø mod nord. Kig efter marsvinene, de følger tit færgen.</p>',
+  '<p>About 45 minutes across shallow, bright water with Fejø to the north. Look out for the porpoises, they often follow the ferry.</p>',
+  '<p>Rund 45 Minuten über flaches, helles Wasser, im Norden liegt Fejø. Halten Sie Ausschau nach Schweinswalen, sie begleiten oft die Fähre.</p>'),
+ ('<p>Du lægger til på Askøs sydvestspids. Lilleø venter for enden af dæmningen fra 1914.</p>',
+  '<p>You dock at the south-western tip of Askø. Lilleø waits at the end of the causeway from 1914.</p>',
+  '<p>Sie legen an der Südwestspitze von Askø an. Lilleø wartet am Ende des Damms von 1914.</p>'),
+ ('<p class="of-kilde">Kort: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragydere</p>', '<p class="of-kilde">Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</p>', '<p class="of-kilde">Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende</p>'),
+ ('<script src="faerge.js"></script>', '<script src="../faerge.js"></script>', '<script src="../faerge.js"></script>'),
 ]
 
 SIDE["turist.html"] = [
