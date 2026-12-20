@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  models: read
 concurrency:
   group: kalender
   cancel-in-progress: false
@@ -23,9 +22,10 @@ jobs:
       - name: Hent opslag og find arrangementer
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN || secrets.ASKO }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN mangler under Settings → Secrets → Actions"; exit 1; fi
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY mangler under Settings → Secrets → Actions"; exit 1; fi
           python3 kalender-robot/hent.py
       - name: Gem kalenderen
         run: |
