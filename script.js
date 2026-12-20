@@ -157,3 +157,23 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     setTimeout(() => { k.textContent = tekst; k.classList.remove('ok'); }, 1800);
   });
 });
+
+// Æblegrene: den tegnede gren fra første sektion gentages diskret i flere sektioner,
+// skiftevis i højre og venstre side, så de ligger som en rød tråd i baggrunden.
+(function () {
+  const skabelon = document.querySelector('section > svg.gren');
+  if (!skabelon) return;
+  const varianter = ['gren--v', 'gren--hb', 'gren--vt'];
+  let n = 0;
+  document.querySelectorAll('header.h-mag, section, body > footer').forEach(sek => {
+    if (sek.querySelector(':scope > .gren')) return;
+    if (sek.classList.contains('stemning')) return; // fotobånd: ingen gren
+    if (sek.offsetHeight < 380) return; // for lav til at bære en gren
+    const g = skabelon.cloneNode(true);
+    g.classList.remove('gren--h');
+    g.classList.add(varianter[n % varianter.length]);
+    if (sek.classList.contains('moerk') || sek.tagName === 'FOOTER') g.classList.add('gren--lys');
+    n++;
+    sek.insertBefore(g, sek.firstChild);
+  });
+})();
