@@ -1,3 +1,10 @@
+// Små tekster, som scriptet selv skriver, på sidens sprog
+const UI = ({
+  da: { billede: 'Billede', forrige: 'Forrige billede', naeste: 'Næste billede', fotoMangler: 'Foto mangler', kopieret: 'Kopieret' },
+  en: { billede: 'Photo', forrige: 'Previous photo', naeste: 'Next photo', fotoMangler: 'Photo missing', kopieret: 'Copied' },
+  de: { billede: 'Bild', forrige: 'Vorheriges Bild', naeste: 'Nächstes Bild', fotoMangler: 'Foto fehlt', kopieret: 'Kopiert' }
+})[(document.documentElement.lang || 'da').slice(0, 2)] || {};
+
 // Scroll reveal
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vist'); io.unobserve(e.target); } });
@@ -66,7 +73,7 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
       billede.classList.add('karrusel');
       const imgs = e.billeder.map(b => { const img = document.createElement('img'); img.src = b.img; img.alt = b.alt || ''; return img; });
       const prikker = document.createElement('div'); prikker.className = 'k-prikker';
-      const knapper = e.billeder.map((b, n) => { const k = document.createElement('button'); k.type = 'button'; k.setAttribute('aria-label', 'Billede ' + (n + 1)); k.addEventListener('click', () => vis(n)); return k; });
+      const knapper = e.billeder.map((b, n) => { const k = document.createElement('button'); k.type = 'button'; k.setAttribute('aria-label', UI.billede + ' ' + (n + 1)); k.addEventListener('click', () => vis(n)); return k; });
       prikker.append(...knapper);
       const pil = (cls, txt, lbl, d) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'k-pil ' + cls; k.textContent = txt; k.setAttribute('aria-label', lbl); k.addEventListener('click', () => vis(i + d)); return k; };
       function vis(n){
@@ -74,7 +81,7 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
         imgs.forEach((im, m) => im.classList.toggle('vis', m === i));
         knapper.forEach((k, m) => k.classList.toggle('vis', m === i));
       }
-      billede.append(...imgs, pil('forrige', '‹', 'Forrige billede', -1), pil('naeste', '›', 'Næste billede', 1), prikker);
+      billede.append(...imgs, pil('forrige', '‹', UI.forrige, -1), pil('naeste', '›', UI.naeste, 1), prikker);
       let x0 = null;
       billede.ontouchstart = ev => { x0 = ev.touches[0].clientX; };
       billede.ontouchend = ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) vis(i + (dx < 0 ? 1 : -1)); x0 = null; };
@@ -86,7 +93,7 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
       if (e.pos) img.style.objectPosition = e.pos;
       billede.appendChild(img);
     } else {
-      billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note"></span></div>';
+      billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">' + UI.fotoMangler + '</span><span class="ph-note"></span></div>';
       billede.querySelector('.ph-note').textContent = e.note || '';
     }
     if (e.link){ link.href = e.link.url; link.textContent = e.link.txt; link.hidden = false; }
@@ -199,7 +206,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   const tekst = k.textContent;
   k.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(k.dataset.kopier); } catch (e) { return; }
-    k.textContent = 'Kopieret'; k.classList.add('ok');
+    k.textContent = UI.kopieret; k.classList.add('ok');
     setTimeout(() => { k.textContent = tekst; k.classList.remove('ok'); }, 1800);
   });
 });

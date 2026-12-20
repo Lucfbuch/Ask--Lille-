@@ -1,13 +1,15 @@
-# Bygger en/ og de/ versioner af index, turist og sejlere ud fra de danske filer.
+# Bygger en/ og de/ versioner af alle sider ud fra de danske filer.
 # Kør fra repo-roden:  python3 oversaettelse/oversaet.py
 import re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
 BASE = "https://askoe-lilleoe.dk/"
 BOOK = "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK"
-SIDER = ["index.html", "turist.html", "sejlere.html"]
+SIDER = ["index.html", "turist.html", "sejlere.html", "oebo.html", "oe-liv.html", "historie.html", "kalender.html"]
 
 from tekster import FAELLES, SIDE, NAV, FOOT, FB_SEKTION
+from tekster_sider import SIDER_NY
+import json
 
 def hreflang(fil):
     p = "" if fil == "index.html" else fil
@@ -41,6 +43,31 @@ def erstat(html, da, ny, hvor):
         return html
     return html.replace(da, ny)
 
+def erstat_hel(html, da, ny, hvor):
+    # Kun hele tekststykker: en attributværdi, teksten mellem to tags eller en hel JSON-streng.
+    m = re.match(r'^([\w-]+)="(.*)"$', da, re.S)
+    if m:
+        n = html.count(da)
+        html = html.replace(da, ny)
+    else:
+        html, n1 = re.subn(r'(>\s*)' + re.escape(da) + r'(\s*<)', lambda m: m.group(1) + ny + m.group(2), html)
+        js = lambda t: json.dumps(t, ensure_ascii=False)
+        html, n2 = re.subn(re.escape(js(da)), lambda m: js(ny), html)
+        n = n1 + n2
+    if n == 0:
+        fejl.append(f"[{hvor}] ikke fundet: {da[:70]!r}")
+    return html
+
+def ret_dansk(fil):
+    # Den danske side skal pege på sine egne en/de-udgaver.
+    sti = pathlib.Path(fil)
+    html = sti.read_text(encoding="utf-8")
+    ny = re.sub(r'<div class="sprog"[^>]*>.*?</div>', lambda m: sprogskifter(fil, "da", ""), html, count=1, flags=re.S)
+    if 'hreflang="x-default"' not in ny:
+        ny = ny.replace("</title>", "</title>\n" + hreflang(fil), 1)
+    if ny != html:
+        sti.write_text(ny, encoding="utf-8")
+
 def byg(fil, sprog):
     i = 1 if sprog == "en" else 2
     html = pathlib.Path(fil).read_text(encoding="utf-8")
@@ -51,17 +78,16 @@ def byg(fil, sprog):
     if fil == "index.html":
         html, n = re.subn(r'<section class="tight" id="foelg-med">.*?</section>', FB_SEKTION[sprog], html, count=1, flags=re.S)
         if n != 1: fejl.append(f"[{hvor}] foelg-med-sektion ikke fundet")
-    for row in SIDE[fil]:
+    for row in SIDE.get(fil, []):
         html = erstat(html, row[0], row[i], hvor)
+    for row in sorted(SIDER_NY.get(fil, []), key=lambda r: -len(r[0])):
+        html = erstat_hel(html, row[0], row[i], hvor)
     for row in FAELLES:
         html = html.replace(row[0], row[i])
     html = html.replace('<html lang="da">', f'<html lang="{sprog}">')
     # stier til fælles filer
     html = html.replace('href="styles.css', 'href="../styles.css').replace('src="script.js', 'src="../script.js')
     html = re.sub(r"(?<![./\w])images/", "../images/", html)
-    # links til sider, der kun findes på dansk
-    for dk in ("oebo.html", "oe-liv.html", "historie.html", "kalender.html"):
-        html = re.sub(r'href="' + re.escape(dk), 'href="../' + dk, html)
     if "hreflang=\"x-default\"" not in html:
         html = html.replace("</title>", "</title>\n" + hreflang(fil), 1)
     # delingskort (Open Graph): titel, adresse og sprog følger den oversatte side
@@ -73,6 +99,9 @@ def byg(fil, sprog):
     ud = pathlib.Path(sprog) / fil
     ud.parent.mkdir(exist_ok=True)
     ud.write_text(html, encoding="utf-8")
+
+for f in SIDER:
+    ret_dansk(f)
 
 for s in ("en", "de"):
     for f in SIDER:
