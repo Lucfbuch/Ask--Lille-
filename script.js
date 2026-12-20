@@ -617,7 +617,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   function d(s){ var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   function tid(t){ if (!t) return ''; return sprog === 'da' ? T.kl + t.replace(':', '.') : sprog === 'de' ? t + ' Uhr' : t; }
-  function dagTekst(x){ return x.getDate() + '. ' + T.md[x.getMonth()]; }
+  function dagTekst(x){ return x.getDate() + (sprog === 'en' ? ' ' : '. ') + T.md[x.getMonth()]; }
   var tom = liste.parentNode.querySelector('.kal-tom');
   fetch(liste.getAttribute('data-kalender'), {cache: 'no-cache'}).then(function(r){ return r.json(); }).then(function(data){
     var idag = new Date(); idag.setHours(0, 0, 0, 0);

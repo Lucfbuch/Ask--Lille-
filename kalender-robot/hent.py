@@ -1,14 +1,14 @@
 """Henter nye opslag fra øernes åbne Facebook-grupper (via Apify), lader en
-sprogmodel (GitHub Models) finde arrangementerne og skriver data/kalender.json.
+sprogmodel (Google Gemini, gratis-niveauet) finde arrangementerne og skriver data/kalender.json.
 
 Køres hver nat af .github/workflows/kalender.yml. Kræver:
   APIFY_TOKEN   (repo-hemmelighed fra Lucas' gratis Apify-konto)
-  GITHUB_TOKEN  (sættes automatisk af GitHub Actions, med models: read)
+  GEMINI_API_KEY (repo-hemmelighed, gratis nøgle fra aistudio.google.com)
 
 Lokalt kan man prøve uden netværk:
   python3 kalender-robot/hent.py --opslag fil.json --svar fil.json
 """
-import argparse, datetime as dt, json, os, pathlib, sys, time, urllib.request
+import argparse, datetime as dt, json, os, pathlib, sys, time, urllib.error, urllib.request
 from zoneinfo import ZoneInfo
 
 GRUPPER = [
@@ -22,7 +22,8 @@ DAGE_TILBAGE = 10
 PR_GRUPPE = 15
 MAX_I_ALT = 40
 AKTOR = "apify~facebook-groups-scraper"
-MODEL = "openai/gpt-4.1-mini"
+# Gemini-navne skifter; prøv i rækkefølge, til én svarer.
+MODELLER = ["gemini-flash-latest", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]
 FIL = pathlib.Path(__file__).resolve().parent.parent / "data" / "kalender.json"
 TZ = ZoneInfo("Europe/Copenhagen")
 
@@ -104,13 +105,24 @@ Opslag:
 
 
 def spoerg_model(opslag, idag):
-    svar = http("https://models.github.ai/inference/chat/completions", {
-        "model": MODEL,
-        "temperature": 0,
-        "response_format": {"type": "json_object"},
-        "messages": [{"role": "user", "content": PROMPT.format(idag=idag, opslag=json.dumps(opslag, ensure_ascii=False))}],
-    }, {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
-    return json.loads(svar["choices"][0]["message"]["content"])
+    tekst = PROMPT.format(idag=idag, opslag=json.dumps(opslag, ensure_ascii=False))
+    krop = {"contents": [{"parts": [{"text": tekst}]}],
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    sidste_fejl = None
+    for model in MODELLER:
+        try:
+            svar = http(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                        krop, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+            ud = "".join(d.get("text", "") for d in svar["candidates"][0]["content"]["parts"])
+            print(f"model: {model}")
+            return json.loads(ud)
+        except urllib.error.HTTPError as e:
+            sidste_fejl = f"{model}: HTTP {e.code} {e.read().decode(errors='replace')[:300]}"
+            print(sidste_fejl)
+        except (KeyError, IndexError, ValueError) as e:
+            sidste_fejl = f"{model}: uventet svar ({e})"
+            print(sidste_fejl)
+    sys.exit(f"Ingen Gemini-model svarede. Sidste fejl: {sidste_fejl}")
 
 
 def dato(s):
