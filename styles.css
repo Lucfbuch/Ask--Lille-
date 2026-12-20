@@ -1311,3 +1311,14 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .im-billede .k-prikker button{width:8px;height:8px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.35);cursor:pointer;transition:background .3s,transform .3s}
 .im-billede .k-prikker button.vis{background:#fff;transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){.karrusel picture img,.im-billede.karrusel img{transition:none}}
+
+
+/* Øbo: færgesituationen (link til Bevar Bandholm) */
+.faerge-sag .split{gap:64px}
+.faerge-sag .split-billede{aspect-ratio:4/3;min-height:0}
+.faerge-sag-tekst h2{margin-bottom:18px}
+.faerge-sag-tekst .sek-lede{margin-bottom:16px;max-width:52ch}
+.faerge-sag-tekst p:not(.sek-label):not(.sek-lede){font-size:16px;color:#3A4A4E;max-width:52ch}
+.faerge-sag-tekst h3{font-size:21px;margin:28px 0 8px;padding-top:24px;border-top:1px solid var(--linje)}
+.faerge-sag-tekst .btn{margin-top:22px}
+@media(max-width:860px){.faerge-sag .split{gap:26px}.faerge-sag-tekst h3{margin-top:22px;padding-top:20px}}
