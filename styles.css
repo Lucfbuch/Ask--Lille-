@@ -1170,3 +1170,99 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .ank-1{grid-row:1/3}
 .ank-coll figcaption{position:absolute;left:14px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(18,28,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:6px 10px 5px;border-radius:3px;line-height:1.3}
 @media(max-width:700px){.ank-coll{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:240px 150px;gap:8px}.ank-1{grid-row:auto;grid-column:1/3}}
+
+/* ===== Mobilfinish (dec 2026): roligere, kortere sider og større trykflader på telefon ===== */
+@media(max-width:1100px){
+  .nav-delt .burger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin-right:-8px;padding:0}
+  .nav-hoejre .sprog.knap>a[aria-current]{padding:9px 10px;min-height:36px}
+  .sprog-menu a{padding:10px 12px}
+  .mobilmenu li a{padding:12px 0}
+}
+@media(max-width:620px){
+  /* Knapper: hele bredden, så de står roligt og er lette at ramme */
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:8px}
+  .hero-actions .btn{text-align:center;padding:15px 22px}
+  .btn{max-width:100%}
+  .pris-tabel .btn,.kort .btn,.cta-banner .btn{display:block;text-align:center}
+  .cta-banner{padding:32px 24px}
+  .cta-banner .btn{width:100%}
+
+  /* Billedkort: swipe-række i stedet for en lang stak */
+  .grid-sev,.grid-3:has(>.foto-kort){display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:30px -24px 0!important;padding:4px 24px 18px;scroll-padding:0 24px;overscroll-behavior-x:contain}
+  .grid-sev::-webkit-scrollbar,.grid-3:has(>.foto-kort)::-webkit-scrollbar{display:none}
+  .grid-sev>.foto-kort,.grid-3:has(>.foto-kort)>.foto-kort{flex:0 0 80%;scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .foto-kort .fk-billede{aspect-ratio:3/2}
+  .fk-tekst{padding:16px 18px 18px;gap:6px}
+  .fk-tekst h3{font-size:20px}
+  .fk-tekst p{font-size:14px;line-height:1.5}
+  .fk-tekst .pil{font-size:12.5px;padding-top:4px}
+  .swipe-prikker{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .swipe-prikker i{width:6px;height:6px;border-radius:50%;background:rgba(120,90,50,.25);transition:background .2s,width .2s}
+  .swipe-prikker i.on{background:#9A3B26;width:18px;border-radius:3px}
+
+  /* Tekstkort (Facebook, foreninger, kom i land): ikon til venstre, mindre luft */
+  .kort{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:18px 18px 16px}
+  .kort>*{grid-column:2}
+  .kort>.ikon{grid-column:1;grid-row:1/span 6;font-size:24px;margin:2px 0 0}
+  .kort>.ikon svg,.kort>.ikon img{width:28px;height:28px}
+  .kort h3{font-size:19px;margin-bottom:4px}
+  .kort p{font-size:14px;line-height:1.5;margin-bottom:8px}
+  .grid-3:has(>.kort),.grid-2:has(>.kort){gap:10px!important}
+
+  /* Praktiske links: kompakte rækker med pil */
+  .grid-4:has(>.p-kort){gap:8px!important;margin-top:26px!important}
+  .p-kort{position:relative;padding:14px 40px 14px 16px;border-radius:10px}
+  .p-kort::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg);color:#9A3B26}
+  .p-kort .mono{font-size:10.5px;margin-bottom:3px}
+  .p-kort strong{font-size:16px;margin-bottom:1px}
+
+  /* Forsidens "styr på det praktiske": én kolonne, ikon til venstre */
+  .s6-prak{grid-template-columns:1fr;gap:8px}
+  .s6-p{display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:2px;padding:16px 16px 14px}
+  .s6-p>*{grid-column:2}
+  .s6-p>.s6-ikon{grid-column:1;grid-row:1/span 3;font-size:24px;margin:0}
+  .s6-p em{padding-top:4px}
+
+  /* Faciliteter på sejlersiden: tætte rækker */
+  .fac-grid{margin-top:28px}
+  .fac{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:16px 18px}
+  .fac>*{grid-column:2}
+  .fac .ikon{grid-column:1;grid-row:1/span 2;font-size:22px;margin:0}
+  .fac h3{font-size:17px;margin-bottom:2px}
+
+  /* Kortchips og lukkeknap: til at ramme med en tommelfinger */
+  .vv-knap{font-size:13.5px;padding:10px 14px}
+  .vv-info .vi-luk{width:40px;height:40px;top:0;right:0;font-size:18px}
+
+  /* Havnens luftfoto: numre på fotoet, navne som knapper under */
+  .foto-annoteret .foto-tag{font-size:0;gap:0;padding:0;width:24px;height:24px;justify-content:center;border:2px solid #fff;background:#9A3B26}
+  .foto-annoteret .foto-tag::before{display:none}
+  .foto-annoteret .foto-tag .cam{display:none}
+  .foto-annoteret .foto-tag::after{content:attr(data-nr);font-size:11.5px;font-weight:600;font-family:'Inter',sans-serif;color:#fff}
+  .foto-annoteret span.foto-tag{background:rgba(12,34,41,.82)}
+  .tag-liste{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag-liste button{display:inline-flex;align-items:center;gap:8px;font:600 13.5px 'Inter',sans-serif;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(120,90,50,.25);background:#FBF8F1;color:var(--blaek);cursor:pointer}
+  .tag-liste button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#9A3B26;color:#fff;font-size:11.5px}
+
+  /* Små billedtekster: læselige */
+  figcaption{font-size:11px!important}
+  .on-billeder .on-foto figcaption{font-size:10.5px!important}
+
+  /* Footer: to kolonner og luft mellem links */
+  footer{padding:48px 0 32px}
+  footer .foot-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 16px;margin-bottom:32px}
+  footer .foot-grid>:first-child{grid-column:1/-1}
+  footer li{margin:0}
+  footer li a{display:block;padding:7px 0}
+  footer .foot-bund{font-size:12px}
+
+  .vv-knapper{scroll-padding:0 24px}
+  .dag-knap{font-size:.95em}
+  .dag-knap::after{margin-left:10px}
+  .pris-tabel{padding:22px 20px!important}
+  .pris-tabel .btn{padding:14px 16px}
+  .tag-liste button:disabled{background:transparent;border-style:dashed}
+  .ktl-boks{padding:22px 20px!important}
+  .ktl-boks .ikon{font-size:24px!important;margin-bottom:8px!important}
+}
+@media(min-width:621px){.tag-liste,.swipe-prikker{display:none}}
