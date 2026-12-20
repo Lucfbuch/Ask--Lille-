@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=78">
+<link rel="stylesheet" href="styles.css?v=79">
 </head>
 <body class="mag">
 
@@ -103,9 +103,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="faellesskab">
-        <div class="fk-billede">
-          <div class="ph ph--flad"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">Fællesspisning, banko eller sommerudflugt</span></div>
-        </div>
+        <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="images/faellesskab/01.webp" type="image/webp"><img src="images/faellesskab/01.jpg" alt="Øboer ved et langt bord ved legepladsen, med mad og øl i sommersolen" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="images/faellesskab/02.webp" type="image/webp"><img src="images/faellesskab/02.jpg" alt="Sommeraften ved den gamle skole med havestole og borde fulde af naboer" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/03.webp" type="image/webp"><img src="images/faellesskab/03.jpg" alt="Frokost ved det lange bord på grundejerforeningens arbejdsdag" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/04.webp" type="image/webp"><img src="images/faellesskab/04.jpg" alt="Lange borde under et hvidt festtelt på græsplænen" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/05.webp" type="image/webp"><img src="images/faellesskab/05.jpg" alt="Stor fællesspisning i en lade med lange borde og buffet" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/06.webp" type="image/webp"><img src="images/faellesskab/06.jpg" alt="Fællesspisning ved borde i beboerhuset" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/07.webp" type="image/webp"><img src="images/faellesskab/07.jpg" alt="Ringdans på pladsen en sommeraften" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/08.webp" type="image/webp"><img src="images/faellesskab/08.jpg" alt="Havefest i telt med guirlander ved indgangen" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/09.webp" type="image/webp"><img src="images/faellesskab/09.jpg" alt="Fest i beboerhuset med levende lys og hatte" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/10.webp" type="image/webp"><img src="images/faellesskab/10.jpg" alt="Naboer i snak ved bordet med stearinlys og blomster" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
         <div class="fk-tekst">
           <h3>Fællesskabet om bordet</h3>
           <p>Sommerudflugt, julebanko og fællesspisning. Her mødes helårs- og sommerhusbeboere.</p>
@@ -395,7 +393,7 @@
  },
  "faellesskab": {
   "titel": "Fællesskabet om bordet",
-  "note": "Fællesspisning, banko eller sommerudflugt",
+  "billeder": [{"img": "images/faellesskab/01.jpg", "alt": "Øboer ved et langt bord ved legepladsen, med mad og øl i sommersolen"}, {"img": "images/faellesskab/02.jpg", "alt": "Sommeraften ved den gamle skole med havestole og borde fulde af naboer"}, {"img": "images/faellesskab/03.jpg", "alt": "Frokost ved det lange bord på grundejerforeningens arbejdsdag"}, {"img": "images/faellesskab/04.jpg", "alt": "Lange borde under et hvidt festtelt på græsplænen"}, {"img": "images/faellesskab/05.jpg", "alt": "Stor fællesspisning i en lade med lange borde og buffet"}, {"img": "images/faellesskab/06.jpg", "alt": "Fællesspisning ved borde i beboerhuset"}, {"img": "images/faellesskab/07.jpg", "alt": "Ringdans på pladsen en sommeraften"}, {"img": "images/faellesskab/08.jpg", "alt": "Havefest i telt med guirlander ved indgangen"}, {"img": "images/faellesskab/09.jpg", "alt": "Fest i beboerhuset med levende lys og hatte"}, {"img": "images/faellesskab/10.jpg", "alt": "Naboer i snak ved bordet med stearinlys og blomster"}],
   "tekst": [
    "Beboerforeningen står bag de fælles arrangementer, der samler øerne: sommerudflugten, æblepluk, julebankoen og fællesspisningerne. Det er her, nye og gamle øboer lærer hinanden at kende.",
    "Hvornår det næste arrangement er, bliver slået op i Facebook-grupperne."
@@ -444,6 +442,6 @@
  }
 }
 </script>
-<script src="script.js?v=40"></script>
+<script src="script.js?v=41"></script>
 </body>
 </html>
