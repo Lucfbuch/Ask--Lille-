@@ -1141,11 +1141,10 @@ header.h-mag.har-aarstid{position:relative}
 .jul-kvist .hat{fill:#B8A27A}
 .jul-kvist .glans{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.6;stroke-linecap:round}
 /* Æblegrenene følger årstiden: blomster om foråret, modne æbler om efteråret, bare grene om vinteren. */
-:is(html[data-aarstid=vinter],html[data-aarstid=jul]) .gren :is(.aeble,.stilk,.kronblad,.midte){display:none}
-html[data-aarstid=foraar] .gren .aeble,html[data-aarstid=foraar] .gren .stilk{display:none}
+:is(html[data-aarstid=vinter],html[data-aarstid=jul]) .gren :is(.kronblad,.midte){display:none}
 html[data-aarstid=foraar] .gren .kronblad{fill-opacity:.4}
 html[data-aarstid=efteraar] .gren .kronblad,html[data-aarstid=efteraar] .gren .midte{display:none}
-html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.8}
+html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 @media(max-width:900px){.jul-kvist{width:180px;right:-14px;top:-44px}}
 @media(max-width:620px){.jul-kvist{width:150px;right:-10px;top:-40px}}
 
@@ -1161,3 +1160,6 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.8}
 .paaske-hare svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:900px){.paaske-hare{width:180px;left:-10px;bottom:-28px}}
 @media(max-width:620px){.paaske-hare{width:150px;left:-6px;bottom:-24px}}
+/* Æblerne på grenene er altid røde, også når grenen er grøn. */
+.gren .aeble{fill:#C13B2A;fill-opacity:.75;stroke:#9A3B26}
+.gren--lys .aeble{fill:#E58A6E;stroke:#E58A6E}
