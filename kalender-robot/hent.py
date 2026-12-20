@@ -23,7 +23,8 @@ PR_GRUPPE = 15
 MAX_I_ALT = 40
 AKTOR = "apify~facebook-groups-scraper"
 # Gemini-navne skifter; prøv i rækkefølge, til én svarer.
-MODELLER = ["gemini-flash-latest", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]
+# Lite-modellerne først: de er hurtige og rigeligt gode til at læse opslag.
+MODELLER = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"]
 FIL = pathlib.Path(__file__).resolve().parent.parent / "data" / "kalender.json"
 TZ = ZoneInfo("Europe/Copenhagen")
 
@@ -112,12 +113,15 @@ def spoerg_model(opslag, idag):
     for model in MODELLER:
         try:
             svar = http(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                        krop, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+                        krop, {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=300)
             ud = "".join(d.get("text", "") for d in svar["candidates"][0]["content"]["parts"])
             print(f"model: {model}")
             return json.loads(ud)
         except urllib.error.HTTPError as e:
             sidste_fejl = f"{model}: HTTP {e.code} {e.read().decode(errors='replace')[:300]}"
+            print(sidste_fejl)
+        except (TimeoutError, urllib.error.URLError) as e:
+            sidste_fejl = f"{model}: intet svar ({e})"
             print(sidste_fejl)
         except (KeyError, IndexError, ValueError) as e:
             sidste_fejl = f"{model}: uventet svar ({e})"
