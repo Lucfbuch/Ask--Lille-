@@ -508,7 +508,7 @@ footer{background:var(--hav-dyb);color:rgba(232,240,236,.7);padding:64px 0 40px;
 footer .brand{color:#fff;font-size:20px;display:block;margin-bottom:8px}
 footer .aeble-o .blad{fill:#AED98C}
 footer .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:48px}
-footer h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:'IBM Plex Mono';font-weight:500;margin-bottom:14px}
+footer h3.foot-h{line-height:1.3;color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:'IBM Plex Mono';font-weight:500;margin-bottom:14px}
 footer ul{list-style:none}
 footer li{margin-bottom:8px}
 footer a{text-decoration:none;transition:color .15s}
@@ -1085,7 +1085,7 @@ a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width
 .medlem-tekst p:not(.medlem-label):not(.medlem-pris){color:var(--graa);margin-bottom:12px;max-width:52ch}
 .medlem-tekst p:last-child{margin-bottom:0}
 .medlem-trin{background:#21352B;color:#F3EEE3;padding:44px 44px 40px}
-.medlem-trin h4{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;letter-spacing:-.01em;margin-bottom:26px;color:#fff}
+.medlem-trin h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;letter-spacing:-.01em;margin-bottom:26px;color:#fff}
 .medlem-trin ol{list-style:none;counter-reset:trin;display:grid;gap:0}
 .medlem-trin li{counter-increment:trin;position:relative;padding:18px 0 18px 54px;border-top:1px solid rgba(243,238,227,.16);color:rgba(243,238,227,.78);line-height:1.55}
 .medlem-trin li:first-child{border-top:none;padding-top:0}
