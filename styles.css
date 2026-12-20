@@ -818,7 +818,8 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .mag nav.top{background:rgba(245,239,228,.88)}
 .mag h1,.mag h2,.mag .s6-o-tekst strong,.mag .s6-dag-liste strong,.mag .s-derfor-grid strong,.mag .h-navn{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em}
 .mag h2{font-size:clamp(32px,4.4vw,54px)}
-.mag .sek-label{color:#3F6A4C;letter-spacing:.22em}
+.mag .sek-label{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:0;text-transform:none;color:#3F6A4C;margin-bottom:8px}
+@media(max-width:520px){.mag .sek-label{font-size:20px;margin-bottom:6px}}
 .mag .s6-p,.mag .kort,.mag .s6-o{border-radius:6px}
 .mag .s6-p,.mag .kort{background:#FBF8F1;border-color:rgba(120,90,50,.18)}
 .mag .s6-ankomst-foto,.mag .s6-faelles figure,.mag .kort-teaser{border-radius:4px}
@@ -1312,3 +1313,14 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .im-billede .k-prikker button{width:8px;height:8px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.35);cursor:pointer;transition:background .3s,transform .3s}
 .im-billede .k-prikker button.vis{background:#fff;transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){.karrusel picture img,.im-billede.karrusel img{transition:none}}
+
+
+/* Øbo: færgesituationen (link til Bevar Bandholm) */
+.faerge-sag .split{gap:64px}
+.faerge-sag .split-billede{aspect-ratio:4/3;min-height:0}
+.faerge-sag-tekst h2{margin-bottom:18px}
+.faerge-sag-tekst .sek-lede{margin-bottom:16px;max-width:52ch}
+.faerge-sag-tekst p:not(.sek-label):not(.sek-lede){font-size:16px;color:#3A4A4E;max-width:52ch}
+.faerge-sag-tekst h3{font-size:21px;margin:28px 0 8px;padding-top:24px;border-top:1px solid var(--linje)}
+.faerge-sag-tekst .btn{margin-top:22px}
+@media(max-width:860px){.faerge-sag .split{gap:26px}.faerge-sag-tekst h3{margin-top:22px;padding-top:20px}}
