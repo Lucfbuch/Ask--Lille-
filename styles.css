@@ -360,6 +360,7 @@ a.foto-kort:hover .fk-billede img{transform:scale(1.06)}
 .stemning .wrap{position:relative;z-index:1;padding:130px 28px 54px;width:100%}
 .stemning .sted{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:12px}
 .stemning .citat{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.6vw,42px);font-weight:600;line-height:1.12;color:#fff;max-width:24ch;text-shadow:0 2px 22px rgba(0,0,0,.4)}
+.stemning .under{margin-top:12px;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(255,255,255,.9);max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 @media(min-width:900px){.stemning--fast{background-attachment:fixed}}
 
 /* Mosaik-galleri */
