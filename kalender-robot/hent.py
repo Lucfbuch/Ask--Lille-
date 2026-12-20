@@ -97,7 +97,10 @@ Svar KUN med JSON i denne form:
   "aflyst": false
 }}]}}
 
-Titlen er højst 6 ord, "kort" er én almindelig sætning på højst 110 tegn. Skriv naturligt og nøgternt,
+Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Gløgg og æbleskiver på Krukken" eller
+"Julebanko i forsamlingshuset". Undgå tomme titler som "Åbent hus" eller "Arrangement". Brug stedet, hvis det kan ses
+af opslaget, kommentarerne eller gruppens navn (fx Askø Købmandshandel = købmanden). "kort" er én almindelig sætning på højst 110 tegn.
+På engelsk skrives klokkeslæt som "1 to 5 pm", på dansk og tysk som "13 til 17" / "13 bis 17 Uhr". Skriv naturligt og nøgternt,
 som en nabo ville sige det. Ingen reklamesprog, ingen udråbstegn, ingen tankestreger, ingen emojis, ingen personnavne.
 Opfind intet, der ikke står i opslaget. Tyske tekster bruger "du".
 
