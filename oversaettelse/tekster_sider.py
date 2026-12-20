@@ -391,3 +391,7 @@ SIDER_NY["kalender.html"] = [
  ('alt="Krokus i foråret"', 'alt="Crocuses in spring"', 'alt="Krokusse im Frühling"'),
  ('alt="Svaner på vandet ved Askø"', 'alt="Swans on the water off Askø"', 'alt="Schwäne auf dem Wasser vor Askø"'),
 ]
+
+# Beredskabet på Øbo (dec 2026)
+from tekster import BEREDSKAB
+SIDER_NY["oebo.html"].append(BEREDSKAB)
