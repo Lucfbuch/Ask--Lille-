@@ -273,6 +273,8 @@ SIDE["turist.html"] = [
  ('"De to sheltere på græsset ved den gamle skole på Askø"', '"The two shelters on the grass by the old school on Askø"', '"Die zwei Shelter auf der Wiese an der alten Schule auf Askø"'),
  ('alt="Borde og bænke på teltpladsen ved havnehuset på Askø"', 'alt="Picnic tables at the tent site by the harbour house on Askø"', 'alt="Picknicktische auf dem Zeltplatz am Hafenhaus auf Askø"'),
  ('<figcaption>Teltpladsen ved havnen</figcaption>', '<figcaption>Tent site by the harbour</figcaption>', '<figcaption>Zeltplatz am Hafen</figcaption>'),
+ ('alt="Den gamle skole på Askø med gule mursten og røde tegl i forårssol"', 'alt="The old school on Askø, yellow brick and red tiles in spring sunshine"', 'alt="Die alte Schule auf Askø, gelber Backstein und rote Ziegel in der Frühlingssonne"'),
+ ('<figcaption>Den gamle skole</figcaption>', '<figcaption>The old school</figcaption>', '<figcaption>Die alte Schule</figcaption>'),
  ('<figcaption>Shelterne</figcaption>', '<figcaption>The shelters</figcaption>', '<figcaption>Die Shelter</figcaption>'),
  ('<p class="sek-label reveal">Overnatning</p>\n      <h2 class="reveal">Bliv en nat eller to</h2>\n      <p class="sek-lede reveal">Du kan nå det meste på en dag, men du kan også godt blive. Der er ikke noget hotel på øerne, men der er tre steder at sove.</p>',
   '<p class="sek-label reveal">Where to stay</p>\n      <h2 class="reveal">Stay a night or two</h2>\n      <p class="sek-lede reveal">You can see most of it in a day, but you can also stay. There is no hotel on the islands, but there are three places to sleep.</p>',

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=58">
+<link rel="stylesheet" href="../styles.css?v=59">
 </head>
 <body class="mag">
 
@@ -189,25 +189,26 @@
 <section id="overnatning">
   <div class="wrap on-grid">
     <div class="on-billeder reveal">
-      <figure class="on-stor"><picture style="display:contents"><source srcset="../images/teltplads.webp" type="image/webp"><img src="../images/teltplads.jpg" alt="Picnic tables at the tent site by the harbour house on Askø" loading="lazy"></picture><figcaption>Tent site by the harbour</figcaption></figure>
-      <figure class="on-lille"><picture style="display:contents"><source srcset="../images/shelter.webp" type="image/webp"><img src="../images/shelter.jpg" alt="The two shelters on the grass by the old school on Askø" loading="lazy"></picture><figcaption>The shelters</figcaption></figure>
+      <figure class="on-foto vis" data-foto="0"><picture style="display:contents"><source srcset="../images/teltplads.webp" type="image/webp"><img src="../images/teltplads.jpg" alt="Picnic tables at the tent site by the harbour house on Askø" loading="lazy"></picture><figcaption>Tent site by the harbour</figcaption></figure>
+      <figure class="on-foto" data-foto="1"><picture style="display:contents"><source srcset="../images/shelter.webp" type="image/webp"><img src="../images/shelter.jpg" alt="The two shelters on the grass by the old school on Askø" loading="lazy"></picture><figcaption>The shelters</figcaption></figure>
+      <figure class="on-foto" data-foto="2"><picture style="display:contents"><source srcset="../images/skolen.webp" type="image/webp"><img src="../images/skolen.jpg" alt="The old school on Askø, yellow brick and red tiles in spring sunshine" loading="lazy"></picture><figcaption>The old school</figcaption></figure>
     </div>
     <div class="on-tekst">
       <p class="sek-label reveal">Where to stay</p>
       <h2 class="reveal">Stay a night or two</h2>
       <p class="sek-lede reveal">You can see most of it in a day, but you can also stay. There is no hotel on the islands, but there are three places to sleep.</p>
       <ol class="on-liste">
-        <li class="reveal">
+        <li class="reveal" data-foto="0">
           <h3><button type="button" class="on-knap" aria-expanded="false">A tent by the harbour</button></h3>
           <p>The tent site is on the grass by the harbour house, a couple of minutes from the ferry. There are picnic tables, and you can use the showers and toilets in the harbour house.</p>
           <a href="sejlere.html#havnekort">See it on the harbour map →</a>
         </li>
-        <li class="reveal" data-emne="shelter">
+        <li class="reveal" data-foto="1" data-emne="shelter">
           <h3><button type="button" class="on-knap" aria-expanded="false">A shelter by the old school</button></h3>
           <p>Two shelters that sleep five each, with a fire pit, drinking water and access to the school's toilet. The shelters must be booked in advance.</p>
           <a href="https://bookenshelter.dk/naturlandet/shelterplads/askoe/">Book a shelter (in Danish) →</a>
         </li>
-        <li class="reveal">
+        <li class="reveal" data-foto="2">
           <h3><button type="button" class="on-knap" aria-expanded="false">A bed at the old school</button></h3>
           <p>The residents' association rents out beds at the school, in rooms with access to a shower and toilet. Groups can also rent the kitchen and dining room.</p>
           <a href="../dokumenter/renting-askoe-school-en.pdf">How to rent the school (PDF) →</a>
@@ -576,12 +577,15 @@
   var liste = document.querySelector('.on-liste');
   if(!liste) return;
   liste.classList.add('on-js');
+  var fotos = document.querySelectorAll('.on-foto');
+  function visFoto(n){ fotos.forEach(function(f){ f.classList.toggle('vis', f.dataset.foto === n); }); }
   liste.querySelectorAll('.on-knap').forEach(function(k){
     var li = k.closest('li');
     k.addEventListener('click', function(){
       var aaben = !li.classList.contains('aaben');
       li.classList.toggle('aaben', aaben);
       k.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+      if(aaben) visFoto(li.dataset.foto);
     });
   });
 })();
