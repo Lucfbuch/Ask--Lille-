@@ -69,11 +69,35 @@ def forenkl(opslag):
         ud.append({
             "id": url,
             "gruppe": o.get("groupTitle") or "",
+            # Hvem der slog op (fx en café eller købmanden) og evt. delt opslag/sted giver modellen konteksten.
+            "slaaet_op_af": ((o.get("user") or {}).get("name") or "")[:80],
+            "ekstra": ekstra_tekst(o),
             "slaaet_op": o.get("time") or "",
             "tekst": tekst[:2500],
             "kommentarer": [k[:300] for k in kommentarer[:8]],
         })
     return ud
+
+
+def ekstra_tekst(o):
+    """Saml tekst fra delte opslag, vedhæftninger og steder, hvis Apify har den med."""
+    stykker = []
+    def gaa(v, dybde=0):
+        if dybde > 3 or len(stykker) > 12:
+            return
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k in ("text", "title", "name", "description", "caption", "placeName", "locationName") and isinstance(x, str) and x.strip():
+                    stykker.append(x.strip()[:300])
+                elif isinstance(x, (dict, list)):
+                    gaa(x, dybde + 1)
+        elif isinstance(v, list):
+            for x in v[:5]:
+                gaa(x, dybde + 1)
+    for felt in ("sharedPost", "attachments", "location", "place", "checkin", "taggedLocation", "event"):
+        if o.get(felt):
+            gaa(o[felt])
+    return " | ".join(dict.fromkeys(stykker))[:1200]
 
 
 PROMPT = """Du hjælper hjemmesiden for øerne Askø og Lilleø med en lille kalender.
@@ -98,8 +122,10 @@ Svar KUN med JSON i denne form:
 }}]}}
 
 Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Gløgg og æbleskiver på Krukken" eller
-"Julebanko i forsamlingshuset". Undgå tomme titler som "Åbent hus" eller "Arrangement". Brug stedet, hvis det kan ses
-af opslaget, kommentarerne eller gruppens navn (fx Askø Købmandshandel = købmanden). "kort" er én almindelig sætning på højst 110 tegn.
+"Julebanko i forsamlingshuset". Undgå tomme titler som "Åbent hus", "Åbent på øen" eller "Arrangement", og skriv ingen datoer i titlen.
+Find stedet i opslaget, kommentarerne, "ekstra", gruppens navn (Askø Købmandshandel = købmanden) eller i "slaaet_op_af",
+når det er en forretning eller forening (fx Askø-Krukken = caféen Krukken). Skriv aldrig privatpersoners navne.
+"sted" er et konkret sted (fx "Askø-Krukken", "Købmanden", "Forsamlingshuset"), ikke bare "Askø og Lilleø"; ellers null. "kort" er én almindelig sætning på højst 110 tegn.
 På engelsk skrives klokkeslæt som "1 to 5 pm", på dansk og tysk som "13 til 17" / "13 bis 17 Uhr". Skriv naturligt og nøgternt,
 som en nabo ville sige det. Ingen reklamesprog, ingen udråbstegn, ingen tankestreger, ingen emojis, ingen personnavne.
 Opfind intet, der ikke står i opslaget. Tyske tekster bruger "du".
