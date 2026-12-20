@@ -259,6 +259,30 @@ a.kort:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,51,60,.10
 .stop .klok{font-family:'IBM Plex Mono';font-size:13px;color:var(--aeble);font-weight:500;display:block;margin-bottom:4px}
 .stop h3{font-size:20px;margin-bottom:6px}
 .stop p{font-size:15px;color:var(--graa);max-width:52ch}
+/* Dagsprogrammet på turistsiden: fold ud ved tryk */
+.dag-valg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.dag-fane{all:unset;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.02em;padding:9px 18px;border:1px solid rgba(193,59,42,.45);border-radius:99px;color:var(--aeble);transition:background .2s ease,color .2s ease}
+.dag-fane:hover{background:rgba(193,59,42,.08)}
+.dag-fane[aria-selected="true"]{background:var(--aeble);color:#fff;border-color:var(--aeble)}
+.dag-fane:focus-visible{outline:2px solid var(--aeble);outline-offset:3px}
+#dagsprogram h2{text-wrap:balance}
+@media(max-width:600px){.dag-valg{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}.dag-fane{text-align:center;padding:10px 8px}}
+#dagsprogram .tidslinje:not([hidden]){animation:dagInd .35s ease}
+@keyframes dagInd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dag-js .stop{cursor:pointer;padding-bottom:22px}
+.dag-js .stop:last-child{padding-bottom:0}
+.dag-js .stop h3{margin-bottom:0}
+.dag-knap{all:unset;cursor:pointer;display:inline;font:inherit;color:inherit;transition:color .2s ease}
+.dag-knap::after{content:"";display:inline-block;vertical-align:middle;margin-left:14px;width:8px;height:8px;border-right:1.5px solid var(--aeble);border-bottom:1.5px solid var(--aeble);transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+.dag-js .stop:hover .dag-knap{color:var(--aeble)}
+.dag-knap:focus-visible{outline:2px solid var(--aeble);outline-offset:4px;border-radius:2px}
+.dag-js .aaben .dag-knap::after{transform:translateY(2px) rotate(-135deg)}
+.dag-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.dag-fold > div{overflow:hidden;min-height:0}
+.dag-fold p{padding-top:8px}
+.dag-fold a{color:var(--aeble)}
+.dag-js .aaben .dag-fold{grid-template-rows:1fr}
+@media(prefers-reduced-motion:reduce){.dag-fold,.dag-knap::after{transition:none}#dagsprogram .tidslinje{animation:none!important}}
 
 /* Events */
 .events{border-top:1px solid var(--linje)}
