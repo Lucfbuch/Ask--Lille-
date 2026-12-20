@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=59">
+<link rel="stylesheet" href="../styles.css?v=60">
 </head>
 <body class="mag">
 
@@ -151,12 +151,18 @@
   </div>
 </section>
 
-<section>
+<section id="dagsprogram">
   <div class="wrap">
     <p class="sek-label reveal">Day plan</p>
-    <h2 class="reveal">What your day could look like</h2>
-    <p class="sek-lede reveal">A suggestion for a classic day trip by bike. Times depend on the ferry timetable, so check the current one before you set off.</p>
-    <div class="tidslinje">
+    <h2 class="reveal">What your trip could look like</h2>
+    <p class="sek-lede reveal">Choose how you are coming and get a suggested plan. Times depend on the ferry timetable, so check the current one before you set off.</p>
+    <div class="dag-valg reveal" role="tablist" aria-label="How are you coming?">
+      <button type="button" role="tab" class="dag-fane" id="fane-cykel" aria-controls="dag-cykel" aria-selected="true">By bike</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-gaa" aria-controls="dag-gaa" aria-selected="false" tabindex="-1">On foot</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-nat" aria-controls="dag-nat" aria-selected="false" tabindex="-1">Staying the night</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-baad" aria-controls="dag-baad" aria-selected="false" tabindex="-1">By boat</button>
+    </div>
+    <div class="tidslinje" id="dag-cykel" role="tabpanel" aria-labelledby="fane-cykel">
       <div class="stop reveal">
         <span class="klok">Morning · Kragenæs harbour</span>
         <h3>On board the ferry</h3>
@@ -181,6 +187,87 @@
         <span class="klok">Late afternoon</span>
         <h3>A bench with a sea view</h3>
         <p>All over the islands you will find tables and benches, most of them looking out over the sea. Find yours before the ferry sails back.</p>
+      </div>
+    </div>
+    <div class="tidslinje" id="dag-gaa" role="tabpanel" aria-labelledby="fane-gaa" hidden>
+      <div class="stop reveal">
+        <span class="klok">Morning · Kragenæs harbour</span>
+        <h3>On the ferry without a bike</h3>
+        <p>You can easily do the day on foot. Most places on Askø are 2 to 3 km from the harbour. If you want a bike after all, you can rent one at the harbour.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Late morning · Askø</span>
+        <h3>Walk up to the grocery shop</h3>
+        <p>It is about 2 km from the harbour to the grocery shop, around 25 minutes on foot. Pick up coffee and something for lunch.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Midday · Askø Church</span>
+        <h3>The church, the museum and the café</h3>
+        <p>The church, Askø Museum and Café Askø Krukken are close to each other. Have lunch at the café or on a bench by the church.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Afternoon · Askø Church Path</span>
+        <h3>Walk the church path</h3>
+        <p>The waymarked route runs through meadows and fields and past some of the best views. Switch on the walking trails on the map further down to see where they go.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Late afternoon · Askø harbour</span>
+        <h3>Back to the harbour</h3>
+        <p>Head back in good time. If you have time to spare, sit by the water and watch the ferry come in.</p>
+      </div>
+    </div>
+    <div class="tidslinje" id="dag-nat" role="tabpanel" aria-labelledby="fane-nat" hidden>
+      <div class="stop reveal">
+        <span class="klok">Day 1 · Afternoon</span>
+        <h3>On the ferry with your bags</h3>
+        <p>Take a later ferry and settle in first: in a tent by the harbour, in a shelter at the old school, in a bed at the school or in a holiday cottage. <a href="#overnatning">See the options</a>.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Day 1 · Evening</span>
+        <h3>Sunset from the beach</h3>
+        <p>Light the barbecue by the harbour or the fire pit by the shelters, and walk down to the beach when the sun goes down.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Day 2 · Morning</span>
+        <h3>Coffee at the grocery shop</h3>
+        <p>Start the day at the grocery shop with coffee and good advice on the route. <a href="http://www.askoe-koebmand.dk/åbningstider">Check the opening hours</a> before you go.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Day 2 · Late morning</span>
+        <h3>The church, the museum and the church path</h3>
+        <p>The church with its Gothic altarpiece and Askø Museum are close to each other. Afterwards you can walk Askø Church Path.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Day 2 · Afternoon</span>
+        <h3>Over to Lilleø</h3>
+        <p>Across the causeway and through the apple orchards to the farm shop on Lilleø. Pick up a bottle of Lilleø wine to take home before the ferry sails back.</p>
+      </div>
+    </div>
+    <div class="tidslinje" id="dag-baad" role="tabpanel" aria-labelledby="fane-baad" hidden>
+      <div class="stop reveal">
+        <span class="klok">Arrival · Askø harbour</span>
+        <h3>Moor up</h3>
+        <p>The harbour has 60 berths. Pay for your berth in HarbaApp, at harba.co or with the QR code at the harbour house. <a href="sejlere.html">All about the harbour</a>.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">First evening · The harbour house</span>
+        <h3>Shower, laundry and dinner</h3>
+        <p>The harbour house is open to visiting sailors, with a kitchen, showers, toilets and a washing machine. The barbecue area is just south of the house.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Next morning · The harbour</span>
+        <h3>Rent a bike</h3>
+        <p>The self-service bikes are at the harbour. Ride up to the grocery shop and restock; it is about 2 km.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Afternoon · Askø and Lilleø</span>
+        <h3>Around the islands</h3>
+        <p>The church, the museum and across the causeway to the orchards on Lilleø. You can cycle around both islands in an afternoon.</p>
+      </div>
+      <div class="stop reveal">
+        <span class="klok">Evening · The pier</span>
+        <h3>A swim and the sunset</h3>
+        <p>Jump in from the pier, or sit on the beach by the harbour and watch the sun go down.</p>
       </div>
     </div>
   </div>
@@ -570,6 +657,54 @@
     var vis = !stier.classList.contains('vis');
     if(vis) nulstil(); // vandrestierne står alene, uden en valgt rute
     visStier(vis);
+  });
+})();
+</script>
+<script>
+/* Dagsprogram: vælg hvordan du kommer, og tryk på et stop for at folde det ud */
+(function(){
+  var sek = document.getElementById('dagsprogram');
+  if(!sek) return;
+  sek.querySelectorAll('.tidslinje').forEach(function(tl){
+    tl.classList.add('dag-js');
+    tl.querySelectorAll('.stop').forEach(function(stop){
+      var h = stop.querySelector('h3'), p = stop.querySelector('p');
+      if(!h || !p) return;
+      var k = document.createElement('button');
+      k.type = 'button'; k.className = 'dag-knap'; k.setAttribute('aria-expanded','false');
+      k.textContent = h.textContent; h.textContent = ''; h.appendChild(k);
+      var fold = document.createElement('div'); fold.className = 'dag-fold';
+      var inde = document.createElement('div');
+      p.parentNode.insertBefore(fold, p); inde.appendChild(p); fold.appendChild(inde);
+      function skift(){
+        var aaben = !stop.classList.contains('aaben');
+        stop.classList.toggle('aaben', aaben);
+        k.setAttribute('aria-expanded', aaben ? 'true' : 'false');
+      }
+      k.addEventListener('click', function(e){ e.stopPropagation(); skift(); });
+      stop.addEventListener('click', function(e){ if(!e.target.closest('a, button')) skift(); });
+    });
+  });
+  var faner = Array.prototype.slice.call(sek.querySelectorAll('.dag-fane'));
+  function vaelg(fane, fokus){
+    faner.forEach(function(f){
+      var valgt = f === fane;
+      f.setAttribute('aria-selected', valgt ? 'true' : 'false');
+      f.tabIndex = valgt ? 0 : -1;
+      var panel = document.getElementById(f.getAttribute('aria-controls'));
+      panel.hidden = !valgt;
+      if(valgt) panel.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('vist'); });
+    });
+    if(fokus) fane.focus();
+  }
+  faner.forEach(function(f, i){
+    f.addEventListener('click', function(){ vaelg(f); });
+    f.addEventListener('keydown', function(e){
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if(n === null) return;
+      e.preventDefault();
+      vaelg(faner[(n + faner.length) % faner.length], true);
+    });
   });
 })();
 </script>
