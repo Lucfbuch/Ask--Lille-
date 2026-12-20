@@ -3,7 +3,7 @@
 import re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
-BASE = "https://lucfbuch.github.io/Ask--Lille-/"
+BASE = "https://askoe-lilleoe.dk/"
 BOOK = "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK"
 SIDER = ["index.html", "turist.html", "sejlere.html"]
 
