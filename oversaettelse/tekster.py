@@ -233,7 +233,6 @@ SIDE["turist.html"] = [
  ('Forside</a> / Turist</p>', 'Home</a> / Visitors</p>', 'Startseite</a> / Besucher</p>'),
  ('<p class="sek-label">For turister</p>', '<p class="sek-label">For visitors</p>', '<p class="sek-label">Für Besucher</p>'),
  ('alt="Æbletræer i høstfarver på Lilleø"', 'alt="Apple trees in autumn colours on Lilleø"', 'alt="Apfelbäume in Herbstfarben auf Lilleø"'),
- ('<figcaption>Æblehøst på Lilleø</figcaption>', '<figcaption>Apple harvest on Lilleø</figcaption>', '<figcaption>Apfelernte auf Lilleø</figcaption>'),
  ('alt="En kajak alene på det stille vand"', 'alt="A lone kayak on the calm water"', 'alt="Ein einsamer Kajak auf dem stillen Wasser"'),
  ('alt="Valmuer og vilde blomster i vejkanten"', 'alt="Poppies and wild flowers by the roadside"', 'alt="Mohn und Wildblumen am Wegrand"'),
  ('<h1>Oplev to øer.<br><em>På én dag.</em></h1>', '<h1>Two islands.<br><em>In one day.</em></h1>', '<h1>Zwei Inseln.<br><em>An einem Tag.</em></h1>'),
