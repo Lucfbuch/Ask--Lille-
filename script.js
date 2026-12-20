@@ -147,3 +147,13 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
   document.addEventListener('click', e => { if (!s.contains(e.target)) saet(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') saet(false); });
 })();
+
+// Kopiér-knapper (fx MobilePay-nummer under "Bliv medlem").
+document.querySelectorAll('[data-kopier]').forEach(k => {
+  const tekst = k.textContent;
+  k.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(k.dataset.kopier); } catch (e) { return; }
+    k.textContent = 'Kopieret'; k.classList.add('ok');
+    setTimeout(() => { k.textContent = tekst; k.classList.remove('ok'); }, 1800);
+  });
+});
