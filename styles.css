@@ -202,6 +202,8 @@ a.kort:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,51,60,.10
 .kort h3{font-size:21px;margin-bottom:10px}
 .kort p{font-size:14.5px;color:var(--graa);margin-bottom:14px}
 .kort .pil{font-family:'IBM Plex Mono';font-size:13px;color:var(--aeble);font-weight:500}
+/* Kort i samme række er lige høje: læg linket i bunden, så "Åbn gruppen" står på linje */
+@media(min-width:621px){.kort{display:flex;flex-direction:column}.kort>.pil{margin-top:auto;align-self:flex-start}}
 
 .p-kort{
   background:var(--skum);border:1px solid var(--linje);border-radius:14px;
