@@ -1277,3 +1277,10 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
   .s6-p{grid-template-columns:82px 1fr;column-gap:14px}
   .s6-p>.s6-foto{grid-column:1;grid-row:1/span 3;margin:-16px 0 -14px -16px;height:auto;min-height:100%}
 }
+
+/* Før og nu (historie) */
+.foer-nu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.foer-nu figure{margin:0}
+.foer-nu img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px}
+.foer-nu-sek .foer-nu figcaption{margin-top:10px;font-family:'Fraunces',Georgia,serif;font-size:22px;color:#21352B}
+@media (max-width:620px){.foer-nu{grid-template-columns:1fr;gap:22px}}
