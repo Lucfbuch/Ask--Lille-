@@ -1125,3 +1125,26 @@ a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width
 @media(max-width:620px){.gren--hb,.gren--vt{width:230px}.gren--lys{opacity:.08}}
 header.h-mag:has(>.gren),body>footer:has(>.gren){position:relative;overflow:hidden}
 header.h-mag:has(>.gren)>.wrap,body>footer:has(>.gren)>.wrap{position:relative;z-index:1}
+
+/* ===== Årstider (script.js sætter html[data-aarstid]) ===== */
+header.h-mag.har-aarstid{position:relative}
+.aarstid-lag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.kvist-holder{position:relative;min-width:0}
+.jul-kvist{position:absolute;right:-40px;top:-58px;width:240px;pointer-events:none;z-index:3;transform:rotate(-4deg);filter:drop-shadow(0 6px 8px rgba(30,40,20,.22))}
+.jul-kvist svg{display:block;width:100%;height:auto;overflow:visible}
+.jul-kvist .kvist{stroke:#5B3A22;stroke-width:2.4;stroke-linecap:round;fill:none}
+.jul-kvist .naal{stroke:#24492F;stroke-width:1.6;stroke-linecap:round}
+.jul-kvist .naal.lys{stroke:#3F6E45;stroke-width:1.4}
+.jul-kvist .snor{stroke:#8C6A3A;stroke-width:.8}
+.jul-kvist .kugle{fill:#C13B2A;stroke:#7E2118;stroke-width:1}
+.jul-kvist .kugle.guld{fill:#C9A04A;stroke:#8A6A25}
+.jul-kvist .hat{fill:#B8A27A}
+.jul-kvist .glans{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.6;stroke-linecap:round}
+/* Æblegrenene følger årstiden: blomster om foråret, modne æbler om efteråret, bare grene om vinteren. */
+:is(html[data-aarstid=vinter],html[data-aarstid=jul]) .gren :is(.aeble,.stilk,.kronblad,.midte){display:none}
+html[data-aarstid=foraar] .gren .aeble,html[data-aarstid=foraar] .gren .stilk{display:none}
+html[data-aarstid=foraar] .gren .kronblad{fill-opacity:.4}
+html[data-aarstid=efteraar] .gren .kronblad,html[data-aarstid=efteraar] .gren .midte{display:none}
+html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.8}
+@media(max-width:900px){.jul-kvist{width:180px;right:-14px;top:-44px}}
+@media(max-width:620px){.jul-kvist{width:150px;right:-10px;top:-40px}}
