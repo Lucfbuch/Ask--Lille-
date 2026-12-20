@@ -25,7 +25,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `index.html` | Forside: hero med luftfoto, stats, 4 indgange, havnekort-teaser, årstider, kalender-teaser, CTA |
 | `turist.html` | Dagsturisten. Seværdigheder (8 klikbare kort m. modal) → dagsprogram → kort → sejler-CTA → praktisk |
 | `sejlere.html` | **Flagskibet.** Interaktivt havnekort, faciliteter, priser, kom i land |
-| `oebo.html` | Øboer og fritidsbeboere: praktisk, nyhedsmail, "overvejer du at flytte hertil" |
+| `oebo.html` | Øboer og fritidsbeboere: praktisk, "overvejer du at flytte hertil" |
 | `oe-liv.html` | Ø-liv **og** foreninger (blev slået sammen — de overlappede) |
 | `historie.html` | Øernes historie |
 | `kalender.html` | **"Følg med"** (dec 2026): ingen datoer, kun links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
@@ -137,7 +137,7 @@ Interaktivt kort på **både sejlere.html (#vejviser) og turist.html (#kort)**: 
 Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverdag` på oe-liv, `#livet` på oebo, `#steder` på historie). Modal-koden er fælles og ligger i `script.js`; teksterne ligger som JSON i `<script type="application/json" id="emne-data">` nederst på hver side (felter: titel, img/alt eller note, valgfri pos, tekst, link). turist.html har stadig sin egen modal-kode. Siderne linker `script.js?v=28` — tæl op ved ændringer i script.js.
 
 ## 6d. Forsiden i magasin-look + færgen langs menuen (dec 2026)
-- Forsiden (index.html, `body.mag`) sælger øerne i stedet for at være en menu: collage (5 fotos tæt sammen) → "Du ankommer sejlende" → oplevelser i magasinstil → "Fra færge til færge" (dagstur) → dæmnings-stemning → "Der er styr på det praktiske" → havnekort → fællesskab → Facebook. Cremet papir (#F5EFE4), Fraunces-serif til overskrifter, svage stregtegnede æblegrene (`.gren`). CSS-blok "Forside (magasin)" sidst i styles.css.
+- Forsiden (index.html, `body.mag`) sælger øerne i stedet for at være en menu: collage (5 fotos tæt sammen) → "Du ankommer altid sejlende" → oplevelser i magasinstil → "Fra færge til færge" (dagstur) → dæmnings-stemning → "Der er styr på det praktiske" → havnekort → fællesskab → Facebook. Cremet papir (#F5EFE4), Fraunces-serif til overskrifter, svage stregtegnede æblegrene (`.gren`). CSS-blok "Forside (magasin)" sidst i styles.css.
 - De fire målgrupper står kun som en lille række under collagen (`.h-mag-valg`). Lucas: den store "Hvem er du på øen?"-blok dublerede bare menuen.
 - Færgen langs menuen: `.overfart` i `nav.top` på alle sider (også en/de via NAV i tekster.py); JS i script.js sætter `--p` = sideprogression. Lucas elsker den: behold den.
 - Afvist undervejs: fastlåst fuldskærms-søkort, hero-video med stockfærge, rute-streg uden kort, detaljeret søkort ("alt for meget"), 4 "Hvem er du?"-varianter (kort/rute/billetter/faner) og dæmningsfotoet som topbillede. Forslagssiderne forslag-1..10.html er kun til sammenligning (noindex) og kan slettes.
@@ -146,7 +146,7 @@ Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverd
 ## 7. Verificerede fakta (brug disse — de er tjekket)
 
 - **Havnetakster 2026** (Lolland Havnes takstblad, bekræftet af Lucas): 0–7,99 m = 205 kr · 8–10,99 m = 225 kr · 11–13,99 m = 270 kr · 14–16,99 m = 320 kr · 17–19,99 m = 385 kr · 20 m+ = 22 kr/m · strøm 26 kr/døgn.
-- **Ingen overnatning** på øerne ud over telt. Derfor brander vi bevidst på endagsturen: **"Oplev to øer. På én dag."** Lucas var meget klar her — lov aldrig senge, vi ikke har.
+- **Overnatning** (dec 2026, Lucas vil vise det): intet hotel, men tre muligheder, vist i `#overnatning` på turist.html: teltpladsen ved havnehuset (collage af 4 fotos), to sheltere ved den gamle skole (Askepot og Lillepot, 5 pladser hver, book via Book en Shelter) senge på den gamle skole, som Askø/Lilleø Beboerforening lejer ud (regler og kontakt: dokumenter/ (PDF på da/en/de, efter visitaskoe.dk, som Lucas er ved at erstatte). Endagsturen er stadig hovedbudskabet. Skriv ingen priser, tlf. eller navne; link til kilden. Plus sommerhusleje (links til Airbnb, Vrbo og Landfolk; Novasol har ingen Askø-områdeside). Lov aldrig senge, vi ikke har.
 - **Færgen:** Kragenæs ⇄ Askø, ca. 45 min. **Færgetider må IKKE skrives på siden** — Lucas fik dem fjernet, fordi de ikke passede. Link altid til booking i stedet.
 - **Købmandens åbningstider:** link til http://www.askoe-koebmand.dk/åbningstider — aldrig skriv dem af.
 - Sejlerhero'ens slogan er **"Læg til. Mærk roen."** — *ikke* "Kast fortøjningen" (det betyder, at man sejler væk; Lucas fangede den).

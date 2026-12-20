@@ -259,6 +259,30 @@ a.kort:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,51,60,.10
 .stop .klok{font-family:'IBM Plex Mono';font-size:13px;color:var(--aeble);font-weight:500;display:block;margin-bottom:4px}
 .stop h3{font-size:20px;margin-bottom:6px}
 .stop p{font-size:15px;color:var(--graa);max-width:52ch}
+/* Dagsprogrammet på turistsiden: fold ud ved tryk */
+.dag-valg{display:inline-flex;flex-wrap:wrap;gap:0;padding:4px;background:#EAE2D3;border-radius:9px;margin:0 0 34px}
+.dag-fane{all:unset;box-sizing:border-box;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:#5E554C;padding:9px 18px;border-radius:6px;text-align:center;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.dag-fane:hover{color:#9A3B26}
+.dag-fane[aria-selected="true"]{background:#FBF8F1;color:#9A3B26;box-shadow:0 1px 3px rgba(60,40,20,.16)}
+.dag-fane:focus-visible{outline:2px solid #9A3B26;outline-offset:2px}
+#dagsprogram h2{text-wrap:balance}
+@media(max-width:600px){.dag-valg{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-bottom:28px}.dag-fane{padding:10px 6px}}
+#dagsprogram .tidslinje:not([hidden]){animation:dagInd .35s ease}
+@keyframes dagInd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dag-js .stop{cursor:pointer;padding-bottom:22px}
+.dag-js .stop:last-child{padding-bottom:0}
+.dag-js .stop h3{margin-bottom:0}
+.dag-knap{all:unset;cursor:pointer;display:inline;font:inherit;color:inherit;transition:color .2s ease}
+.dag-knap::after{content:"";display:inline-block;vertical-align:middle;margin-left:14px;width:8px;height:8px;border-right:1.5px solid var(--aeble);border-bottom:1.5px solid var(--aeble);transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+.dag-js .stop:hover .dag-knap{color:var(--aeble)}
+.dag-knap:focus-visible{outline:2px solid var(--aeble);outline-offset:4px;border-radius:2px}
+.dag-js .aaben .dag-knap::after{transform:translateY(2px) rotate(-135deg)}
+.dag-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.dag-fold > div{overflow:hidden;min-height:0}
+.dag-fold p{padding-top:8px}
+.dag-fold a{color:var(--aeble)}
+.dag-js .aaben .dag-fold{grid-template-rows:1fr}
+@media(prefers-reduced-motion:reduce){.dag-fold,.dag-knap::after{transition:none}#dagsprogram .tidslinje{animation:none!important}}
 
 /* Events */
 .events{border-top:1px solid var(--linje)}
@@ -336,6 +360,7 @@ a.foto-kort:hover .fk-billede img{transform:scale(1.06)}
 .stemning .wrap{position:relative;z-index:1;padding:130px 28px 54px;width:100%}
 .stemning .sted{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:12px}
 .stemning .citat{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.6vw,42px);font-weight:600;line-height:1.12;color:#fff;max-width:24ch;text-shadow:0 2px 22px rgba(0,0,0,.4)}
+.stemning .under{margin-top:12px;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(255,255,255,.9);max-width:44ch;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 @media(min-width:900px){.stemning--fast{background-attachment:fixed}}
 
 /* Mosaik-galleri */
@@ -372,6 +397,7 @@ button.foto-kort:hover .fk-billede img{transform:scale(1.06)}
   font-weight:600;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;padding:11px 22px;
   border-radius:999px;transition:background .15s}
 .im-link:hover{background:var(--aeble-moerk)}
+.im-link[hidden]{display:none}
 @media(max-width:520px){.im-indhold{padding:20px 20px 24px}.im-indhold h3{font-size:22px}}
 
 /* ---------- EDITORIAL SPLIT (billede + tekst side om side) ---------- */
@@ -483,13 +509,13 @@ footer{background:var(--hav-dyb);color:rgba(232,240,236,.7);padding:64px 0 40px;
 footer .brand{color:#fff;font-size:20px;display:block;margin-bottom:8px}
 footer .aeble-o .blad{fill:#AED98C}
 footer .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:48px}
-footer h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:'IBM Plex Mono';font-weight:500;margin-bottom:14px}
+footer h3.foot-h{line-height:1.3;color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-family:'IBM Plex Mono';font-weight:500;margin-bottom:14px}
 footer ul{list-style:none}
 footer li{margin-bottom:8px}
 footer a{text-decoration:none;transition:color .15s}
 footer a:hover{color:#fff}
 .foot-bund{border-top:1px solid rgba(232,240,236,.12);padding-top:24px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+@media(max-width:760px){footer .foot-grid{grid-template-columns:1fr}}
 
 :focus-visible{outline:2px solid var(--aeble);outline-offset:3px;border-radius:4px}
 
@@ -791,7 +817,7 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .mag nav.top{background:rgba(245,239,228,.88)}
 .mag h1,.mag h2,.mag .s6-o-tekst strong,.mag .s6-dag-liste strong,.mag .s-derfor-grid strong,.mag .h-navn{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em}
 .mag h2{font-size:clamp(32px,4.4vw,54px)}
-.mag .sek-label{color:#9A3B26;letter-spacing:.22em}
+.mag .sek-label{color:#3F6A4C;letter-spacing:.22em}
 .mag .s6-p,.mag .kort,.mag .s6-o{border-radius:6px}
 .mag .s6-p,.mag .kort{background:#FBF8F1;border-color:rgba(120,90,50,.18)}
 .mag .s6-ankomst-foto,.mag .s6-faelles figure,.mag .kort-teaser{border-radius:4px}
@@ -802,12 +828,11 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .gren--h{right:-40px;top:30px;transform:rotate(-8deg)}
 .gren--v{left:-60px;bottom:20px;transform:scaleX(-1) rotate(-6deg);color:#4E6E5D;opacity:.16}
 .mag section .wrap{position:relative;z-index:1}
-@media(min-width:981px){.mag .s6-opl-grid>a:nth-child(3),.mag .s6-opl-grid>a:nth-child(5){transform:translateY(28px)}.mag .s6-opl{padding-bottom:124px}}
 @media(max-width:620px){.gren{width:260px}}
 .h-mag{padding:72px 0 56px}
 .h-mag-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .h-mag h1{font-size:clamp(44px,5.6vw,80px);line-height:.98;margin-bottom:22px}
-.h-mag h1 em{font-style:italic;color:#9A3B26}
+.h-mag h1 em{font-style:italic;color:#3F6A4C}
 .h-mag-collage{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:4px;overflow:hidden;box-shadow:0 24px 50px rgba(60,40,20,.14)}
 .h-mag-collage figure{margin:0;position:relative;overflow:hidden;border-radius:0;background:#E8E0D0;aspect-ratio:4/3}
 .h-mag-collage .hm-stor{grid-column:span 2;aspect-ratio:16/8.2}
@@ -817,7 +842,7 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .h-mag-valg{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(120,90,50,.25);margin-top:48px}
 .h-mag-valg a{padding:16px 0 4px;text-decoration:none;font-family:'Fraunces',Georgia,serif;font-size:24px;color:var(--hav);border-right:1px solid rgba(120,90,50,.18);padding-left:16px}
 .h-mag-valg a:first-child{padding-left:0}.h-mag-valg a:last-child{border-right:0}
-.h-mag-valg small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:2px}
+.h-mag-valg small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#3F6A4C;margin-bottom:2px}
 .h-mag-valg a:hover{color:#9A3B26}
 @media(max-width:900px){.h-mag-grid{grid-template-columns:1fr;gap:30px}}
 
@@ -912,7 +937,7 @@ body>.overfart.op{transform:translateY(-70px)}
 .h-sub-fakta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(120,90,50,.25);margin-top:48px}
 .h-sub-fakta div{padding:16px 16px 4px;font-family:'Fraunces',Georgia,serif;font-size:28px;color:var(--hav);border-right:1px solid rgba(120,90,50,.18)}
 .h-sub-fakta div:first-child{padding-left:0}.h-sub-fakta div:last-child{border-right:0}
-.h-sub-fakta small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:4px}
+.h-sub-fakta small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#3F6A4C;margin-bottom:4px}
 .h-sub-fakta a{color:inherit;text-decoration:none;font-size:22px}
 @media(max-width:900px){.h-sub-fakta{grid-template-columns:1fr 1fr}.h-sub-fakta div{border-bottom:1px solid rgba(120,90,50,.18)}.h-sub-fakta div:nth-child(2n){border-right:0}.h-sub-fakta div:nth-child(2n+1){padding-left:0}}
 @media(max-width:620px){.h-sub{padding:36px 0 44px}.h-sub .hero-lede{font-size:17px}.h-sub-fakta div{font-size:24px;padding:12px 0 10px 12px}.h-sub-fakta a{font-size:17px}}
@@ -985,3 +1010,285 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
 a.kort[href*="facebook.com"] .ikon{font-size:0;line-height:0;margin-bottom:14px}
 a.kort[href*="facebook.com"] .ikon::before{content:"";display:inline-block;width:30px;height:30px;background:#1877F2;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
 a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--fb-ikon) center/contain no-repeat;mask:var(--fb-ikon) center/contain no-repeat}
+
+/* ===== Overnatning (turist) ===== */
+.grid-sev{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.grid-sev{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid-sev{grid-template-columns:1fr}}
+.on-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.on-billeder{position:relative;padding-bottom:16%;margin-right:6%}
+.on-billeder figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#E8E0D0}
+.on-billeder img{width:100%;height:100%;object-fit:cover;display:block}
+.on-stor{aspect-ratio:4/3;box-shadow:0 24px 50px rgba(60,40,20,.14)}
+.on-lille{position:absolute!important;right:-12%;bottom:0;width:48%;aspect-ratio:4/3;border:6px solid #F5EFE4;box-shadow:0 18px 40px rgba(60,40,20,.18)}
+.on-billeder figcaption{position:absolute;left:12px;bottom:10px;margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(18,28,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:6px 10px 5px;border-radius:3px;line-height:1.3}
+.on-lille figcaption{left:8px;bottom:8px}
+.on-tekst .sek-lede{margin-bottom:26px}
+.on-liste{list-style:none;margin:0;padding:0;counter-reset:on}
+.on-liste li{counter-increment:on;position:relative;padding:20px 0 20px 52px;border-top:1px solid rgba(120,90,50,.22)}
+.on-liste li:last-child{border-bottom:1px solid rgba(120,90,50,.22)}
+.on-liste li::before{content:counter(on);position:absolute;left:0;top:14px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:34px;line-height:1;color:var(--aeble)}
+.on-liste h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.on-liste p{font-size:15.5px;color:#3A4A4E;margin:0 0 8px;max-width:52ch}
+.on-liste a{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--aeble);text-decoration:none;font-weight:500}
+.on-liste a:hover{text-decoration:underline}
+@media(max-width:900px){
+  .on-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .on-tekst{display:contents}
+  .on-tekst .sek-label{order:1}.on-tekst h2{order:2}.on-tekst .sek-lede{order:3}
+  .on-billeder{order:4;margin:0 0 30px;padding-bottom:20%}
+  .on-liste{order:5}
+  .on-lille{right:0;width:42%;border-width:5px}
+  .on-stor figcaption{top:10px;bottom:auto}
+  .on-billeder figcaption{font-size:10px;letter-spacing:.12em;white-space:nowrap}
+}
+@media(max-width:620px){
+  .on-liste li{padding:16px 0 16px 40px}
+  .on-liste li::before{font-size:28px;top:12px}
+  .on-liste h3{font-size:20px}
+}
+.on-knap{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;font:inherit;color:inherit}
+.on-knap::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--aeble);border-bottom:1.5px solid var(--aeble);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease;margin-right:6px}
+.on-knap:hover{color:var(--aeble)}
+.on-knap:focus-visible{outline:2px solid var(--aeble);outline-offset:4px;border-radius:2px}
+.on-js li{padding-top:18px;padding-bottom:18px}
+.on-js li h3{margin-bottom:0}
+.on-js li > p,.on-js li > a{display:none}
+.on-js li.aaben > p{display:block;margin-top:8px}
+.on-js li.aaben > a{display:inline-block}
+.on-js li.aaben .on-knap::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.on-js li::before{top:12px}
+/* Overnatning: ét billede, der skifter med det valgte punkt */
+.on-billeder{padding-bottom:0!important;margin:0!important;aspect-ratio:4/3;box-shadow:0 24px 50px rgba(60,40,20,.14);border-radius:4px}
+.on-billeder .on-foto{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.on-billeder .on-foto.vis{opacity:1}
+.on-billeder .on-foto img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.on-billeder{margin:0 0 26px!important}.on-billeder .on-foto figcaption{top:auto;bottom:10px}}
+.on-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:#F5EFE4}
+.on-collage img{border-radius:0;min-height:0}
+.on-collage source{display:none}
+.on-js li.aaben > a{margin-right:18px}
+.on-js li.aaben > .on-portaler{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 2px}
+.on-portaler span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7477;margin-right:2px}
+.on-liste .on-portaler a{display:inline-block;padding:5px 12px;border:1px solid rgba(193,59,42,.45);border-radius:99px;font-size:12.5px;line-height:1.3;margin:0}
+.on-liste .on-portaler a:hover{background:var(--aeble);color:#fff;text-decoration:none}
+
+/* Medlemskab af beboerforeningen (oe-liv #medlem) */
+.medlem-cta{display:flex;align-items:center;gap:16px;margin:-8px 0 36px;flex-wrap:wrap}
+.medlem-cta span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tang)}
+.medlem{margin-top:56px;scroll-margin-top:110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#FBF8F1;border:1px solid rgba(120,90,50,.18);border-radius:6px;overflow:hidden}
+.medlem-tekst{padding:44px 44px 40px}
+.medlem-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--aeble);margin-bottom:14px}
+.medlem .medlem-titel{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(38px,4.4vw,54px);line-height:1;letter-spacing:-.02em;color:var(--blaek);margin-bottom:16px}
+.medlem-tekst .medlem-pris{font-size:18px;color:var(--blaek);padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid rgba(120,90,50,.18);max-width:none}
+.medlem-pris b{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:30px;color:var(--aeble);margin-right:4px}
+.medlem-tekst p:not(.medlem-label):not(.medlem-pris){color:var(--graa);margin-bottom:12px;max-width:52ch}
+.medlem-tekst p:last-child{margin-bottom:0}
+.medlem-trin{background:#21352B;color:#F3EEE3;padding:44px 44px 40px}
+.medlem-trin h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;letter-spacing:-.01em;margin-bottom:26px;color:#fff}
+.medlem-trin ol{list-style:none;counter-reset:trin;display:grid;gap:0}
+.medlem-trin li{counter-increment:trin;position:relative;padding:18px 0 18px 54px;border-top:1px solid rgba(243,238,227,.16);color:rgba(243,238,227,.78);line-height:1.55}
+.medlem-trin li:first-child{border-top:none;padding-top:0}
+.medlem-trin li::before{content:counter(trin);position:absolute;left:0;top:14px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:34px;line-height:1;color:var(--blomst)}
+.medlem-trin li:first-child::before{top:-4px}
+.medlem-trin li strong{color:#fff;font-weight:600}
+.medlem-betal{display:grid;gap:10px;margin-top:14px}
+.medlem-betal div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;background:rgba(243,238,227,.07);border:1px solid rgba(243,238,227,.16);border-radius:6px;padding:12px 12px 12px 16px}
+.medlem-betal span{grid-column:1;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,238,227,.6)}
+.medlem-betal b{grid-column:1;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:21px;color:#fff;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.medlem-betal b{line-height:1.3}
+.medlem-betal .kopier{grid-column:2;grid-row:1/3;font:500 13px 'Inter',system-ui,sans-serif;color:#21352B;background:#F3EEE3;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s}
+.medlem-betal .kopier:hover{background:#fff}
+.medlem-betal .kopier.ok{background:var(--blomst)}
+@media(max-width:900px){
+  .medlem{grid-template-columns:1fr}
+  .medlem-tekst,.medlem-trin{padding:32px 24px}
+  .medlem-betal b{font-size:19px}
+  .medlem-trin li{padding-left:40px}
+  .medlem-trin li::before{font-size:30px}
+}
+@media(max-width:480px){
+  .medlem-betal div{grid-template-columns:1fr auto}
+  .medlem-betal b{white-space:nowrap;font-size:18px}
+  .medlem-betal .kopier{padding:7px 12px}
+  .medlem-betal{margin-left:-40px}
+}
+
+/* Lys ghost-knap på mørk baggrund (fx købmandens Facebook på Ø-liv) */
+.btn-ghost.btn-lys{border-color:rgba(232,240,236,.55);color:#fff}
+.btn-ghost.btn-lys:hover{background:#fff;border-color:#fff;color:var(--hav)}
+.knap-raekke{display:flex;flex-wrap:wrap;gap:12px}
+/* Æblegrene gentaget i flere sektioner (script.js) */
+.gren--hb{right:-50px;top:auto;bottom:10px;transform:rotate(14deg) scaleY(-1);width:360px}
+.gren--vt{left:-80px;top:auto;bottom:30px;transform:scaleX(-1) rotate(10deg);width:380px}
+.gren--lys{color:#E9C9A0;opacity:.09}
+@media(max-width:620px){.gren--hb,.gren--vt{width:230px}.gren--lys{opacity:.08}}
+header.h-mag:has(>.gren),body>footer:has(>.gren){position:relative;overflow:hidden}
+header.h-mag:has(>.gren)>.wrap,body>footer:has(>.gren)>.wrap{position:relative;z-index:1}
+
+/* ===== Årstider (script.js sætter html[data-aarstid]) ===== */
+header.h-mag.har-aarstid{position:relative}
+.aarstid-lag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.kvist-holder{position:relative;min-width:0}
+.jul-kvist{position:absolute;right:-40px;top:-58px;width:240px;pointer-events:none;z-index:3;transform:rotate(-4deg);filter:drop-shadow(0 6px 8px rgba(30,40,20,.22))}
+.jul-kvist svg{display:block;width:100%;height:auto;overflow:visible}
+.jul-kvist .kvist{stroke:#5B3A22;stroke-width:2.4;stroke-linecap:round;fill:none}
+.jul-kvist .naal{stroke:#24492F;stroke-width:1.6;stroke-linecap:round}
+.jul-kvist .naal.lys{stroke:#3F6E45;stroke-width:1.4}
+.jul-kvist .snor{stroke:#8C6A3A;stroke-width:.8}
+.jul-kvist .kugle{fill:#C13B2A;stroke:#7E2118;stroke-width:1}
+.jul-kvist .kugle.guld{fill:#C9A04A;stroke:#8A6A25}
+.jul-kvist .hat{fill:#B8A27A}
+.jul-kvist .glans{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.6;stroke-linecap:round}
+/* Æblegrenene følger årstiden: blomster om foråret, modne æbler om efteråret, bare grene om vinteren. */
+:is(html[data-aarstid=vinter],html[data-aarstid=jul]) .gren :is(.kronblad,.midte){display:none}
+html[data-aarstid=foraar] .gren .kronblad{fill-opacity:.4}
+html[data-aarstid=efteraar] .gren .kronblad,html[data-aarstid=efteraar] .gren .midte{display:none}
+html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
+@media(max-width:900px){.jul-kvist{width:180px;right:-14px;top:-44px}}
+@media(max-width:620px){.jul-kvist{width:150px;right:-10px;top:-40px}}
+
+/* Hilsen på helligdage (script.js) */
+.hilsen{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 16px 7px 10px;border:1px solid rgba(154,59,38,.22);border-radius:999px;background:rgba(255,252,246,.7);font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:19px;line-height:1.2;color:#9A3B26;animation:hilsen-ind .9s cubic-bezier(.22,.61,.36,1) both}
+.hilsen-ikon{display:inline-flex;width:34px;height:28px;align-items:center;justify-content:center}
+.hilsen-ikon svg{width:100%;height:100%;display:block}
+.hilsen+.sek-label,.hilsen+h1{margin-top:0}
+@keyframes hilsen-ind{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:620px){.hilsen{font-size:17px;margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.hilsen{animation:none}}
+.paaske-hare{position:absolute;left:-46px;bottom:-34px;width:230px;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px rgba(40,30,10,.2))}
+.paaske-hare svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:900px){.paaske-hare{width:180px;left:-10px;bottom:-28px}}
+@media(max-width:620px){.paaske-hare{width:150px;left:-6px;bottom:-24px}}
+/* Æblerne på grenene er altid røde, også når grenen er grøn. */
+.gren .aeble{fill:#C13B2A;fill-opacity:.75;stroke:#9A3B26}
+.gren--lys .aeble{fill:#E58A6E;stroke:#E58A6E}
+/* Færgecollage i "Du ankommer sejlende" (forsiden) */
+.ank-coll{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:4/3.3}
+.ank-coll figure{margin:0;position:relative;overflow:hidden;border-radius:4px;box-shadow:0 20px 44px rgba(20,41,76,.14)}
+.ank-coll img{width:100%;height:100%;object-fit:cover;display:block}
+.ank-1{grid-row:1/3}
+.ank-coll figcaption{position:absolute;left:14px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(18,28,24,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:6px 10px 5px;border-radius:3px;line-height:1.3}
+@media(max-width:700px){.ank-coll{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:240px 150px;gap:8px}.ank-1{grid-row:auto;grid-column:1/3}}
+
+/* ===== Mobilfinish (dec 2026): roligere, kortere sider og større trykflader på telefon ===== */
+@media(max-width:1100px){
+  .nav-delt .burger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin-right:-8px;padding:0}
+  .nav-hoejre .sprog.knap>a[aria-current]{padding:9px 10px;min-height:36px}
+  .sprog-menu a{padding:10px 12px}
+  .mobilmenu li a{padding:12px 0}
+}
+@media(max-width:620px){
+  /* Knapper: hele bredden, så de står roligt og er lette at ramme */
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:8px}
+  .hero-actions .btn{text-align:center;padding:15px 22px}
+  .btn{max-width:100%}
+  .pris-tabel .btn,.kort .btn,.cta-banner .btn{display:block;text-align:center}
+  .cta-banner{padding:32px 24px}
+  .cta-banner .btn{width:100%}
+
+  /* Billedkort: swipe-række i stedet for en lang stak */
+  .grid-sev,.grid-3:has(>.foto-kort){display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:30px -24px 0!important;padding:4px 24px 18px;scroll-padding:0 24px;overscroll-behavior-x:contain}
+  .grid-sev::-webkit-scrollbar,.grid-3:has(>.foto-kort)::-webkit-scrollbar{display:none}
+  .grid-sev>.foto-kort,.grid-3:has(>.foto-kort)>.foto-kort{flex:0 0 80%;scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .foto-kort .fk-billede{aspect-ratio:3/2}
+  .fk-tekst{padding:16px 18px 18px;gap:6px}
+  .fk-tekst h3{font-size:20px}
+  .fk-tekst p{font-size:14px;line-height:1.5}
+  .fk-tekst .pil{font-size:12.5px;padding-top:4px}
+  .swipe-prikker{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .swipe-prikker i{width:6px;height:6px;border-radius:50%;background:rgba(120,90,50,.25);transition:background .2s,width .2s}
+  .swipe-prikker i.on{background:#9A3B26;width:18px;border-radius:3px}
+
+  /* Tekstkort (Facebook, foreninger, kom i land): ikon til venstre, mindre luft */
+  .kort{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:18px 18px 16px}
+  .kort>*{grid-column:2}
+  .kort>.ikon{grid-column:1;grid-row:1/span 6;font-size:24px;margin:2px 0 0}
+  .kort>.ikon svg,.kort>.ikon img{width:28px;height:28px}
+  .kort h3{font-size:19px;margin-bottom:4px}
+  .kort p{font-size:14px;line-height:1.5;margin-bottom:8px}
+  .grid-3:has(>.kort),.grid-2:has(>.kort){gap:10px!important}
+
+  /* Praktiske links: kompakte rækker med pil */
+  .grid-4:has(>.p-kort){gap:8px!important;margin-top:26px!important}
+  .p-kort{position:relative;padding:14px 40px 14px 16px;border-radius:10px}
+  .p-kort::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg);color:#9A3B26}
+  .p-kort .mono{font-size:10.5px;margin-bottom:3px}
+  .p-kort strong{font-size:16px;margin-bottom:1px}
+
+  /* Forsidens "styr på det praktiske": én kolonne, ikon til venstre */
+  .s6-prak{grid-template-columns:1fr;gap:8px}
+  .s6-p{display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:2px;padding:16px 16px 14px}
+  .s6-p>*{grid-column:2}
+  .s6-p>.s6-ikon{grid-column:1;grid-row:1/span 3;font-size:24px;margin:0}
+  .s6-p em{padding-top:4px}
+
+  /* Faciliteter på sejlersiden: tætte rækker */
+  .fac-grid{margin-top:28px}
+  .fac{display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:16px 18px}
+  .fac>*{grid-column:2}
+  .fac .ikon{grid-column:1;grid-row:1/span 2;font-size:22px;margin:0}
+  .fac h3{font-size:17px;margin-bottom:2px}
+
+  /* Kortchips og lukkeknap: til at ramme med en tommelfinger */
+  .vv-knap{font-size:13.5px;padding:10px 14px}
+  .vv-info .vi-luk{width:40px;height:40px;top:0;right:0;font-size:18px}
+
+  /* Havnens luftfoto: numre på fotoet, navne som knapper under */
+  .foto-annoteret .foto-tag{font-size:0;gap:0;padding:0;width:24px;height:24px;justify-content:center;border:2px solid #fff;background:#9A3B26}
+  .foto-annoteret .foto-tag::before{display:none}
+  .foto-annoteret .foto-tag .cam{display:none}
+  .foto-annoteret .foto-tag::after{content:attr(data-nr);font-size:11.5px;font-weight:600;font-family:'Inter',sans-serif;color:#fff}
+  .foto-annoteret span.foto-tag{background:rgba(12,34,41,.82)}
+  .tag-liste{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag-liste button{display:inline-flex;align-items:center;gap:8px;font:600 13.5px 'Inter',sans-serif;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(120,90,50,.25);background:#FBF8F1;color:var(--blaek);cursor:pointer}
+  .tag-liste button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#9A3B26;color:#fff;font-size:11.5px}
+
+  /* Små billedtekster: læselige */
+  figcaption{font-size:11px!important}
+  .on-billeder .on-foto figcaption{font-size:10.5px!important}
+
+  /* Footer: to kolonner og luft mellem links */
+  footer{padding:48px 0 32px}
+  footer .foot-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 16px;margin-bottom:32px}
+  footer .foot-grid>:first-child{grid-column:1/-1}
+  footer li{margin:0}
+  footer li a{display:block;padding:7px 0}
+  footer .foot-bund{font-size:12px}
+
+  .vv-knapper{scroll-padding:0 24px}
+  .dag-knap{font-size:.95em}
+  .dag-knap::after{margin-left:10px}
+  .pris-tabel{padding:22px 20px!important}
+  .pris-tabel .btn{padding:14px 16px}
+  .tag-liste button:disabled{background:transparent;border-style:dashed}
+  .ktl-boks{padding:22px 20px!important}
+  .ktl-boks .ikon{font-size:24px!important;margin-bottom:8px!important}
+}
+@media(min-width:621px){.tag-liste,.swipe-prikker{display:none}}
+
+/* Det praktiske: små fotos i stedet for ikoner (dec 2026) */
+.s6-p{overflow:hidden}
+.s6-foto{display:block;margin:-22px -22px 12px;height:118px;overflow:hidden;background:#E8DFCF}
+.s6-foto img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.s6-p:hover .s6-foto img{transform:scale(1.04)}
+@media(max-width:900px){.s6-foto{margin:-16px -16px 10px;height:104px}}
+@media(max-width:620px){
+  .s6-p{grid-template-columns:82px 1fr;column-gap:14px}
+  .s6-p>.s6-foto{grid-column:1;grid-row:1/span 3;margin:-16px 0 -14px -16px;height:auto;min-height:100%}
+}
+
+/* Før og nu (historie): skyder */
+.foer-nu{position:relative;margin-top:0;max-width:980px;aspect-ratio:2/1;border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#21352B}
+.foer-nu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.foer-nu .fn-foer{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.fn-aar{position:absolute;top:14px;padding:5px 12px;border-radius:999px;background:rgba(33,53,43,.78);color:#fff;font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;pointer-events:none}
+.fn-aar--foer{left:14px}.fn-aar--nu{right:14px}
+.fn-linje{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.fn-greb{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#21352B;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fn-skyder{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.foer-nu:has(.fn-skyder:focus-visible) .fn-greb{outline:3px solid #B5432B;outline-offset:2px}
+@media (max-width:620px){.foer-nu{aspect-ratio:4/3}.fn-aar{font-size:15px;top:10px}.fn-aar--foer{left:10px}.fn-aar--nu{right:10px}.fn-greb{width:40px;height:40px;margin:-20px 0 0 -20px}}
+/* Nedtælling i forsidens overskrift: 2, 1, 0 i egen kolonne, ordene starter på samme linje */
+.h-mag h1.nedtael{display:grid;grid-template-columns:max-content max-content;column-gap:.24em;align-items:baseline}
+.h-mag h1.nedtael .n{font-style:normal;text-align:center;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
