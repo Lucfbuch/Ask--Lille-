@@ -1304,6 +1304,8 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .k-prikker i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.35);transition:background .4s,transform .4s}
 .k-prikker i.vis{background:#fff;transform:scale(1.35)}
 .im-billede.karrusel{position:relative}
+/* Svag skygge i bunden, så prikkerne kan ses på lyse billeder */
+.karrusel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28));pointer-events:none;z-index:1}
 .im-billede.karrusel img{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
 .im-billede.karrusel img.vis{opacity:1}
 .k-pil{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:none;

@@ -119,7 +119,7 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
 
 
 // Billedkarrusel i kort: bladrer roligt, kun mens kortet er synligt
-document.querySelectorAll('[data-karrusel]').forEach(k => {
+document.querySelectorAll('[data-karrusel]').forEach((k, nr) => {
   const imgs = [...k.querySelectorAll('img')];
   if (imgs.length < 2) return;
   const prikker = k.querySelector('.k-prikker');
@@ -135,8 +135,9 @@ document.querySelectorAll('[data-karrusel]').forEach(k => {
   vis(0);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   new IntersectionObserver(es => es.forEach(e => {
-    clearInterval(timer);
-    if (e.isIntersecting) timer = setInterval(() => vis(i + 1), 4500);
+    clearTimeout(timer); clearInterval(timer);
+    // Flere karruseller på samme side skifter forskudt, ikke i takt
+    if (e.isIntersecting) timer = setTimeout(() => { vis(i + 1); timer = setInterval(() => vis(i + 1), 4500); }, 4500 + (nr % 2) * 2250);
   }), { threshold: .3 }).observe(k);
 });
 

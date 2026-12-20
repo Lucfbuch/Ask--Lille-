@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=82">
+<link rel="stylesheet" href="../styles.css?v=83">
 </head>
 <body class="mag">
 
@@ -91,7 +91,7 @@
     <p class="sek-lede reveal">Der Laden, der Hafen, die Plantagen und die Nachbarn. Tippe auf eine Karte, um mehr zu lesen.</p>
     <div class="grid-3" style="margin-top:44px;gap:20px">
       <button type="button" class="foto-kort reveal" data-emne="koebmand">
-        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/koebmand.webp" type="image/webp"><img src="../images/koebmand.jpg" alt="Askø Købmandshandel, das blaue Holzhaus mit dem Schild über der Tür" loading="lazy"></picture></div>
+        <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="../images/koebmand/01.webp" type="image/webp"><img src="../images/koebmand/01.jpg" alt="Askø Købmandshandel, das blaue Holzhaus mit dem Schild über der Tür, an einem klaren Wintertag" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="../images/koebmand/02.webp" type="image/webp"><img src="../images/koebmand/02.jpg" alt="Drei Männer im Gespräch an der Theke im Laden" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/03.webp" type="image/webp"><img src="../images/koebmand/03.jpg" alt="Der Laden von innen mit vollen Regalen und einem Tisch mit Körben in der Mitte" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/04.webp" type="image/webp"><img src="../images/koebmand/04.jpg" alt="Zimtschnecken und Plundergebäck auf Glastellern" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/05.webp" type="image/webp"><img src="../images/koebmand/05.jpg" alt="Die Terrasse vor dem Laden mit Tischen und Stühlen in der Frühlingssonne" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/06.webp" type="image/webp"><img src="../images/koebmand/06.jpg" alt="Die blaue Fassade des Ladens an einem Sommertag mit Leuten am Eingang" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/07.webp" type="image/webp"><img src="../images/koebmand/07.jpg" alt="Nachbarn um einen Tisch mit Bier und Essen im Garten an einem Sommerabend" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/08.webp" type="image/webp"><img src="../images/koebmand/08.jpg" alt="Zwei Freiwillige mit Weihnachtsmützen am Weihnachtsbaum im Laden" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
         <div class="fk-tekst">
           <h3>Der Kaufmannsladen</h3>
           <p>Der Treffpunkt der Insel, von Freiwilligen geöffnet gehalten. Kaffee, Kuchen und ein Schwatz.</p>
@@ -371,8 +371,7 @@
 {
  "koebmand": {
   "titel": "Der Kaufmannsladen",
-  "img": "../images/koebmand.jpg",
-  "alt": "Askø Købmandshandel, das blaue Holzhaus mit dem Schild über der Tür",
+  "billeder": [{"img": "../images/koebmand/01.jpg", "alt": "Askø Købmandshandel, das blaue Holzhaus mit dem Schild über der Tür, an einem klaren Wintertag"}, {"img": "../images/koebmand/02.jpg", "alt": "Drei Männer im Gespräch an der Theke im Laden"}, {"img": "../images/koebmand/03.jpg", "alt": "Der Laden von innen mit vollen Regalen und einem Tisch mit Körben in der Mitte"}, {"img": "../images/koebmand/04.jpg", "alt": "Zimtschnecken und Plundergebäck auf Glastellern"}, {"img": "../images/koebmand/05.jpg", "alt": "Die Terrasse vor dem Laden mit Tischen und Stühlen in der Frühlingssonne"}, {"img": "../images/koebmand/06.jpg", "alt": "Die blaue Fassade des Ladens an einem Sommertag mit Leuten am Eingang"}, {"img": "../images/koebmand/07.jpg", "alt": "Nachbarn um einen Tisch mit Bier und Essen im Garten an einem Sommerabend"}, {"img": "../images/koebmand/08.jpg", "alt": "Zwei Freiwillige mit Weihnachtsmützen am Weihnachtsbaum im Laden"}],
   "tekst": [
    "Der von Freiwilligen geführte Genossenschaftsladen öffnete 2010 und wurde schnell zum Treffpunkt der Insel. Die Genossenschaft betreibt den Laden mit Freiwilligen, der Ladenverein besitzt und unterhält das Gebäude.",
    "Hier kauft man Lebensmittel und regionale Produkte, aber viele kommen genauso wegen Kaffee, Kuchen und einem Schwatz. Wer mithelfen möchte, schaut einfach vorbei und sagt Hallo."
@@ -446,6 +445,6 @@
  }
 }
 </script>
-<script src="../script.js?v=44"></script>
+<script src="../script.js?v=45"></script>
 </body>
 </html>
