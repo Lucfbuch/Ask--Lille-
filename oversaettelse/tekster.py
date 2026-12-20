@@ -63,7 +63,7 @@ FOOT["en"] = f'''<footer>
         <ul>
           <li><a href="index.html#facebook">Facebook groups</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
-          <li><a href="https://æbleøerne.dk">Æbleøerne, the Apple Islands</a></li>
+          <li><a href="https://www.visitlolland-falster.com/island-holidays">Æbleøerne, the Apple Islands</a></li>
         </ul>
       </div>
     </div>
@@ -95,7 +95,7 @@ FOOT["de"] = f'''<footer>
         <ul>
           <li><a href="index.html#facebook">Facebook-Gruppen</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
-          <li><a href="https://æbleøerne.dk">Æbleøerne, die Apfelinseln</a></li>
+          <li><a href="https://www.visitlolland-falster.de/inselleben">Æbleøerne, die Apfelinseln</a></li>
         </ul>
       </div>
     </div>
@@ -439,9 +439,10 @@ SIDE["turist.html"] = [
   '"Der Kirchenpfad ist ein markierter Wanderweg des dänischen Netzes \\"Spor i Landskabet\\". Er führt durch Wiesen und Felder, vorbei an alten Höfen und zu einigen der schönsten Aussichten der Insel aufs Meer.",\n        "Am Weg stehen drei Infotafeln zur Geschichte der Insel: die Sturmflut von 1872, die Trockenlegung der Kirkevig und das Pumpenhaus, das die Wiese bis heute trocken hält. Der Weg ist flach, aber der Trampelpfad wird nur ab und zu gemäht und eignet sich daher nicht für Fahrräder oder Kinderwagen. Hunde an die Leine, und bitte nicht über die Felder gehen."'),
  ('txt: "Find den på kortet →"', 'txt: "Find it on the map →"', 'txt: "Auf der Karte zeigen →"'),
  ('titel: "Lilleøs plantager",\n      img: "images/plantage.jpg", alt: "Frugttræer i en af øernes plantager"', 'titel: "The orchards of Lilleø",\n      img: "images/plantage.jpg", alt: "Fruit trees in one of the islands\' orchards"', 'titel: "Die Plantagen von Lilleø",\n      img: "images/plantage.jpg", alt: "Obstbäume in einer der Plantagen der Inseln"'),
- ('"Askø og Lilleø er en del af Æbleøerne, og på Lilleø ligger plantagerne tæt: æbler, pærer og blommer så langt øjet rækker. I maj står øen i hvidt og lyserødt flor, og i september-oktober hænger træerne tunge af frugt.",\n        "Cykl over dæmningen fra 1914 og køb frugt, most og andre lokale varer ved vejboderne, når sæsonen er til det."',
-  '"Askø and Lilleø are part of Æbleøerne, the Apple Islands, and on Lilleø the orchards are everywhere: apples, pears and plums as far as the eye can see. In May the island is a sea of white and pink blossom, and in September and October the trees hang heavy with fruit.",\n        "Cycle across the causeway from 1914 and buy fruit, juice and other local produce at the roadside stalls when the season allows."',
-  '"Askø und Lilleø gehören zu den Æbleøerne, den Apfelinseln, und auf Lilleø reiht sich Plantage an Plantage: Äpfel, Birnen und Pflaumen, so weit das Auge reicht. Im Mai steht die Insel in weißer und rosa Blüte, im September und Oktober hängen die Bäume voller Früchte.",\n        "Radeln Sie über den Damm von 1914 und kaufen Sie in der Saison Obst, Saft und andere regionale Produkte an den Verkaufsständen am Straßenrand."'),
+ ('"Askø og Lilleø er en del af Æbleøerne, som også omfatter Fejø og Femø. På Askø og Lilleø ligger plantagerne med æbler, pærer og blommer, og træerne sætter årets rytme: hvidt og lyserødt flor i maj og tunge grene i september og oktober.",\n        "Cykl over dæmningen fra 1914 og køb frugt, most og andre lokale varer ved vejboderne, når sæsonen er til det."',
+  '"Askø and Lilleø are part of Æbleøerne, the Apple Islands, together with Fejø and Femø. The orchards on Askø and Lilleø grow apples, pears and plums, and the trees set the rhythm of the year: white and pink blossom in May and branches heavy with fruit in September and October.",\n        "Cycle across the causeway from 1914 and buy fruit, juice and other local produce at the roadside stalls when the season allows."',
+  '"Askø und Lilleø gehören zu den Æbleøerne, den Apfelinseln, zu denen auch Fejø und Femø zählen. Auf Askø und Lilleø liegen die Plantagen mit Äpfeln, Birnen und Pflaumen, und die Bäume geben den Rhythmus des Jahres vor: weiße und rosa Blüte im Mai, schwer behangene Äste im September und Oktober.",\n        "Radeln Sie über den Damm von 1914 und kaufen Sie in der Saison Obst, Saft und andere regionale Produkte an den Verkaufsständen am Straßenrand."'),
+ ('url: "https://www.visitlolland-falster.dk/oe-ferie-i-smaalandsfarvandet"', 'url: "https://www.visitlolland-falster.com/island-holidays"', 'url: "https://www.visitlolland-falster.de/inselleben"'),
  ('txt: "Læs om Æbleøerne →"', 'txt: "About the Apple Islands →"', 'txt: "Über die Apfelinseln →"'),
  ('img: "images/krukken.jpg", alt: "Værterne foran Café Askø Krukkens gule gavl"', 'img: "images/krukken.jpg", alt: "The hosts in front of the yellow gable of Café Askø Krukken"', 'img: "images/krukken.jpg", alt: "Die Gastgeber vor dem gelben Giebel des Café Askø Krukken"'),
  ('"Øens café ligger på Askø Mellevej og serverer frokost, kaffe og hjemmebagt kage i hyggelige rammer. Værterne laver også deres egen fine marmelade og syltetøj, som du kan købe med hjem, og der er takeaway, hvis du hellere vil nyde det på en bænk med vandudsigt.",\n        "Åbningsdagene skifter med sæsonen og slås op på caféens Facebook-side, så tjek den, inden du lægger vejen forbi."',
