@@ -25,9 +25,9 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=83">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=84">
 </head>
 <body class="mag">
 
@@ -53,6 +53,7 @@
   </div>
 </nav>
 
+<main>
 <header class="h-mag h-sub">
   <div class="wrap">
     <div class="h-mag-grid">
@@ -68,7 +69,7 @@
       </div>
       <div class="h-mag-collage h-sub-collage">
         <figure class="hm-stor"><picture style="display:contents"><source srcset="../images/aeblehoest-m.webp 800w, ../images/aeblehoest.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img fetchpriority="high" src="../images/aeblehoest.jpg" alt="Apfelbäume in Herbstfarben auf Lilleø"></picture></figure>
-        <figure><picture style="display:contents"><source srcset="../images/kajak-m.webp 800w, ../images/kajak.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/kajak.jpg" alt="Ein einsamer Kajak auf dem stillen Wasser"></picture></figure>
+        <figure><picture style="display:contents"><source srcset="../images/havn-broer-m.webp 800w, ../images/havn-broer.webp 1024w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/havn-broer.jpg" alt="Segelboote an den Stegen im Hafen von Askø an einem stillen Tag"></picture></figure>
         <figure><picture style="display:contents"><source srcset="../images/valmuer-m.webp 800w, ../images/valmuer.webp 1800w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/valmuer.jpg" alt="Mohn und Wildblumen am Wegrand"></picture></figure>
       </div>
     </div>
@@ -132,7 +133,7 @@
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/kajak-m.webp 800w, ../images/kajak.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/kajak.jpg" alt="Kajakfahrer auf spiegelglattem Wasser vor Askø" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Mit dem Kajak um die Inseln</h3>
-          <p>An einem ruhigen Tag können Sie beide Inseln umpaddeln und sie von ihrer schönsten Seite sehen: vom Wasser aus.</p>
+          <p>An einem ruhigen Tag können Sie beide Inseln umpaddeln und sie vom Wasser aus sehen.</p>
           <span class="pil">Mehr lesen →</span>
         </div>
       </button>
@@ -211,7 +212,7 @@
         <p>Nehmen Sie das Fahrrad mit: So sieht man die Inseln am besten. Behalten Sie unterwegs das Wasser im Blick: Schweinswale schwimmen oft mit, und Robben ruhen gern im Hafen.</p>
       </div>
       <div class="stop reveal">
-        <span class="klok">Vormittags · Hafen Askø</span>
+        <span class="klok">Vormittags · 2 km vom Hafen</span>
         <h3>Kaffee beim Kaufmann</h3>
         <p>Beginnen Sie beim Kaufmannsladen der Insel, wo Freiwillige mit Kaffee, Kuchen, regionalen Produkten und einem guten Tipp für die Route bereitstehen.</p>
       </div>
@@ -331,7 +332,7 @@
     <h2 class="reveal">Orientierung auf den Inseln</h2>
     <p class="sek-lede reveal">Die Fähre legt im Hafen an der Südspitze von Askø an. Tippen Sie auf einen Ort und sehen Sie den Weg vom Hafen dorthin, mit Entfernung. Blenden Sie die Wanderwege ein, wenn Sie zu Fuß gehen möchten.</p>
     <div class="vv-kort reveal">
-      <img src="../images/kort-askoe.webp" alt="Karte von Askø und Lilleø mit Hafen, dem Dorf Askø und dem Straßennetz">
+      <img src="../images/kort-askoe.webp" loading="lazy" decoding="async" alt="Karte von Askø und Lilleø mit Hafen, dem Dorf Askø und dem Straßennetz">
       <svg class="vv-svg" viewBox="0 0 1258 1463" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <g class="vv-stier" id="vv-stier">
           <path d="M315.2,1186.7 L570.1,1168.0 L697.6,1123.5 L728.0,1165.9 L735.4,1177.3"/>
@@ -370,9 +371,9 @@
   </div>
 </section>
 
-<section class="moerk" id="sejlere">
+<section class="tight" id="sejlere">
   <div class="wrap reveal">
-    <div class="cta-banner" style="background:var(--aeble)">
+    <div class="cta-banner">
       <div>
         <h2>Kommen Sie mit dem Boot?</h2>
         <p>60 Liegeplätze, ein eigenes Hafenhaus, ein kostenloser Mastkran und Fahrräder für die Inselrunde. Alles Praktische steht auf der Seglerseite.</p>
@@ -453,13 +454,15 @@
   <div class="wrap reveal">
     <div class="cta-banner">
       <div>
-        <h2>Bereit für die Reise?</h2>
-        <p>Fähre buchen und das Fahrrad mitnehmen.</p>
+        <h2>Nehmen Sie das Fahrrad mit</h2>
+        <p>Buchen Sie einen Platz auf der Fähre ab Kragenæs. Mit dem Rad schaffen Sie beide Inseln an einem Tag.</p>
       </div>
-      <a class="btn" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Jetzt Fähre buchen</a>
+      <a class="btn" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Fähre buchen</a>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -526,7 +529,7 @@
         "Das Askø Museum wird von Freiwilligen betrieben und bewahrt die Geschichte der Insel: Fotos, Werkzeuge und Erzählungen aus der Zeit, als die Insel eine Meierei, eine Schule und Dutzende Höfe hatte.",
         "Das Museum liegt im Nebengebäude am Pfarrhof, nah an der Kirche, und hat im Sommer an einigen Nachmittagen geöffnet. Die Öffnungstage werden in der Facebook-Gruppe der Insel angekündigt (auf Dänisch)."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Öffnungstage auf Facebook →" }
+      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Nach Öffnungstagen in der Facebook-Gruppe fragen →" }
     },
     kirkesti: {
       titel: "Kirchenpfad von Askø",
@@ -577,7 +580,7 @@
       titel: "Mit dem Kajak um die Inseln",
       img: "../images/kajak.jpg", alt: "Kajakfahrer auf spiegelglattem Wasser vor Askø",
       tekst: [
-        "An einem ruhigen Tag können Sie einmal ganz um beide Inseln paddeln und sie von ihrer schönsten Seite erleben: vom Wasser aus. Unterwegs passieren Sie Salzwiesen, Steinriffe und vielleicht eine neugierige Robbe.",
+        "An einem ruhigen Tag können Sie einmal ganz um beide Inseln paddeln und sie vom Wasser aus sehen. Unterwegs passieren Sie Salzwiesen, Steinriffe und vielleicht eine neugierige Robbe.",
         "Im Hafen gibt es einen Schwimmsteg für Kanus und Kajaks, das Einsetzen ist also einfach. Achten Sie bei der Ein- und Ausfahrt auf die Fähre."
       ],
       link: { url: "sejlere.html", txt: "Über den Hafen →" }

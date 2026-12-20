@@ -1105,7 +1105,7 @@ a[href*="facebook.com"]:not(.kort):not(.s6-p)::before,.s6-p[href*="facebook.com"
 .medlem-betal .kopier:hover{background:#fff}
 .medlem-betal .kopier.ok{background:var(--blomst)}
 @media(max-width:900px){
-  .medlem{grid-template-columns:1fr}
+  .medlem{grid-template-columns:minmax(0,1fr)}
   .medlem-tekst,.medlem-trin{padding:32px 24px}
   .medlem-betal b{font-size:19px}
   .medlem-trin li{padding-left:40px}
@@ -1367,3 +1367,15 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .kal-tom{max-width:640px;color:var(--graa);font-size:15px;padding:18px 0 0;border-top:1px solid var(--linje)}
 @media(max-width:820px){.kal-liste{grid-template-columns:1fr;gap:0}}
 @media(max-width:620px){.kal-punkt{grid-template-columns:56px 1fr;gap:14px;padding:16px 0}.kal-dag{font-size:25px;padding:6px 0 1px}.kal-ugedag{padding-bottom:6px}.kal-tekst h3{font-size:18px}.kal-kort{font-size:14.5px}}
+
+/* Sluttjek før launch (dec 2026): rødt kun på knapper, ingen emoji-ikoner */
+.mag .cta-banner{background:#21352B}
+.mag .cta-banner .btn{background:var(--aeble);color:#fff}
+.mag .cta-banner .btn:hover{background:var(--aeble-moerk)}
+@media(max-width:620px){
+  .kort:not(:has(>.ikon)){display:block}
+  .fac{display:block}
+}
+@media(min-width:821px){.fac:last-child:nth-child(3n+2){grid-column:span 2}}
+@media(max-width:480px){.medlem-betal,.medlem-betal div{min-width:0}.medlem-betal div{column-gap:10px;padding:12px 10px 12px 14px}.medlem-betal b{font-size:17px}}
+@media(max-width:480px){.on-billeder figcaption{white-space:normal;right:12px;letter-spacing:.08em}}

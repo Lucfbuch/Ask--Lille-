@@ -25,9 +25,9 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=83">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=84">
 </head>
 <body class="mag">
 
@@ -53,6 +53,7 @@
   </div>
 </nav>
 
+<main>
 <header class="h-mag h-sub">
   <div class="wrap">
     <div class="h-mag-grid">
@@ -76,7 +77,7 @@
       <div><small>Berths in total</small>60</div>
       <div><small>Sailing-boat berths</small>17</div>
       <div><small>Dinghy & small-boat berths</small>43</div>
-      <div><small>Harbour master</small><a href="tel:+4551647968">+45 51 64 79 68</a></div>
+      <div><small>Harbour master</small><a href="#kontakt">Askø Sejlklub</a></div>
     </div>
   </div>
 </header>
@@ -111,7 +112,7 @@
     <h2 class="reveal">Where would you like to go?</h2>
     <p class="sek-lede reveal">Tap a place to see the way there from the harbour, with the distance. Switch on the walking trails if you want to walk.</p>
     <div class="vv-kort reveal">
-      <img src="../images/kort-askoe.webp" alt="Map of Askø and Lilleø showing the harbour, Askø village and the roads">
+      <img src="../images/kort-askoe.webp" loading="lazy" decoding="async" alt="Map of Askø and Lilleø showing the harbour, Askø village and the roads">
       <svg class="vv-svg" viewBox="0 0 1258 1463" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <g class="vv-stier" id="vv-stier">
           <path d="M315.2,1186.7 L570.1,1168.0 L697.6,1123.5 L728.0,1165.9 L735.4,1177.3"/>
@@ -156,14 +157,14 @@
     <h2 class="reveal">Everything you need in port</h2>
     <p class="sek-lede reveal">The harbour house is open to all visiting sailors, not just members. Here is what you will find in and around the harbour.</p>
     <div class="fac-grid reveal">
-      <div class="fac"><span class="ikon">🏠</span><h3>Harbour house</h3><p>Kitchen with cooker, fridge, freezer and dishwasher, a dining area, and books and toys for rainy hours.</p></div>
-      <div class="fac"><span class="ikon">🚿</span><h3>Showers & toilets</h3><p>Two toilets and an accessible toilet. Coin-operated showers.</p></div>
-      <div class="fac"><span class="ikon">🧺</span><h3>Washing machine</h3><p>Do your laundry on the way. Coin-operated.</p></div>
-      <div class="fac"><span class="ikon">💧</span><h3>Water & power</h3><p>Taps with clean drinking water and shore power at the berths.</p></div>
-      <div class="fac"><span class="ikon">📶</span><h3>Wi-Fi</h3><p>Wireless internet covers the whole harbour.</p></div>
-      <div class="fac"><span class="ikon">🚤</span><h3>Slipway</h3><p>Free to use. Floating jetty for canoes and kayaks next to the harbour.</p></div>
-      <div class="fac"><span class="ikon">⛺</span><h3>Tent site & barbecue</h3><p>Tent site north of the harbour house, barbecue area to the south.</p></div>
-      <div class="fac"><span class="ikon">❤️</span><h3>Defibrillator</h3><p>There is a defibrillator (AED) in the harbour house.</p></div>
+      <div class="fac"><h3>Harbour house</h3><p>Kitchen with cooker, fridge, freezer and dishwasher, a dining area, and books and toys for rainy hours.</p></div>
+      <div class="fac"><h3>Showers & toilets</h3><p>Two toilets and an accessible toilet. Coin-operated showers.</p></div>
+      <div class="fac"><h3>Washing machine</h3><p>Do your laundry on the way. Coin-operated.</p></div>
+      <div class="fac"><h3>Water & power</h3><p>Taps with clean drinking water and shore power at the berths.</p></div>
+      <div class="fac"><h3>Wi-Fi</h3><p>Wireless internet covers the whole harbour.</p></div>
+      <div class="fac"><h3>Slipway</h3><p>Free to use. Floating jetty for canoes and kayaks next to the harbour.</p></div>
+      <div class="fac"><h3>Tent site & barbecue</h3><p>Tent site north of the harbour house, barbecue area to the south.</p></div>
+      <div class="fac"><h3>Defibrillator</h3><p>There is a defibrillator (AED) in the harbour house.</p></div>
     </div>
   </div>
 </section>
@@ -197,7 +198,7 @@
       </div>
     </div>
 
-    <p class="kort-note reveal">Questions about the harbour? The harbour master is <a href="https://lollandhavne.lolland.dk/lystbaadehavne/askoe">Askø Sejlklub</a>, the local sailing club.</p>
+    <p class="kort-note reveal">Questions about the harbour? The harbour master is <a href="#kontakt">Askø Sejlklub</a>, the local sailing club.</p>
   </div>
 </section>
 
@@ -209,14 +210,12 @@
 
     <div class="grid-2 reveal">
       <div class="ktl-boks">
-        <span class="ikon">🚲</span>
         <h3>Bike rental</h3>
         <p>Self-service at the harbour. The bikes have a small sign on the handlebars, and your payment goes towards upkeep and new bikes.</p>
         <p class="ktl-note">Prices and payment details are on the shed at the harbour. You can pay cash in the letterbox on the shed wall or with MobilePay.</p>
       </div>
 
       <div class="ktl-boks">
-        <span class="ikon">🛒</span>
         <h3>The grocery shop</h3>
         <p>Yes, you can shop on the island. Askø Købmand has groceries, local produce, coffee and cake, and you can order ahead by phone or email. About 2 km from the harbour: around 25 minutes on foot, or a few minutes by bike.</p>
         <div class="ktl-fakta">
@@ -266,6 +265,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
