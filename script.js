@@ -264,6 +264,48 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
 
   // December: grankvist med to julekugler i hjørnet af billedcollagen.
   const collage = top.querySelector('.h-mag-collage');
+  // Påske: en påskehare med malede æg i græsset ved billederne.
+  if (fest === 'paaske' && collage) {
+    const holder = document.createElement('div');
+    holder.className = 'kvist-holder';
+    collage.before(holder);
+    holder.appendChild(collage);
+    const hare = document.createElement('div');
+    hare.className = 'paaske-hare';
+    hare.setAttribute('aria-hidden', 'true');
+    const aeg = (x, y, rot, s, farve, moenster) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><clipPath id="ae${x}"><path d="M0-13C6-13 9.5-4 9.5 2.5 9.5 8.5 5.3 12 0 12S-9.5 8.5-9.5 2.5C-9.5-4-6-13 0-13Z"/></clipPath><path d="M0-13C6-13 9.5-4 9.5 2.5 9.5 8.5 5.3 12 0 12S-9.5 8.5-9.5 2.5C-9.5-4-6-13 0-13Z" fill="${farve}"/><g clip-path="url(#ae${x})">${moenster}</g><path d="M0-13C6-13 9.5-4 9.5 2.5 9.5 8.5 5.3 12 0 12S-9.5 8.5-9.5 2.5C-9.5-4-6-13 0-13Z" fill="none" stroke="rgba(60,40,20,.35)" stroke-width=".8"/><path d="M-5-6a6 8 0 0 1 3-4" stroke="rgba(255,255,255,.6)" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>`;
+    const zigzag = '<path d="M-10 0l3.3-3 3.3 3 3.4-3 3.3 3 3.4-3 3.3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="-10" y="-8" width="20" height="2" fill="#C13B2A"/><rect x="-10" y="5" width="20" height="2" fill="#C13B2A"/>';
+    const prikker = '<circle cx="-3" cy="-5" r="1.7" fill="#fff"/><circle cx="3.5" cy="-1" r="1.7" fill="#fff"/><circle cx="-4" cy="4" r="1.7" fill="#fff"/><circle cx="3" cy="7" r="1.7" fill="#fff"/><circle cx="1" cy="-9" r="1.4" fill="#fff"/>';
+    const striber = '<rect x="-10" y="-5" width="20" height="3" fill="#2C6FA8"/><rect x="-10" y="3" width="20" height="3" fill="#2C6FA8"/><path d="M-10 0.5h20" stroke="#fff" stroke-width="1.2" stroke-dasharray="1.6 1.6"/>';
+    hare.innerHTML = `<svg viewBox="0 0 200 130">
+      <path d="M6 124c30-8 160-8 190 0Z" fill="#7FA35A" opacity=".55"/>
+      <g fill="none" stroke="#5E8A46" stroke-width="1.6" stroke-linecap="round">
+        <path d="M14 124c-1-6 1-11 4-15M20 124c0-5 3-9 6-11M150 124c-1-7 1-12 5-16M157 124c1-5 4-8 8-10M186 124c0-6-2-10-5-13M60 124c-1-5 0-8 2-11"/>
+      </g>
+      <!-- hare -->
+      <g>
+        <path d="M76 18c-5 6-6 22-1 34l9-2c1-13-2-27-8-32Z" fill="#B88A5E" stroke="#6E4E30" stroke-width="1"/>
+        <path d="M77 24c-2 6-2 15 0 23l4-1c0-8-1-16-4-22Z" fill="#E9B9A8"/>
+        <path d="M92 16c-7 4-11 19-9 33l9 1c4-12 5-27 0-34Z" fill="#B88A5E" stroke="#6E4E30" stroke-width="1"/>
+        <path d="M91 22c-4 5-6 14-5 23h4c2-8 3-17 1-23Z" fill="#E9B9A8"/>
+        <circle cx="51" cy="112" r="7" fill="#FFF8EE" stroke="#D9C7AE" stroke-width=".8"/>
+        <path d="M58 124c-8-2-12-12-10-28 3-20 18-34 34-34 14 0 26 10 30 26 5 20-2 34-14 36Z" fill="#C49668" stroke="#6E4E30" stroke-width="1.1"/>
+        <ellipse cx="86" cy="66" rx="17" ry="15" fill="#C49668" stroke="#6E4E30" stroke-width="1.1"/>
+        <ellipse cx="80" cy="104" rx="12" ry="16" fill="#F1E2CC"/>
+        <path d="M62 124c2-6 9-8 16-7 6 1 8 4 7 7Z" fill="#B88A5E" stroke="#6E4E30" stroke-width="1"/>
+        <circle cx="92" cy="63" r="2.6" fill="#2B1E14"/><circle cx="92.8" cy="62.2" r=".8" fill="#fff"/>
+        <path d="M100 70c1.5 0 2.6 1 2.6 2s-1.3 1.6-2.6 1.6" fill="#7A3E36"/>
+        <path d="M101 74c-1 2-3 3-5 2.5" stroke="#6E4E30" stroke-width=".9" fill="none"/>
+        <path d="M104 70l9-2M104 72l9 1M103.5 74l8 3" stroke="#6E4E30" stroke-width=".6"/>
+        <circle cx="86" cy="72" r="3.4" fill="#E9B9A8" opacity=".5"/>
+      </g>
+      ${aeg(132, 112, -12, 1.05, '#F3D046', zigzag)}
+      ${aeg(158, 115, 14, 0.95, '#E9A5B5', prikker)}
+      ${aeg(180, 116, -6, 0.8, '#A9CBE8', striber)}
+    </svg>`;
+    holder.appendChild(hare);
+  }
+
   if (aarstid === 'jul' && collage) {
     const holder = document.createElement('div');
     holder.className = 'kvist-holder';

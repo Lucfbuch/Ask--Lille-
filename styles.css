@@ -1157,3 +1157,7 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.8}
 @keyframes hilsen-ind{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:620px){.hilsen{font-size:17px;margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){.hilsen{animation:none}}
+.paaske-hare{position:absolute;left:-46px;bottom:-34px;width:230px;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px rgba(40,30,10,.2))}
+.paaske-hare svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:900px){.paaske-hare{width:180px;left:-10px;bottom:-28px}}
+@media(max-width:620px){.paaske-hare{width:150px;left:-6px;bottom:-24px}}
