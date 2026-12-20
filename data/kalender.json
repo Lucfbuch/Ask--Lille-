@@ -1,23 +1,20 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-19",
-   "slut": "2026-12-20",
+   "dato": "2026-12-20",
+   "slut": null,
    "tid": "13:00",
+   "sluttid": "17:00",
    "titel": {
-    "da": "Gløgg og æbleskiver hos Krukken",
-    "en": "Glögg and æbleskiver at Krukken",
-    "de": "Glögg und Äbleskiver bei Krukken"
+    "da": "Gløgg og æbleskiver på Krukken",
+    "en": "Gløgg and æbleskiver at Krukken",
+    "de": "Glühwein und æbleskiver im Krukken"
    },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
+   "sted": null,
    "kort": {
-    "da": "Krukken byder på gløgg og æbleskiver klokken 13 til 17.",
-    "en": "Krukken offers glögg and æbleskiver from 1 to 5 pm.",
-    "de": "Krukken bietet Glögg und Äbleskiver von 13 bis 17 Uhr an."
+    "da": "Kom for at få gløgg og æbleskiver på Krukken i dag fra 13 til 17.",
+    "en": "Come to have gløgg and æbleskiver at Krukken today from 1 to 5 pm.",
+    "de": "Komm heute von 13 bis 17 Uhr auf Glühwein und æbleskiver ins Krukken."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/41350540776/permalink/10163902064500777/"
@@ -26,20 +23,17 @@
    "dato": "2026-12-24",
    "slut": null,
    "tid": "12:00",
+   "sluttid": "13:00",
    "titel": {
-    "da": "Ekstra åbningstid hos købmanden",
-    "en": "Extra opening hours at the grocery store",
-    "de": "Extra Öffnungszeiten beim Kaufmann"
+    "da": "Ekstra åbent hos købmanden juleaftensdag",
+    "en": "Extra opening at the grocery store on Christmas Eve",
+    "de": "Extra Öffnung im Kaufmannsladen am Heiligabend"
    },
-   "sted": {
-    "da": "Købmanden",
-    "en": "The grocery store",
-    "de": "Der Kaufmann"
-   },
+   "sted": null,
    "kort": {
-    "da": "Købmanden har åbent klokken 12 til 13 den 24. december.",
-    "en": "The grocery store is open from 12 to 1 pm on December 24.",
-    "de": "Der Kaufmann hat am 24. Dezember von 12 bis 13 Uhr geöffnet."
+    "da": "Købmanden holder åbent en time d. 24/12 fra kl. 12 til 13.",
+    "en": "The grocery store is open for one hour on Dec 24 from 12 to 1 pm.",
+    "de": "Der Laden hat am 24.12. von 12 bis 13 Uhr für eine Stunde geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
