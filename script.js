@@ -58,7 +58,29 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
     titel.textContent = e.titel;
     tekst.replaceChildren(...e.tekst.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
     billede.replaceChildren();
-    if (e.img){
+    billede.classList.remove('karrusel');
+    if (e.billeder){
+      // Karrusel: start på det billede, kortet viser lige nu
+      const kort = document.querySelector('.foto-kort[data-emne="' + key + '"] [data-karrusel]');
+      let i = kort ? (+kort.dataset.nr || 0) : 0;
+      billede.classList.add('karrusel');
+      const imgs = e.billeder.map(b => { const img = document.createElement('img'); img.src = b.img; img.alt = b.alt || ''; return img; });
+      const prikker = document.createElement('div'); prikker.className = 'k-prikker';
+      const knapper = e.billeder.map((b, n) => { const k = document.createElement('button'); k.type = 'button'; k.setAttribute('aria-label', 'Billede ' + (n + 1)); k.addEventListener('click', () => vis(n)); return k; });
+      prikker.append(...knapper);
+      const pil = (cls, txt, lbl, d) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'k-pil ' + cls; k.textContent = txt; k.setAttribute('aria-label', lbl); k.addEventListener('click', () => vis(i + d)); return k; };
+      function vis(n){
+        i = (n + imgs.length) % imgs.length;
+        imgs.forEach((im, m) => im.classList.toggle('vis', m === i));
+        knapper.forEach((k, m) => k.classList.toggle('vis', m === i));
+      }
+      billede.append(...imgs, pil('forrige', '‹', 'Forrige billede', -1), pil('naeste', '›', 'Næste billede', 1), prikker);
+      let x0 = null;
+      billede.ontouchstart = ev => { x0 = ev.touches[0].clientX; };
+      billede.ontouchend = ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) vis(i + (dx < 0 ? 1 : -1)); x0 = null; };
+      modal.onkeydown = ev => { if (ev.key === 'ArrowRight') vis(i + 1); if (ev.key === 'ArrowLeft') vis(i - 1); };
+      vis(i);
+    } else if (e.img){
       const img = document.createElement('img');
       img.src = e.img; img.alt = e.alt || '';
       if (e.pos) img.style.objectPosition = e.pos;
@@ -74,6 +96,7 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
     modal.querySelector('.im-luk').focus();
   }
   function luk(){
+    modal.onkeydown = null;
     modal.hidden = true; modal.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
     if (sidsteFokus) sidsteFokus.focus();
@@ -86,6 +109,29 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
   document.addEventListener('keydown', e => { if (!modal.hidden && e.key === 'Escape') luk(); });
   link.addEventListener('click', () => { if (link.getAttribute('href').startsWith('#')) luk(); });
 })();
+
+
+// Billedkarrusel i kort: bladrer roligt, kun mens kortet er synligt
+document.querySelectorAll('[data-karrusel]').forEach(k => {
+  const imgs = [...k.querySelectorAll('img')];
+  if (imgs.length < 2) return;
+  const prikker = k.querySelector('.k-prikker');
+  const p = imgs.map(() => document.createElement('i'));
+  if (prikker) prikker.append(...p);
+  let i = 0, timer = null;
+  function vis(n){
+    i = n % imgs.length; k.dataset.nr = i;
+    imgs.forEach((im, m) => im.classList.toggle('vis', m === i));
+    p.forEach((d, m) => d.classList.toggle('vis', m === i));
+    const naeste = imgs[(i + 1) % imgs.length]; if (naeste.loading === 'lazy') naeste.loading = 'eager';
+  }
+  vis(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(es => es.forEach(e => {
+    clearInterval(timer);
+    if (e.isIntersecting) timer = setInterval(() => vis(i + 1), 4500);
+  }), { threshold: .3 }).observe(k);
+});
 
 
 // Færgen langs menuen: --p er hvor langt man er nået ned ad siden (0 til 1). Ændrer aldrig selve scrollen.
