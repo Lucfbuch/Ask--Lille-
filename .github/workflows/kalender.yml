@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - name: Hent opslag og find arrangementer
         env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN || secrets.ASKO }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN mangler under Settings → Secrets → Actions"; exit 1; fi
