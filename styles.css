@@ -817,9 +817,8 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .mag nav.top{background:rgba(245,239,228,.88)}
 .mag h1,.mag h2,.mag .s6-o-tekst strong,.mag .s6-dag-liste strong,.mag .s-derfor-grid strong,.mag .h-navn{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em}
 .mag h2{font-size:clamp(32px,4.4vw,54px)}
-.mag .sek-label{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.16em;color:#2F5A3E;display:flex;align-items:center;gap:12px}
-.mag .sek-label::before{content:"";width:40px;height:2px;background:currentColor;flex:none}
-@media(max-width:520px){.mag .sek-label{font-size:12.5px;letter-spacing:.12em;gap:10px}.mag .sek-label::before{width:28px}}
+.mag .sek-label{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:0;text-transform:none;color:#3F6A4C;margin-bottom:8px}
+@media(max-width:520px){.mag .sek-label{font-size:20px;margin-bottom:6px}}
 .mag .s6-p,.mag .kort,.mag .s6-o{border-radius:6px}
 .mag .s6-p,.mag .kort{background:#FBF8F1;border-color:rgba(120,90,50,.18)}
 .mag .s6-ankomst-foto,.mag .s6-faelles figure,.mag .kort-teaser{border-radius:4px}
