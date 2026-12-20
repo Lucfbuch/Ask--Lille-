@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Bevar færgen · Askø & Lilleø</title>
+<meta name="description" content="Siden 1882 sejlede færgen fra Bandholm til Askø. Nu er den flyttet til Kragenæs, og der bliver færre afgange. Sådan står det til, og sådan kan du hjælpe.">
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=64">
+<style>
+
+:root{--glod:#E8892B;--ild:#C13B2A;--kul:#17110D}
+.fk-hero{position:relative;overflow:hidden}
+.fk-gloeder{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.fk-hero .wrap{position:relative;z-index:2}
+.fk-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9A3B26;display:inline-flex;align-items:center;gap:10px}
+.fk-label .prik{width:8px;height:8px;border-radius:50%;background:var(--ild);box-shadow:0 0 0 0 rgba(193,59,42,.6);animation:fk-puls 2s infinite}
+@keyframes fk-puls{0%{box-shadow:0 0 0 0 rgba(193,59,42,.55)}70%{box-shadow:0 0 0 10px rgba(193,59,42,0)}100%{box-shadow:0 0 0 0 rgba(193,59,42,0)}}
+
+/* Tal */
+.fk-tal{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(120,90,50,.25);border-bottom:1px solid rgba(120,90,50,.25)}
+.fk-tal div{padding:26px 22px 24px;border-right:1px solid rgba(120,90,50,.18)}
+.fk-tal div:first-child{padding-left:0}.fk-tal div:last-child{border-right:0}
+.fk-tal strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(38px,4.4vw,56px);line-height:1;color:var(--blaek);letter-spacing:-.02em}
+.fk-tal strong em{font-style:normal;color:#9A3B26}
+.fk-tal span{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:var(--graa);max-width:24ch}
+@media(max-width:900px){.fk-tal{grid-template-columns:1fr 1fr}.fk-tal div{border-bottom:1px solid rgba(120,90,50,.18)}.fk-tal div:nth-child(2n){border-right:0}.fk-tal div:nth-child(2n+1){padding-left:0}.fk-tal div:nth-child(n+3){border-bottom:0}}
+@media(max-width:620px){.fk-tal div{padding:20px 0 18px 16px}.fk-tal span{font-size:14px}}
+
+/* Tidslinje */
+.fk-to{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+@media(min-width:901px){.fk-to>div:first-child{position:sticky;top:110px}}
+@media(max-width:900px){.fk-to{grid-template-columns:1fr;gap:20px}}
+.fk-tid{list-style:none;margin:0;padding:0;border-left:2px solid rgba(154,59,38,.25)}
+.fk-tid li{position:relative;padding:0 0 26px 28px}
+.fk-tid li:last-child{padding-bottom:0}
+.fk-tid li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--papir,#F5EFE4);border:2px solid #9A3B26}
+.fk-tid li.varm::before{background:var(--ild);border-color:var(--ild);box-shadow:0 0 12px rgba(232,137,43,.7)}
+.fk-tid time{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:4px}
+.fk-tid strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;color:var(--blaek);margin-bottom:4px}
+.fk-tid p{margin:0;color:var(--graa);font-size:16px;line-height:1.55}
+
+/* Hverdag */
+.fk-hverdag{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.fk-hv{background:#FBF8F1;border:1px solid rgba(120,90,50,.18);border-radius:6px;padding:28px 28px 26px}
+.fk-hv .mono{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9A3B26;margin-bottom:10px}
+.fk-hv h3{font-size:24px;line-height:1.2;margin:0 0 10px}
+.fk-hv p{margin:0;color:var(--graa);font-size:16px;line-height:1.6}
+@media(max-width:760px){.fk-hverdag{grid-template-columns:1fr}.fk-hv{padding:22px}}
+
+/* Citater */
+.fk-citater{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;align-items:end}
+.fk-citat{margin:0}
+.fk-citat blockquote{margin:0 0 16px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.22;color:#fff}
+.fk-citat:first-child blockquote{font-size:clamp(32px,3.8vw,52px);line-height:1.08}
+.fk-citat figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#E9C9A0;line-height:1.6}
+@media(max-width:900px){.fk-citater{grid-template-columns:1fr;gap:34px}}
+
+/* Pengene */
+.fk-penge{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(120,90,50,.2);border-radius:6px;overflow:hidden;background:#FBF8F1}
+.fk-penge>div{padding:30px 32px}
+.fk-penge>div+div{border-left:1px solid rgba(120,90,50,.2)}
+.fk-penge h3{font-size:22px;margin:0 0 12px}
+.fk-penge p{margin:0 0 10px;color:var(--graa);font-size:16px;line-height:1.6}
+.fk-penge .stort{font-family:'Fraunces',Georgia,serif;font-size:44px;line-height:1;color:var(--blaek);margin:4px 0 12px}
+.fk-penge .vi{background:#21352B}
+.fk-penge .vi h3,.fk-penge .vi .stort{color:#fff}
+.fk-penge .vi p{color:rgba(232,240,236,.78)}
+.fk-penge .vi .mono{color:#E9C9A0}
+.fk-penge .mono{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9A3B26;margin-bottom:8px}
+@media(max-width:760px){.fk-penge .stort{font-size:36px}.fk-penge{grid-template-columns:1fr}.fk-penge>div+div{border-left:0;border-top:1px solid rgba(120,90,50,.2)}.fk-penge>div{padding:24px 22px}}
+
+/* Krav */
+.fk-krav{list-style:none;margin:0;padding:0;counter-reset:krav;border-top:1px solid rgba(120,90,50,.25)}
+.fk-krav li{counter-increment:krav;display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(120,90,50,.18)}
+.fk-krav li::before{content:counter(krav,decimal-leading-zero);font-family:'Fraunces',Georgia,serif;font-size:40px;line-height:1;color:#9A3B26}
+.fk-krav strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(22px,2.3vw,28px);line-height:1.2;color:var(--blaek);margin-bottom:6px}
+.fk-krav p{margin:0;color:var(--graa);font-size:16px;line-height:1.6;max-width:62ch}
+@media(max-width:620px){.fk-krav li{grid-template-columns:48px 1fr;gap:12px;padding:20px 0}.fk-krav li::before{font-size:30px}}
+
+/* Hjælp */
+.fk-hjaelp .kort h3{margin-top:0}
+.fk-kilder{margin-top:34px;border-top:1px solid rgba(120,90,50,.25);padding-top:18px}
+.fk-kilder summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;list-style:none}
+.fk-kilder summary::-webkit-details-marker{display:none}
+.fk-kilder summary::after{content:" +"}
+.fk-kilder[open] summary::after{content:" –"}
+.fk-kilder ul{columns:2;column-gap:40px;margin:18px 0 0;padding:0;list-style:none}
+.fk-kilder li{break-inside:avoid;padding:6px 0;font-size:14.5px;line-height:1.45;color:var(--graa)}
+.fk-kilder a{color:var(--hav)}
+@media(max-width:760px){.fk-kilder ul{columns:1}}
+.fk-note{font-size:14px;color:var(--graa);margin-top:22px}
+@media(prefers-reduced-motion:reduce){.fk-label .prik{animation:none}}
+
+.v2 .fk-hero{padding:46px 0 0;background:var(--papir)}
+.v2 .fk-avishoved{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:3px solid var(--blaek);border-bottom:1px solid var(--blaek);padding:10px 0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blaek)}
+.v2 .fk-avishoved .fk-label{font-size:11.5px}
+.v2 .fk-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:44px 0 56px;align-items:start}
+.v2 .fk-hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(54px,7.6vw,112px);line-height:.92;letter-spacing:-.03em;margin:0 0 26px;color:var(--blaek)}
+.v2 .fk-hero h1 em{font-style:italic;font-weight:500;color:#9A3B26}
+.v2 .fk-hero .lede{font-size:19px;line-height:1.65;color:var(--blaek);max-width:52ch}
+.v2 .fk-foto{position:relative;margin:0}
+.v2 .fk-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:3px;filter:saturate(.75) contrast(1.05)}
+.v2 .fk-foto figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--graa);margin-top:10px;line-height:1.5}
+.v2 .fk-stempel{position:absolute;top:22px;right:18px;transform:rotate(7deg);border:3px solid var(--ild);color:var(--ild);padding:10px 16px 8px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:26px;line-height:1;letter-spacing:.02em;text-transform:uppercase;background:rgba(245,239,228,.88);box-shadow:0 0 0 3px rgba(245,239,228,.88)}
+.v2 .fk-stempel small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;font-weight:500;margin-top:4px}
+.v2 .fk-glod{position:relative;height:150px;margin-top:-150px;pointer-events:none;background:linear-gradient(180deg,rgba(232,137,43,0),rgba(232,137,43,.10))}
+.v2 .fk-hurtig{display:grid;grid-template-columns:1fr 1fr;margin-top:36px;border-top:1px solid rgba(120,90,50,.3)}
+.v2 .fk-hurtig div{padding:18px 18px 16px 0;border-bottom:1px solid rgba(120,90,50,.18)}
+.v2 .fk-hurtig div:nth-child(2n){padding-left:18px;border-left:1px solid rgba(120,90,50,.18)}
+.v2 .fk-hurtig strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(30px,3.2vw,42px);line-height:1;color:var(--blaek)}
+.v2 .fk-hurtig strong em{font-style:normal;color:#9A3B26}
+.v2 .fk-hurtig span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--graa)}
+.v2 .fk-grid+.x{}
+.v2 .fk-glod canvas{position:absolute;inset:0;width:100%;height:100%}
+.v2 .fk-glodlinje{height:4px;background:linear-gradient(90deg,#9A3B26,#E8892B 30%,#FFD08A 50%,#E8892B 70%,#9A3B26);background-size:200% 100%;animation:fk-glid 6s linear infinite;box-shadow:0 0 18px rgba(232,137,43,.55)}
+@keyframes fk-glid{to{background-position:-200% 0}}
+.v2 .fk-hero+section{padding-top:72px!important}
+@media(max-width:900px){.v2 .fk-grid{grid-template-columns:1fr;gap:28px;padding:30px 0 44px}.v2 .fk-foto img{aspect-ratio:4/3}.v2 .fk-stempel{right:10px;top:14px;font-size:20px}}
+@media(max-width:620px){.v2 .fk-avishoved>span:last-child{display:none}.v2 .fk-hero .lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.v2 .fk-glodlinje{animation:none}}
+
+</style>
+</head>
+<body class="mag v2">
+
+<nav class="top">
+  <div class="overfart" aria-hidden="true"><svg class="k-faerge" viewBox="0 0 80 30" width="80" height="30" aria-hidden="true"><line x1="42" y1="0.5" x2="42" y2="4" stroke="#1D3B64" stroke-width="1"/><rect x="29" y="3.5" width="26" height="2.2" rx=".8" fill="#E8892B"/><rect x="30.5" y="5.4" width="23" height="6" fill="#fff" stroke="#1D3B64" stroke-width=".7"/><rect x="33" y="6.8" width="18" height="1.9" fill="#1D3B64"/><rect x="6" y="11" width="68" height="5.2" fill="#fff" stroke="#1D3B64" stroke-width=".7"/><path d="M1.5 16 H78.5 L74.5 24.5 H5.5 Z" fill="#2C6FA8" stroke="#1D3B64" stroke-width=".7"/><path d="M3.6 20.5 H76.4 L74.5 24.5 H5.5 Z" fill="#1D3B64"/><line x1="5.5" y1="24.6" x2="74.5" y2="24.6" stroke="#C13B2A" stroke-width="1.4"/><path d="M6 11 L2 15.5 M74 11 L78 15.5" stroke="#1D3B64" stroke-width=".8"/></svg></div>
+  <div class="wrap nav-inner nav-delt">
+    <ul class="nav-links nav-venstre">
+      <li><a href="turist.html">Turist</a></li>
+      <li><a href="sejlere.html">Sejlere</a></li>
+      <li><a href="oebo.html">Øbo</a></li>
+    </ul>
+    <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
+    <div class="nav-hoejre">
+      <ul class="nav-links nav-hoejre-links">
+        <li><a href="oe-liv.html">Ø-liv</a></li>
+        <li><a href="historie.html">Historie</a></li>
+        <li><a href="kalender.html">Aktiviteter</a></li>
+      </ul>
+      <div class="sprog" aria-label="Sprog"><a href="#" lang="da" aria-current="page">DA</a><a href="en/index.html" hreflang="en" lang="en">EN</a><a href="de/index.html" hreflang="de" lang="de">DE</a></div>
+      <a class="nav-cta" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+
+<header class="fk-hero">
+  <div class="wrap">
+    <div class="fk-avishoved"><span class="fk-label"><span class="prik"></span>Bevar færgen</span><span>Askø &amp; Lilleø · december 2026</span></div>
+    <div class="fk-grid">
+      <div>
+        <p class="brod" style="margin-top:0"><a href="index.html">Forside</a> / Bevar færgen</p>
+        <h1>Øerne mister <em>deres færge.</em></h1>
+        <p class="lede">Siden 1882 har færgen sejlet fra Bandholm til Askø. I 2025 flyttede Lolland Kommune den til Kragenæs, i sommer forsvandt natfærgen, og fra 2027 skal tre øer deles om to færger. For de godt 40, der bor her hele året, og for 250 sommerhuse, er færgen den eneste vej til læge, arbejde og indkøb. Den vej bliver længere og sjældnere.</p>
+        <div class="fk-hurtig">
+          <div><strong>1882</strong><span>færge fra Bandholm, frem til 2025</span></div>
+          <div><strong>+16 <em>km</em></strong><span>hver vej til færgen i Kragenæs</span></div>
+          <div><strong>7 <em>→</em> 4</strong><span>daglige afgange i den nye plan</span></div>
+          <div><strong>0</strong><span>natfærger siden juni 2026</span></div>
+        </div>
+      </div>
+      <figure class="fk-foto">
+        <picture style="display:contents"><source srcset="images/vinter-faergen.webp" type="image/webp"><img src="images/vinter-faergen.jpg" alt="Askø-færgen bryder isen på vej mod havnen. På siden står der Askø–Bandholm"></picture>
+        <span class="fk-stempel">Bevar Bandholm<small>Askø · 1882</small></span>
+        <figcaption>Askø-færgen i isen, februar 2021. Der står stadig Askø–Bandholm på siden.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="fk-glod"><canvas class="fk-gloeder" data-antal="40" data-hoejde=".6" data-lys="1" aria-hidden="true"></canvas></div>
+  <div class="fk-glodlinje" aria-hidden="true"></div>
+</header>
+
+<section id="historien">
+  <div class="wrap fk-to">
+    <div>
+      <p class="sek-label reveal">Det er sket</p>
+      <h2 class="reveal">Fra Bandholm til færre afgange</h2>
+      <p class="sek-lede reveal">I over 140 år var Bandholm øens havn på Lolland. På få år er ruten flyttet, en færge sparet væk og nattefærgen nedlagt. Øboerne har protesteret hele vejen.</p>
+    </div>
+    <ol class="fk-tid reveal">
+      <li><time>1882</time><strong>Fast færge fra Bandholm</strong><p>Askø får fast færgeforbindelse til Bandholm. Den kortere vej til Maribo og resten af landet.</p></li>
+      <li><time>September 2023</time><strong>Byrådet vedtager færgestrategien</strong><p>Over 300 høringssvar sagde nej. Strategien blev vedtaget alligevel, med stemmer imod fra Enhedslisten og Lokallisten Lolland.</p></li>
+      <li><time>28. februar 2025</time><strong>Sidste afgang fra Bandholm</strong><p>Over 700 skrev under for at bevare ruten. Fra 1. marts sejler Askø-færgen fra Kragenæs, ca. 10 minutter længere over vandet.</p></li>
+      <li><time>Marts 2026</time><strong>Fra tre færger til to</strong><p>Byrådet beslutter, at tre øer skal deles om to færger. Askø-færgen bliver reserve og skal sælges senest i 2030.</p></li>
+      <li class="varm"><time>Sommer 2026</time><strong>Natfærgen væk, og aflysninger</strong><p>Nattens færgeberedskab nedlægges. Personalet mangler, og Søfartsstyrelsen kalder kommunens nødplan "umulig at overholde".</p></li>
+      <li class="varm"><time>Efteråret 2026</time><strong>Budget 2027: endnu færre afgange</strong><p>Budgetaftalen bygger på to færger. Ifølge øboernes gennemgang falder Askø fra syv til fire daglige afgange.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sek-label reveal">Hverdagen</p>
+    <h2 class="reveal">Sådan rammer det hverdagen</h2>
+    <p class="sek-lede reveal">En færge er ikke en udflugt for os. Den er vejen til læge, arbejde, skole og indkøb, og den eneste vej hjem.</p>
+    <div class="fk-hverdag">
+      <article class="fk-hv reveal"><span class="mono">Sygdom</span><h3>Når det haster, er der ingen færge</h3><p>I december fik en mand på Askø hjertesvigt, men den næste færge var fuldt booket, og ingen tog telefonen hos færgefarten. Om natten sejler der slet ikke noget, og en brandbil kan ikke komme over.</p></article>
+      <article class="fk-hv reveal"><span class="mono">Arbejde</span><h3>En dags arbejde bliver til fire timer</h3><p>Håndværkere skal vælge mellem at tage hjem efter et par timer eller vente til aftenfærgen. Så stiger regningen, og mange takker nej til opgaver på øen.</p></article>
+      <article class="fk-hv reveal"><span class="mono">Erhverv</span><h3>Æbler, korn og købmand</h3><p>Frugtavlere når ikke frem til tiden med frugten, landmænd har opgivet roer, og kølevarer til købmanden er sværere at få over. Ni virksomheder på øerne har klaget til kommunen.</p></article>
+      <article class="fk-hv reveal"><span class="mono">Sommerhuse og gæster</span><h3>250 sommerhuse længere væk</h3><p>Næsten alle, der skal til Askø, kommer fra Maribo-siden. Nu kører de 16 km længere hver vej for at nå en færge, der går sjældnere og koster mere.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="moerk">
+  <div class="wrap">
+    <p class="sek-label reveal">Det siger de</p>
+    <div class="fk-citater">
+      <figure class="fk-citat reveal"><blockquote>“Askø dør, hvis vi ikke kan komme hjem.”</blockquote><figcaption>Per Skov Madsen, formand for Askø Strandvig Grundejerforening, til Folketidende</figcaption></figure>
+      <figure class="fk-citat reveal"><blockquote>“Ekstremt presset” og “umulig at overholde”.</blockquote><figcaption>Søfartsstyrelsen om kommunens nødsejlplan, juli 2026</figcaption></figure>
+      <figure class="fk-citat reveal"><blockquote>“Den er horribel, den er kritisabel, den er skandaløs.”</blockquote><figcaption>Byrådsmedlem Benny Damgaard (DD) om sejladsen, til TV2 Øst</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sek-label reveal">Pengene</p>
+    <h2 class="reveal">Staten betaler til færgerne</h2>
+    <p class="sek-lede reveal">Lolland Kommune får hvert år ø-støtte fra staten, netop fordi kommunen har øer, der skal have færger. Alligevel er det færgerne, der skal spares på.</p>
+    <div class="fk-penge reveal">
+      <div><span class="mono">Kommunen siger</span><p class="stort">op mod 10 mio.</p><h3>skal spares om året</h3><p>Færgerne er gamle og koster mere, end de tjener ind. Lønnen er den største udgift, og en ny elfærge koster op mod 150 mio. kr. Derfor skal tre øer deles om to færger fra Kragenæs.</p></div>
+      <div class="vi"><span class="mono">Men</span><p class="stort">24,3 mio.</p><h3>i ø-støtte fra staten i 2026</h3><p>Lægger man alle statens tilskud og billetterne sammen, giver færgerne overskud, har øboerne regnet ud. Pengene er givet for at holde øerne i live. Så skal de også bruges på færgerne.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap fk-to">
+    <div>
+      <p class="sek-label reveal">Det kæmper vi for</p>
+      <h2 class="reveal">Fem ting, der skal til</h2>
+      <p class="sek-lede reveal">Vi beder ikke om mere end det, der fik øerne til at hænge sammen før.</p>
+    </div>
+    <ol class="fk-krav reveal">
+      <li><div><strong>Færgen tilbage til Bandholm</strong><p>Det er den korte vej for næsten alle, der skal til og fra Askø, og havnen ligger der stadig.</p></div></li>
+      <li><div><strong>Afgange man kan leve efter</strong><p>Mindst syv om dagen, også tidligt om morgenen og sent om aftenen, så man kan passe et arbejde og komme hjem.</p></div></li>
+      <li><div><strong>Ø-støtten skal gå til færgerne</strong><p>Pengene fra staten er givet til øerne. De skal ikke lukke huller andre steder i kommunen.</p></div></li>
+      <li><div><strong>Hjælp om natten</strong><p>Når nogen bliver syge, eller der går ild i et hus, skal der kunne komme hjælp over vandet.</p></div></li>
+      <li><div><strong>Spørg øerne, før der besluttes</strong><p>Lav en rigtig konsekvensanalyse, og lyt til høringssvarene, før næste besparelse.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fk-hjaelp" id="hjaelp">
+  <div class="wrap">
+    <p class="sek-label reveal">Sådan hjælper du</p>
+    <h2 class="reveal">Stå sammen med øerne</h2>
+    <p class="sek-lede reveal">Du behøver ikke bo her for at gøre en forskel. Politikerne lytter, når mange siger det samme.</p>
+    <div class="grid-3">
+      <a class="kort reveal" href="https://www.facebook.com/groups/126718857351123">
+        <span class="ikon">💬</span>
+        <h3>Støt færgefarten</h3>
+        <p>Facebook-gruppen for Askø, Lilleø, Femø og Fejø, hvor kampen bliver fulgt dag for dag. Her kommer det nyeste først.</p>
+        <span class="pil">Åbn gruppen →</span>
+      </a>
+      <a class="kort reveal" href="https://www.bevarbandholm.dk">
+        <span class="ikon">✍️</span>
+        <h3>Bevar Bandholm</h3>
+        <p>Skriv under, og læs hele historien om ruten Askø–Bandholm, med tal og tidslinje.</p>
+        <span class="pil">Gå til bevarbandholm.dk →</span>
+      </a>
+      <a class="kort reveal" href="https://dagsordener.lolland.dk">
+        <span class="ikon">🏛</span>
+        <h3>Følg byrådet</h3>
+        <p>Læs dagsordener og referater fra Lolland Kommunes byråd og udvalg, og skriv til politikerne, når færgerne er på.</p>
+        <span class="pil">Se dagsordenerne →</span>
+      </a>
+    </div>
+    <details class="fk-kilder reveal">
+      <summary>Kilder</summary>
+      <ul>
+        <li><a href="https://www.lolland.dk/om-kommunen/presse-og-kommunikation/nyheder/om-faergestrategien">Lolland Kommune: Om færgestrategien</a></li>
+        <li><a href="https://www.bevarbandholm.dk/laes-mere/skandalen-paa-5-min/">Bevar Bandholm: Skandalen på 5 min.</a></li>
+        <li><a href="https://www.tv2east.dk/lolland/omdiskuteret-faergeplan-til-smaaoeer-bliver-en-realitet">TV2 Øst: Omdiskuteret færgeplan bliver en realitet</a></li>
+        <li><a href="https://www.tv2east.dk/lolland/oboere-laver-underskriftindsamling-for-at-bevare-faergerute">TV2 Øst: 700 underskrifter for at redde færgeruten</a></li>
+        <li><a href="https://www.tv2east.dk/lolland/reduceret-sejlplan-til-fejo-afvist-af-sofartsstyrelsen-7e84b">TV2 Øst: Søfartsstyrelsen underkender særplan</a></li>
+        <li><a href="https://www.tv2east.dk/lolland/minister-kraever-redegorelse-om-faergedrift-71fe7">TV2 Øst: Minister kræver redegørelse</a></li>
+        <li><a href="https://folketidende.dk/lolland/faerre-faerger-askoe-doer-hvis-vi-ikke-kan-komme-hjem">Folketidende: Askø dør, hvis vi ikke kan komme hjem</a></li>
+        <li><a href="https://www.folketidende.dk/lolland/asko-virksomheder-raser-det-bliver-umuligt-at-drive-erhverv/4059000">Folketidende: Askø-virksomheder raser</a></li>
+        <li><a href="https://www.beredskabsinfo.dk/brandvaesen/aendrer-dimensioneringsplan-efter-nedlaeggelse-af-natfaergeberedskab/">Beredskabsinfo: Natfærgeberedskabet nedlagt</a></li>
+        <li><a href="https://amilago.dk/borgermoede_faergerne_2026/">amilago.dk: Borgermødet om færgerne 2026</a></li>
+      </ul>
+    </details>
+    <p class="fk-note">Siden fortæller, hvordan det står til i december 2026. Det nyeste finder du i Facebook-gruppen.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Askø og Lilleø">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
+        <p>Udgivet af Askø/Lilleø Beboerforening.<br>Smålandshavets perler, og vi elsker turister.</p>
+      </div>
+      <div>
+        <h4>Sider</h4>
+        <ul>
+          <li><a href="turist.html">Turist</a></li>
+          <li><a href="sejlere.html">Sejlere</a></li>
+          <li><a href="oebo.html">Øbo & sommerhusbeboer</a></li>
+          <li><a href="oe-liv.html">Ø-liv & foreninger</a></li>
+          <li><a href="historie.html">Historie</a></li>
+          <li><a href="kalender.html">Aktiviteter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Følg med</h4>
+        <ul>
+          <li><a href="kalender.html#grupper">Facebook-grupper</a></li>
+          <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
+          <li><a href="https://æbleøerne.dk">Æbleøerne</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bund">
+      <span>© Askø/Lilleø Beboerforening</span>
+      <span>Foto: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// Gløder, der stiger op fra bunden af toppen. Stopper, når toppen er ude af syne.
+(function(){
+  document.querySelectorAll('canvas.fk-gloeder').forEach(function(c){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio||1, 2);
+    var lys = c.dataset.lys === '1', antal = +c.dataset.antal || 70, hoejde = +c.dataset.hoejde || 1, w, h, p = [], synlig = true, sidst = 0;
+    function str(){ w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function ny(start){ return { x: Math.random()*w, y: start ? h - Math.random()*h*hoejde : h + 10, r: .6 + Math.random()*2.2, vy: .25 + Math.random()*.9, vx: (Math.random()-.5)*.3, liv: 0, max: 220 + Math.random()*320, fase: Math.random()*6.28 }; }
+    str(); for (var i=0;i<antal;i++) p.push(ny(true));
+    addEventListener('resize', str);
+    new IntersectionObserver(function(e){ synlig = e[0].isIntersecting; if (synlig) requestAnimationFrame(tegn); }).observe(c);
+    function tegn(t){
+      if (!synlig) return;
+      var dt = Math.min((t - sidst)/16.7 || 1, 3); sidst = t;
+      ctx.clearRect(0,0,w,h);
+      ctx.globalCompositeOperation = lys ? 'source-over' : 'lighter';
+      for (var i=0;i<p.length;i++){
+        var g = p[i]; g.liv += dt; g.fase += .04*dt;
+        g.y -= g.vy*dt; g.x += (g.vx + Math.sin(g.fase)*.35)*dt;
+        var a = Math.max(0, 1 - g.liv/g.max) * (.55 + .45*Math.sin(g.fase*3));
+        if (g.y < -10 || a <= 0.01 && g.liv > g.max) { p[i] = ny(false); continue; }
+        var rad = g.r*4, grd = ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,rad);
+        if (lys) { grd.addColorStop(0,'rgba(214,92,38,'+(a*.9)+')'); grd.addColorStop(.3,'rgba(232,137,43,'+(a*.45)+')'); } else { grd.addColorStop(0,'rgba(255,214,140,'+a+')'); grd.addColorStop(.35,'rgba(232,137,43,'+(a*.6)+')'); } grd.addColorStop(1,'rgba(193,59,42,0)');
+        ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(g.x,g.y,rad,0,6.283); ctx.fill();
+      }
+      requestAnimationFrame(tegn);
+    }
+    requestAnimationFrame(tegn);
+  });
+})();
+</script>
+
+<script src="script.js?v=34"></script>
+</body>
+</html>
