@@ -5,15 +5,19 @@
    "slut": "2026-12-20",
    "tid": "13:00",
    "titel": {
-    "da": "Åbent hus",
-    "en": "Open house",
-    "de": "Tag der offenen Tür"
+    "da": "Åbent hus på øen",
+    "en": "Open house on the island",
+    "de": "Tag der offenen Tür auf der Insel"
    },
-   "sted": null,
+   "sted": {
+    "da": "Askø og Lilleø",
+    "en": "Askø and Lilleø",
+    "de": "Askø und Lilleø"
+   },
    "kort": {
-    "da": "Der er åbent mellem 13 og 17 i dag og i morgen.",
-    "en": "Open today and tomorrow between 13 and 17.",
-    "de": "Heute und morgen von 13 bis 17 Uhr geöffnet."
+    "da": "Der er åbent denne weekend mellem 13 og 17.",
+    "en": "It is open this weekend from 1 to 5 pm.",
+    "de": "An diesem Wochenende ist von 13 bis 17 Uhr geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/41350540776/permalink/10163902064500777/"
@@ -23,19 +27,19 @@
    "slut": null,
    "tid": "12:00",
    "titel": {
-    "da": "Ekstra åbningstid hos købmanden",
-    "en": "Extra opening hours at the grocery store",
-    "de": "Extra Öffnungszeit im Dorfladen"
+    "da": "Åbent hos købmanden den 24 december",
+    "en": "Open at the grocery store on December 24",
+    "de": "Geöffnet im Dorfladen am 24 Dezember"
    },
    "sted": {
     "da": "Askø Købmandshandel",
-    "en": "Askø Grocery Store",
-    "de": "Dorfladen Askø"
+    "en": "Askø Købmandshandel",
+    "de": "Askø Købmandshandel"
    },
    "kort": {
-    "da": "Købmanden holder åbent mellem 12 og 13 den 24. december.",
-    "en": "The grocery store is open between 12 and 13 on December 24th.",
-    "de": "Der Dorfladen hat am 24. Dezember von 12 bis 13 Uhr geöffnet."
+    "da": "Købmanden holder åbent en time juleaftensdag.",
+    "en": "The grocery store is open for one hour on Christmas Eve.",
+    "de": "Der Dorfladen hat am Heiligabend eine Stunde geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
