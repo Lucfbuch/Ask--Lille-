@@ -1105,7 +1105,7 @@ a[href*="facebook.com"]:not(.kort):not(.s6-p)::before,.s6-p[href*="facebook.com"
 .medlem-betal .kopier:hover{background:#fff}
 .medlem-betal .kopier.ok{background:var(--blomst)}
 @media(max-width:900px){
-  .medlem{grid-template-columns:1fr}
+  .medlem{grid-template-columns:minmax(0,1fr)}
   .medlem-tekst,.medlem-trin{padding:32px 24px}
   .medlem-betal b{font-size:19px}
   .medlem-trin li{padding-left:40px}
@@ -1375,3 +1375,5 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
   .fac{display:block}
 }
 @media(min-width:821px){.fac:last-child:nth-child(3n+2){grid-column:span 2}}
+@media(max-width:480px){.medlem-betal,.medlem-betal div{min-width:0}.medlem-betal div{column-gap:10px;padding:12px 10px 12px 14px}.medlem-betal b{font-size:17px}}
+@media(max-width:480px){.on-billeder figcaption{white-space:normal;right:12px;letter-spacing:.08em}}
