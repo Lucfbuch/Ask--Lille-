@@ -193,7 +193,7 @@ SIDE["index.html"] = [
  ('href="turist.html">Planlæg dit besøg</a>', 'href="turist.html">Plan your visit</a>', 'href="turist.html">Besuch planen</a>'),
  ('<figcaption>Askø og Lilleø fra luften</figcaption>', '<figcaption>Askø and Lilleø from the air</figcaption>', '<figcaption>Askø und Lilleø aus der Luft</figcaption>'),
  ('<p class="sek-label reveal">Med færgen</p>', '<p class="sek-label reveal">By ferry</p>', '<p class="sek-label reveal">Mit der Fähre</p>'),
- ('<h2 class="reveal">Du ankommer sejlende</h2>', '<h2 class="reveal">You arrive by sea</h2>', '<h2 class="reveal">Du kommst übers Wasser</h2>'),
+ ('<h2 class="reveal">Du ankommer altid sejlende</h2>', '<h2 class="reveal">You always arrive by sea</h2>', '<h2 class="reveal">Du kommst immer übers Wasser</h2>'),
  ('Askø og Lilleø ligger midt i Smålandshavet, og man kommer kun hertil med færgen fra Kragenæs eller i egen båd. Hold øje med vandet på vej over. Der er tit marsvin.', 'Askø and Lilleø lie in the middle of Smålandsfarvandet, and the only way here is the ferry from Kragenæs or your own boat. Keep an eye on the water on the way over. There are often porpoises.', 'Askø und Lilleø liegen mitten im Smålandsfahrwasser, und man kommt nur mit der Fähre ab Kragenæs oder mit dem eigenen Boot hierher. Halte auf der Überfahrt Ausschau. Oft sind Schweinswale zu sehen.'),
  ('href="sejlere.html">Kommer du i egen båd?</a>', 'href="sejlere.html">Coming by boat?</a>', 'href="sejlere.html">Mit dem eigenen Boot?</a>'),
  ('alt="Askø-færgen med signalflag i aftensolen"', 'alt="The Askø ferry with signal flags in the evening sun"', 'alt="Die Askø-Fähre mit Signalflaggen in der Abendsonne"'),
