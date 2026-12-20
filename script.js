@@ -256,7 +256,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     if (aarstid === 'vinter' || aarstid === 'jul') {
       d.s = r(1.2, 4.2); d.vy = 0.22 + d.s * 0.1; d.svaj = r(0.2, 0.6);
     } else if (aarstid === 'foraar') {
-      d.s = r(6.5, 10); d.vy = r(0.35, 0.6); d.svaj = r(0.6, 1.1); d.vr = r(-0.02, 0.02);
+      d.s = r(11, 15); d.vy = r(0.35, 0.6); d.svaj = r(0.6, 1.1); d.vr = r(-0.02, 0.02);
     } else if (aarstid === 'sommer') {
       d.s = r(11, 14); d.vy = r(-0.15, 0.1); d.vx = r(0.25, 0.5); d.svaj = r(0.8, 1.4); d.rot = 0; d.farve = ['#E9A23B', '#E8C547', '#7FA6D9', '#D9774A'][Math.floor(r(0, 4))];
       if (!start) { d.x = r(-30, -10); d.y = r(0, h); }
@@ -301,17 +301,20 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     }
     ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
     if (aarstid === 'foraar') {
-      ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(d.fase * 1.3)));
-      ctx.beginPath(); ctx.ellipse(0, 0, d.s, d.s * 0.72, 0, 0, 6.28);
-      // Kronblad: hjerteformet i spidsen, lyserødt mod kanten som æbleblomst.
-      const s = d.s, g = ctx.createRadialGradient(-s * 0.5, 0, 0, 0, 0, s * 1.1);
-      g.addColorStop(0, '#FFF6F3'); g.addColorStop(1, '#EDA9A3');
-      ctx.beginPath(); ctx.moveTo(-s, 0);
-      ctx.bezierCurveTo(-s * 0.6, -s * 0.9, s * 0.8, -s * 0.95, s, -s * 0.12);
-      ctx.quadraticCurveTo(s * 0.8, 0, s, s * 0.12);
-      ctx.bezierCurveTo(s * 0.8, s * 0.95, -s * 0.6, s * 0.9, -s, 0);
-      ctx.fillStyle = g; ctx.fill();
-      ctx.strokeStyle = 'rgba(190,100,95,.45)'; ctx.lineWidth = 0.7; ctx.stroke();
+      // Lille æbleblomst: fem lyserøde kronblade om en gul midte, der vender sig langsomt.
+      ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(d.fase * 1.1)));
+      const s = d.s;
+      for (let i = 0; i < 5; i++) {
+        ctx.save(); ctx.rotate(i * 1.2566);
+        const g = ctx.createLinearGradient(0, 0, 0, -s);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#F0B7B1');
+        ctx.beginPath(); ctx.ellipse(0, -s * 0.52, s * 0.4, s * 0.52, 0, 0, 6.28);
+        ctx.fillStyle = g; ctx.fill();
+        ctx.strokeStyle = 'rgba(196,110,104,.55)'; ctx.lineWidth = 0.7; ctx.stroke();
+        ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 6.28); ctx.fillStyle = '#E3B341'; ctx.fill();
+      for (let i = 0; i < 6; i++) { const v = i * 1.047; ctx.beginPath(); ctx.arc(Math.cos(v) * s * 0.28, Math.sin(v) * s * 0.28, 0.9, 0, 6.28); ctx.fillStyle = '#B8842A'; ctx.fill(); }
     } else if (aarstid === 'sommer') {
       // Sommerfugl set lidt fra oven: to vingepar, der slår langsomt.
       ctx.rotate(-d.rot + Math.sin(d.fase * 0.7) * 0.35);
