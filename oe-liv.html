@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=60">
+<link rel="stylesheet" href="styles.css?v=61">
 </head>
 <body class="mag">
 
@@ -144,6 +144,7 @@
     <p class="sek-label reveal">Beboerforeningen</p>
     <h2 class="reveal">Askø/Lilleø Beboerforening (ALB)</h2>
     <p class="sek-lede reveal">Beboerforeningen samler helårs- og sommerhusbeboere, taler øernes sag over for kommune og myndigheder, udgiver nyhedsmail og står bag årets fælles arrangementer, fra sommerudflugt til julebanko. Det er også ALB, der driver denne side.</p>
+    <p class="reveal medlem-cta"><a class="btn btn-primary" href="#medlem">Bliv medlem</a><span>175 kr. om året</span></p>
     <div class="grid-3">
       <div class="kort reveal">
         <span class="ikon">📣</span>
@@ -164,21 +165,28 @@
       </div>
     </div>
 
-    <div class="pris-grid medlem reveal" id="medlem">
+    <div class="medlem reveal" id="medlem">
       <div class="medlem-tekst">
-        <h3>Bliv medlem</h3>
-        <p>Alle med adresse på Askø eller Lilleø kan blive medlem, og det samme kan sommerhusejere. Kontingentet er 175 kr. om året pr. person, og 50 kr. af dem går videre til Sammenslutningen af Danske Småøer, så du også er med til at give småøerne en stemme på Christiansborg.</p>
+        <p class="medlem-label">Beboerforeningen ALB</p>
+        <h3 class="medlem-titel">Bliv medlem</h3>
+        <p class="medlem-pris"><b>175 kr.</b> om året pr. person</p>
+        <p>Alle med adresse på Askø eller Lilleø kan blive medlem, og det samme kan sommerhusejere.</p>
+        <p>50 kr. af kontingentet går videre til Sammenslutningen af Danske Småøer, så du også er med til at give småøerne en stemme på Christiansborg.</p>
         <p>Foreningen står blandt andet for udlejning af cyklerne ved havnen, shelterpladsen og værelserne i beboerhuset i den gamle skole.</p>
       </div>
-      <div class="pris-tabel">
-        <table>
-          <thead><tr><th colspan="2">Sådan betaler du</th></tr></thead>
-          <tbody>
-            <tr><td>MobilePay</td><td>872921</td></tr>
-            <tr><td>Bankoverførsel</td><td>Reg. 0682<br>Konto 0003121615</td></tr>
-          </tbody>
-        </table>
-        <p class="medlem-note">Husk at skrive, hvem du er.</p>
+      <div class="medlem-trin">
+        <h4>Sådan bliver du medlem</h4>
+        <ol>
+          <li>
+            <strong>Betal 175 kr. pr. person</strong>
+            <div class="medlem-betal">
+              <div><span>MobilePay</span><b>872921</b><button type="button" class="kopier" data-kopier="872921" aria-label="Kopiér MobilePay-nummer">Kopiér</button></div>
+              <div><span>Bankoverførsel</span><b>Reg. 0682<br>Konto 0003121615</b><button type="button" class="kopier" data-kopier="0682 0003121615" aria-label="Kopiér reg.- og kontonummer">Kopiér</button></div>
+            </div>
+          </li>
+          <li><strong>Skriv dit navn i beskeden</strong>, så foreningen kan se, hvem der har betalt.</li>
+          <li><strong>Så er du medlem.</strong> Kontingentet betales en gang om året.</li>
+        </ol>
       </div>
     </div>
   </div>
@@ -440,6 +448,6 @@
  }
 }
 </script>
-<script src="script.js?v=32"></script>
+<script src="script.js?v=33"></script>
 </body>
 </html>
