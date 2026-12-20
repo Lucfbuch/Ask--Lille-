@@ -1289,3 +1289,6 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .fn-skyder{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .foer-nu:has(.fn-skyder:focus-visible) .fn-greb{outline:3px solid #B5432B;outline-offset:2px}
 @media (max-width:620px){.foer-nu{aspect-ratio:4/3}.fn-aar{font-size:15px;top:10px}.fn-aar--foer{left:10px}.fn-aar--nu{right:10px}.fn-greb{width:40px;height:40px;margin:-20px 0 0 -20px}}
+/* Nedtælling i forsidens overskrift: 2, 1, 0 i egen kolonne, ordene starter på samme linje */
+.h-mag h1.nedtael{display:grid;grid-template-columns:max-content max-content;column-gap:.24em;align-items:baseline}
+.h-mag h1.nedtael .n{font-style:normal;text-align:center;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
