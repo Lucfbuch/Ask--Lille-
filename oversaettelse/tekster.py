@@ -234,7 +234,7 @@ SIDE["turist.html"] = [
  ('<p class="sek-label">For turister</p>', '<p class="sek-label">For visitors</p>', '<p class="sek-label">Für Besucher</p>'),
  ('alt="Æbletræer i høstfarver på Lilleø"', 'alt="Apple trees in autumn colours on Lilleø"', 'alt="Apfelbäume in Herbstfarben auf Lilleø"'),
  ('alt="Sejlbåde ved broerne i Askø Havn en stille dag"', 'alt="Sailing boats at the jetties in Askø harbour on a still day"', 'alt="Segelboote an den Stegen im Hafen von Askø an einem stillen Tag"'),
- ('alt="To mennesker går på dæmningen i aftensolen"', 'alt="Two people walking on the causeway in the evening sun"', 'alt="Zwei Menschen auf dem Damm in der Abendsonne"'),
+ ('alt="Svaner på vandet i solnedgang ud for Askø"', 'alt="Swans on the water at sunset off Askø"', 'alt="Schwäne auf dem Wasser bei Sonnenuntergang vor Askø"'),
  ('<h1>Oplev to øer.<br><em>På én dag.</em></h1>', '<h1>Two islands.<br><em>In one day.</em></h1>', '<h1>Zwei Inseln.<br><em>An einem Tag.</em></h1>'),
  ('Tag morgenfærgen fra Kragenæs og vær hjemme igen til aften. Øerne er lige tilpas store til en dagstur: cykl begge øer rundt, se kirken, og nå kaffen hos købmanden inden færgen retur.',
   'Take the morning ferry from Kragenæs and be home again by evening. The islands are just the right size for a day trip: cycle around both islands, see the church, and have coffee at the grocery shop before the ferry back.',
