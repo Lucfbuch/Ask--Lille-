@@ -513,7 +513,7 @@ footer li{margin-bottom:8px}
 footer a{text-decoration:none;transition:color .15s}
 footer a:hover{color:#fff}
 .foot-bund{border-top:1px solid rgba(232,240,236,.12);padding-top:24px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+@media(max-width:760px){footer .foot-grid{grid-template-columns:1fr}}
 
 :focus-visible{outline:2px solid var(--aeble);outline-offset:3px;border-radius:4px}
 
@@ -1117,3 +1117,10 @@ a[href*="facebook.com"]:not(.kort)::before{content:"";display:inline-block;width
 .btn-ghost.btn-lys{border-color:rgba(232,240,236,.55);color:#fff}
 .btn-ghost.btn-lys:hover{background:#fff;border-color:#fff;color:var(--hav)}
 .knap-raekke{display:flex;flex-wrap:wrap;gap:12px}
+/* Æblegrene gentaget i flere sektioner (script.js) */
+.gren--hb{right:-50px;top:auto;bottom:10px;transform:rotate(14deg) scaleY(-1);width:360px}
+.gren--vt{left:-80px;top:auto;bottom:30px;transform:scaleX(-1) rotate(10deg);width:380px}
+.gren--lys{color:#E9C9A0;opacity:.09}
+@media(max-width:620px){.gren--hb,.gren--vt{width:230px}.gren--lys{opacity:.08}}
+header.h-mag:has(>.gren),body>footer:has(>.gren){position:relative;overflow:hidden}
+header.h-mag:has(>.gren)>.wrap,body>footer:has(>.gren)>.wrap{position:relative;z-index:1}
