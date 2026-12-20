@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://askoe-lilleoe.dk/sitemap.xml
