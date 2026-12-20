@@ -25,7 +25,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `index.html` | Forside: hero med luftfoto, stats, 4 indgange, havnekort-teaser, årstider, kalender-teaser, CTA |
 | `turist.html` | Dagsturisten. Seværdigheder (8 klikbare kort m. modal) → dagsprogram → kort → sejler-CTA → praktisk |
 | `sejlere.html` | **Flagskibet.** Interaktivt havnekort, faciliteter, priser, kom i land |
-| `oebo.html` | Øboer og fritidsbeboere: praktisk, nyhedsmail, "overvejer du at flytte hertil" |
+| `oebo.html` | Øboer og fritidsbeboere: praktisk, "overvejer du at flytte hertil" |
 | `oe-liv.html` | Ø-liv **og** foreninger (blev slået sammen — de overlappede) |
 | `historie.html` | Øernes historie |
 | `kalender.html` | **"Følg med"** (dec 2026): ingen datoer, kun links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
