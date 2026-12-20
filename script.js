@@ -180,7 +180,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
 
 // Årstider: siden skifter selv efter måneden. Vinter (jan-feb), forår (mar-maj), sommer (jun-aug),
 // efterår (sep-nov) og jul (december). Noget falder stille ned over toppen af siden: sne, æbleblomster,
-// fnug eller blade. I december kommer en grankvist med julekugler på billederne.
+// sommerfugle eller blade. I december kommer en grankvist med julekugler på billederne.
 // Forhåndsvis med ?aarstid=vinter, foraar, sommer, efteraar eller jul.
 (function () {
   const md = new Date().getMonth();
@@ -246,7 +246,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   const ctx = c.getContext('2d');
   let w = 0, h = 0, dpr = 1;
   const lille = () => innerWidth < 700;
-  const antal = { vinter: 44, jul: 44, foraar: 15, sommer: 8, efteraar: 13 }[aarstid];
+  const antal = { vinter: 44, jul: 44, foraar: 15, sommer: 6, efteraar: 13 }[aarstid];
   const blad = ['#C8732E', '#A8452A', '#D9A441', '#9A5B2A', '#B9862F'];
   const r = (a, b) => a + Math.random() * (b - a);
   let dele = [];
@@ -258,7 +258,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     } else if (aarstid === 'foraar') {
       d.s = r(6.5, 10); d.vy = r(0.35, 0.6); d.svaj = r(0.6, 1.1); d.vr = r(-0.02, 0.02);
     } else if (aarstid === 'sommer') {
-      d.s = r(11, 16); d.vy = r(-0.12, 0.08); d.vx = r(0.12, 0.3); d.svaj = r(0.3, 0.6);
+      d.s = r(11, 14); d.vy = r(-0.15, 0.1); d.vx = r(0.25, 0.5); d.svaj = r(0.8, 1.4); d.rot = 0; d.farve = ['#E9A23B', '#E8C547', '#7FA6D9', '#D9774A'][Math.floor(r(0, 4))];
       if (!start) { d.x = r(-30, -10); d.y = r(0, h); }
     } else {
       d.s = r(10, 15); d.vy = r(0.45, 0.8); d.svaj = r(0.8, 1.4); d.vr = r(-0.025, 0.025); d.farve = blad[Math.floor(r(0, blad.length))];
@@ -313,15 +313,25 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       ctx.fillStyle = g; ctx.fill();
       ctx.strokeStyle = 'rgba(190,100,95,.45)'; ctx.lineWidth = 0.7; ctx.stroke();
     } else if (aarstid === 'sommer') {
-      // Mælkebøttefnug: en stilk med en lille skærm af tråde.
-      ctx.strokeStyle = 'rgba(105,95,75,.6)'; ctx.lineWidth = 0.75;
-      ctx.beginPath(); ctx.moveTo(0, d.s); ctx.lineTo(0, 0); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, d.s, 1, 0, 6.28); ctx.fillStyle = 'rgba(110,85,55,.7)'; ctx.fill();
-      for (let i = 0; i < 11; i++) {
-        const v = -Math.PI / 2 + (i - 5) * 0.27, l = d.s * 0.75;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(v) * l, Math.sin(v) * l); ctx.stroke();
-        ctx.beginPath(); ctx.arc(Math.cos(v) * l, Math.sin(v) * l, 0.9, 0, 6.28); ctx.fillStyle = 'rgba(105,95,75,.45)'; ctx.fill();
-      }
+      // Sommerfugl set lidt fra oven: to vingepar, der slår langsomt.
+      ctx.rotate(-d.rot + Math.sin(d.fase * 0.7) * 0.35);
+      const s = d.s, slag = 0.25 + 0.75 * Math.abs(Math.sin(d.fase * 9));
+      [-1, 1].forEach(side => {
+        ctx.save(); ctx.scale(side * slag, 1);
+        ctx.beginPath(); ctx.moveTo(0, -1);
+        ctx.bezierCurveTo(s * 0.5, -s * 1.15, s * 1.2, -s * 0.9, s * 0.95, -s * 0.15);
+        ctx.bezierCurveTo(s * 0.8, s * 0.1, s * 0.3, s * 0.05, 0, 0);
+        ctx.fillStyle = d.farve; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, 0.5);
+        ctx.bezierCurveTo(s * 0.55, s * 0.15, s * 0.8, s * 0.7, s * 0.4, s * 0.8);
+        ctx.bezierCurveTo(s * 0.2, s * 0.85, s * 0.05, s * 0.5, 0, 0.5);
+        ctx.fill();
+        ctx.beginPath(); ctx.arc(s * 0.62, -s * 0.5, s * 0.12, 0, 6.28); ctx.fillStyle = 'rgba(60,40,20,.55)'; ctx.fill();
+        ctx.restore();
+      });
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.09, s * 0.5, 0, 0, 6.28); ctx.fillStyle = '#4A3A2A'; ctx.fill();
+      ctx.strokeStyle = '#4A3A2A'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(0, -s * 0.45); ctx.lineTo(-s * 0.25, -s * 0.9); ctx.moveTo(0, -s * 0.45); ctx.lineTo(s * 0.25, -s * 0.9); ctx.stroke();
     } else {
       ctx.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(d.fase)));
       const s = d.s;
