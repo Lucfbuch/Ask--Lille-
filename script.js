@@ -181,16 +181,86 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
 // Årstider: siden skifter selv efter måneden. Vinter (jan-feb), forår (mar-maj), sommer (jun-aug),
 // efterår (sep-nov) og jul (december). Noget falder stille ned over toppen af siden: sne, æbleblomster,
 // sommerfugle eller blade. I december kommer en grankvist med julekugler på billederne.
-// Forhåndsvis med ?aarstid=vinter, foraar, sommer, efteraar eller jul.
+// Forhåndsvis med ?aarstid=vinter, foraar, sommer, efteraar eller jul, og en bestemt dag med ?dato=2027-03-28.
+// Helligdage regnes ud hvert år (påsken med den gregorianske påskeregel), så intet skal opdateres.
+// Forhåndsvis en dag med ?dato=2027-03-28.
 (function () {
-  const md = new Date().getMonth();
+  const q = new URLSearchParams(location.search);
+  const qd = /^\d{4}-\d{2}-\d{2}$/.test(q.get('dato') || '') ? q.get('dato').split('-').map(Number) : null;
+  const nu = qd ? new Date(qd[0], qd[1] - 1, qd[2]) : new Date();
+  const idag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate());
+  const md = idag.getMonth();
   const saeson = md === 11 ? 'jul' : md <= 1 ? 'vinter' : md <= 4 ? 'foraar' : md <= 7 ? 'sommer' : 'efteraar';
-  const valgt = new URLSearchParams(location.search).get('aarstid');
+  const valgt = q.get('aarstid');
   const aarstid = ['vinter', 'foraar', 'sommer', 'efteraar', 'jul'].includes(valgt) ? valgt : saeson;
   document.documentElement.dataset.aarstid = aarstid;
 
+  // Dagens helligdag, hvis der er en.
+  const aar = idag.getFullYear();
+  const dag = (m, d) => new Date(aar, m, d).getTime();
+  const plus = (t, n) => new Date(aar, new Date(t).getMonth(), new Date(t).getDate() + n).getTime();
+  const paaske = (() => {
+    const a = aar % 19, b = Math.floor(aar / 100), c = aar % 100, d = Math.floor(b / 4), e = b % 4;
+    const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return dag(Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+  })();
+  const jul24 = new Date(aar, 11, 24);
+  const advent4 = plus(jul24.getTime(), -jul24.getDay()); // søndag på eller før juleaften
+  const t = idag.getTime();
+  let fest = null, nr = 0;
+  for (let n = 1; n <= 4; n++) if (t === plus(advent4, (n - 4) * 7)) { fest = 'advent'; nr = n; }
+  if (t === dag(11, 24)) fest = 'juleaften';
+  else if (t === dag(11, 25) || t === dag(11, 26)) fest = 'jul';
+  else if (t === dag(11, 31) || t === dag(0, 1)) fest = 'nytaar';
+  else if (t === plus(paaske, -49)) fest = 'fastelavn';
+  else if (t >= plus(paaske, -7) && t <= plus(paaske, 1)) fest = 'paaske';
+  else if (t === plus(paaske, 49) || t === plus(paaske, 50)) fest = 'pinse';
+  else if (t === dag(5, 5)) fest = 'grundlov';
+  else if (t === dag(5, 23)) fest = 'sankthans';
+  if (fest) document.documentElement.dataset.fest = fest;
+
   const top = document.querySelector('header.h-mag');
   if (!top) return;
+
+  if (fest) {
+    const sprog = (document.documentElement.lang || 'da').slice(0, 2);
+    const en = ['1st', '2nd', '3rd', '4th'][nr - 1];
+    const tekst = {
+      da: { advent: `Glædelig ${nr}. søndag i advent`, juleaften: 'Glædelig juleaften', jul: 'Glædelig jul', nytaar: 'Godt nytår', fastelavn: 'Glædelig fastelavn', paaske: 'God påske', pinse: 'God pinse', grundlov: 'Glædelig grundlovsdag', sankthans: 'God sankthans' },
+      en: { advent: `Happy ${en} Sunday of Advent`, juleaften: 'Merry Christmas', jul: 'Merry Christmas', nytaar: 'Happy New Year', fastelavn: 'Happy Fastelavn', paaske: 'Happy Easter', pinse: 'Happy Whitsun', grundlov: 'Happy Constitution Day', sankthans: 'Happy Midsummer' },
+      de: { advent: `Einen schönen ${nr}. Advent`, juleaften: 'Frohe Weihnachten', jul: 'Frohe Weihnachten', nytaar: 'Frohes neues Jahr', fastelavn: 'Fröhliche Fastnacht', paaske: 'Frohe Ostern', pinse: 'Frohe Pfingsten', grundlov: 'Schönen Verfassungstag', sankthans: 'Schönen Mittsommer' }
+    }[sprog] || {};
+    let lys = '';
+    for (let i = 0; i < 4; i++) {
+      const x = 6 + i * 7.3, taend = i < nr;
+      lys += `<rect x="${x - 1.9}" y="14" width="3.8" height="10" rx=".8" fill="#C13B2A"/>`;
+      if (taend) lys += `<path d="M${x} 7.5c1.6 2 2.1 3.4 2.1 4.5a2.1 2.1 0 0 1-4.2 0c0-1.1.5-2.5 2.1-4.5Z" fill="#E8A33A"/><path d="M${x} 10c.7.9.9 1.5.9 2a.9.9 0 0 1-1.8 0c0-.5.2-1.1.9-2Z" fill="#FBE3A0"/>`;
+      lys += `<line x1="${x}" y1="12.6" x2="${x}" y2="14" stroke="#3A2A1A" stroke-width=".7"/>`;
+    }
+    const ikoner = {
+      advent: `<svg viewBox="0 0 36 30">${lys}<path d="M1 25.5c5-2.6 29-2.6 34 0-3 3-31 3-34 0Z" fill="#2F5A3A"/><circle cx="9" cy="26" r="1.3" fill="#C13B2A"/><circle cx="27" cy="26.4" r="1.3" fill="#C13B2A"/></svg>`,
+      jul: `<svg viewBox="0 0 30 30"><path d="M15 1.5v5" stroke="#8C6A3A" stroke-width="1"/><path d="M15 27.5 4.4 16.4a6.3 6.3 0 0 1 8.9-8.9L15 9.2l1.7-1.7a6.3 6.3 0 0 1 8.9 8.9Z" fill="#C13B2A"/><path d="M9.5 10.5a3.4 3.4 0 0 1 3-1.6" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      nytaar: `<svg viewBox="0 0 30 30"><path d="M15 3l2.6 7.6L25.5 11l-6.3 4.9 2.3 7.7L15 19l-6.5 4.6 2.3-7.7L4.5 11l7.9-.4Z" fill="#D6A93E"/><circle cx="26" cy="5" r="1.4" fill="#D6A93E"/><circle cx="4" cy="25" r="1.1" fill="#D6A93E"/><circle cx="27" cy="23" r="1" fill="#C13B2A"/></svg>`,
+      paaske: `<svg viewBox="0 0 30 30"><path d="M15 17v12" stroke="#4E7A3E" stroke-width="1.6"/><path d="M15 27c-3-1-6-4-7-8 3 1 6 4 7 8Z" fill="#5E9E46"/>${[0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="15" cy="5.6" rx="3" ry="5" fill="#F3D046" transform="rotate(${i * 60} 15 11)"/>`).join('')}<circle cx="15" cy="11" r="3.6" fill="#E8892B"/><circle cx="15" cy="11" r="1.6" fill="#C9661E"/></svg>`,
+      fastelavn: `<svg viewBox="0 0 30 30"><path d="M7 6h16c2 6 2 12 0 18H7c-2-6-2-12 0-18Z" fill="#B8783A"/><path d="M6 10h18M5.5 20h19" stroke="#5B3A22" stroke-width="1.6"/><path d="M15 6v18" stroke="#8C5A2A" stroke-width=".8"/><path d="M4 3h22" stroke="#5B3A22" stroke-width="1.4"/><path d="M7 3l1 3M23 3l-1 3" stroke="#5B3A22" stroke-width="1"/></svg>`,
+      pinse: `<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#F0B93E"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<line x1="15" y1="3" x2="15" y2="6.5" stroke="#F0B93E" stroke-width="2" stroke-linecap="round" transform="rotate(${i * 45} 15 15)"/>`).join('')}</svg>`,
+      grundlov: `<svg viewBox="0 0 30 30"><path d="M5 3v25" stroke="#7A5A3A" stroke-width="1.6"/><path d="M6 5h20l-3 5 3 5H6Z" fill="#C8102E"/><path d="M11 5v10M6 9.5h18" stroke="#fff" stroke-width="2"/></svg>`,
+      sankthans: `<svg viewBox="0 0 30 30"><path d="M15 3c4 5 8 8 8 14a8 8 0 0 1-16 0c0-3 1.5-5 3-6.5 0 2.5 1 3.5 2 4 0-4 1-7.5 3-11.5Z" fill="#E8892B"/><path d="M15 13c2 2.5 3.5 4 3.5 6.5a3.5 3.5 0 0 1-7 0c0-2 1.5-3.6 3.5-6.5Z" fill="#F3D046"/><path d="M6 27l18-3M6 24l18 3" stroke="#5B3A22" stroke-width="1.6" stroke-linecap="round"/></svg>`
+    };
+    ikoner.juleaften = ikoner.jul;
+    const p = document.createElement('p');
+    p.className = 'hilsen';
+    p.innerHTML = `<span class="hilsen-ikon" aria-hidden="true">${ikoner[fest]}</span>`;
+    const sp = document.createElement('span');
+    sp.textContent = tekst[fest] || '';
+    p.appendChild(sp);
+    const h1 = top.querySelector('h1');
+    if (h1 && tekst[fest]) {
+      const label = h1.previousElementSibling && h1.previousElementSibling.classList.contains('sek-label') ? h1.previousElementSibling : h1;
+      label.before(p);
+    }
+  }
 
   // December: grankvist med to julekugler i hjørnet af billedcollagen.
   const collage = top.querySelector('.h-mag-collage');
@@ -280,6 +350,16 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     if (!a) return;
     ctx.globalAlpha = a;
     if (aarstid === 'vinter' || aarstid === 'jul') {
+      if (fest === 'nytaar' && d.s > 2.6) {
+        // Nytår: små gyldne stjerner mellem sneen.
+        ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot + d.fase * 0.5);
+        const R = d.s * 1.9;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) { const v = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? R * 0.45 : R; ctx.lineTo(Math.cos(v) * rr, Math.sin(v) * rr); }
+        ctx.closePath(); ctx.fillStyle = '#D6A93E'; ctx.fill();
+        ctx.restore();
+        return;
+      }
       if (d.s > 3.3) {
         // De største fnug er små tegnede snekrystaller, så de også kan ses på den lyse baggrund.
         ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot + d.fase * 0.3);
@@ -300,7 +380,20 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       return;
     }
     ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot);
-    if (aarstid === 'foraar') {
+    if (aarstid === 'foraar' && fest === 'paaske') {
+      // Påskelilje: seks gule kronblade om en orange trompet.
+      ctx.scale(1, 0.6 + 0.4 * Math.abs(Math.cos(d.fase * 1.1)));
+      const s = d.s;
+      for (let i = 0; i < 6; i++) {
+        ctx.save(); ctx.rotate(i * 1.0472);
+        ctx.beginPath(); ctx.ellipse(0, -s * 0.5, s * 0.3, s * 0.52, 0, 0, 6.28);
+        ctx.fillStyle = '#F3D046'; ctx.fill();
+        ctx.strokeStyle = 'rgba(190,140,30,.6)'; ctx.lineWidth = 0.7; ctx.stroke();
+        ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.3, 0, 6.28); ctx.fillStyle = '#E8892B'; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.14, 0, 6.28); ctx.fillStyle = '#C9661E'; ctx.fill();
+    } else if (aarstid === 'foraar') {
       // Lille æbleblomst: fem lyserøde kronblade om en gul midte, der vender sig langsomt.
       ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(d.fase * 1.1)));
       const s = d.s;
