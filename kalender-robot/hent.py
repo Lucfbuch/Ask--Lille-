@@ -114,7 +114,8 @@ Svar KUN med JSON i denne form:
   "id": "opslagets id præcis som givet",
   "dato": "YYYY-MM-DD",
   "slut": "YYYY-MM-DD eller null hvis kun én dag",
-  "tid": "HH:MM eller null",
+  "tid": "HH:MM eller null (starttidspunkt)",
+  "sluttid": "HH:MM eller null (hvornår det slutter, fx 17:00 ved 'kl. 13-17')",
   "titel": {{"da": "...", "en": "...", "de": "..."}},
   "sted": {{"da": "...", "en": "...", "de": "..."}} eller null,
   "kort": {{"da": "...", "en": "...", "de": "..."}},
@@ -165,6 +166,12 @@ def dato(s):
         return None
 
 
+def klokke(v):
+    if isinstance(v, str) and len(v) == 5 and v[2] == ":" and v[:2].isdigit() and v[3:].isdigit():
+        return v
+    return None
+
+
 def tekst3(v, maks):
     if not isinstance(v, dict):
         return None
@@ -184,11 +191,13 @@ def rens(fundne, kendte_id):
         if a.get("id") not in kendte_id or not d or not titel:
             continue
         slut = dato(a.get("slut"))
-        tid = a.get("tid") if isinstance(a.get("tid"), str) and len(a["tid"]) == 5 and a["tid"][2] == ":" else None
+        tid = klokke(a.get("tid"))
+        sluttid = klokke(a.get("sluttid"))
         ud.append({
             "dato": d.isoformat(),
             "slut": slut.isoformat() if slut and slut > d else None,
             "tid": tid,
+            "sluttid": sluttid,
             "titel": titel,
             "sted": tekst3(a.get("sted"), 60),
             "kort": tekst3(a.get("kort"), 140),

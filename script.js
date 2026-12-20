@@ -616,28 +616,40 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   var VIS = 6;
   function d(s){ var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
-  function tid(t){ if (!t) return ''; return sprog === 'da' ? T.kl + t.replace(':', '.') : sprog === 'de' ? t + ' Uhr' : t; }
+  function kl(t){ return sprog === 'da' ? t.replace(':', '.') : t; }
+  function tidsrum(a){
+    var s = kl(a.tid) + (a.sluttid ? '-' + kl(a.sluttid) : '');
+    return sprog === 'da' ? T.kl + s : sprog === 'de' ? s + ' Uhr' : s;
+  }
   function dagTekst(x){ return x.getDate() + (sprog === 'en' ? ' ' : '. ') + T.md[x.getMonth()]; }
   var tom = liste.parentNode.querySelector('.kal-tom');
   fetch(liste.getAttribute('data-kalender'), {cache: 'no-cache'}).then(function(r){ return r.json(); }).then(function(data){
-    var idag = new Date(); idag.setHours(0, 0, 0, 0);
+    var nu = new Date(), idag = new Date(); idag.setHours(0, 0, 0, 0);
+    // Slutter når sluttiden er gået; uden sluttid ved dagens udgang.
+    function slutter(a){
+      var x = d(a.slut || a.dato), k = (a.sluttid || '').split(':');
+      if (k.length === 2) x.setHours(+k[0], +k[1], 0, 0); else x.setHours(23, 59, 59, 0);
+      return x;
+    }
     var alle = (data.arrangementer || []).filter(function(a){
-      return /^https:\/\/www\.facebook\.com\//.test(a.link) && d(a.slut || a.dato) >= idag;
+      return /^https:\/\/www\.facebook\.com\//.test(a.link) && slutter(a) > nu;
     });
     if (!alle.length) { if (tom) tom.hidden = false; return; }
     alle.forEach(function(a, i){
       var start = d(a.dato), li = el('li', 'kal-punkt' + (a.aflyst ? ' aflyst' : ''));
+      // Er det allerede i gang (flere dage), viser kalenderbladet i dag.
+      var blad_dag = start < idag ? idag : start;
       if (i >= VIS) li.hidden = true;
       var blad = el('div', 'kal-blad');
       blad.setAttribute('aria-hidden', 'true');
-      blad.appendChild(el('span', 'kal-md', T.md[start.getMonth()]));
-      blad.appendChild(el('span', 'kal-dag', String(start.getDate())));
-      blad.appendChild(el('span', 'kal-ugedag', T.ug[start.getDay()]));
+      blad.appendChild(el('span', 'kal-md', T.md[blad_dag.getMonth()]));
+      blad.appendChild(el('span', 'kal-dag', String(blad_dag.getDate())));
+      blad.appendChild(el('span', 'kal-ugedag', T.ug[blad_dag.getDay()]));
       var tekst = el('div', 'kal-tekst'), h = el('h3');
       if (a.aflyst) h.appendChild(el('span', 'kal-aflyst-tag', T.aflyst));
       h.appendChild(el('span', 'kal-titel', a.titel[sprog] || a.titel.da));
       var meta = a.slut ? [dagTekst(start) + T.til + dagTekst(d(a.slut))] : [];
-      if (a.tid) meta.push(tid(a.tid));
+      if (a.tid) meta.push(tidsrum(a));
       if (a.sted) meta.push(a.sted[sprog] || a.sted.da);
       tekst.appendChild(h);
       if (meta.length) tekst.appendChild(el('p', 'kal-meta', meta.join(' · ')));
