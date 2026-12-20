@@ -828,7 +828,6 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 .gren--h{right:-40px;top:30px;transform:rotate(-8deg)}
 .gren--v{left:-60px;bottom:20px;transform:scaleX(-1) rotate(-6deg);color:#4E6E5D;opacity:.16}
 .mag section .wrap{position:relative;z-index:1}
-@media(min-width:981px){.mag .s6-opl-grid>a:nth-child(3),.mag .s6-opl-grid>a:nth-child(5){transform:translateY(28px)}.mag .s6-opl{padding-bottom:124px}}
 @media(max-width:620px){.gren{width:260px}}
 .h-mag{padding:72px 0 56px}
 .h-mag-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
