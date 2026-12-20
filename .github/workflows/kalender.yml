@@ -1,0 +1,37 @@
+# Opdaterer kalenderen på Aktiviteter-siden hver nat ud fra øernes åbne Facebook-grupper.
+# Kan også startes i hånden under Actions → Kalender → Run workflow.
+name: Kalender
+on:
+  schedule:
+    - cron: "15 3 * * *"   # ca. kl. 4 om natten dansk tid
+  workflow_dispatch:
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: kalender
+  cancel-in-progress: false
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent opslag og find arrangementer
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN mangler under Settings → Secrets → Actions"; exit 1; fi
+          python3 kalender-robot/hent.py
+      - name: Gem kalenderen
+        run: |
+          git config user.name "kalender-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kalender.json
+          if git diff --cached --quiet; then echo "Ingen ændringer"; exit 0; fi
+          git commit -m "Kalender: opdateret fra Facebook-grupperne"
+          git push

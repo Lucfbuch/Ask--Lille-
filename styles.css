@@ -1340,3 +1340,26 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .aed-navn{font-family:'Fraunces',Georgia,serif;font-size:42px;font-weight:600;fill:#21352B;paint-order:stroke;stroke:#FBF8F1;stroke-width:9px;stroke-linejoin:round}
 @media(max-width:960px){.beredskab-kort{grid-template-columns:1fr 1fr}.beredskab-kort .bk:last-child{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;grid-template-rows:auto 1fr;align-items:start}.beredskab-kort .bk:last-child .bk-medie{grid-row:1 / span 2;margin-bottom:0}}
 @media(max-width:620px){.beredskab-kort{grid-template-columns:1fr;gap:36px;margin-top:28px}.beredskab-kort .bk:last-child{display:block}.beredskab-kort .bk:last-child .bk-medie{margin-bottom:16px}}
+
+/* ===== Kalender (Aktiviteter): data/kalender.json fra kalender-robot ===== */
+.kal-liste{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;max-width:980px}
+.kal-punkt[hidden]{display:none}
+.kal-punkt{display:grid;grid-template-columns:68px 1fr;gap:18px;align-items:start;padding:18px 0;border-top:1px solid var(--linje)}
+.kal-blad{background:#fff;border-radius:6px;overflow:hidden;text-align:center;box-shadow:0 1px 0 rgba(60,40,20,.08),0 8px 18px rgba(60,40,20,.08);line-height:1}
+.kal-md{display:block;background:#3F6A4C;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 0 4px}
+.kal-dag{display:block;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:30px;color:var(--blaek);padding:8px 0 2px;font-variant-numeric:lining-nums}
+.kal-ugedag{display:block;font-size:11px;color:var(--graa);padding:0 0 8px;text-transform:lowercase}
+.kal-tekst h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;line-height:1.2;letter-spacing:0;margin:2px 0 4px}
+.kal-meta{font-size:13.5px;color:#3F6A4C;font-weight:500;margin:0 0 6px}
+.kal-kort{font-size:15px;color:var(--graa);margin:0 0 8px;line-height:1.5}
+.kal-tekst a{font-size:13.5px;color:var(--aeble);font-weight:500;text-decoration:none}
+.kal-tekst a:hover{text-decoration:underline}
+.kal-aflyst-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blaek);border:1px solid currentColor;border-radius:3px;padding:2px 6px 1px;margin-right:8px;vertical-align:3px}
+.kal-punkt.aflyst h3 .kal-titel{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--graa)}
+.kal-punkt.aflyst .kal-blad{opacity:.55}
+.kal-punkt.aflyst .kal-kort{display:none}
+.kal-mere{margin-top:18px;background:none;border:1px solid var(--linje);border-radius:999px;padding:9px 18px;font:500 14px 'Inter',sans-serif;color:var(--blaek);cursor:pointer}
+.kal-mere:hover{border-color:var(--blaek)}
+.kal-tom{max-width:640px;color:var(--graa);font-size:15px;padding:18px 0 0;border-top:1px solid var(--linje)}
+@media(max-width:820px){.kal-liste{grid-template-columns:1fr;gap:0}}
+@media(max-width:620px){.kal-punkt{grid-template-columns:56px 1fr;gap:14px;padding:16px 0}.kal-dag{font-size:25px;padding:6px 0 1px}.kal-ugedag{padding-bottom:6px}.kal-tekst h3{font-size:18px}.kal-kort{font-size:14.5px}}
