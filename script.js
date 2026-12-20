@@ -505,3 +505,46 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   new ResizeObserver(str).observe(top);
   str(); start();
 })();
+
+/* Mobil: nummererede punkter på havnens luftfoto + navneknapper under, og prikker under swipe-rækker */
+(function(){
+  document.querySelectorAll('.foto-annoteret').forEach(function(f){
+    var tags = f.querySelectorAll('.foto-tag');
+    if (!tags.length) return;
+    var liste = document.createElement('div');
+    liste.className = 'tag-liste';
+    tags.forEach(function(t, i){
+      var nr = String(i + 1);
+      t.setAttribute('data-nr', nr);
+      var b = document.createElement('button');
+      b.type = 'button';
+      var n = document.createElement('b'); n.textContent = nr;
+      b.appendChild(n);
+      b.appendChild(document.createTextNode(t.textContent.trim()));
+      if (t.tagName === 'BUTTON') b.addEventListener('click', function(){ t.click(); });
+      else { b.disabled = true; b.style.cursor = 'default'; }
+      liste.appendChild(b);
+    });
+    f.insertAdjacentElement('afterend', liste);
+  });
+  var mq = window.matchMedia('(max-width:620px)');
+  document.querySelectorAll('.grid-sev, .grid-3').forEach(function(r){
+    var kort = r.querySelectorAll(':scope > .foto-kort');
+    if (kort.length < 2) return;
+    var p = document.createElement('div');
+    p.className = 'swipe-prikker';
+    p.setAttribute('aria-hidden', 'true');
+    kort.forEach(function(){ p.appendChild(document.createElement('i')); });
+    r.insertAdjacentElement('afterend', p);
+    var prikker = p.children;
+    function opdater(){
+      if (!mq.matches) return;
+      var bredde = kort[0].getBoundingClientRect().width + 12;
+      var i = Math.round(r.scrollLeft / bredde);
+      if (r.scrollLeft + r.clientWidth >= r.scrollWidth - 4) i = kort.length - 1;
+      for (var k = 0; k < prikker.length; k++) prikker[k].classList.toggle('on', k === i);
+    }
+    r.addEventListener('scroll', opdater, {passive:true});
+    opdater();
+  });
+})();
