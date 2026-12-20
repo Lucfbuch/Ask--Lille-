@@ -1,4 +1,20 @@
 User-agent: *
 Allow: /
 
+# AI-assistenter og søgemaskiner må gerne læse og citere siden
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://askoe-lilleoe.dk/sitemap.xml
