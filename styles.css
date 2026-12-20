@@ -1278,9 +1278,14 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
   .s6-p>.s6-foto{grid-column:1;grid-row:1/span 3;margin:-16px 0 -14px -16px;height:auto;min-height:100%}
 }
 
-/* Før og nu (historie) */
-.foer-nu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-.foer-nu figure{margin:0}
-.foer-nu img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px}
-.foer-nu-sek .foer-nu figcaption{margin-top:10px;font-family:'Fraunces',Georgia,serif;font-size:22px;color:#21352B}
-@media (max-width:620px){.foer-nu{grid-template-columns:1fr;gap:22px}}
+/* Før og nu (historie): skyder */
+.foer-nu{position:relative;margin-top:0;max-width:980px;aspect-ratio:2/1;border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#21352B}
+.foer-nu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.foer-nu .fn-foer{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.fn-aar{position:absolute;top:14px;padding:5px 12px;border-radius:999px;background:rgba(33,53,43,.78);color:#fff;font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;pointer-events:none}
+.fn-aar--foer{left:14px}.fn-aar--nu{right:14px}
+.fn-linje{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.fn-greb{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#21352B;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fn-skyder{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.foer-nu:has(.fn-skyder:focus-visible) .fn-greb{outline:3px solid #B5432B;outline-offset:2px}
+@media (max-width:620px){.foer-nu{aspect-ratio:4/3}.fn-aar{font-size:15px;top:10px}.fn-aar--foer{left:10px}.fn-aar--nu{right:10px}.fn-greb{width:40px;height:40px;margin:-20px 0 0 -20px}}

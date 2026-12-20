@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=75">
+<link rel="stylesheet" href="styles.css?v=76">
 </head>
 <body class="mag">
 
@@ -305,10 +305,21 @@
   <div class="wrap">
     <p class="sek-label reveal">Før og nu</p>
     <h2 class="reveal">Samme vej, 50 år efter</h2>
-    <div class="foer-nu reveal">
-      <figure><img src="images/vej-1976.jpg" alt="Grusvej over de åbne marker på Askø i 1976" loading="lazy"><figcaption>1976</figcaption></figure>
-      <figure><picture style="display:contents"><source srcset="images/vej-2026-m.webp 800w, images/vej-2026.webp 1600w" sizes="(max-width:620px) 92vw, 45vw" type="image/webp"><img src="images/vej-2026.jpg" alt="Den samme vej i 2026, nu med asfalt og høje træer langs kanten" loading="lazy"></picture><figcaption>2026</figcaption></figure>
+    <p class="sek-lede reveal" style="margin-bottom:28px">Træk i håndtaget for at se forskellen.</p>
+    <div class="foer-nu reveal" style="--pos:50%">
+      <picture style="display:contents"><source srcset="images/vej-2026-m.webp 800w, images/vej-2026.webp 1600w" sizes="(max-width:620px) 92vw, 1100px" type="image/webp"><img class="fn-nu" src="images/vej-2026.jpg" alt="Den samme vej i 2026, nu med asfalt og høje træer langs kanten" loading="lazy" draggable="false"></picture>
+      <img class="fn-foer" src="images/vej-1976.jpg" alt="Grusvej over de åbne marker på Askø i 1976" loading="lazy" draggable="false">
+      <span class="fn-aar fn-aar--foer" aria-hidden="true">1976</span>
+      <span class="fn-aar fn-aar--nu" aria-hidden="true">2026</span>
+      <span class="fn-linje" aria-hidden="true"><span class="fn-greb"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      <input class="fn-skyder" type="range" min="0" max="100" value="50" step="0.5" aria-label="Skift mellem vejen i 1976 og i 2026">
     </div>
+<script>
+document.querySelectorAll('.foer-nu').forEach(function(f){
+  var r=f.querySelector('.fn-skyder');
+  r.addEventListener('input',function(){f.style.setProperty('--pos',r.value+'%');});
+});
+</script>
   </div>
 </section>
 
