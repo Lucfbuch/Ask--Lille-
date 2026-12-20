@@ -39,7 +39,6 @@ NAV["de"] = f'''<nav class="top">
   </div>
 </nav>'''
 
-FOTO = '<span>Foto: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>'
 FOOT = {}
 FOOT["en"] = f'''<footer>
   <div class="wrap">
@@ -69,7 +68,6 @@ FOOT["en"] = f'''<footer>
     </div>
     <div class="foot-bund">
       <span>© Askø/Lilleø Beboerforening</span>
-      <span>Photos: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
     </div>
   </div>
 </footer>'''
@@ -101,7 +99,6 @@ FOOT["de"] = f'''<footer>
     </div>
     <div class="foot-bund">
       <span>© Askø/Lilleø Beboerforening</span>
-      <span>Fotos: Bjarke E. Edelvang · Anni Sørensen · Janni Krull Jensen · Lisa Mulvad</span>
     </div>
   </div>
 </footer>'''
