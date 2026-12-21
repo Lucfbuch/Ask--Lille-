@@ -1950,7 +1950,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 }
 
 /* Turist: Askø for børn. Tekst til venstre, et stort billede og fem små til højre */
-.bo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:72px;align-items:start}
+.bo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;column-gap:72px;align-items:start}
 .bo-top{grid-column:1;grid-row:1}
 .bo-top .sek-lede{margin-bottom:26px}
 .bo-tekst{grid-column:1;grid-row:2}
@@ -1959,7 +1959,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .bo-billeder .bo-bred{grid-column:span 3}
 .bo-billeder .bo-stor{grid-column:1/-1}
 .bo-billeder img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
-.bo-billeder .bo-bred img{aspect-ratio:3/2}
+.bo-billeder .bo-bred img{aspect-ratio:3/4}
 .bo-billeder .bo-stor img{aspect-ratio:5/4;object-position:50% 58%}
 .bo-billeder figcaption{margin-top:8px;font-size:15px;line-height:1.35;color:var(--graa)}
 .bo-liste{list-style:none;margin:0;padding:0}
