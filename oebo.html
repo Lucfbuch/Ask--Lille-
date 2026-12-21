@@ -66,7 +66,7 @@
             <a href="#beredskab"><strong>Beredskab</strong><span>112, brand og hjertestartere</span></a>
             <a href="#foreninger"><strong>Foreninger</strong><span>Find dem, og bliv medlem</span></a>
             <a href="#faergesituationen"><strong>Færgesituationen</strong><span>Bevar Bandholm</span></a>
-            <a href="#hverdagen"><strong>Hverdagen</strong><span>Arbejde, fællesskab, vinter</span></a>
+            <a href="#hverdagen"><strong>Hverdagen</strong><span>Arbejde, fællesskab, natur</span></a>
             <a href="#flyt"><strong>Flyt hertil</strong><span>Boliger og pendling</span></a>
           </div>
         </nav>
@@ -222,8 +222,14 @@
   <div class="wrap">
     <p class="sek-label reveal">Hverdagen</p>
     <h2 class="reveal">Sådan lever man på øerne</h2>
-    <p class="sek-lede reveal">Man kan arbejde herfra, man spiser sammen, og om vinteren er her stille. Tryk på et kort for at læse mere.</p>
-    <div class="grid-3" style="margin-top:34px;gap:20px">
+    <p class="sek-lede reveal">Vælg et emne, og tryk på et kort for at læse mere.</p>
+    <div class="dag-valg emne-valg" role="tablist" aria-label="Vælg emne">
+      <button type="button" role="tab" class="dag-fane" id="fane-daglig" aria-controls="liv-daglig" aria-selected="true">Til daglig</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-sammen" aria-controls="liv-sammen" aria-selected="false" tabindex="-1">Fællesskab</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-natur" aria-controls="liv-natur" aria-selected="false" tabindex="-1">Naturen</button>
+    </div>
+    <div id="liv-daglig" role="tabpanel" aria-labelledby="fane-daglig">
+      <div class="grid-3 kort-4">
       <button type="button" class="foto-kort reveal" data-emne="fiber">
         <div class="fk-billede"><picture style="display:contents"><source srcset="images/mosaik-baenk-m.webp 800w, images/mosaik-baenk.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/mosaik-baenk.jpg" alt="Havestol under en birk med udsigt over vandet" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -232,6 +238,36 @@
           <span class="pil">Læs mere →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort reveal" data-emne="koebmand">
+        <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="images/koebmand/01.webp" type="image/webp"><img src="images/koebmand/01.jpg" alt="Askø Købmandshandel, det blå træhus med skiltet over døren, en klar vinterdag" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="images/koebmand/02.webp" type="image/webp"><img src="images/koebmand/02.jpg" alt="Tre mænd i snak ved disken inde i butikken" loading="lazy"></picture><picture style="display:contents"><source srcset="images/koebmand/03.webp" type="image/webp"><img src="images/koebmand/03.jpg" alt="Butikken indefra med fyldte hylder og et bord med kurve i midten" loading="lazy"></picture><picture style="display:contents"><source srcset="images/koebmand/04.webp" type="image/webp"><img src="images/koebmand/04.jpg" alt="Kanelsnegle og wienerbrød på glasfade" loading="lazy"></picture><picture style="display:contents"><source srcset="images/koebmand/05.webp" type="image/webp"><img src="images/koebmand/05.jpg" alt="Terrassen foran butikken med borde og stole i forårssol" loading="lazy"></picture><picture style="display:contents"><source srcset="images/koebmand/06.webp" type="image/webp"><img src="images/koebmand/06.jpg" alt="Købmandens blå facade en sommerdag med folk ved indgangen" loading="lazy"></picture><picture style="display:contents"><source srcset="images/koebmand/07.webp" type="image/webp"><img src="images/koebmand/07.jpg" alt="Naboer om et bord med øl og mad i haven en sommeraften" loading="lazy"></picture><picture style="display:contents"><source srcset="images/koebmand/08.webp" type="image/webp"><img src="images/koebmand/08.jpg" alt="To frivillige i nissehuer ved juletræet i butikken" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
+        <div class="fk-tekst">
+          <h3>Købmanden</h3>
+          <p>Øens samlingspunkt, holdt åben af frivillige. Dagligvarer, morgenbrød og dagens snak.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="faergen">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/faergen-sommer-m.webp 800w, images/faergen-sommer.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/faergen-sommer.jpg" alt="Askø-færgen på spejlblankt vand en stille sommerdag" loading="lazy" style="object-position:center 60%"></picture></div>
+        <div class="fk-tekst">
+          <h3>Færgen er din vej</h3>
+          <p>Kragenæs ⇄ Askø på cirka 45 minutter. Hverdagen indrettes efter færgen.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="sommerhus">
+        <div class="fk-billede">
+          <picture style="display:contents"><source srcset="images/sommerhus-strandvig-m.webp 800w, images/sommerhus-strandvig.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/sommerhus-strandvig.jpg" alt="Sommerhus i mørkt træ med terrasse og stort græsareal på Askø" loading="lazy"></picture>
+        </div>
+        <div class="fk-tekst">
+          <h3>Sommerhuset</h3>
+          <p>Omkring 250 sommerhusgrunde, med egen grundejerforening, vandværk og blad.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      </div>
+    </div>
+    <div id="liv-sammen" role="tabpanel" aria-labelledby="fane-sammen" hidden>
+      <div class="grid-3 kort-4">
       <button type="button" class="foto-kort reveal" data-emne="faellesskab">
         <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="images/faellesskab/01.webp" type="image/webp"><img src="images/faellesskab/01.jpg" alt="Øboer ved et langt bord ved legepladsen, med mad og øl i sommersolen" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="images/faellesskab/02.webp" type="image/webp"><img src="images/faellesskab/02.jpg" alt="Sommeraften ved den gamle skole med havestole og borde fulde af naboer" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/03.webp" type="image/webp"><img src="images/faellesskab/03.jpg" alt="Frokost ved det lange bord på grundejerforeningens arbejdsdag" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/04.webp" type="image/webp"><img src="images/faellesskab/04.jpg" alt="Lange borde under et hvidt festtelt på græsplænen" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/05.webp" type="image/webp"><img src="images/faellesskab/05.jpg" alt="Stor fællesspisning i en lade med lange borde og buffet" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/06.webp" type="image/webp"><img src="images/faellesskab/06.jpg" alt="Fællesspisning ved borde i beboerhuset" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/07.webp" type="image/webp"><img src="images/faellesskab/07.jpg" alt="Ringdans på pladsen en sommeraften" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/08.webp" type="image/webp"><img src="images/faellesskab/08.jpg" alt="Havefest i telt med guirlander ved indgangen" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/09.webp" type="image/webp"><img src="images/faellesskab/09.jpg" alt="Fest i beboerhuset med levende lys og hatte" loading="lazy"></picture><picture style="display:contents"><source srcset="images/faellesskab/10.webp" type="image/webp"><img src="images/faellesskab/10.jpg" alt="Naboer i snak ved bordet med stearinlys og blomster" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
         <div class="fk-tekst">
@@ -240,6 +276,34 @@
           <span class="pil">Læs mere →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort reveal" data-emne="havnen">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/havnehuset-m.webp 800w, images/havnehuset.webp 1024w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/havnehuset.jpg" alt="Havnehuset på Askø med sejlbåde ved broen" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Havnen og sejlklubben</h3>
+          <p>Sejlklubben driver havnen på øens sydspids, med havnehus, 60 bådpladser og et fast årshjul.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="vandet">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/mosaik-kajakker-m.webp 800w, images/mosaik-kajakker.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/mosaik-kajakker.jpg" alt="Kajakroere i farverige kajakker ved en bro" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Ud på vandet</h3>
+          <p>Med hav på alle sider er kajakken, jollen og badebroen aldrig langt væk.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="nyt">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/mosaik-bro-m.webp 800w, images/mosaik-bro.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/mosaik-bro.jpg" alt="Lille træbro ud i vandet under en grå himmel" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Nyt fra øerne</h3>
+          <p>Det, der sker herovre, står ikke i avisen. Det står i Facebook-grupperne.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      </div>
+    </div>
+    <div id="liv-natur" role="tabpanel" aria-labelledby="fane-natur" hidden>
+      <div class="grid-3 kort-4">
       <button type="button" class="foto-kort reveal" data-emne="vinter">
         <div class="fk-billede"><picture style="display:contents"><source srcset="images/vinter-is-m.webp 800w, images/vinter-is.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/vinter-is.jpg" alt="Frossen strand med badebro, og folk der går ude på isen" loading="lazy" style="object-position:center 30%"></picture></div>
         <div class="fk-tekst">
@@ -248,6 +312,31 @@
           <span class="pil">Læs mere →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort reveal" data-emne="aebler">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/aebler-sne-m.webp 800w, images/aebler-sne.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/aebler-sne.jpg" alt="Røde æbler med sne på grenene i en plantage" loading="lazy" style="object-position:center 42%"></picture></div>
+        <div class="fk-tekst">
+          <h3>Æbleøerne</h3>
+          <p>Plantagerne på Askø og Lilleø sætter rytmen: blomstring i maj, høst i september og oktober.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="dyr">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/mosaik-heste-m.webp 800w, images/mosaik-heste.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/mosaik-heste.jpg" alt="To heste på en fold med hegn og træer bagved" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Naboer på fire ben</h3>
+          <p>Hestene på foldene langs vejene. Dem hilser du på, når du går forbi.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="natur">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/mosaik-fasan-m.webp 800w, images/mosaik-fasan.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/mosaik-fasan.jpg" alt="Fasan i højt græs på Askø" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Naturen lige uden for døren</h3>
+          <p>Fasaner i grøftekanten, svaner i vigen og trækfugle over strandengene.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      </div>
     </div>
   </div>
 </section>
@@ -335,6 +424,78 @@
   ],
   "link": null
  },
+ "koebmand": {
+  "titel": "Købmanden",
+  "billeder": [
+   {
+    "img": "images/koebmand/01.jpg",
+    "alt": "Askø Købmandshandel, det blå træhus med skiltet over døren, en klar vinterdag"
+   },
+   {
+    "img": "images/koebmand/02.jpg",
+    "alt": "Tre mænd i snak ved disken inde i butikken"
+   },
+   {
+    "img": "images/koebmand/03.jpg",
+    "alt": "Butikken indefra med fyldte hylder og et bord med kurve i midten"
+   },
+   {
+    "img": "images/koebmand/04.jpg",
+    "alt": "Kanelsnegle og wienerbrød på glasfade"
+   },
+   {
+    "img": "images/koebmand/05.jpg",
+    "alt": "Terrassen foran butikken med borde og stole i forårssol"
+   },
+   {
+    "img": "images/koebmand/06.jpg",
+    "alt": "Købmandens blå facade en sommerdag med folk ved indgangen"
+   },
+   {
+    "img": "images/koebmand/07.jpg",
+    "alt": "Naboer om et bord med øl og mad i haven en sommeraften"
+   },
+   {
+    "img": "images/koebmand/08.jpg",
+    "alt": "To frivillige i nissehuer ved juletræet i butikken"
+   }
+  ],
+  "tekst": [
+   "Den frivilligdrevne andelskøbmand åbnede i 2010 og blev hurtigt øens sociale samlingspunkt. Andelsforeningen driver butikken med frivillige kræfter, og Butiksforeningen ejer og vedligeholder bygningen.",
+   "Her handler man dagligvarer og lokale produkter, men mange kommer lige så meget for en snak ved disken. Vil du give en hånd med, så kig forbi og sig hej."
+  ],
+  "link": {
+   "url": "http://www.askoe-koebmand.dk/%c3%a5bningstider",
+   "txt": "Se købmandens åbningstider →"
+  }
+ },
+ "faergen": {
+  "titel": "Færgen er din vej",
+  "img": "images/faergen-sommer.jpg",
+  "alt": "Askø-færgen på blankt vand en sommerdag",
+  "pos": "center 58%",
+  "tekst": [
+   "Færgen forbinder øerne med Kragenæs på cirka 45 minutter, og flere øboer pendler dagligt. Livet herovre indrettes efter færgen: indkøb, læge, arbejde og besøg.",
+   "Tjek den aktuelle sejlplan hos Lolland Færgefart, og book fast plads, hvis du skal have bil med."
+  ],
+  "link": {
+   "url": "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK",
+   "txt": "Book færgen →"
+  }
+ },
+ "sommerhus": {
+  "titel": "Sommerhuset",
+  "img": "images/sommerhus-strandvig.jpg",
+  "alt": "Sommerhus i mørkt træ med terrasse på Askø",
+  "tekst": [
+   "Sommerhusområdet ligger på den inddæmmede Kirkevig. Askø Strandvig Grundejerforening & Vandværk står for veje, rensningsanlæg og vandforsyning til hele Askø, og udgiver bladet AskøNyt.",
+   "Som sommerhusbeboer er du lige så meget en del af øerne som helårsbeboerne. Meld dig ind i beboerforeningen, så kan du være med til arrangementerne og have indflydelse på øernes sager."
+  ],
+  "link": {
+   "url": "http://www.askoe-nyt.dk",
+   "txt": "Gå til askoe-nyt.dk →"
+  }
+ },
  "faellesskab": {
   "titel": "Fællesskabet om bordet",
   "billeder": [
@@ -388,6 +549,45 @@
    "txt": "Find Facebook-grupperne →"
   }
  },
+ "havnen": {
+  "titel": "Havnen og sejlklubben",
+  "img": "images/havnehuset.jpg",
+  "alt": "Havnehuset på Askø med sejlbåde ved broen",
+  "tekst": [
+   "Askø Sejlklub blev stiftet i 1980 og har siden 2013 varetaget havnefogedfunktionen i Askø Havn. Klubben holder havnehuset klar til både medlemmer og tilsejlende gæster.",
+   "Året i havnen har sin egen rytme: standerhejsning om foråret, standerstrygning med gule ærter om efteråret og fælles arbejdsdage indimellem."
+  ],
+  "link": {
+   "url": "sejlere.html",
+   "txt": "Praktisk for gæstesejlere →"
+  }
+ },
+ "vandet": {
+  "titel": "Ud på vandet",
+  "img": "images/mosaik-kajakker.jpg",
+  "alt": "Kajakroere i farverige kajakker ved en bro",
+  "tekst": [
+   "Når man bor på en ø, er vandet en del af hverdagen. På en rolig dag kan man padle begge øer rundt, og i havnen er der flydebro til kano og kajak, så det er nemt at komme i vandet.",
+   "Om sommeren er badebroerne øernes udendørs mødested, og mange finder deres faste aftenbadested ved molen."
+  ],
+  "link": {
+   "url": "turist.html#se-kajak",
+   "txt": "Om kajak rundt om øerne →"
+  }
+ },
+ "nyt": {
+  "titel": "Nyt fra øerne",
+  "img": "images/mosaik-bro.jpg",
+  "alt": "Lille træbro ud i vandet under en grå himmel",
+  "tekst": [
+   "Nyheder, aflysninger, samkørsel til færgen og ting til salg: meget af øernes hverdagssnak foregår i Facebook-grupperne.",
+   "Det er også dér, beboerforeningen slår arrangementer og praktiske beskeder op, så grupperne er det bedste sted at holde sig opdateret."
+  ],
+  "link": {
+   "url": "kalender.html#grupper",
+   "txt": "Find Facebook-grupperne →"
+  }
+ },
  "vinter": {
   "titel": "Øen om vinteren",
   "img": "images/vinter-is.jpg",
@@ -398,6 +598,43 @@
    "Så er fællesskabet ekstra vigtigt. Købmanden, julebankoen og fællesspisningerne er der, man mødes."
   ],
   "link": null
+ },
+ "aebler": {
+  "titel": "Æbleøerne",
+  "img": "images/aebler-sne-naer.jpg",
+  "alt": "Tæt på røde æbler med sne på toppen",
+  "pos": "center 45%",
+  "tekst": [
+   "Askø og Lilleø er en del af Æbleøerne, som også omfatter Fejø og Femø. På Askø og Lilleø ligger plantagerne med æbler, pærer og blommer, og træerne sætter årets rytme: hvidt og lyserødt flor i maj, tunge grene i september og oktober. Nogle år hænger der stadig æbler på træerne, når den første sne falder.",
+   "Når sæsonen er til det, kan man købe frugt og most ved vejboderne, og Lilleø-vinen fra øens egne druer fås i gårdbutikken."
+  ],
+  "link": {
+   "url": "https://www.visitlolland-falster.dk/oe-ferie-i-smaalandsfarvandet",
+   "txt": "Læs om Æbleøerne →"
+  }
+ },
+ "dyr": {
+  "titel": "Naboer på fire ben",
+  "img": "images/mosaik-heste.jpg",
+  "alt": "To heste på en fold med hegn og træer bagved",
+  "tekst": [
+   "Ude på foldene går der heste, og for mange øboer er en tur forbi foldene en fast del af gåturen.",
+   "Hold afstand til dyrene, luk lågerne efter dig, og fodr ikke, hvor der står skilte om det."
+  ],
+  "link": null
+ },
+ "natur": {
+  "titel": "Naturen lige uden for døren",
+  "img": "images/mosaik-fasan.jpg",
+  "alt": "Fasan i højt græs på Askø",
+  "tekst": [
+   "Som øbo har du naturen helt tæt på: fasaner i grøftekanten, svaner i vigerne og vadefugle på strandengene. Forår og efterår passerer trækfuglene i store tal.",
+   "Kirkestien og kystruten ligger lige til en gåtur efter aftensmaden, og dæmningen til Lilleø er en af øernes fineste cykelture."
+  ],
+  "link": {
+   "url": "turist.html#kort",
+   "txt": "Se stierne på kortet →"
+  }
  }
 }
 </script>

@@ -66,7 +66,7 @@
             <a href="#beredskab"><strong>Notfall</strong><span>112, Feuer, Defibrillator</span></a>
             <a href="#foreninger"><strong>Vereine</strong><span>Finden und mitmachen</span></a>
             <a href="#faergesituationen"><strong>Die Fähre</strong><span>Bevar Bandholm</span></a>
-            <a href="#hverdagen"><strong>Alltag</strong><span>Arbeit, Gemeinschaft, Winter</span></a>
+            <a href="#hverdagen"><strong>Alltag</strong><span>Arbeit, Gemeinschaft, Natur</span></a>
             <a href="#flyt"><strong>Herziehen</strong><span>Häuser und Pendeln</span></a>
           </div>
         </nav>
@@ -222,8 +222,14 @@
   <div class="wrap">
     <p class="sek-label reveal">Alltag</p>
     <h2 class="reveal">So lebt man auf den Inseln</h2>
-    <p class="sek-lede reveal">Man kann von hier aus arbeiten, man isst zusammen, und im Winter ist es still. Tippe auf eine Karte, um mehr zu lesen.</p>
-    <div class="grid-3" style="margin-top:34px;gap:20px">
+    <p class="sek-lede reveal">Wähle ein Thema und tippe auf eine Karte, um mehr zu lesen.</p>
+    <div class="dag-valg emne-valg" role="tablist" aria-label="Thema wählen">
+      <button type="button" role="tab" class="dag-fane" id="fane-daglig" aria-controls="liv-daglig" aria-selected="true">Im Alltag</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-sammen" aria-controls="liv-sammen" aria-selected="false" tabindex="-1">Gemeinschaft</button>
+      <button type="button" role="tab" class="dag-fane" id="fane-natur" aria-controls="liv-natur" aria-selected="false" tabindex="-1">Natur</button>
+    </div>
+    <div id="liv-daglig" role="tabpanel" aria-labelledby="fane-daglig">
+      <div class="grid-3 kort-4">
       <button type="button" class="foto-kort reveal" data-emne="fiber">
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/mosaik-baenk-m.webp 800w, ../images/mosaik-baenk.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/mosaik-baenk.jpg" alt="Gartenstuhl unter einer Birke mit Blick aufs Wasser" loading="lazy"></picture></div>
         <div class="fk-tekst">
@@ -232,6 +238,36 @@
           <span class="pil">Mehr lesen →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort reveal" data-emne="koebmand">
+        <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="../images/koebmand/01.webp" type="image/webp"><img src="../images/koebmand/01.jpg" alt="Askø Købmandshandel, das blaue Holzhaus mit dem Schild über der Tür, an einem klaren Wintertag" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="../images/koebmand/02.webp" type="image/webp"><img src="../images/koebmand/02.jpg" alt="Drei Männer im Gespräch an der Theke im Laden" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/03.webp" type="image/webp"><img src="../images/koebmand/03.jpg" alt="Der Laden von innen, mit vollen Regalen und einem Tisch mit Körben in der Mitte" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/04.webp" type="image/webp"><img src="../images/koebmand/04.jpg" alt="Zimtschnecken und Plundergebäck auf Glasplatten" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/05.webp" type="image/webp"><img src="../images/koebmand/05.jpg" alt="Die Terrasse vor dem Laden mit Tischen und Stühlen in der Frühlingssonne" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/06.webp" type="image/webp"><img src="../images/koebmand/06.jpg" alt="Die blaue Fassade des Ladens an einem Sommertag, mit Leuten am Eingang" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/07.webp" type="image/webp"><img src="../images/koebmand/07.jpg" alt="Nachbarn an einem Tisch mit Bier und Essen im Garten an einem Sommerabend" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/koebmand/08.webp" type="image/webp"><img src="../images/koebmand/08.jpg" alt="Zwei Freiwillige mit Weihnachtsmützen am Weihnachtsbaum im Laden" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
+        <div class="fk-tekst">
+          <h3>Der Kaufmannsladen</h3>
+          <p>Der Treffpunkt der Insel, von Freiwilligen geöffnet gehalten. Lebensmittel, frisches Brot und ein Schwatz.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="faergen">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/faergen-sommer-m.webp 800w, ../images/faergen-sommer.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/faergen-sommer.jpg" alt="Die Askø-Fähre auf spiegelglattem Wasser an einem stillen Sommertag" loading="lazy" style="object-position:center 60%"></picture></div>
+        <div class="fk-tekst">
+          <h3>Die Fähre ist dein Weg</h3>
+          <p>Kragenæs ⇄ Askø in etwa 45 Minuten. Der Alltag richtet sich nach der Fähre.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="sommerhus">
+        <div class="fk-billede">
+          <picture style="display:contents"><source srcset="../images/sommerhus-strandvig-m.webp 800w, ../images/sommerhus-strandvig.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/sommerhus-strandvig.jpg" alt="Ferienhaus aus dunklem Holz mit Terrasse und großer Rasenfläche auf Askø" loading="lazy"></picture>
+        </div>
+        <div class="fk-tekst">
+          <h3>Das Ferienhaus</h3>
+          <p>Rund 250 Ferienhausgrundstücke mit eigenem Grundbesitzerverein, Wasserwerk und Mitteilungsblatt.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      </div>
+    </div>
+    <div id="liv-sammen" role="tabpanel" aria-labelledby="fane-sammen" hidden>
+      <div class="grid-3 kort-4">
       <button type="button" class="foto-kort reveal" data-emne="faellesskab">
         <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="../images/faellesskab/01.webp" type="image/webp"><img src="../images/faellesskab/01.jpg" alt="Inselbewohner an einem langen Tisch beim Spielplatz, mit Essen und Bier in der Sommersonne" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="../images/faellesskab/02.webp" type="image/webp"><img src="../images/faellesskab/02.jpg" alt="Sommerabend an der alten Schule mit Gartenstühlen und Tischen voller Nachbarn" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/03.webp" type="image/webp"><img src="../images/faellesskab/03.jpg" alt="Mittagessen am langen Tisch beim Arbeitstag des Grundbesitzervereins" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/04.webp" type="image/webp"><img src="../images/faellesskab/04.jpg" alt="Lange Tische unter einem weißen Festzelt auf dem Rasen" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/05.webp" type="image/webp"><img src="../images/faellesskab/05.jpg" alt="Großes gemeinsames Essen in einer Scheune mit langen Tischen und Buffet" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/06.webp" type="image/webp"><img src="../images/faellesskab/06.jpg" alt="Gemeinsames Essen an Tischen im Gemeinschaftshaus" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/07.webp" type="image/webp"><img src="../images/faellesskab/07.jpg" alt="Reigentanz auf dem Platz an einem Sommerabend" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/08.webp" type="image/webp"><img src="../images/faellesskab/08.jpg" alt="Gartenfest im Zelt mit Girlanden am Eingang" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/09.webp" type="image/webp"><img src="../images/faellesskab/09.jpg" alt="Fest im Gemeinschaftshaus mit Kerzen und Hüten" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/faellesskab/10.webp" type="image/webp"><img src="../images/faellesskab/10.jpg" alt="Nachbarn im Gespräch am Tisch mit Kerzen und Blumen" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
         <div class="fk-tekst">
@@ -240,6 +276,34 @@
           <span class="pil">Mehr lesen →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort reveal" data-emne="havnen">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/havnehuset-m.webp 800w, ../images/havnehuset.webp 1024w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/havnehuset.jpg" alt="Das Hafenhaus auf Askø mit Segelbooten am Steg" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Hafen und Segelclub</h3>
+          <p>Der Segelclub betreibt den Hafen an der Südspitze der Insel, mit Hafenhaus, 60 Liegeplätzen und einem festen Jahresablauf.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="vandet">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/mosaik-kajakker-m.webp 800w, ../images/mosaik-kajakker.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/mosaik-kajakker.jpg" alt="Kajakfahrer in bunten Kajaks an einem Steg" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Aufs Wasser</h3>
+          <p>Mit Wasser auf allen Seiten sind Kajak, Jolle und Badesteg nie weit.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="nyt">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/mosaik-bro-m.webp 800w, ../images/mosaik-bro.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/mosaik-bro.jpg" alt="Kleiner Holzsteg ins Wasser unter grauem Himmel" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Neues von den Inseln</h3>
+          <p>Was hier passiert, steht nicht in der Zeitung. Es steht in den Facebook-Gruppen.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      </div>
+    </div>
+    <div id="liv-natur" role="tabpanel" aria-labelledby="fane-natur" hidden>
+      <div class="grid-3 kort-4">
       <button type="button" class="foto-kort reveal" data-emne="vinter">
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/vinter-is-m.webp 800w, ../images/vinter-is.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/vinter-is.jpg" alt="Gefrorener Strand mit Badesteg, Menschen gehen auf dem Eis" loading="lazy" style="object-position:center 30%"></picture></div>
         <div class="fk-tekst">
@@ -248,6 +312,31 @@
           <span class="pil">Mehr lesen →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort reveal" data-emne="aebler">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/aebler-sne-m.webp 800w, ../images/aebler-sne.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/aebler-sne.jpg" alt="Rote Äpfel mit Schnee auf den Ästen in einer Plantage" loading="lazy" style="object-position:center 42%"></picture></div>
+        <div class="fk-tekst">
+          <h3>Æbleøerne, die Apfelinseln</h3>
+          <p>Die Plantagen auf Askø und Lilleø geben den Takt vor: Blüte im Mai, Ernte im September und Oktober.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="dyr">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/mosaik-heste-m.webp 800w, ../images/mosaik-heste.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/mosaik-heste.jpg" alt="Zwei Pferde auf einer eingezäunten Koppel mit Bäumen dahinter" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Nachbarn auf vier Beinen</h3>
+          <p>Die Pferde auf den Koppeln an den Wegen. Sag hallo, wenn du vorbeigehst.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort reveal" data-emne="natur">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/mosaik-fasan-m.webp 800w, ../images/mosaik-fasan.webp 1200w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/mosaik-fasan.jpg" alt="Fasan im hohen Gras auf Askø" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Natur direkt vor der Tür</h3>
+          <p>Fasane am Wegesrand, Schwäne in der Bucht und Zugvögel über den Strandwiesen.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      </div>
     </div>
   </div>
 </section>
@@ -335,6 +424,78 @@
   ],
   "link": null
  },
+ "koebmand": {
+  "titel": "Der Kaufmannsladen",
+  "billeder": [
+   {
+    "img": "../images/koebmand/01.jpg",
+    "alt": "Askø Købmandshandel, das blaue Holzhaus mit dem Schild über der Tür, an einem klaren Wintertag"
+   },
+   {
+    "img": "../images/koebmand/02.jpg",
+    "alt": "Drei Männer im Gespräch an der Theke im Laden"
+   },
+   {
+    "img": "../images/koebmand/03.jpg",
+    "alt": "Der Laden von innen, mit vollen Regalen und einem Tisch mit Körben in der Mitte"
+   },
+   {
+    "img": "../images/koebmand/04.jpg",
+    "alt": "Zimtschnecken und Plundergebäck auf Glasplatten"
+   },
+   {
+    "img": "../images/koebmand/05.jpg",
+    "alt": "Die Terrasse vor dem Laden mit Tischen und Stühlen in der Frühlingssonne"
+   },
+   {
+    "img": "../images/koebmand/06.jpg",
+    "alt": "Die blaue Fassade des Ladens an einem Sommertag, mit Leuten am Eingang"
+   },
+   {
+    "img": "../images/koebmand/07.jpg",
+    "alt": "Nachbarn an einem Tisch mit Bier und Essen im Garten an einem Sommerabend"
+   },
+   {
+    "img": "../images/koebmand/08.jpg",
+    "alt": "Zwei Freiwillige mit Weihnachtsmützen am Weihnachtsbaum im Laden"
+   }
+  ],
+  "tekst": [
+   "Der von Freiwilligen geführte Genossenschaftsladen öffnete 2010 und wurde schnell zum Treffpunkt der Insel. Die Genossenschaft betreibt den Laden mit Freiwilligen, der Ladenverein besitzt und unterhält das Gebäude.",
+   "Hier kauft man Lebensmittel und regionale Produkte, aber viele kommen genauso wegen eines Schwatzes an der Theke. Wer mithelfen möchte, schaut einfach vorbei und sagt Hallo."
+  ],
+  "link": {
+   "url": "http://www.askoe-koebmand.dk/%c3%a5bningstider",
+   "txt": "Öffnungszeiten des Ladens (auf Dänisch) →"
+  }
+ },
+ "faergen": {
+  "titel": "Die Fähre ist dein Weg",
+  "img": "../images/faergen-sommer.jpg",
+  "alt": "Die Askø-Fähre auf glattem Wasser an einem Sommertag",
+  "pos": "center 58%",
+  "tekst": [
+   "Die Fähre verbindet die Inseln in etwa 45 Minuten mit Kragenæs, und mehrere Bewohner pendeln täglich. Das Leben hier richtet sich nach der Fähre: Einkaufen, Arzt, Arbeit und Besuche.",
+   "Den aktuellen Fahrplan findest du bei Lolland Færgefart. Wer mit dem Auto fährt, sollte einen Platz buchen."
+  ],
+  "link": {
+   "url": "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK",
+   "txt": "Fähre buchen →"
+  }
+ },
+ "sommerhus": {
+  "titel": "Das Ferienhaus",
+  "img": "../images/sommerhus-strandvig.jpg",
+  "alt": "Ferienhaus aus dunklem Holz mit Terrasse auf Askø",
+  "tekst": [
+   "Das Ferienhausgebiet liegt auf der eingedeichten Kirkevig. Askø Strandvig Grundejerforening & Vandværk, der Grundbesitzerverein mit Wasserwerk, kümmert sich um Straßen, Kläranlage und Wasserversorgung für ganz Askø und gibt das Blatt AskøNyt heraus.",
+   "Als Ferienhausbesitzer gehörst du genauso zu den Inseln wie die ganzjährigen Bewohner. Tritt dem Bewohnerverein bei, dann kannst du bei den Veranstaltungen dabei sein und bei den Angelegenheiten der Inseln mitreden."
+  ],
+  "link": {
+   "url": "http://www.askoe-nyt.dk",
+   "txt": "Zu askoe-nyt.dk (auf Dänisch) →"
+  }
+ },
  "faellesskab": {
   "titel": "Gemeinsam am Tisch",
   "billeder": [
@@ -388,6 +549,45 @@
    "txt": "Zu den Facebook-Gruppen →"
   }
  },
+ "havnen": {
+  "titel": "Hafen und Segelclub",
+  "img": "../images/havnehuset.jpg",
+  "alt": "Das Hafenhaus auf Askø mit Segelbooten am Steg",
+  "tekst": [
+   "Askø Sejlklub wurde 1980 gegründet und übernimmt seit 2013 die Aufgaben des Hafenmeisters im Hafen von Askø. Der Club hält das Hafenhaus für Mitglieder und Gastsegler bereit.",
+   "Das Jahr im Hafen hat seinen eigenen Rhythmus: Flaggenhissen im Frühjahr, Flaggeneinholen mit Erbsensuppe im Herbst und gemeinsame Arbeitstage dazwischen."
+  ],
+  "link": {
+   "url": "sejlere.html",
+   "txt": "Praktisches für Gastsegler →"
+  }
+ },
+ "vandet": {
+  "titel": "Aufs Wasser",
+  "img": "../images/mosaik-kajakker.jpg",
+  "alt": "Kajakfahrer in bunten Kajaks an einem Steg",
+  "tekst": [
+   "Wer auf einer Insel lebt, für den gehört das Wasser zum Alltag. An einem ruhigen Tag kann man um beide Inseln paddeln, und im Hafen gibt es einen Schwimmsteg für Kanus und Kajaks, sodass man leicht aufs Wasser kommt.",
+   "Im Sommer sind die Badestege der Treffpunkt der Inseln, und viele haben ihre feste Abendbadestelle an der Mole."
+  ],
+  "link": {
+   "url": "turist.html#se-kajak",
+   "txt": "Mit dem Kajak um die Inseln →"
+  }
+ },
+ "nyt": {
+  "titel": "Neues von den Inseln",
+  "img": "../images/mosaik-bro.jpg",
+  "alt": "Kleiner Holzsteg ins Wasser unter grauem Himmel",
+  "tekst": [
+   "Neuigkeiten, Absagen, Mitfahrgelegenheiten zur Fähre und Dinge zu verkaufen: Vieles aus dem Inselalltag läuft über die Facebook-Gruppen.",
+   "Dort veröffentlicht auch der Bewohnerverein Veranstaltungen und praktische Hinweise. Die Gruppen sind also der beste Ort, um auf dem Laufenden zu bleiben."
+  ],
+  "link": {
+   "url": "kalender.html#grupper",
+   "txt": "Zu den Facebook-Gruppen →"
+  }
+ },
  "vinter": {
   "titel": "Die Insel im Winter",
   "img": "../images/vinter-is.jpg",
@@ -398,6 +598,43 @@
    "Dann ist die Gemeinschaft besonders wichtig. Man trifft sich im Kaufmannsladen, beim Weihnachtsbingo und beim gemeinsamen Essen."
   ],
   "link": null
+ },
+ "aebler": {
+  "titel": "Æbleøerne, die Apfelinseln",
+  "img": "../images/aebler-sne-naer.jpg",
+  "alt": "Rote Äpfel mit Schnee aus der Nähe",
+  "pos": "center 45%",
+  "tekst": [
+   "Askø und Lilleø gehören zu Æbleøerne, den Apfelinseln, zu denen auch Fejø und Femø zählen. Auf Askø und Lilleø liegen die Plantagen mit Äpfeln, Birnen und Pflaumen, und die Bäume bestimmen den Takt des Jahres: weiße und rosa Blüten im Mai, schwere Äste im September und Oktober. In manchen Jahren hängen noch Äpfel an den Bäumen, wenn der erste Schnee fällt.",
+   "In der Saison kann man Obst und Apfelsaft an den Ständen am Straßenrand kaufen, und den Lilleø-Wein aus eigenen Trauben gibt es im Hofladen."
+  ],
+  "link": {
+   "url": "https://www.visitlolland-falster.dk/oe-ferie-i-smaalandsfarvandet",
+   "txt": "Über die Apfelinseln →"
+  }
+ },
+ "dyr": {
+  "titel": "Nachbarn auf vier Beinen",
+  "img": "../images/mosaik-heste.jpg",
+  "alt": "Zwei Pferde auf einer eingezäunten Koppel mit Bäumen dahinter",
+  "tekst": [
+   "Auf den Koppeln stehen Pferde, und für viele Inselbewohner gehört ein Abstecher dorthin fest zum Spaziergang.",
+   "Halte Abstand zu den Tieren, schließ die Tore hinter dir und füttere nicht, wo Schilder es verbieten."
+  ],
+  "link": null
+ },
+ "natur": {
+  "titel": "Natur direkt vor der Tür",
+  "img": "../images/mosaik-fasan.jpg",
+  "alt": "Fasan im hohen Gras auf Askø",
+  "tekst": [
+   "Als Inselbewohner hast du die Natur ganz nah: Fasane am Wegesrand, Schwäne in den Buchten und Watvögel auf den Strandwiesen. Im Frühjahr und Herbst ziehen viele Zugvögel vorbei.",
+   "Der Kirchweg und die Küstenroute eignen sich gut für einen Spaziergang nach dem Abendessen, und der Damm nach Lilleø ist eine der schönsten Radtouren der Inseln."
+  ],
+  "link": {
+   "url": "turist.html#kort",
+   "txt": "Die Wege auf der Karte →"
+  }
  }
 }
 </script>

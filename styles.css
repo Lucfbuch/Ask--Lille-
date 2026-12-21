@@ -1606,8 +1606,15 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .betal .kopier{grid-column:2;grid-row:1/3;font:500 13px 'Inter',system-ui,sans-serif;color:#2F5A3C;background:none;border:1px solid rgba(47,90,60,.5);border-radius:999px;padding:8px 13px;cursor:pointer}
 .betal .kopier:hover,.betal .kopier.ok{background:#2F5A3C;color:#fff}
 .h-mag:has(.hop) .gren{opacity:.09}
-@media(min-width:621px) and (max-width:900px){.prak-grid{grid-template-columns:1fr 1fr}#hverdagen .grid-3{grid-template-columns:repeat(3,1fr);gap:14px!important}#hverdagen .fk-tekst{padding:16px}}
+@media(min-width:621px) and (max-width:900px){.prak-grid{grid-template-columns:1fr 1fr}}
 .fold-i p a{color:#2F5A3C}
 .fold-i>.pil{color:#2F5A3C;font-weight:600;font-size:15px;text-decoration:none}
 .fold-i>.pil:hover{text-decoration:underline}
 @media(min-width:621px) and (max-width:960px){.beredskab-kort.bk-kompakt .bk:last-child{grid-template-rows:auto auto 1fr}.beredskab-kort.bk-kompakt .bk:last-child .bk-medie{grid-row:1/4}.beredskab-kort.bk-kompakt .bk:last-child>*:not(.bk-medie){grid-column:2}}
+/* Hverdagen: tre emner med fire billedkort i hver */
+.emne-valg{margin:0 0 24px}
+.kort-4{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:0}
+.kort-4 .fk-tekst{padding:18px 18px 16px}
+.kort-4 .fk-tekst h3{font-size:20px}
+@media(max-width:1000px){.kort-4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.emne-valg{grid-template-columns:repeat(3,1fr);margin-bottom:0}.kort-4{margin-top:16px!important}}

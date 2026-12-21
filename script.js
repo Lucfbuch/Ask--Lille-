@@ -741,3 +741,24 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   addEventListener('hashchange',aabn);aabn();
   document.addEventListener('click',e=>{const a=e.target.closest('a[href="#medlem"]');if(a)setTimeout(aabn)});
 })();
+
+// Øbo, Hverdagen: vælg emne
+(function(){
+  const faner=[...document.querySelectorAll('.emne-valg .dag-fane')];
+  function vaelg(f,fokus){
+    faner.forEach(x=>{
+      const v=x===f,panel=document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected',v);x.tabIndex=v?0:-1;panel.hidden=!v;
+      if(v){panel.querySelectorAll('.reveal').forEach(e=>e.classList.add('vist'));panel.querySelector('.grid-3').dispatchEvent(new Event('scroll'));}
+    });
+    if(fokus)f.focus();
+  }
+  faner.forEach((f,i)=>{
+    f.addEventListener('click',()=>vaelg(f));
+    f.addEventListener('keydown',e=>{
+      const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return;
+      e.preventDefault();vaelg(faner[(n+faner.length)%faner.length],true);
+    });
+  });
+})();
