@@ -215,3 +215,9 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 ## 14. Links til foreninger (dec 2026)
 
 - Foreninger, købmand, kirke og café skal linke til deres egen hjemmeside: `askoe-nyt.dk` (grundejerforening, vandværk og Kirkevig), `www.askoe-koebmand.dk`, `askø-sejlklub.dk` (skrives `xn--ask-sejlklub-xjb.dk`), `sogn.dk/askoe` og `askoe-krukken.dk`. Facebook kun, når der ikke er en hjemmeside (jagtforeningen). Beboerforeningen har kun denne side. Museets side, `askoemuseum.dk`, viser en fejl og må ikke linkes, før den virker.
+
+---
+
+## 15. Undermenu på Turist, Sejlere og Øbo (dec 2026)
+
+Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører sammen. Hvert link i `.ubar` skal pege på et `id` på en `<section>` og stå i samme rækkefølge som på siden, ellers markerer script.js det forkerte punkt. Får en side et nyt afsnit, så ret begge steder på da/en/de.

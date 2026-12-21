@@ -784,7 +784,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   }).catch(function(){ if (!liste.children.length) ingen(); });
 })();
 
-// Øbo: undermenuen dukker op, når hopknapperne er rullet forbi, og viser, hvor man er.
+// Øbo, Turist og Sejlere: undermenuen dukker op, når hopknapperne er rullet forbi, og viser, hvor man er.
 (function(){
   if(!document.querySelector('.ubar'))return;
   const links=[...document.querySelectorAll('.ubar a')],sek=links.map(a=>document.querySelector(a.getAttribute('href')));
@@ -795,7 +795,8 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     let n=-1;sek.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
     links.forEach((a,i)=>{const her=i===n;if(her&&!a.classList.contains('her')){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.offsetLeft-24,behavior:'smooth'})}a.classList.toggle('her',her)});
   }
-  addEventListener('scroll',op,{passive:true});addEventListener('resize',op);nav.addEventListener('transitionend',op);op();
+  // også et billede senere, når menuen er blevet kompakt
+  addEventListener('scroll',()=>{op();requestAnimationFrame(op)},{passive:true});addEventListener('resize',op);nav.addEventListener('transitionend',op);op();
   // Links til noget foldet åbner det først
   function aabn(){const m=location.hash&&document.getElementById(location.hash.slice(1));if(!m)return;let d=m.closest('details');if(d&&!d.open){d.open=true;m.scrollIntoView()}}
   addEventListener('hashchange',aabn);aabn();
