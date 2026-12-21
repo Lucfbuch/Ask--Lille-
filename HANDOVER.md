@@ -243,13 +243,11 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 `julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
 
-## Askør, øernes æblegnom (21. dec 2026)
-- Maskotten hedder **Askør** (ikke Asker). Han findes **kun på computere** (Lucas' valg): `script.js` henter slet ikke `maskot.js` på telefoner og tablets.
-- **Øverst på forsiden** (da/en/de) kigger han over linjen, hvor færgen sejler, i venstre side, med teksten "Hvem er jeg?". Trykker man, kommer et lille kort med hele figuren, der fortæller, hvem han er. Ruller man ned, sejler færgen ind i hovedet på ham; han siger "Av for pokker!" og ryger ned bag linjen, til man er helt oppe i toppen igen, hvor han venter 3 sekunder (Lucas: man skal ikke kunne blive ved med at banke ham). Idé fra Lucas og hans far. Sammenstødet afgøres af færgens faktiske plads på linjen, så det passer på alle skærmbredder. Er der ikke plads før sprogknappen, står han lige efter den.
-- Kroppen (`images/maskot/askoer.webp`) er lavet i Lucas' Canva ud fra hans fars billede. Fuld størrelse uden baggrund: project-files `maskot/gnom/askoer-hel-figur.png`.
-- **Nederst:** `maskot.js` (hentes af `script.js`, men ikke juleaften og juledagene): når man ruller ned til den grønne bund, tager to hænder fat i kanten, og en lille gnom med æblehue kommer op og siger "Vidste du?". Lucas vil have den lille og sjælden: et lille øjeblik, aldrig noget man skal klikke væk.
-- Figuren er lavet af Lucas' far med ChatGPT (dec 2026). Originalen ligger i project-files `maskot/gnom/`; `images/maskot/` er den klippet i lag (hoved, øjne, pupiller, øjenlåg, blad og to hænder), så den kan kigge rundt, blinke og vippe med bladet. Øjnene følger musen.
-- Den sidder på kanten af bunden, ikke fast på skærmen, så den aldrig følger med eller dækker noget. Er der tekst eller knapper lige over kanten, flytter den sig mod venstre eller bliver væk. Den dykker selv ned efter 16 sekunder.
-- Nederst højst én gang pr. besøg: kun på den side, man lander på. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig.
-- Forhåndsvis med `?maskot` og rul ned i bunden.
+## Askør og Lilleør, øernes æblegnomer (21. dec 2026)
+- To maskotter: **Askør** (rødt æble, dreng) og **Lilleør** (grønt æble, pige). De bor begge to i æbleplantagerne på Lilleø. Ansigterne er lavet af Lucas' far med ChatGPT, kroppene i Lucas' Canva ud fra dem. Originaler og hele figurer: project-files `maskot/gnom/`.
+- **Kun på computere** (Lucas' valg): `script.js` henter slet ikke `maskot.js` på telefoner og tablets, og heller ikke juleaften og juledagene.
+- **Øverst på forsiden** (da/en/de) kigger de sammen over linjen, hvor færgen sejler, med "Hvem er vi?". Trykker man, kommer et kort med dem begge to i hel figur. Ruller man ned, sejler færgen ind i hovedet på Askør, der skubber ind i Lilleør: "Av for pokker!", og de ryger ned. De kommer først op igen, når man er helt oppe i toppen, og efter 3 sekunder (Lucas: man skal ikke kunne blive ved med at banke dem). Sammenstødet afgøres af færgens faktiske plads på linjen. De skaleres efter pladsen før sprogknappen; er der for smalt, står de lige efter den, og under 1101 px er de der ikke.
+- **Nederst på siderne** kommer én af dem, tilfældigt valgt og aldrig begge, op over den grønne kant og siger "Vidste du?". Højst én gang pr. besøg: kun på den side, man lander på. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig. Den dykker selv ned efter 16 sekunder. Er der tekst eller knapper lige over kanten, flytter den sig mod venstre eller bliver væk.
+- `images/maskot/` er ansigterne klippet i lag (hoved, øjne, pupiller, øjenlåg, blad og to hænder), så de kan kigge rundt, blinke og følge musen. Lilleørs filer begynder med `li-`.
+- Forhåndsvis bunden med `?maskot`, `?maskot=askoer` eller `?maskot=lilleoer`.
 - Fakta står i `maskot.js` på da/en/de. Tilføj kun fakta med en kilde. "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).

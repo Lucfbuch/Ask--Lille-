@@ -332,7 +332,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julemand.js?v=1');
     document.body.appendChild(j);
   } else if (matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
-    // Alle andre dage: Askør, øernes æblegnom. Kun på computere, aldrig på telefon og tablet.
+    // Alle andre dage: Askør og Lilleør, øernes æblegnomer. Kun på computere, aldrig på telefon og tablet.
     const m = document.createElement('script');
     m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=2');
     document.body.appendChild(m);
