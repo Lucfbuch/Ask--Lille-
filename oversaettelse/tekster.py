@@ -115,7 +115,7 @@ FOOT["de"] = f'''<footer>
   </div>
 </footer>'''
 
-def _fb(label, h2, lede, kort, aabn, note):
+def _fb(label, h2, lede, kort, aabn, note, kalender, grupper):
     urls = ["https://www.facebook.com/groups/41350540776",
             "https://www.facebook.com/groups/274171836434132",
             "https://www.facebook.com/groups/146740974084389"]
@@ -135,24 +135,27 @@ def _fb(label, h2, lede, kort, aabn, note):
 {k}
     </div>
     <p class="kort-note reveal" style="margin-top:20px">{note}</p>
+    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px" class="reveal"><a class="btn btn-primary" href="kalender.html#kalender">{kalender}</a><a class="btn btn-ghost" href="kalender.html#grupper">{grupper}</a></p>
   </div>
 </section>'''
 
 FB_SEKTION = {
  "en": _fb("News & events", "What's happening on the islands",
-           "Events, news and everyday island chat are posted in the islands' Facebook groups. The posts are mostly in Danish, but everyone is welcome to ask questions in English.",
+           "Events, news and everyday island chat are posted in the islands' Facebook groups. You can also find many of the events in <a href=\"kalender.html#kalender\">the calendar under Activities</a> on this site. The posts are mostly in Danish, but everyone is welcome to ask questions in English.",
            [("Askø & Lilleø", "The big shared group for everyone with a connection to the islands."),
             ("Hygge og info", "Everyday posts about nature, animals, help and everything else on the islands."),
             ("Island nature", "Share sightings and photos of the wildlife and plants on Askø, Lilleø, Fejø, Femø and Møn.")],
            "Open the group →",
-           "The groups are run by their own admins, so the descriptions here are only a guide."),
+           "The groups are run by their own admins, so the descriptions here are only a guide.",
+           "See the calendar", "See all the groups"),
  "de": _fb("Neuigkeiten & Veranstaltungen", "Was auf den Inseln los ist",
-           "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
+           "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Viele Termine findest du auch im <a href=\"kalender.html#kalender\">Kalender unter Aktivitäten</a> hier auf der Seite. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
            [("Askø & Lilleø", "Die große gemeinsame Gruppe für alle, die mit den Inseln verbunden sind."),
             ("Hygge og info", "Alltagsbeiträge über Natur, Tiere, Hilfe und alles andere auf den Inseln."),
             ("Natur der Inseln", "Beobachtungen und Fotos von Tieren und Pflanzen auf Askø, Lilleø, Fejø, Femø und Møn teilen.")],
            "Gruppe öffnen →",
-           "Die Gruppen werden von ihren eigenen Administratoren betreut, die Beschreibungen hier sind daher nur ein Anhaltspunkt."),
+           "Die Gruppen werden von ihren eigenen Administratoren betreut, die Beschreibungen hier sind daher nur ein Anhaltspunkt.",
+           "Zum Kalender", "Alle Gruppen ansehen"),
 }
 
 # Fælles tekster (vejviser-kortet findes på både turist og sejlere). Køres EFTER sidens egne par.
