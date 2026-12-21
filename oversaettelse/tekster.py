@@ -74,7 +74,7 @@ FOOT["en"] = f'''<footer>
       </div>
     </div>
     <div class="foot-bund">
-      <span>© Askø/Lilleø Beboerforening</span>
+      <span>© Askø/Lilleø Beboerforening · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
     </div>
   </div>
 </footer>'''
@@ -106,7 +106,7 @@ FOOT["de"] = f'''<footer>
       </div>
     </div>
     <div class="foot-bund">
-      <span>© Askø/Lilleø Beboerforening</span>
+      <span>© Askø/Lilleø Beboerforening · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
     </div>
   </div>
 </footer>'''

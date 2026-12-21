@@ -1397,3 +1397,18 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 @media(min-width:821px){.fac:last-child:nth-child(3n+2){grid-column:span 2}}
 @media(max-width:480px){.medlem-betal,.medlem-betal div{min-width:0}.medlem-betal div{column-gap:10px;padding:12px 10px 12px 14px}.medlem-betal b{font-size:17px}}
 @media(max-width:480px){.on-billeder figcaption{white-space:normal;right:12px;letter-spacing:.08em}}
+
+/* Privatliv og cookies */
+.h-privat .h-sub-tekst{max-width:780px}
+.h-privat .hero-lede{max-width:52ch}
+.h-privat .h-sub-fakta{margin-top:44px}
+.privat{padding-top:16px}
+.privat-tekst{border-bottom:1px solid rgba(120,90,50,.18)}
+.privat-afsnit{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;padding:32px 0 34px;border-top:1px solid rgba(120,90,50,.18)}
+.mag .privat-afsnit h2{font-size:26px;line-height:1.2;max-width:none;margin:0}
+.privat-afsnit p{font-size:17px;line-height:1.7;color:#3A4A4E;max-width:62ch}
+.privat-afsnit p+p{margin-top:14px}
+.privat-afsnit a{color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
+.privat-afsnit a:hover{text-decoration-color:var(--hav)}
+.foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
+@media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:16.5px}}
