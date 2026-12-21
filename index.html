@@ -66,12 +66,15 @@
         <p class="hero-lede" style="max-width:46ch;color:var(--graa)">Velkommen til Askø og Lilleø, hvor man vinker til alle, man møder. Her er æbleplantager, købmand og café, og fantastisk natur.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="turist.html">Planlæg dit besøg</a><a class="btn btn-ghost" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a></div>
       </div>
+      <div class="h-mag-foto">
+        <div class="vejr" data-vejr="data/lige-nu.json" role="group" aria-label="Vejret på Askø lige nu" hidden></div>
       <div class="h-mag-collage">
         <figure class="hm-stor"><picture style="display:contents"><source srcset="images/front-oer-m.webp 800w, images/front-oer.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img fetchpriority="high" src="images/front-oer.jpg" alt="Luftfoto af Askø og Lilleø i Smålandshavet, forbundet af dæmningen"></picture><figcaption>Askø og Lilleø fra luften</figcaption></figure>
         <figure><picture style="display:contents"><source srcset="images/front-badebro-m.webp 800w, images/front-badebro.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/front-badebro.jpg" alt="Badebro i spejlblankt vand i den blå time"></picture></figure>
         <figure><picture style="display:contents"><source srcset="images/front-svaner-m.webp 800w, images/front-svaner.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/front-svaner.jpg" alt="Svaner på vandet i solnedgang ved Askø"></picture></figure>
         <figure><picture style="display:contents"><source srcset="images/front-hest-m.webp 800w, images/front-hest.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/front-hest.jpg" alt="En hest på en græsmark ved en gård på Askø"></picture></figure>
         <figure><picture style="display:contents"><source srcset="images/front-blomster-m.webp 800w, images/front-blomster.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/front-blomster.jpg" alt="Orange høgeurt i blomst på en eng ved Askø"></picture></figure>
+      </div>
       </div>
     </div>
   </div>
@@ -123,32 +126,16 @@
   </div>
 </section>
 <section class="tight" id="foelg-med">
-  <div class="wrap">
-    <p class="sek-label reveal">Følg med</p>
-    <h2 class="reveal">Det sker på øerne</h2>
-    <p class="sek-lede reveal">Sommerudflugt, æblepluk, julebanko og alt det andet bliver slået op i øernes Facebook-grupper, så snart datoen ligger fast. Meget af det kan du også se i <a href="kalender.html#kalender">kalenderen</a> her på siden.</p>
-    <div class="grid-3">
-      <a class="kort reveal" href="https://www.facebook.com/groups/41350540776">
-        <span class="ikon">💬</span>
-        <h3>Askø &amp; Lilleø</h3>
-        <p>Den store, offentlige gruppe for alle med tilknytning til øerne.</p>
-        <span class="pil">Åbn gruppen →</span>
-      </a>
-      <a class="kort reveal" href="https://www.facebook.com/groups/274171836434132">
-        <span class="ikon">🏘</span>
-        <h3>Hygge og info</h3>
-        <p>Hverdagsopslag om natur, dyr, hjælp og alt det, der handler om øerne.</p>
-        <span class="pil">Åbn gruppen →</span>
-      </a>
-      <a class="kort reveal" href="https://www.facebook.com/Askoe.Krukken/">
-        <span class="ikon">☕</span>
-        <h3>Askø-Krukken</h3>
-        <p>Caféens åbningsdage og pop op-arrangementer annonceres her.</p>
-        <span class="pil">Åbn siden →</span>
-      </a>
+  <div class="wrap bund">
+    <div>
+      <p class="sek-label reveal">Følg med</p>
+      <h2 class="reveal">Det sker på øerne</h2>
+      <p class="sek-lede reveal">Sommerudflugt, æblepluk og julebanko. Se det næste i kalenderen, eller følg med i øernes Facebook-grupper.</p>
     </div>
-    <a class="ig-raekke reveal" href="https://www.instagram.com/askoe_lilleoe/"><svg class="ig" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span class="ig-tekst"><strong>Billeder fra øerne på Instagram</strong><span>@askoe_lilleoe</span></span><span class="pil">Åbn profilen →</span></a>
-    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px" class="reveal"><a class="btn btn-primary" href="kalender.html#kalender">Se kalenderen</a><a class="btn btn-ghost" href="kalender.html#grupper">Se alle øernes grupper</a></p>
+    <div class="bund-h reveal">
+      <p class="bund-kn"><a class="btn btn-primary" href="kalender.html#kalender">Se kalenderen</a><a class="btn btn-ghost" href="kalender.html#grupper">Se alle øernes grupper</a></p>
+      <a class="ig-lille" href="https://www.instagram.com/askoe_lilleoe/"><svg class="ig" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span>Billeder fra øerne på Instagram</span></a>
+    </div>
   </div>
 </section>
 
@@ -190,7 +177,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=49"></script>
+<script src="script.js?v=50"></script>
 <script>
 (function(){
   var cue = document.querySelector('.hero-scroll');
