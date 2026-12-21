@@ -242,3 +242,9 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 `gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
 
 `julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
+
+## Maskotten "Vidste du?" (21. dec 2026)
+- `maskot.js` (hentes af `script.js`, men ikke juleaften og juledagene) viser et lille æblehoved nederst til højre. Lucas valgte figuren og vil have den MEGET diskret: 32 px høj, 13 px tekst, ingen bevægelse ud over et blink.
+- Den kommer højst én gang pr. besøg: kun på den side, man lander på, efter 12-37 sekunder. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig.
+- Den viser sig kun, når hjørnet er frit for tekst, billeder og knapper, og går selv igen. Forhåndsvis med `?maskot`.
+- Fakta står i `maskot.js` på da/en/de. Tilføj kun fakta med en kilde. "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).

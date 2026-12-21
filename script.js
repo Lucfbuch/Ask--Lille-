@@ -331,6 +331,11 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     const j = document.createElement('script');
     j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julemand.js?v=1');
     document.body.appendChild(j);
+  } else {
+    // Alle andre dage: æblehovedet, der siger "Vidste du?" (højst én gang pr. besøg).
+    const m = document.createElement('script');
+    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=1');
+    document.body.appendChild(m);
   }
 
   const top = document.querySelector('header.h-mag');
