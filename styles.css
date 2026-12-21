@@ -1117,23 +1117,11 @@ header.h-mag:has(>.gren)>.wrap,body>footer:has(>.gren)>.wrap{position:relative;z
 header.h-mag.har-aarstid{position:relative}
 .aarstid-lag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .kvist-holder{position:relative;min-width:0}
-.jul-kvist{position:absolute;right:-40px;top:-58px;width:240px;pointer-events:none;z-index:3;transform:rotate(-4deg);filter:drop-shadow(0 6px 8px rgba(30,40,20,.22))}
-.jul-kvist svg{display:block;width:100%;height:auto;overflow:visible}
-.jul-kvist .kvist{stroke:#5B3A22;stroke-width:2.4;stroke-linecap:round;fill:none}
-.jul-kvist .naal{stroke:#24492F;stroke-width:1.6;stroke-linecap:round}
-.jul-kvist .naal.lys{stroke:#3F6E45;stroke-width:1.4}
-.jul-kvist .snor{stroke:#8C6A3A;stroke-width:.8}
-.jul-kvist .kugle{fill:#C13B2A;stroke:#7E2118;stroke-width:1}
-.jul-kvist .kugle.guld{fill:#C9A04A;stroke:#8A6A25}
-.jul-kvist .hat{fill:#B8A27A}
-.jul-kvist .glans{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.6;stroke-linecap:round}
 /* Æblegrenene følger årstiden: blomster om foråret, modne æbler om efteråret, bare grene om vinteren. */
 :is(html[data-aarstid=vinter],html[data-aarstid=jul]) .gren :is(.kronblad,.midte){display:none}
 html[data-aarstid=foraar] .gren .kronblad{fill-opacity:.4}
 html[data-aarstid=efteraar] .gren .kronblad,html[data-aarstid=efteraar] .gren .midte{display:none}
 html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
-@media(max-width:900px){.jul-kvist{width:180px;right:-14px;top:-44px}}
-@media(max-width:620px){.jul-kvist{width:150px;right:-10px;top:-40px}}
 
 /* Hilsen på helligdage (script.js) */
 .hilsen{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 16px 7px 10px;border:1px solid rgba(154,59,38,.22);border-radius:999px;background:rgba(255,252,246,.7);font-family:'Source Serif 4',Georgia,serif;font-style:normal;font-size:19px;line-height:1.2;color:#9A3B26;animation:hilsen-ind .9s cubic-bezier(.22,.61,.36,1) both}
@@ -1468,8 +1456,6 @@ footer .foot-om .foot-h{margin-bottom:6px}
 .h-sub-arkiv img{object-position:left bottom}
 .h-sub-kilde{margin:12px 2px 0;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;letter-spacing:0;line-height:1.5;color:#7A6E5E}
 .h-sub-arkiv .hm-stor figcaption{left:auto;right:12px}
-/* Julekuglerne ville hænge foran ansigterne på isbilledet; kun grenen bliver. */
-.h-sub-kol .jul-kvist :is(.kugle,.snor,.hat,.glans){display:none}
 footer .foot-kontakt{margin-top:28px}
 
 /* ===== Billedarkiv (dec 2026) ===== */
@@ -1739,10 +1725,6 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .vejr:not([hidden]){display:flex;align-items:center;gap:18px}
 @media(min-width:901px){.vejr:not([hidden]){position:absolute;left:0;bottom:calc(100% + 9px)}}
 @media(max-width:900px){.vejr:not([hidden]){margin-bottom:12px}}
-/* Julens grankvist må ikke ligge oven i tallene */
-@media(min-width:901px) and (max-width:1200px){.vejr:not([hidden]){gap:12px}.vejr :is(b,small){font-size:16px}.vejr:not([hidden])+.kvist-holder .jul-kvist{width:150px;right:-14px;top:-12px}}
-@media(min-width:1201px){.vejr:not([hidden])+.kvist-holder .jul-kvist{top:-18px}}
-@media(max-width:620px){.vejr:not([hidden]){margin-top:-8px}.vejr:not([hidden]):has(+.kvist-holder .jul-kvist){margin-bottom:36px}}
 .v-felt{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .v-felt>span{display:flex;align-items:baseline;gap:5px}
 .v-felt b{font-weight:600;font-size:17px;line-height:1.3;color:var(--blaek)}
@@ -1975,3 +1957,16 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .fac h3{font-size:19px}
   .fac p{margin-top:2px;font-size:15px}
 }
+
+/* December: grankransen rundt om billederne i toppen (julepynt.js) */
+.krans-holder{position:relative;min-width:0}
+.jul-krans{position:absolute;inset:0;pointer-events:none;z-index:3}
+.jul-krans canvas{position:absolute;left:-60px;top:-60px;max-width:none}
+.jul-krans i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#FFF6D8;box-shadow:0 0 3px 1px #FFD98A,0 0 11px 4px rgba(255,190,90,.55);animation:jul-lys 5s ease-in-out infinite}
+@keyframes jul-lys{0%,100%{opacity:1}50%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.jul-krans i{animation:none}}
+html[data-aarstid=jul] .h-mag-collage figcaption{left:26px}
+html[data-aarstid=jul] .h-sub-arkiv .hm-stor figcaption{left:auto;right:26px}
+html[data-aarstid=jul] .krans-holder+.h-sub-kilde{margin-top:38px}
+@media(min-width:901px){html[data-aarstid=jul] .vejr:not([hidden]){bottom:calc(100% + 24px)}}
+@media(max-width:900px){html[data-aarstid=jul] .vejr:not([hidden]){margin-bottom:28px}}

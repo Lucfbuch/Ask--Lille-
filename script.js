@@ -286,7 +286,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
 
 // Årstider: siden skifter selv efter måneden. Vinter (jan-feb), forår (mar-maj), sommer (jun-aug),
 // efterår (sep-nov) og jul (december). Noget falder stille ned over toppen af siden: sne, æbleblomster,
-// sommerfugle eller blade. I december kommer en grankvist med julekugler på billederne.
+// sommerfugle eller blade. I december kommer en grankrans rundt om billederne (julepynt.js).
 // Forhåndsvis med ?aarstid=vinter, foraar, sommer, efteraar eller jul, og en bestemt dag med ?dato=2027-03-28.
 // Helligdage regnes ud hvert år (påsken med den gregorianske påskeregel), så intet skal opdateres.
 // Forhåndsvis en dag med ?dato=2027-03-28.
@@ -381,7 +381,6 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     }
   }
 
-  // December: grankvist med to julekugler i hjørnet af billedcollagen.
   const collage = top.querySelector('.h-mag-collage');
   // Påske: en påskehare med malede æg i græsset ved billederne.
   if (fest === 'paaske' && collage) {
@@ -425,46 +424,11 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     holder.appendChild(hare);
   }
 
+  // December: grankransen rundt om billederne (julepynt.js hentes kun i december).
   if (aarstid === 'jul' && collage) {
-    const holder = document.createElement('div');
-    holder.className = 'kvist-holder';
-    collage.before(holder);
-    holder.appendChild(collage);
-    const k = document.createElement('div');
-    k.className = 'jul-kvist';
-    k.setAttribute('aria-hidden', 'true');
-    // Faste "tilfældige" tal, så kvisten ser ens ud hver gang.
-    let fro = 7;
-    const rnd = () => ((fro = (fro * 9301 + 49297) % 233280) / 233280);
-    let naale = '', kviste = '';
-    // Hver kvist er en blød kurve; nålene sidder tæt og peger fremad langs kvisten.
-    const kurver = [
-      [[4, 40], [70, 18], [176, 24], 34, 15],
-      [[58, 27], [78, 40], [92, 66], 14, 10],
-      [[118, 22], [138, 30], [150, 56], 13, 10],
-      [[30, 34], [40, 50], [44, 64], 9, 8]
-    ];
-    const pkt = (a, b, c, t) => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * b[0] + t * t * c[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * b[1] + t * t * c[1]];
-    kurver.forEach(([a, b, c, n, L]) => {
-      kviste += `<path class="kvist" d="M${a} Q${b} ${c}"/>`;
-      for (let j = 1; j <= n; j++) {
-        const t = j / (n + 1), [x, y] = pkt(a, b, c, t), [x2, y2] = pkt(a, b, c, Math.min(1, t + 0.01));
-        const v0 = Math.atan2(y2 - y, x2 - x);
-        [-1, 1, -1, 1].forEach((side, q) => {
-          const v = v0 + side * (0.55 + rnd() * 0.45);
-          const l = L * (1 - t * 0.45) * (0.75 + rnd() * 0.4);
-          const lag = q < 2 ? '' : ' lys';
-          naale += `<path class="naal${lag}" d="M${x.toFixed(1)} ${y.toFixed(1)} l${(Math.cos(v) * l).toFixed(1)} ${(Math.sin(v) * l).toFixed(1)}"/>`;
-        });
-      }
-    });
-    k.innerHTML = `<svg viewBox="0 0 180 120">
-      <path class="snor" d="M86 40 L86 78"/><path class="snor" d="M128 34 L128 92"/>
-      ${kviste}${naale}
-      <g transform="translate(86 89)"><rect class="hat" x="-3.5" y="-13.5" width="7" height="4" rx="1"/><circle class="kugle" r="11"/><path class="glans" d="M-6.5 -3 A7.5 7.5 0 0 1 -2 -8"/></g>
-      <g transform="translate(128 101)"><rect class="hat" x="-3" y="-11.5" width="6" height="3.5" rx="1"/><circle class="kugle guld" r="9"/><path class="glans" d="M-5 -2.5 A6 6 0 0 1 -1.5 -6.5"/></g>
-    </svg>`;
-    holder.appendChild(k);
+    const j = document.createElement('script');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julepynt.js?v=1');
+    document.body.appendChild(j);
   }
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
