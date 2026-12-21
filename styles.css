@@ -570,6 +570,9 @@ footer a:hover{color:#fff}
 .aar-stop h3{font-size:20px;margin-bottom:6px}
 .aar-stop p{font-size:15px;color:var(--graa);max-width:54ch}
 .moerk .aar-stop p{color:rgba(232,240,236,.75)}
+.aar-stop .aar-laes{display:inline-block;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#3F6A4C;line-height:1.6;text-decoration:underline;text-decoration-color:rgba(63,106,76,.35);text-underline-offset:4px;text-decoration-thickness:1px}
+.aar-stop .aar-laes:hover{text-decoration-color:currentColor}
+.moerk .aar-stop .aar-laes{color:var(--blomst);text-decoration-color:rgba(233,195,188,.4)}
 
 .aar-stop.nu{
   background:var(--skum);border:1px solid var(--linje);border-radius:14px;
