@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css?v=1">
-<link rel="stylesheet" href="styles.css?v=101">
+<link rel="stylesheet" href="styles.css?v=102">
 </head>
 <body class="mag">
 
@@ -73,10 +73,14 @@
 <section class="tight kal-sek" id="kalender">
   <div class="wrap">
     <p class="sek-label reveal">Arrangementer</p>
-    <h2 class="reveal">Det næste, der sker</h2>
-    <p class="sek-lede reveal">Kalenderen opdaterer sig selv hver nat ud fra øernes åbne Facebook-grupper. Nogle af grupperne er lukkede, så kalenderen er ikke altid komplet. Tjek derfor altid Facebook, før du tager af sted.</p>
-    <ol class="kal-liste" data-kalender="data/kalender.json"></ol>
-    <p class="kal-tom" hidden>Der er ikke slået nogen arrangementer op i de åbne grupper lige nu. Kig i grupperne herunder.</p>
+    <div class="kal-to">
+      <div class="kal-ark" data-kal-ark></div>
+      <div class="kal-hoejre">
+        <ol class="kal-liste" data-kalender="data/kalender.json"></ol>
+        <p class="kal-tom" hidden>Der er ikke slået nogen arrangementer op i de åbne grupper lige nu. Kig i grupperne herunder.</p>
+        <p class="kal-note">Kalenderen opdaterer sig selv hver nat ud fra øernes åbne Facebook-grupper. Nogle af grupperne er lukkede, så kalenderen er ikke altid komplet. Tjek derfor altid Facebook, før du tager af sted.</p>
+      </div>
+    </div>
   </div>
 </section>
 
