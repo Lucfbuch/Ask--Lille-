@@ -1858,12 +1858,12 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 @media(prefers-reduced-motion:reduce){.ab-tid img,.ab-tid i{transition:none}}
 
 
-/* ---------- Færgen på linjen Kragenæs-Askø (forsiden): sejler, når man trykker på den. Bygges i script.js ---------- */
+/* ---------- Færgen på linjen Kragenæs-Askø (forsiden): sejler, når man når ned til den, og igen ved tryk. Bygges i script.js ---------- */
 .s6-rute.rute-klar{position:relative;margin-top:36px;margin-bottom:46px}
 .rute-knap{--r:0;--b:50px;position:relative;flex:1;max-width:260px;height:44px;margin:-12px 0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rute-knap::before,.rute-knap::after{content:"";position:absolute;left:0;top:21px;height:0}
-.rute-knap::before{right:0;border-top:2px dashed rgba(193,59,42,.55)}
-.rute-knap::after{width:calc(var(--r) * (100% - var(--b)));border-top:2px solid var(--aeble)}
+.rute-knap::before{right:0;border-top:2px dashed rgba(29,59,100,.45)}
+.rute-knap::after{width:calc(var(--r) * (100% - var(--b)));border-top:2px solid #1D3B64}
 .rute-faerge{position:absolute;z-index:1;left:calc(var(--r) * (100% - var(--b)));top:5px;width:var(--b);height:18.75px;transform-origin:50% 100%;animation:rute-vug 3.6s ease-in-out infinite}
 .rute-faerge .k-faerge{display:block;width:100%;height:100%}
 .rute-knap:hover .rute-faerge{animation-duration:1.8s}

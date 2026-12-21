@@ -917,7 +917,8 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   }).catch(function(){});
 })();
 
-// Ankomstafsnittet på forsiden: tryk på færgen, så sejler den til Askø, mens minutterne tæller ned.
+// Ankomstafsnittet på forsiden: færgen sejler selv til Askø, når man når ned til den, mens minutterne tæller ned.
+// Et tryk på færgen sejler turen igen.
 // Efter 30 minutter, den gamle overfartstid fra Bandholm, stopper den og kipper med flaget.
 (function () {
   const rute = document.querySelector('.s6-rute'), tegning = document.querySelector('.overfart .k-faerge');
@@ -955,7 +956,8 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     knap.style.setProperty('--r', (min / OVERFART).toFixed(4));
     tekst.textContent = Math.ceil(OVERFART - min) + T.tilbage;
   };
-  const sig = t => { tekst.textContent = oplaes.textContent = t; };
+  let hoert = false;
+  const sig = t => { tekst.textContent = t; if (hoert) oplaes.textContent = t; };
   // Blød afgang og ankomst på hver af de to strækninger
   const sejl = (fra, til) => rolig ? (placer(til), Promise.resolve()) : new Promise(faerdig => {
     const start = performance.now(), varighed = (til - fra) * MS_PR_MIN;
@@ -966,9 +968,11 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     });
   });
 
-  knap.addEventListener('click', async () => {
+  async function tur(trykket) {
     if (sejler) return;
     sejler = true;
+    hoert = trykket; // den automatiske tur afbryder ikke en skærmlæser
+    set.disconnect();
     oplaes.textContent = '';
     rute.classList.add('sejler');
     placer(0);
@@ -983,5 +987,8 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     sig(T.fremme);
     rute.classList.remove('sejler');
     sejler = false;
-  });
+  }
+  const set = new IntersectionObserver(e => { if (e[e.length - 1].isIntersecting) tur(false); }, { threshold: 1, rootMargin: '0px 0px -18% 0px' });
+  knap.addEventListener('click', () => tur(true));
+  if (!rolig) set.observe(knap);
 })();
