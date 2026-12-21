@@ -1,6 +1,7 @@
-// Æblehovedet kigger op i hjørnet, siger "Vidste du?" og fortæller noget om øerne, hvis man trykker.
+// Æblegnomen: når man ruller helt ned til den grønne bund, tager to hænder fat i kanten, hovedet kommer op,
+// og den siger "Vidste du?". Trykker man, fortæller den noget om øerne. Ellers dykker den selv ned igen.
 // Højst én gang pr. besøg: kun på den første side, man lander på. Intet bliver gemt på enheden.
-// Det viser sig kun, når hjørnet er frit, og går selv igen. Hentes af script.js. Forhåndsvis med ?maskot
+// Hentes af script.js. Forhåndsvis med ?maskot og rul ned i bunden
 (function(){
   const proev = new URLSearchParams(location.search).has('maskot');
   if (!proev) {
@@ -9,6 +10,9 @@
     try { if (document.referrer && new URL(document.referrer).host === location.host) return; } catch (e) {}
     if (document.querySelector('.gave,.julemand')) return;
   }
+
+  const bund = document.querySelector('body>footer');
+  if (!bund) return;
 
   const T = {
     da: { sig: 'Vidste du?', til: 'En til', vaek: 'Gå væk', fakta: [
@@ -49,62 +53,67 @@
 
   const stil = document.createElement('style');
   stil.textContent = `
-.maskot{position:fixed;right:8px;bottom:0;z-index:39;display:flex;flex-direction:column;align-items:flex-end;font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
-.maskot.inde{visibility:visible;transition-delay:0s}
-.maskot button{position:relative;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
-.maskot.inde button,.maskot-kort{pointer-events:auto}
+.maskot{position:relative;height:0;z-index:2;font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E}
+.maskot-plads{position:absolute;bottom:0;width:68px;height:44px;visibility:hidden}
+.maskot.op .maskot-plads,.maskot.ned .maskot-plads{visibility:visible}
+.maskot button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
 .maskot button:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
-.maskot-raekke{display:flex;align-items:flex-end;gap:3px;overflow:hidden;padding:3px 3px 0}
-.maskot-fig{height:32px;transform:translateY(110%);transition:transform .5s ease-in}
-.maskot-fig svg{display:block;height:32px;width:auto}
-.maskot.inde .maskot-fig{transform:none;transition:transform 1.1s cubic-bezier(.3,.7,.3,1)}
-.maskot-sig{display:flex;align-items:center;margin-bottom:7px;background:#FBF8F1;border-radius:9px;font-size:13px;line-height:18px;opacity:0;transition:opacity .2s}
-.maskot.inde .maskot-sig{opacity:1;transition:opacity .5s .9s}
-.maskot-sig button{white-space:nowrap}
-.maskot-sig button:first-child{padding:1px 3px 1px 8px}
-.maskot-sig button:last-child{padding:5px 7px 5px 4px;color:#5B676A}
-.maskot-sig svg{display:block}
-.maskot-sig button::after{content:"";position:absolute;inset:-14px 0 -10px}
-.maskot-sig button:last-child::after{inset:-14px -2px -10px 0}
-.maskot.aaben .maskot-sig{display:none}
-.maskot-kort{box-sizing:border-box;width:236px;margin:0 3px 4px 0;padding:11px 14px 2px;background:#FBF8F1;border-radius:10px;box-shadow:0 3px 14px rgba(20,41,60,.16)}
+.maskot svg{display:block}
+.maskot-ude{position:absolute;inset:0;overflow:hidden}
+.maskot-fig{position:absolute;left:0;bottom:0;transform:translateY(105%)}
+.maskot img{display:block;max-width:none;width:100%;height:auto}
+.maskot-fig{width:68px;height:44px}
+.maskot-haand{position:absolute;top:39.500px;pointer-events:none;transform:translateY(52%);clip-path:inset(0 0 100% 0)}
+.maskot .v{left:0;width:15.600px}.maskot .h{right:.6px;width:14.800px}
+.maskot-sig{position:absolute;right:74px;bottom:4px;white-space:nowrap;font-size:14px;line-height:20px;opacity:0;transition:opacity .25s;pointer-events:none}
+.maskot-sig::after{content:"";position:absolute;inset:-12px -4px -8px -8px}
+.maskot.klar .maskot-sig{opacity:1;transition-duration:.6s;pointer-events:auto}
+.maskot.aaben .maskot-sig{opacity:0;pointer-events:none}
+.maskot.op .maskot-haand{animation:mk-haand .8s both}
+.maskot.op .h{animation-delay:.45s}
+.maskot.op .maskot-fig{animation:mk-hoved 2.3s 1.45s both}
+.maskot.ned .maskot-fig{animation:mk-dyk .55s ease-in both}
+.maskot.ned .maskot-haand{animation:mk-haand .5s .7s reverse both}
+.maskot.ned .v{animation-delay:.95s}
+@keyframes mk-haand{0%{transform:translateY(52%);clip-path:inset(0 0 100% 0);animation-timing-function:ease-out}60%{transform:translateY(-48%);clip-path:inset(0)}100%{transform:none;clip-path:inset(0)}}
+@keyframes mk-hoved{0%{transform:translateY(105%)}30%,60%{transform:translateY(38%);animation-timing-function:cubic-bezier(.3,.7,.3,1)}100%{transform:none}}
+@keyframes mk-dyk{from{transform:none}to{transform:translateY(105%)}}
+.maskot-kort{position:absolute;right:0;bottom:52px;box-sizing:border-box;width:236px;padding:11px 14px 2px;background:#FBF8F1;border-radius:10px;box-shadow:0 3px 14px rgba(20,41,60,.18)}
 .maskot-kort[hidden]{display:none}
 .maskot-kort p{margin:0;max-width:none;font-size:15px;line-height:1.4;color:inherit}
 .maskot-kort div{display:flex;justify-content:space-between}
 .maskot-kort button{min-height:40px;font-size:14px;font-weight:600;color:#4A5A5E}
 .maskot-kort button:first-child{color:#B23425}
-.maskot .oejne{transform-origin:70px 58px;animation:maskot-blink 5s infinite}
-@keyframes maskot-blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
-@media(prefers-reduced-motion:reduce){.maskot *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.maskot.op *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 @media print{.maskot{display:none}}`;
 
-  const figur = `<svg viewBox="24 -2 98 122" width="26" height="32" aria-hidden="true" focusable="false">
-    <path d="M95 112C108 108 113 99 114 91" fill="none" stroke="#1D3B64" stroke-width="10" stroke-linecap="round"/><circle cx="114" cy="86" r="7" fill="#FFFEFA" stroke="#CBD0CF" stroke-width="1.400"/>
-    <path d="M45 110C36 114 32 121 31 132" fill="none" stroke="#1D3B64" stroke-width="10" stroke-linecap="round"/>
-    <path d="M44 134C43 110 50 88 70 88S97 110 96 134Z" fill="#FBF8F1"/><path d="M48 101H92M45.500 113H94.500" stroke="#1D3B64" stroke-width="5.500"/>
-    <path d="M70 27C69 19 71 14 75 9" fill="none" stroke="#5E3B24" stroke-width="4.600" stroke-linecap="round"/><path d="M74 15C79 3 93-1 106 3 101 15 88 21 74 15Z" fill="#5E9E46"/>
-    <path d="M70 27C60 20 46 19 36 28 25 38 24 56 30 72 35 85 45 94 55 94 61 94 65 91 70 91S79 94 85 94C95 94 105 85 110 72 116 56 115 38 104 28 94 19 80 20 70 27Z" fill="#C13B2A"/>
-    <path d="M38 35C31 43 31 57 36 68 35 54 37 44 45 33 42 32 40 33 38 35Z" fill="#E4705C"/>
-    <g class="oejne" fill="#24160D"><circle cx="55" cy="57" r="6.200"/><circle cx="85" cy="57" r="6.200"/><circle cx="57.300" cy="54.700" r="2.100" fill="#fff"/><circle cx="87.300" cy="54.700" r="2.100" fill="#fff"/></g>
-    <path d="M59 71C64 78 76 78 81 71" fill="none" stroke="#4D0F08" stroke-width="3.600" stroke-linecap="round"/></svg>`;
+  const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
+  const billede = navn => `<img src="${sti}${navn}.webp?v=1" alt="" decoding="async">`;
 
   const el = document.createElement('aside');
   el.className = 'maskot';
   el.setAttribute('aria-label', t.sig);
-  el.innerHTML = `<div class="maskot-kort" hidden><p aria-live="polite"></p><div><button type="button">${t.til}</button><button type="button">${t.vaek}</button></div></div>
-    <div class="maskot-raekke"><div class="maskot-sig"><button type="button">${t.sig}</button><button type="button" aria-label="${t.vaek}"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1.500 1.500 8.500 8.500M8.500 1.500 1.500 8.500"/></svg></button></div><button type="button" class="maskot-fig" aria-label="${t.sig}">${figur}</button></div>`;
-  const kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p'), raekke = el.querySelector('.maskot-raekke');
-  const [til, vaek] = kort.querySelectorAll('button'), [sig, luk] = el.querySelectorAll('.maskot-sig button'), fig = el.querySelector('.maskot-fig');
+  el.innerHTML = `<div class="maskot-plads"><div class="maskot-ude"><button type="button" class="maskot-fig" aria-label="${t.sig}">${billede('hoved')}</button></div>
+    <span class="maskot-haand v">${billede('haand-v')}</span><span class="maskot-haand h">${billede('haand-h')}</span>
+    <button type="button" class="maskot-sig">${t.sig}</button>
+    <div class="maskot-kort" hidden><p aria-live="polite"></p><div><button type="button">${t.til}</button><button type="button">${t.vaek}</button></div></div></div>`;
+  const plads = el.firstChild, kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p');
+  const [til, vaek] = kort.querySelectorAll('button'), sig = el.querySelector('.maskot-sig'), fig = el.querySelector('.maskot-fig');
 
-  // Er der tekst, billeder eller knapper dér, hvor den vil stå?
+  // Er der tekst, billeder eller knapper lige over kanten, hvor den vil op?
   function frit(){
-    const r = raekke.getBoundingClientRect(), a = { l: r.left - 10, r: r.right, o: r.top - 4, b: innerHeight };
+    const r = plads.getBoundingClientRect();
+    return [{ l: r.left - 4, r: r.right + 2, o: r.top + 3, b: r.bottom - 1 }, { l: r.right - 178, r: r.left - 4, o: r.bottom - 28, b: r.bottom - 1 }].every(tomt);
+  }
+  function tomt(a){
     const rammer = q => q.width && q.left < a.r && q.right > a.l && q.top < a.b && q.bottom > a.o;
     const set = new Set();
-    for (let x = a.l + 2; x < a.r; x += 14) for (const y of [a.o + 2, a.o + 11, a.o + 20, a.o + 29, a.b - 1])
+    for (let x = a.l; x < a.r; x += 12) for (let y = a.o; y <= a.b; y += 9)
       for (const e of document.elementsFromPoint(x, y)) if (!el.contains(e)) set.add(e);
     for (const e of set) {
-      if (e.matches('a,button,input,select,textarea,summary,label,img,video,picture,iframe,.info-modal,.lightbox,.mobilmenu')) return false;
+      if (e.matches('input,select,textarea,img,video,picture,iframe,.info-modal,.lightbox,.mobilmenu')) return false;
+      // Knapper med bund eller kant må ikke dækkes; ved rene tekstlinks er det teksten, der tæller
+      if (e.matches('a,button,summary,label')) { const c = getComputedStyle(e); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderTopWidth)) return false; }
       if (e.closest('svg') && !e.closest('.gren')) return false;
       for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) {
         const o = document.createRange(); o.selectNodeContents(n);
@@ -113,10 +122,21 @@
     }
     return true;
   }
+  // Helst til højre i sidens bredde, ellers længere mod venstre
+  function findPlads(){
+    const w = bund.querySelector('.wrap'), c = w && getComputedStyle(w), r = w ? w.getBoundingClientRect() : bund.getBoundingClientRect();
+    const h = Math.max(16, document.documentElement.clientWidth - r.right + (c ? parseFloat(c.paddingRight) : 0));
+    for (const ekstra of [0, r.width * .3, r.width * .52]) {
+      if (r.width - ekstra < 250) break;
+      plads.style.right = h + ekstra + 'px';
+      if (frit()) return true;
+    }
+    return false;
+  }
 
   const f = t.fakta.slice();
   for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
-  let nr = 0, rullet = 0, synlig = 0, gange = 0, ur;
+  let nr = 0, rullet = 0, fremme = 0, ur;
   const vis = fokus => {
     tekst.textContent = f[nr++ % f.length];
     kort.hidden = false; el.classList.add('aaben');
@@ -125,31 +145,35 @@
   const slut = () => {
     clearInterval(ur);
     removeEventListener('scroll', rul); removeEventListener('keydown', esc);
-    kort.hidden = true; el.classList.remove('inde');
-    setTimeout(() => el.remove(), 700);
+    kort.hidden = true;
+    el.classList.remove('op', 'klar'); el.classList.add('ned');
+    setTimeout(() => el.remove(), 1500);
   };
   const rul = () => { rullet = Date.now(); };
-  const esc = e => { if (e.key === 'Escape' && el.classList.contains('inde')) slut(); };
+  const esc = e => { if (e.key === 'Escape' && fremme) slut(); };
   sig.onclick = fig.onclick = e => { if (kort.hidden) vis(e.detail === 0); };
   til.onclick = () => vis(false);
-  vaek.onclick = luk.onclick = slut;
+  vaek.onclick = slut;
 
   const TRIN = 250;
   function kig(){
-    if (document.hidden || el.classList.contains('aaben')) return;
-    const inde = el.classList.contains('inde');
-    if (inde && el.matches(':hover,:focus-within')) return;
-    if (inde) {
-      synlig += TRIN;
-      if (synlig > 14000) return slut();
-      if (!frit()) { el.classList.remove('inde'); if (gange >= 3) slut(); }
-    } else if (Date.now() - rullet > 900 && frit()) { gange++; el.classList.add('inde'); }
+    if (document.hidden) return;
+    const y = bund.getBoundingClientRect().top, ses = y > 110 && y < innerHeight - 24;
+    if (!fremme) {
+      if (![...el.querySelectorAll('img')].every(i => i.complete && i.naturalWidth)) return;
+      if (!ses || Date.now() - rullet < 250 || !findPlads()) return;
+      fremme = 1; el.classList.add('op');
+      setTimeout(() => { if (el.classList.contains('op')) el.classList.add('klar'); }, 3500);
+      return;
+    }
+    if (!ses && (y > innerHeight || y < 0)) return slut();
+    if (el.classList.contains('aaben') || el.matches(':hover,:focus-within')) return;
+    fremme += TRIN;
+    if (fremme > 14000) slut();
   }
 
-  setTimeout(() => {
-    document.head.appendChild(stil);
-    document.body.appendChild(el);
-    addEventListener('scroll', rul, { passive: true }); addEventListener('keydown', esc);
-    ur = setInterval(kig, TRIN);
-  }, proev ? 800 : 12000 + Math.random() * 25000);
+  document.head.appendChild(stil);
+  bund.before(el);
+  addEventListener('scroll', rul, { passive: true }); addEventListener('keydown', esc);
+  ur = setInterval(kig, TRIN);
 })();

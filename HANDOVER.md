@@ -244,7 +244,9 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 `julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
 
 ## Maskotten "Vidste du?" (21. dec 2026)
-- `maskot.js` (hentes af `script.js`, men ikke juleaften og juledagene) viser et lille æblehoved nederst til højre. Lucas valgte figuren og vil have den MEGET diskret: 32 px høj, 13 px tekst, ingen bevægelse ud over et blink.
-- Den kommer højst én gang pr. besøg: kun på den side, man lander på, efter 12-37 sekunder. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig.
-- Den viser sig kun, når hjørnet er frit for tekst, billeder og knapper, og går selv igen. Forhåndsvis med `?maskot`.
+- `maskot.js` (hentes af `script.js`, men ikke juleaften og juledagene): når man ruller ned til den grønne bund, tager to hænder fat i kanten, og en lille gnom med æblehue kommer op og siger "Vidste du?". Lucas vil have den lille og sjælden: et lille øjeblik, aldrig noget man skal klikke væk.
+- Figuren er lavet af Lucas' far med ChatGPT (dec 2026). Originalen ligger i project-files `maskot/gnom/`; `images/maskot/` er den klippet i hoved og to hænder.
+- Den sidder på kanten af bunden, ikke fast på skærmen, så den aldrig følger med eller dækker noget. Er der tekst eller knapper lige over kanten, flytter den sig mod venstre eller bliver væk. Den dykker selv ned efter 14 sekunder.
+- Højst én gang pr. besøg: kun på den side, man lander på. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig.
+- Forhåndsvis med `?maskot` og rul ned i bunden.
 - Fakta står i `maskot.js` på da/en/de. Tilføj kun fakta med en kilde. "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).
