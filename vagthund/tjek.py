@@ -6,7 +6,7 @@ Den tjekker tre ting:
   2. Robotterne: har vejret og kalenderen kørt for nylig?
   3. Links: findes de sider, billeder og hjemmesider, vi henviser til?
 
-Finder den noget, opretter den en sag (issue) og sætter ejeren på. GitHub sender så en mail.
+Finder den noget, opretter den en sag (issue) og nævner ejeren i den. GitHub sender så en mail.
 Der er højst én åben sag ad gangen. Nye fejl kommer som en kommentar, og sagen lukkes, når alt virker igen.
 Et link til en fremmed hjemmeside skal have været nede i mindst DAGE_NEDE dage i træk, før det tæller.
 
@@ -169,8 +169,16 @@ def github(metode, sti, data=None):
     krop = json.dumps(data).encode() if data is not None else None
     kald = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{sti}", krop, method=metode, headers={
         "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "vagthund"})
-    with urllib.request.urlopen(kald, timeout=30) as svar:
-        return json.load(svar)
+    # GitHub svarer af og til 502 eller 503. Prøv igen, men ikke når noget oprettes, så der ikke kommer to mails.
+    forsoeg = 1 if metode == "POST" else 5
+    for nr in range(1, forsoeg + 1):
+        try:
+            with urllib.request.urlopen(kald, timeout=30) as svar:
+                return json.load(svar)
+        except OSError as fejl:
+            if nr == forsoeg or (isinstance(fejl, urllib.error.HTTPError) and fejl.code < 500):
+                raise
+            time.sleep(15 * nr)
 
 
 def meld(fejl):
@@ -189,19 +197,19 @@ def meld(fejl):
             f"<!-- vagthund:{json.dumps(sorted(fejl))} -->")
     if not sag:
         antal = "1 ting virker ikke" if len(fejl) == 1 else f"{len(fejl)} ting virker ikke"
-        github("POST", "issues", {"title": f"Hjemmesiden: {antal}", "body": krop, "assignees": [ejer], "labels": ["vagthund"]})
+        github("POST", "issues", {"title": f"Hjemmesiden: {antal}", "body": krop, "labels": ["vagthund"]})
         return
     kendte = set(json.loads(re.search(r"<!-- vagthund:(.*?) -->", sag["body"]).group(1)))
     nye = [t for n, t in fejl.items() if n not in kendte]
-    if kendte != set(fejl):
-        github("PATCH", f"issues/{sag['number']}", {"body": krop})
     if nye:  # en kommentar giver en ny mail, det gør en rettet tekst ikke
         github("POST", f"issues/{sag['number']}/comments", {"body": f"@{ejer} Der er kommet mere til:\n\n" + "\n".join("- " + t for t in nye)})
+    if kendte != set(fejl):
+        github("PATCH", f"issues/{sag['number']}", {"body": krop})
 
 
 def proeve():
     ejer = os.environ["GITHUB_REPOSITORY_OWNER"]
-    sag = github("POST", "issues", {"title": "Hjemmesiden: prøvemail fra vagthunden", "assignees": [ejer], "labels": ["vagthund"],
+    sag = github("POST", "issues", {"title": "Hjemmesiden: prøvemail fra vagthunden", "labels": ["vagthund"],
                                     "body": f"@{ejer} Det her er kun en prøve. Alt er i orden. Får du den her som mail, virker vagthunden."})
     github("PATCH", f"issues/{sag['number']}", {"state": "closed"})
 
