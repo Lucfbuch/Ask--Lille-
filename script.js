@@ -326,6 +326,13 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   else if (t === dag(5, 23)) fest = 'sankthans';
   if (fest) document.documentElement.dataset.fest = fest;
 
+  // Juleaften og juledagene: julemanden flyver hen over siden (julemand.js hentes kun de dage).
+  if (fest === 'juleaften' || fest === 'jul' || q.has('gave')) {
+    const j = document.createElement('script');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julemand.js?v=1');
+    document.body.appendChild(j);
+  }
+
   const top = document.querySelector('header.h-mag');
   if (!top) return;
 

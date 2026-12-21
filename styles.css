@@ -1794,6 +1794,40 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .mag .cta-banner .btn--linje:hover{background:#fff;border-color:#fff;color:var(--hav)}
 @media(max-width:620px){.cta-knapper{width:100%;flex-direction:column}}
 
+/* ===== Forsiden: ens luft, læsbare billedkort og fælles linjer (dec 2026) =====
+   Afstanden fra ét afsnits indhold til næste etiket er 96px på pc og 64px på mobil hele vejen ned. */
+.s6-ankomst{padding:40px 0 76px}
+.s6-opl{padding-bottom:76px}
+.s6-styr{padding-bottom:76px}
+/* Samme kolonner som toppen, så billederne flugter ned ad siden */
+.s6-ankomst-grid{grid-template-columns:1fr 1.1fr;gap:56px}
+.ank-coll{grid-template-columns:1.1fr 1fr}
+/* Mørkere bund bag teksten, så hvid skrift kan læses på lyse billeder */
+.s6-o::after{background:linear-gradient(180deg,rgba(8,20,25,0) 28%,rgba(8,20,25,.58) 58%,rgba(8,20,25,.86) 100%)}
+.m6-stor::after{background:linear-gradient(180deg,rgba(8,20,25,0) 52%,rgba(8,20,25,.55) 76%,rgba(8,20,25,.84) 100%)}
+.s6-o-tekst span{opacity:1}
+/* Kirken ligger midt i fotoet: løft motivet, så gavlen står fri over teksten */
+.s6-o[href$="#se-kirke"] img{top:auto;bottom:0;height:128%;transform-origin:50% 40%}
+.s6-p em{font-size:16px;font-weight:600}
+.s6-o-tekst span,.s6-p span{text-wrap:pretty}
+.s6-o[href$="#se-kajak"]::after{background:linear-gradient(180deg,rgba(8,20,25,0) 45%,rgba(8,20,25,.7) 100%)}
+/* Samme højde på rød og hvid knap ved siden af hinanden */
+.hero-actions .btn-primary,.bund-kn .btn-primary{border:1.5px solid transparent}
+/* Tablet: fotoet skal gå helt ud til kortets kant */
+@media(min-width:621px) and (max-width:900px){.s6-foto{margin:-22px -22px 12px}}
+@media(min-width:901px){
+  .s6-opl .wrap{position:relative}
+  .s6-mere{position:absolute;right:24px;top:26px;margin:0}
+}
+@media(min-width:701px) and (max-width:900px){.s6-ankomst-grid{grid-template-columns:1fr}.ank-coll{aspect-ratio:16/10}}
+@media(max-width:900px){.s6-ankomst-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:620px){
+  .s6-ankomst{padding:28px 0 52px}
+  .s6-opl,.s6-styr{padding-bottom:52px}
+  .s6-o:not(.m6-stor)::after{background:linear-gradient(180deg,rgba(8,20,25,0) 38%,rgba(8,20,25,.8) 100%)}
+  .s6-o[href$="#se-krukken"]::after{background:linear-gradient(180deg,rgba(8,20,25,0) 26%,rgba(8,20,25,.62) 62%,rgba(8,20,25,.86) 100%)}
+}
+
 /* ===== Forsidens collage: hele billedet skal kunne ses på én skærm, også på en bærbar (dec 2026) =====
    161px = menuen og vejrlinjen over billedet (137px) + 24px luft under. På høje skærme er størrelsen som før. */
 @media(min-width:901px){

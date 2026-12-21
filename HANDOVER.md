@@ -226,3 +226,11 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 - Source Serif 4 til overskrifter, Source Sans 3 til alt andet. Begge ligger i `fonts/` (OFL). Fraunces, Inter, IBM Plex Mono og Bricolage Grotesque bruges ikke mere.
 - Ingen kursiv og ingen versaler uden for pc-menuen. Etiketter (`.sek-label`) er grønne, oprette og 18px. Mindste tekst i styles.css er 13-14px.
 - `ch`-bredder er ganget med 1,18, fordi nullet er smallere i de nye skrifter.
+
+---
+
+## Julegaven til lanceringen (24.-26. december 2026)
+
+`gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
+
+`julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
