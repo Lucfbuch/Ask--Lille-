@@ -901,7 +901,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       vejr.innerHTML = felt(tegning(nu.himmel, erNat(ms)), tal(nu.luft) + '°', '<i class="v-skjult">' + T.himmel[nu.himmel] + ' </i>' + T.sted) +
         felt(vindpil(nu.retning), tal(nu.vind) + ' m/s', '<i class="v-skjult">' + T.i + hjoerne(nu.retning) + '</i>') +
         (nu.hav === null ? '' : felt(BOELGE, tal(nu.hav) + '°', T.hav)) +
-        '<a class="v-radar" href="https://www.dmi.dk/lokation/show/DK/2624537/Ask%C3%B8#location" aria-label="' + T.radar + '">Radar</a>';
+        '<a class="v-radar" href="https://www.dmi.dk/lokation/show/DK/2624536/Ask%C3%B8_By#location" aria-label="' + T.radar + '">Radar</a>';
       vejr.hidden = false;
     }
     if (!boks || nu.stoed === null || nu.hav === null || nu.vandstand === null) return;
