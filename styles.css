@@ -1606,7 +1606,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .betal .kopier{grid-column:2;grid-row:1/3;font:500 13px 'Inter',system-ui,sans-serif;color:#2F5A3C;background:none;border:1px solid rgba(47,90,60,.5);border-radius:999px;padding:8px 13px;cursor:pointer}
 .betal .kopier:hover,.betal .kopier.ok{background:#2F5A3C;color:#fff}
 .h-mag:has(.hop) .gren{opacity:.09}
-@media(min-width:621px) and (max-width:900px){.prak-grid,#hverdagen .grid-3{grid-template-columns:1fr 1fr}}
+@media(min-width:621px) and (max-width:900px){.prak-grid{grid-template-columns:1fr 1fr}#hverdagen .grid-3{grid-template-columns:repeat(3,1fr);gap:14px!important}#hverdagen .fk-tekst{padding:16px}}
 .fold-i p a{color:#2F5A3C}
 .fold-i>.pil{color:#2F5A3C;font-weight:600;font-size:15px;text-decoration:none}
 .fold-i>.pil:hover{text-decoration:underline}
