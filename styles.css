@@ -1444,6 +1444,7 @@ button.kal-d.aflyst,button.kal-d.aflyst.ude{background:none;color:var(--graa);te
 .privat-afsnit a{white-space:nowrap;color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
 .privat-afsnit a:hover{text-decoration-color:var(--hav)}
 .foot-om{max-width:64ch}
+footer .foot-om .foot-h{margin-bottom:6px}
 .foot-om p{text-wrap:pretty}
 .foot-om p+p{margin-top:8px}
 .foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}

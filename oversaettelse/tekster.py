@@ -76,7 +76,8 @@ FOOT["en"] = f'''<footer>
     </div>
     <div class="foot-bund">
       <div class="foot-om">
-        <p>This site is for residents, holiday home owners, sailors and visitors. It should be easy to find practical information about Askø and Lilleø, read about island life past and present, and see what is happening at the moment.</p>
+        <h3 class="foot-h">The vision for this site</h3>
+        <p>Everyone should be able to find practical information about Askø and Lilleø, read about island life past and present, and see what is happening at the moment. That goes for residents, holiday home owners, sailors and visitors alike.</p>
         <p>This website is a voluntary, non-profit project by Lucas Fugleholm Buch.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Privacy and cookies</a>
@@ -115,7 +116,8 @@ FOOT["de"] = f'''<footer>
     </div>
     <div class="foot-bund">
       <div class="foot-om">
-        <p>Diese Seite ist für Bewohner, Ferienhausbesitzer, Segler und Besucher. Hier soll man leicht praktische Informationen zu Askø und Lilleø finden, über das Inselleben früher und heute lesen und sehen, was gerade los ist.</p>
+        <h3 class="foot-h">Die Vision dieser Seite</h3>
+        <p>Alle sollen leicht praktische Informationen zu Askø und Lilleø finden, über das Inselleben früher und heute lesen und sehen, was gerade los ist. Das gilt für Bewohner, Ferienhausbesitzer, Segler und Besucher.</p>
         <p>Diese Website wurde ehrenamtlich und ohne Gewinnabsicht von Lucas Fugleholm Buch erstellt.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a>
