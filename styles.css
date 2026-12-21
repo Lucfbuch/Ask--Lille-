@@ -1954,20 +1954,16 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 }
 @media(max-width:620px){.bo-billeder figcaption{font-size:14px}}
 
-/* Sejlere, faciliteter: ét blåt havneskilt for hver ting */
-.skilte{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:38px 28px}
-.skilt{display:grid;place-items:center;width:92px;height:92px;margin-bottom:14px;border-radius:10px;background:#1F5C94;box-shadow:inset 0 0 0 3px #1F5C94,inset 0 0 0 5px #fff}
-.skilte h3{margin:0;font-size:20px;line-height:1.2}
-.skilte p{margin:3px 0 0;font-size:16px;line-height:1.4;color:var(--graa);max-width:22ch;text-wrap:pretty}
-@media(max-width:900px){
-  .skilte{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px;margin-top:28px}
-}
+/* Sejlere, faciliteter: samme farvelagte tegninger som "Det praktiske" på Øbo, med lys kant, så de står klart på mørkegrøn */
+.fac-net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:46px}
+.fac svg{display:block;width:124px;height:81px;margin-bottom:18px;overflow:visible}
+.fac h3{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.01em;color:#fff}
+.fac p{margin:5px 0 0;max-width:27ch;font-size:16px;line-height:1.45;color:rgba(232,240,236,.8);text-wrap:pretty}
+@media(max-width:1000px){.fac-net{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
-  .skilt{width:76px;height:76px;margin-bottom:9px}
-  .skilt svg{width:44px;height:44px}
-  .skilte h3{font-size:15px}
-  .skilte p{font-size:14px;line-height:1.35}
+  .fac-net{gap:30px 20px;margin-top:28px}
+  .fac svg{width:96px;height:63px;margin-bottom:12px}
+  .fac h3{font-size:19px}
+  .fac p{font-size:15px}
 }
-@media(max-width:350px){.skilte{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Lys sektion efter lys sektion har lidt luft øverst, så overskriften skal lande længere nede under undermenuen */
-body:has(.ubar) #faciliteter{scroll-margin-top:calc(var(--nb) + 64px)}
+@media(max-width:350px){.fac h3{font-size:17px}}
