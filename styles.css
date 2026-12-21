@@ -1963,3 +1963,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .jul-kvist canvas{position:absolute;left:-60px;top:-60px;max-width:none}
 @media(min-width:901px){html[data-aarstid=jul] .vejr:not([hidden]){bottom:calc(100% + 18px)}}
 @media(max-width:900px){html[data-aarstid=jul] .vejr:not([hidden]){margin-bottom:22px}}
+
+/* Chrome på iPhone sætter prikkede streger under tal og stednavne, den tror er adresser og mål (fx "2 øer" og "Smålandshavet").
+   Det slås fra med <meta name="chrome" content="nointentdetection"> på alle sider; reglen her er en ekstra sikring. */
+chrome_annotation{border:0!important;text-decoration:none!important;background:none!important;color:inherit!important}
