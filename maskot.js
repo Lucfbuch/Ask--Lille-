@@ -1,0 +1,381 @@
+// Askør og Lilleør, øernes to æblegnomer. Findes kun på computere (script.js henter ikke filen på telefoner og tablets).
+// Forsiden: øverst til venstre kigger de sammen over linjen, hvor færgen sejler, med "Hvem er vi?". Trykker man, fortæller de,
+// hvem de er. Ruller man ned, sejler færgen ind i hovedet på dem. Så lyder det "Av for pokker!", og de er væk, til man er i toppen igen.
+// Bunden: når man ruller ned til den grønne bund, kommer én af dem (tilfældigt, aldrig begge) op over kanten og siger "Vidste du?".
+// Det sker højst én gang pr. besøg: kun på den første side, man lander på. Intet bliver gemt på enheden.
+// Forhåndsvis bunden med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
+(function(){
+  if (document.querySelector('.gave,.julemand')) return;
+  const bund = document.querySelector('body>footer'), menu = document.querySelector('nav.top');
+  const forside = menu && document.querySelector('h1.nedtael');
+  const besoeg = (() => {
+    if (!bund) return false;
+    if (new URLSearchParams(location.search).has('maskot')) return true;
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type !== 'navigate') return false;
+    try { return !document.referrer || new URL(document.referrer).host !== location.host; } catch (e) { return true; }
+  })();
+  if (!forside && !besoeg) return;
+
+  const T = {
+    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', av: 'Av for pokker!', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
+      'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
+      'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
+      'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
+      'Den første dæmning til Lilleø var lavet af så ujævne kampesten, at vognhjulene gik i stykker på den.',
+      'Under stormfloden i 1872 søgte folk på Askø tilflugt på lofterne og oppe i kirketårnet.',
+      'Askøs højeste punkt ligger kun 4 til 5 meter over havet.',
+      'På havbunden ud for Askø har man fundet en båd fra stenalderen. Den var blevet repareret i den ene ende.',
+      'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
+      'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
+      'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
+    en: { sig: 'Did you know?', hvem: 'Who are we?', av: 'Ow, blimey!', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
+      'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
+      'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
+      'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
+      'The first causeway to Lilleø was built of boulders so uneven that they broke the cart wheels.',
+      'During the storm surge of 1872, people on Askø took refuge in their lofts and up in the church tower.',
+      'The highest point on Askø is only 4 to 5 metres above the sea.',
+      'A Stone Age boat was found on the seabed off Askø. It had been repaired at one end.',
+      'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
+      'In the old days, cows were sailed over to Lilleø to graze.',
+      'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
+    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', av: 'Aua, verflixt!', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas über die Inseln.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
+      '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
+      'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
+      'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
+      'Der erste Damm nach Lilleø bestand aus so unebenen Feldsteinen, dass die Wagenräder daran zerbrachen.',
+      'Bei der Sturmflut von 1872 flüchteten die Leute auf Askø auf die Dachböden und in den Kirchturm.',
+      'Der höchste Punkt von Askø liegt nur 4 bis 5 Meter über dem Meer.',
+      'Auf dem Meeresgrund vor Askø wurde ein Boot aus der Steinzeit gefunden. Es war an einem Ende repariert worden.',
+      'Die beiden Shelter an der alten Schule heißen Askepot (Aschenputtel) und Lillepot.',
+      'Früher wurden die Kühe mit dem Boot zum Grasen nach Lilleø gebracht.',
+      'Auf Lilleø stehen noch Bäume mit alten dänischen Apfelsorten wie Guldborg und Rød Ananas, die man kaum noch kaufen kann.' ] }
+  };
+  const t = T[(document.documentElement.lang || 'da').slice(0, 2)] || T.da;
+
+  const stil = document.createElement('style');
+  stil.textContent = `
+.maskot{position:relative;height:0;z-index:2;font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E}
+.maskot-plads{position:absolute;bottom:0;width:68px;height:44px;visibility:hidden}
+.maskot.op .maskot-plads,.maskot.ned .maskot-plads{visibility:visible}
+.maskot button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.maskot button:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
+.maskot svg{display:block}
+.maskot-ude{position:absolute;inset:-8px -4px 0;overflow:hidden}
+.maskot-fig{position:absolute;left:4px;bottom:-1px;transform:translateY(105%)}
+.maskot img{display:block;max-width:none;width:100%;height:auto}
+.maskot-fig{width:68px;height:44px}
+.maskot-hoved{display:block;position:relative;transform-origin:50% 100%}
+.maskot-hoved img{position:relative}
+.maskot-hoved .lag{position:absolute;left:32.310%;top:63.380%;width:33.450%}
+.maskot-hoved .laag{transform:translateY(-41%)}
+.maskot-hoved .blad{position:absolute;left:4.540%;top:0;width:40.820%;transform-origin:98.900% 49.700%}
+.maskot-haand{position:absolute;top:39.500px;pointer-events:none;transform:translateY(52%);clip-path:inset(0 0 100% 0)}
+.maskot .v{left:0;width:15.600px}.maskot .h{right:.6px;width:14.800px}
+.maskot .maskot-sig{position:absolute;right:74px;bottom:4px;white-space:nowrap;font-size:14px;line-height:20px;opacity:0;transition:opacity .25s;pointer-events:none;color:#1B2A2E}
+.maskot-sig::after{content:"";position:absolute;inset:-12px -4px -8px -8px}
+.maskot.klar .maskot-sig{opacity:1;transition-duration:.6s;pointer-events:auto}
+.maskot.aaben .maskot-sig{opacity:0;pointer-events:none}
+.maskot .li,.maskot .li .maskot-fig{width:62px}
+.li .maskot-hoved .lag{left:33.740%;top:62.680%;width:36.585%}
+.li .maskot-hoved .laag{transform:translateY(-44%)}
+.li .maskot-hoved .blad{left:4.472%;top:-1.440%;width:41.463%;transform-origin:98% 40.400%}
+.maskot .li .v{left:2.260px;top:40.770px;width:16px}.maskot .li .h{right:1.170px;top:41.400px;width:12.850px}
+.maskot .li .maskot-sig{right:68px}
+.maskot.op .maskot-haand{animation:mk-haand .8s var(--d,0s) both}
+.maskot.op .maskot-fig{animation:mk-hoved 3.4s calc(1.45s + var(--d,0s)) both}
+.maskot.op .maskot-hoved{animation:mk-nik 7s calc(5.2s + var(--d,0s)) ease-in-out infinite}
+.maskot.op .laag{animation:mk-blink 3.9s calc(2.1s + var(--d,0s)*1.6) infinite}
+.maskot.op .blad{animation:mk-blad 2.8s calc(1.45s + var(--d,0s)) ease-in-out infinite}
+.maskot.op .pupil{animation:mk-kig 10s calc(1.45s + var(--d,0s)) both infinite}
+.maskot.op .maskot-haand.h{animation:mk-haand .8s calc(.45s + var(--d,0s)) both,mk-tromme 6.5s calc(5.4s + var(--d,0s)) infinite}
+.maskot.foelg .pupil{animation:none;transform:translate(var(--x,-4%),var(--y,0));transition:transform .18s ease-out}
+.maskot.ned .maskot-fig{animation:mk-dyk .55s ease-in both}
+.maskot.ned .maskot-haand{animation:mk-haand .5s .7s reverse both}
+.maskot.ned .v{animation-delay:.95s}
+@keyframes mk-haand{0%{transform:translateY(52%);clip-path:inset(0 0 100% 0);animation-timing-function:ease-out}60%{transform:translateY(-48%);clip-path:inset(0)}100%{transform:none;clip-path:inset(0)}}
+@keyframes mk-hoved{0%{transform:translateY(105%)}22%,68%{transform:translateY(13%);animation-timing-function:cubic-bezier(.3,.7,.3,1)}100%{transform:none}}
+/* Øjnene: først rundt, mens den kun lige kigger op, så hen på "Vidste du?", så lidt op og rundt igen */
+@keyframes mk-kig{0%,8%{transform:none}10%,16%{transform:translate(-8%,1%)}18%,23%{transform:none}25%,34%{transform:translate(-4%,-1%)}37%,58%{transform:translate(-8.500%,1.500%)}60%,72%{transform:translate(-4%,0)}74%,84%{transform:translate(-3%,-3.500%)}86%,100%{transform:none}}
+@keyframes mk-blink{0%,4.500%,100%{transform:translateY(-41%)}1.500%,3%{transform:none}}
+@keyframes mk-blad{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes mk-nik{0%,20%,60%,100%{transform:none}28%,45%{transform:rotate(-2deg)}52%{transform:rotate(1.200deg)}}
+@keyframes mk-tromme{0%,8%,100%{transform:none}2%,6%{transform:translateY(-14%)}4%{transform:none}}
+@keyframes mk-dyk{from{transform:none}to{transform:translateY(105%)}}
+.maskot-kort{position:absolute;right:0;bottom:52px;box-sizing:border-box;width:236px;padding:11px 14px 2px;background:#FBF8F1;border-radius:10px;box-shadow:0 3px 14px rgba(20,41,60,.18)}
+.maskot-kort[hidden]{display:none}
+.maskot-kort p{margin:0;max-width:none;font-size:15px;line-height:1.4;color:inherit}
+.maskot-kort div{display:flex;justify-content:space-between}
+.maskot .maskot-kort button{min-height:40px;font-size:14px;font-weight:600;color:#4A5A5E}
+.maskot .maskot-kort button:first-child{color:#B23425}
+/* Forsiden: over linjen i menuen */
+.maskot-top{position:absolute;bottom:0}
+.maskot-par{position:absolute;left:0;bottom:0;width:110px;height:0;transform-origin:0 100%}
+.maskot-par .maskot-plads{left:0}
+.maskot-par .li{left:48px;--d:.7s;--s:.17s}
+.maskot-top.igen .li{--d:.14s}
+.maskot.maskot-top .maskot-sig{right:auto;left:0;width:100%;text-align:center;bottom:-28px}
+.maskot.maskot-top .maskot-sig:hover{color:#B23425}
+.maskot-top.igen .maskot-fig{animation:mk-op .45s calc(.12s + var(--d,0s)) ease-out both}
+.maskot-top.igen .maskot-haand{animation-duration:.4s!important;animation-delay:var(--d,0s)!important}
+.maskot-top.igen .maskot-haand.h{animation:mk-haand .4s var(--d,0s) both}
+.maskot-top.ned .maskot-fig{animation-duration:.22s}
+.maskot-top.ned .maskot-haand{animation:mk-haand .22s .1s reverse both}
+/* De ser færgen komme, Askør får den i hovedet og skubber ind i Lilleør, og de ryger ned */
+.maskot-top.ser .pupil{animation:none!important;transform:translate(-9%,1.500%);transition:transform .2s}
+.maskot-top.av .maskot-hoved{animation:mk-bums .75s var(--s,0s) cubic-bezier(.2,.8,.3,1) both!important}
+.maskot-top.av .laag{animation:mk-luk .08s var(--s,0s) both!important}
+.maskot-top.av .blad{animation:mk-bladav .75s var(--s,0s) ease-out both!important}
+.maskot-top.av .maskot-haand{animation:mk-greb .3s var(--s,0s) ease-out both!important}
+.maskot.maskot-top .maskot-av{position:absolute;left:34px;bottom:-36px;padding:3px 10px 4px;background:#FBF8F1;border-radius:9px;box-shadow:0 2px 10px rgba(20,41,60,.2);font-size:15px;line-height:21px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:12px 0;pointer-events:none;visibility:hidden}
+.maskot.maskot-top.av .maskot-av{opacity:1;transform:none;visibility:visible;transition:transform .22s cubic-bezier(.3,1.7,.5,1),opacity .1s}
+.maskot.maskot-top:is(.ser,.av) .maskot-sig{opacity:0;transition:none;pointer-events:none}
+.overfart.bums .k-faerge{animation:mk-gynge .7s ease-out;transform-origin:50% 90%}
+@keyframes mk-luk{from{transform:translateY(-41%)}to{transform:translateY(3%)}}
+@keyframes mk-bums{0%{transform:none}14%{transform:translate(9px,1px) rotate(13deg)}34%{transform:translate(4px,2px) rotate(-7deg)}54%{transform:translate(5px,1px) rotate(5deg)}76%{transform:translate(4px,1px) rotate(-1deg)}100%{transform:translate(4px,1px) rotate(2deg)}}
+@keyframes mk-bladav{0%{transform:none}18%{transform:rotate(-24deg)}42%{transform:rotate(16deg)}68%{transform:rotate(-9deg)}100%{transform:none}}
+@keyframes mk-greb{0%,100%{transform:none;clip-path:inset(0)}35%{transform:translateX(3px);clip-path:inset(0)}}
+@keyframes mk-gynge{0%,100%{transform:none}22%{transform:rotate(-9deg)}50%{transform:rotate(5deg)}76%{transform:rotate(-2deg)}}
+@keyframes mk-op{from{transform:translateY(105%)}to{transform:none}}
+.askoer{position:absolute;top:calc(100% + 14px);box-sizing:border-box;width:530px;min-height:252px;padding:26px 24px 12px 262px;background:#FBF8F1;border-radius:12px;box-shadow:0 10px 34px rgba(20,41,60,.2);font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;display:flex;flex-direction:column;animation:ak-ind .3s ease-out}
+.askoer[hidden]{display:none}
+.askoer img{position:absolute;left:18px;bottom:16px;width:120px;height:auto;transform-origin:50% 100%;animation:ak-hop .55s .08s cubic-bezier(.3,1.3,.5,1) both}
+.askoer img+img{left:134px;width:113px;animation-delay:.2s}
+.askoer h2{margin:0 0 8px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.askoer p{margin:0 0 6px;text-wrap:balance;font-size:16px;line-height:1.45;color:inherit;max-width:none}
+.askoer div{display:flex;gap:20px;margin-top:auto}
+.askoer button{font:inherit;min-height:40px;padding:0;border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;color:#4A5A5E;white-space:nowrap}
+.askoer button:first-child{color:#B23425}
+.askoer button:hover{text-decoration:underline;text-underline-offset:3px}
+.askoer button:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
+@keyframes ak-ind{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes ak-hop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.askoer,.askoer img{animation:none}}
+@media print{.askoer{display:none}}
+@media(prefers-reduced-motion:reduce){.maskot *,.overfart.bums .k-faerge{animation:none!important}.maskot.op :is(.maskot-fig,.maskot-haand){transform:none;clip-path:none}}
+@media print{.maskot{display:none}}`;
+
+  const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
+  const billede = (navn, klasse = '') => `<img class="${klasse}" src="${sti}${navn}.webp?v=2" alt="" decoding="async">`;
+
+  const f = t.fakta.slice();
+  for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
+  let nr = 0;
+  const fakta = () => f[nr++ % f.length];
+
+  // Hovedet over en kant, med hænderne foran. Lilleørs billeder begynder med li-
+  const plads = (li, replik, mere = '') => `<div class="maskot-plads${li ? ' li' : ''}"><div class="maskot-ude"><button type="button" class="maskot-fig" aria-label="${replik}"><span class="maskot-hoved">${billede((li ? 'li-' : '') + 'oejne', 'lag')}${billede((li ? 'li-' : '') + 'pupil', 'lag pupil')}${billede((li ? 'li-' : '') + 'laag', 'lag laag')}${billede((li ? 'li-' : '') + 'hoved')}${billede((li ? 'li-' : '') + 'blad', 'blad')}</span></button></div>
+    <span class="maskot-haand v">${billede((li ? 'li-' : '') + 'haand-v')}</span><span class="maskot-haand h">${billede((li ? 'li-' : '') + 'haand-h')}</span>${mere}</div>`;
+  const replikKnap = replik => `<button type="button" class="maskot-sig">${replik}</button>`;
+  const figur = (navn, indhold) => {
+    const el = document.createElement('aside');
+    el.className = 'maskot';
+    el.setAttribute('aria-label', navn);
+    el.innerHTML = indhold;
+    return el;
+  };
+  const indlaest = el => [...el.querySelectorAll('img')].every(i => i.complete && i.naturalWidth);
+
+  // Med mus følger øjnene markøren, når den bevæger sig
+  const foelgMus = el => {
+    let hvil;
+    const mus = e => {
+      if (e.pointerType !== 'mouse' || !el.classList.contains('klar')) return;
+      for (const en of el.querySelectorAll('.maskot-plads')) {
+        const r = en.getBoundingClientRect(), x = e.clientX - r.left - r.width * .5, y = e.clientY - r.top - r.height * .8, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 90);
+        en.style.setProperty('--x', -4.200 + 4.300 * k * x / d + '%');
+        en.style.setProperty('--y', 3.500 * k * y / d + '%');
+      }
+      el.classList.add('foelg');
+      clearTimeout(hvil); hvil = setTimeout(() => el.classList.remove('foelg'), 2500);
+    };
+    addEventListener('pointermove', mus, { passive: true });
+    return () => removeEventListener('pointermove', mus);
+  };
+
+  document.head.appendChild(stil);
+  if (forside) toppen();
+  if (besoeg) bunden();
+
+  // Forsiden: Askør og Lilleør kigger over færgens linje øverst til venstre, så længe siden er rullet helt op
+  function toppen(){
+    const el = figur('Askør og Lilleør', `<div class="maskot-par">${plads(false, t.hvem)}${plads(true, t.hvem)}</div>${replikKnap(t.hvem)}`);
+    const par = el.firstChild, sig = el.querySelector('.maskot-sig'), [fig, fig2] = el.querySelectorAll('.maskot-fig');
+    el.classList.add('maskot-top');
+    const kort = document.createElement('section');
+    kort.className = 'askoer'; kort.hidden = true;
+    kort.setAttribute('aria-label', 'Askør og Lilleør');
+    kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><button type="button">${t.luk}</button></div>`;
+    const navn = kort.querySelector('h2'), tekst = kort.querySelector('p'), [mere, luk] = kort.querySelectorAll('button');
+    const av = document.createElement('span');
+    av.className = 'maskot-av'; av.textContent = t.av; av.setAttribute('aria-hidden', 'true');
+    el.append(av);
+    menu.append(el, kort);
+    const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
+
+    // Midt mellem sprogknappen og det næste punkt i menuen. Er der for smalt (de lange ord på engelsk og tysk),
+    // så mellem færgen (44 px) og sprogknappen, lidt mindre hvis det er nødvendigt
+    const BRED = 110;
+    function findPlads(){
+      if (innerWidth < 1101) return false; // her har menuen ingen linje i toppen
+      const ting = [...menu.querySelectorAll('.nav-inner a,.nav-inner button')].map(e => e.getBoundingClientRect()).filter(r => r.width).sort((a, b) => a.left - b.left);
+      const kant = ting[0].left, slut = ting.filter(r => r.left < ting[0].right).reduce((m, r) => Math.max(m, r.right), 0), naeste = ting.find(r => r.left >= slut);
+      let k = 1, x = naeste ? (slut + naeste.left - BRED) / 2 : 0;
+      if (!naeste || x - slut < 12) {
+        k = Math.min(1, (kant - 44 - 14) / BRED); x = Math.min(84, kant - 6 - BRED * k);
+        if (k < .72) return false;
+      }
+      el.style.left = x + 'px';
+      el.style.width = BRED * k + 'px';
+      par.style.transform = `scale(${k})`;
+      kort.style.left = Math.max(16, x - 40) + 'px';
+      return true;
+    }
+
+    let set = false, oppe = 0, ramt = false, ur, vent;
+    const op = () => {
+      if (!indlaest(el) || !findPlads()) return;
+      clearTimeout(ur);
+      el.classList.remove('ned'); el.classList.add('op'); el.classList.toggle('igen', set);
+      ur = setTimeout(() => { el.classList.add('klar'); }, set ? 350 : 3600);
+      oppe = Date.now() + (set ? 400 : 2700);
+      set = true;
+    };
+    const ned = () => {
+      if (!el.classList.contains('op')) return;
+      clearTimeout(ur);
+      el.classList.remove('op', 'klar', 'igen', 'ser', 'av'); el.classList.add('ned');
+      ur = setTimeout(() => { el.classList.remove('ned'); rul(); }, 400);
+    };
+    // Færgen rammer Askør i siden af hovedet
+    const bums = () => {
+      if (el.classList.contains('av')) return;
+      clearTimeout(ur);
+      el.classList.remove('klar', 'foelg'); el.classList.add('av');
+      overfart.classList.add('bums');
+      setTimeout(() => overfart.classList.remove('bums'), 800);
+      ramt = true;
+      ur = setTimeout(ned, 1500);
+    };
+    const rul = () => {
+      if (scrollY > 60) kort.hidden = true;
+      if (scrollY < 8) {
+        el.classList.remove('ser');
+        if (!set || !kort.hidden || el.matches('.op,.ned')) return;
+        if (!ramt) return op();
+        // Har de fået færgen i hovedet, skal man være helt oppe, og så venter de lidt, før de tør kigge op igen
+        if (scrollY < 1 && !vent) vent = setTimeout(() => { vent = 0; ramt = false; rul(); }, 3000);
+        return;
+      }
+      clearTimeout(vent); vent = 0;
+      if (!el.classList.contains('op')) return;
+      if (!faerge || Date.now() < oppe) return ned();
+      el.classList.add('ser');
+      if (faerge.getBoundingClientRect().right > fig.getBoundingClientRect().left + 7) bums();
+    };
+    const lukKort = () => { if (!kort.hidden) { kort.hidden = true; if (scrollY < 8) op(); } };
+    const visKort = () => {
+      navn.textContent = t.navn; tekst.textContent = t.om; mere.textContent = t.mere;
+      kort.hidden = false; ned();
+      mere.focus({ preventScroll: true, focusVisible: false });
+    };
+    sig.onclick = fig.onclick = fig2.onclick = visKort;
+    mere.onclick = () => { navn.textContent = t.sig; tekst.textContent = fakta(); mere.textContent = t.til; };
+    luk.onclick = lukKort;
+    addEventListener('keydown', e => { if (e.key === 'Escape') lukKort(); });
+    document.addEventListener('pointerdown', e => { if (!kort.contains(e.target)) lukKort(); });
+    addEventListener('scroll', () => requestAnimationFrame(rul), { passive: true });
+    addEventListener('resize', () => { if (!findPlads()) ned(); });
+    foelgMus(el);
+    const start = setInterval(() => {
+      if (document.hidden || !indlaest(el)) return;
+      clearInterval(start);
+      if (scrollY < 8) op(); else set = true;
+    }, 1200);
+  }
+
+  function bunden(){
+  // Askør eller Lilleør, aldrig begge
+  const valg = new URLSearchParams(location.search).get('maskot'), li = valg === 'lilleoer' || (valg !== 'askoer' && Math.random() < .5);
+  const el = figur(li ? 'Lilleør' : 'Askør', plads(li, t.sig, replikKnap(t.sig)));
+  el.firstChild.insertAdjacentHTML('beforeend', `<div class="maskot-kort" hidden><p aria-live="polite"></p><div><button type="button">${t.til}</button><button type="button">${t.vaek}</button></div></div>`);
+  const staa = el.firstChild, kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p');
+  const [til, vaek] = kort.querySelectorAll('button'), sig = el.querySelector('.maskot-sig'), fig = el.querySelector('.maskot-fig');
+
+  // Er der tekst, billeder eller knapper lige over kanten, hvor den vil op?
+  function frit(){
+    const r = staa.getBoundingClientRect();
+    return [{ l: r.left - 4, r: r.right + 2, o: r.top + 3, b: r.bottom - 1 }, { l: r.right - 178, r: r.left - 4, o: r.bottom - 28, b: r.bottom - 1 }].every(tomt);
+  }
+  function tomt(a){
+    const rammer = q => q.width && q.left < a.r && q.right > a.l && q.top < a.b && q.bottom > a.o;
+    const set = new Set();
+    for (let x = a.l; x < a.r; x += 12) for (let y = a.o; y <= a.b; y += 9)
+      for (const e of document.elementsFromPoint(x, y)) if (!el.contains(e)) set.add(e);
+    for (const e of set) {
+      if (e.matches('input,select,textarea,img,video,picture,iframe,.info-modal,.lightbox,.mobilmenu')) return false;
+      // Knapper med bund eller kant må ikke dækkes; ved rene tekstlinks er det teksten, der tæller
+      if (e.matches('a,button,summary,label')) { const c = getComputedStyle(e); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderTopWidth)) return false; }
+      if (e.closest('svg') && !e.closest('.gren')) return false;
+      for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) {
+        const o = document.createRange(); o.selectNodeContents(n);
+        if ([...o.getClientRects()].some(rammer)) return false;
+      }
+    }
+    return true;
+  }
+  // Helst til højre i sidens bredde, ellers længere mod venstre
+  function findPlads(){
+    const w = bund.querySelector('.wrap'), c = w && getComputedStyle(w), r = w ? w.getBoundingClientRect() : bund.getBoundingClientRect();
+    const h = Math.max(16, document.documentElement.clientWidth - r.right + (c ? parseFloat(c.paddingRight) : 0));
+    for (const ekstra of [0, r.width * .3, r.width * .52]) {
+      if (r.width - ekstra < 250) break;
+      staa.style.right = h + ekstra + 'px';
+      if (frit()) return true;
+    }
+    return false;
+  }
+
+  let rullet = 0, fremme = 0, ur;
+  const vis = fokus => {
+    tekst.textContent = fakta();
+    kort.hidden = false; el.classList.add('aaben');
+    if (fokus) til.focus({ preventScroll: true });
+  };
+  const slut = () => {
+    clearInterval(ur);
+    removeEventListener('scroll', rul); removeEventListener('keydown', esc); slipMus();
+    kort.hidden = true;
+    el.classList.remove('op', 'klar'); el.classList.add('ned');
+    setTimeout(() => el.remove(), 1500);
+  };
+  const rul = () => { rullet = Date.now(); };
+  const esc = e => { if (e.key === 'Escape' && fremme) slut(); };
+  sig.onclick = fig.onclick = e => { if (kort.hidden) vis(e.detail === 0); };
+  til.onclick = () => vis(false);
+  vaek.onclick = slut;
+
+  const TRIN = 250;
+  function kig(){
+    if (document.hidden) return;
+    const y = bund.getBoundingClientRect().top, ses = y > 110 && y < innerHeight - 24;
+    if (!fremme) {
+      if (!indlaest(el)) return;
+      if (!ses || Date.now() - rullet < 250 || !findPlads()) return;
+      fremme = 1; el.classList.add('op');
+      setTimeout(() => { if (el.classList.contains('op')) el.classList.add('klar'); }, 4700);
+      return;
+    }
+    if (!ses && (y > innerHeight || y < 0)) return slut();
+    if (el.classList.contains('aaben') || el.matches(':hover,:focus-within')) return;
+    fremme += TRIN;
+    if (fremme > 16000) slut();
+  }
+
+  bund.before(el);
+  addEventListener('scroll', rul, { passive: true }); addEventListener('keydown', esc);
+  const slipMus = foelgMus(el);
+  ur = setInterval(kig, TRIN);
+  }
+})();
