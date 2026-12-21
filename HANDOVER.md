@@ -28,6 +28,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `oebo.html` | Øboer og fritidsbeboere: praktisk, "overvejer du at flytte hertil" |
 | `oe-liv.html` | Ø-liv **og** foreninger (blev slået sammen — de overlappede) |
 | `historie.html` | Øernes historie |
+| `billedarkiv.html` | Gamle billeder efter årti og emne (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
 | `kalender.html` | **"Følg med"** (dec 2026): ingen datoer, kun links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
 | `foreninger.html` | **Kun en viderestilling** til `oe-liv.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
@@ -197,3 +198,9 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 - Siderne **genereres** fra de danske filer: `python3 oversaettelse/oversaet.py` (kør fra repo-roden). Teksterne står i `oversaettelse/tekster.py` som (dansk, engelsk, tysk). Scriptet stopper med en fejl, hvis en dansk tekst ikke længere findes, så ret oversættelsen dér og kør igen. **Ret aldrig direkte i en/ eller de/**, det bliver overskrevet.
 - Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
 - Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.
+
+## 12. Billedarkivet (dec 2026)
+
+- `billedarkiv.html` (også i `en/` og `de/`) viser kun de billeder, der står i `billedarkiv/billeder.json`. Læg **aldrig** et billede ind, før der er lov til det; skriv hvem der sagde ja i `--tilladelse`.
+- Når et arkiv siger ja: `python3 billedarkiv/arkiv.py tilfoej --data <mappe med data.json og zip> --kilde "Maribo" --tilladelse "..."`. Prøv først med `--proev`. Scriptet henter billederne, sorterer dem efter årti og emne, skriver kreditering og bygger alle tre sprog. `fjern --numre 10,29` tager dem af igen.
+- Billederne beskæres aldrig, så arkivernes vandmærke kan ses. Titler uden oversættelse vises på dansk på en/de; skriv dem ind under `titel` i `billeder.json` og kør `byg`.

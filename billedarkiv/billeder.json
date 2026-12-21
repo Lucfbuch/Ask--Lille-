@@ -1,0 +1,182 @@
+[
+ {
+  "n": 1,
+  "aar": "1820-1880",
+  "fra": 1820,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Kæmpen Huns Grav, en langdysse på Askø",
+   "en": "Kæmpen Hun's grave, a long dolmen on Askø",
+   "de": "Das Grab des Riesen Hun, ein Langdolmen auf Askø"
+  },
+  "art": "tegning",
+  "foto": "I.G. Burman Becker",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 900,
+  "h": 708
+ },
+ {
+  "n": 7,
+  "aar": "1913",
+  "fra": 1913,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Dampskibet Rudkjøbing lægger til ved Askø",
+   "en": "The steamship Rudkjøbing calling at Askø",
+   "de": "Das Dampfschiff Rudkjøbing legt auf Askø an"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Den gamle hjemmeside visitaskoe.dk",
+  "link": "",
+  "tilladelse": "Frit: gammelt foto, fotograf ukendt",
+  "w": 679,
+  "h": 507
+ },
+ {
+  "n": 8,
+  "aar": "1914",
+  "fra": 1914,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Askø Købmandsforretning",
+   "en": "The village shop on Askø",
+   "de": "Der Kaufmannsladen auf Askø"
+  },
+  "art": "postkort",
+  "foto": "",
+  "kilde": "Den gamle hjemmeside visitaskoe.dk",
+  "link": "",
+  "tilladelse": "Frit: gammelt foto, fotograf ukendt",
+  "w": 600,
+  "h": 399
+ },
+ {
+  "n": 13,
+  "aar": "1922",
+  "fra": 1922,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Bondegård nord for gadekæret på Askø",
+   "en": "Farm north of the village pond on Askø",
+   "de": "Bauernhof nördlich des Dorfteichs auf Askø"
+  },
+  "art": "foto",
+  "foto": "Achton Friis",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 900,
+  "h": 646
+ },
+ {
+  "n": 14,
+  "aar": "1922",
+  "fra": 1922,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Askø Kirke",
+   "en": "Askø Church",
+   "de": "Die Kirche von Askø"
+  },
+  "art": "foto",
+  "foto": "Achton Friis",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 900,
+  "h": 659
+ },
+ {
+  "n": 16,
+  "aar": "1922",
+  "fra": 1922,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Foden af kirketårnet og tjørnene på kirkegården",
+   "en": "The foot of the church tower and the hawthorns in the churchyard",
+   "de": "Der Fuß des Kirchturms und die Weißdorne auf dem Friedhof"
+  },
+  "art": "foto",
+  "foto": "Achton Friis",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 900,
+  "h": 659
+ },
+ {
+  "n": 17,
+  "aar": "1922",
+  "fra": 1922,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Koret på Askø Kirke",
+   "en": "The chancel of Askø Church",
+   "de": "Der Chor der Kirche von Askø"
+  },
+  "art": "foto",
+  "foto": "Achton Friis",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 655,
+  "h": 900
+ },
+ {
+  "n": 18,
+  "aar": "1922",
+  "fra": 1922,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Tjørne i det sydøstlige hjørne af kirkegården",
+   "en": "Hawthorns in the south-east corner of the churchyard",
+   "de": "Weißdorne in der südöstlichen Ecke des Friedhofs"
+  },
+  "art": "foto",
+  "foto": "Achton Friis",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 900,
+  "h": 661
+ },
+ {
+  "n": 19,
+  "aar": "1922",
+  "fra": 1922,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Bag en bondegård på Lilleø",
+   "en": "Behind a farm on Lilleø",
+   "de": "Hinter einem Bauernhof auf Lilleø"
+  },
+  "art": "foto",
+  "foto": "Achton Friis",
+  "kilde": "Det Kgl. Bibliotek, Digitale samlinger",
+  "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8",
+  "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
+  "w": 900,
+  "h": 659
+ }
+]
