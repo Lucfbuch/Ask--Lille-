@@ -1,0 +1,46 @@
+# Tjekker hver dag, at hjemmesiden, robotterne og alle links virker. Er noget i stykker, får ejeren en mail fra GitHub.
+# Prøvemail: Actions → Vagthund → Run workflow → sæt hak i "Send en prøvemail".
+name: Vagthund
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+    inputs:
+      proeve:
+        description: "Send en prøvemail"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  actions: read
+concurrency:
+  group: vagthund
+  cancel-in-progress: false
+jobs:
+  tjek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send prøvemail
+        if: inputs.proeve
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 vagthund/tjek.py --proeve
+      - name: Tjek hjemmesiden
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 vagthund/tjek.py
+      - name: Husk hvilke links der er nede
+        run: |
+          git config user.name "vagthund"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A vagthund
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Vagthund: links, der er nede"
+          for n in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
