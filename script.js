@@ -273,6 +273,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   document.querySelectorAll('header.h-mag, section, body > footer').forEach(sek => {
     if (sek.querySelector(':scope > .gren')) return;
     if (sek.classList.contains('stemning')) return; // fotobånd: ingen gren
+    if (sek.querySelector(':scope > .bund')) return; // det korte felt nederst på forsiden: ingen gren
     if (sek.offsetHeight < 380) return; // for lav til at bære en gren
     const g = skabelon.cloneNode(true);
     g.classList.remove('gren--h');
@@ -824,4 +825,87 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   });
   const valgt=faner.find(f=>'#'+f.id===location.hash);
   if(valgt){vaelg(valgt);if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')addEventListener('load',()=>requestAnimationFrame(()=>{document.getElementById('hverdagen').scrollTop=0;scrollBy({top:document.querySelector('#hverdagen .sek-label').getBoundingClientRect().top-(innerWidth>1100?175:140),behavior:'instant'})}));}
+})();
+
+// Lige nu på Askø: data/lige-nu.json hentes fra DMI af vejr-robot/hent.py.
+// Tallene for den aktuelle time vises. Mangler de eller er de for gamle, står siden, som den gør uden.
+(function(){
+  var vejr = document.querySelector('[data-vejr]'), boks = document.querySelector('[data-lige-nu]');
+  if (!vejr && !boks) return;
+  var sprog = (document.documentElement.lang || 'da').slice(0, 2);
+  var T = {
+    da: {sted: 'på Askø', fra: 'Vind fra ', i: 'fra ', hav: 'i havet',
+      himmel: {klart: 'Klart', letskyet: 'Let skyet', skyet: 'Skyet', regn: 'Regn', slud: 'Slud', sne: 'Sne', taage: 'Tåge'},
+      hjoerner: ['nord', 'nordøst', 'øst', 'sydøst', 'syd', 'sydvest', 'vest', 'nordvest'],
+      op: 'Solen står op ', ned: 'Solen går ned '},
+    en: {sted: 'on Askø', fra: 'Wind from the ', i: 'from the ', hav: 'in the sea',
+      himmel: {klart: 'Clear', letskyet: 'Partly cloudy', skyet: 'Cloudy', regn: 'Rain', slud: 'Sleet', sne: 'Snow', taage: 'Fog'},
+      hjoerner: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'],
+      op: 'Sunrise is at ', ned: 'Sunset is at '},
+    de: {sted: 'auf Askø', fra: 'Wind aus ', i: 'aus ', hav: 'im Meer',
+      himmel: {klart: 'Klar', letskyet: 'Leicht bewölkt', skyet: 'Bewölkt', regn: 'Regen', slud: 'Schneeregen', sne: 'Schnee', taage: 'Nebel'},
+      hjoerner: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'],
+      op: 'Sonnenaufgang um ', ned: 'Sonnenuntergang um '}
+  }[sprog];
+  if (!T) return;
+  function tal(v, dec){
+    var s = Math.abs(v).toFixed(dec || 0);
+    return (v < 0 && +s ? '−' : '') + (sprog === 'en' ? s : s.replace('.', ','));
+  }
+  function kl(ms){
+    var s = new Date(ms).toLocaleTimeString('en-GB', {timeZone: 'Europe/Copenhagen', hour: 'numeric', minute: '2-digit', hour12: false}).replace(/^0/, '');
+    return sprog === 'da' ? s.replace(':', '.') : sprog === 'de' ? s + ' Uhr' : s;
+  }
+  // Solopgang og solnedgang på Askø den dag, tidspunktet ligger i. Rammer Meteorologisk Institutts tider på minuttet.
+  function sol(ms){
+    var R = Math.PI / 180, lat = 54.89 * R, lon = 11.49;
+    var n = Math.round(ms / 864e5 + 2440587.5 - 2451545.0009 + lon / 360);
+    var j = n + .0009 - lon / 360, m = (357.5291 + .98560028 * j) % 360;
+    var c = 1.9148 * Math.sin(m * R) + .02 * Math.sin(2 * m * R) + .0003 * Math.sin(3 * m * R);
+    var l = (m + c + 282.9372) % 360, midt = j + .0053 * Math.sin(m * R) - .0069 * Math.sin(2 * l * R);
+    var dek = Math.asin(Math.sin(l * R) * Math.sin(23.44 * R));
+    var h = Math.acos((Math.sin(-.833 * R) - Math.sin(lat) * Math.sin(dek)) / (Math.cos(lat) * Math.cos(dek))) / R / 360;
+    function tid(d){ return (d + 2451545 - 2440587.5) * 864e5 - 75e3; } // formlen ligger fast 75 sekunder for sent
+    return {op: tid(midt - h), ned: tid(midt + h)};
+  }
+  // Vejrtegningerne. Om natten er solen skiftet ud med en måne.
+  var SKY = '<path class="v-sky" d="M12.5 33a7 7 0 0 1-.6-14 10 10 0 0 1 19.2-1.9A8 8 0 0 1 32.5 33Z"/>';
+  function draaber(tegn){ return [15, 22.5, 30].map(function(x, i){ return tegn(x, i % 2 ? 41 : 38.5); }).join(''); }
+  function regn(x, y){ return '<path class="v-vand" d="M' + x + ' ' + (y - 2.5) + 'l-1.6 5"/>'; }
+  function sne(x, y){ return '<circle class="v-sne" cx="' + x + '" cy="' + y + '" r="1.7"/>'; }
+  function tegning(himmel, nat){
+    var lys = nat ? '<path class="v-sol" d="M27 8a12 12 0 1 0 11 17A10 10 0 0 1 27 8Z"/>'
+      : '<circle class="v-sol" cx="23" cy="23" r="8"/><path class="v-straale" d="M23 6v4M23 36v4M6 23h4M36 23h4M11 11l2.8 2.8M32.2 32.2 35 35M11 35l2.8-2.8M32.2 13.8 35 11"/>';
+    var bag = nat ? '<path class="v-sol" d="M31 5a8 8 0 1 0 8 11A7 7 0 0 1 31 5Z"/>' : '<circle class="v-sol" cx="31" cy="14" r="6.5"/><path class="v-straale" d="M31 2.5v2.5M42.5 14H40M39.200 5.800l-1.800 1.800M22.800 5.800l1.800 1.800"/>';
+    var i = {klart: lys, letskyet: bag + SKY, skyet: SKY, taage: SKY + '<path class="v-taage" d="M10 38h24M14 42.5h18"/>',
+      regn: SKY + draaber(regn), sne: SKY + draaber(sne), slud: SKY + regn(15, 38.5) + sne(22.5, 41) + regn(30, 38.5)}[himmel];
+    return i ? '<svg class="v-ikon" viewBox="0 0 46 46" aria-hidden="true">' + i + '</svg>' : '';
+  }
+  function vindpil(fra){ return '<svg class="v-pil" viewBox="0 0 24 24" aria-hidden="true"><path style="transform:rotate(' + (fra + 180) % 360 + 'deg)" d="M12 21V4M6 10l6-6 6 6"/></svg>'; }
+  var BOELGE = '<svg class="v-pil" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 15.5c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg>';
+  function erNat(ms){ var s = sol(ms); return ms < s.op || ms > s.ned; }
+  function felt(ikon, stor, lille){ return '<div class="v-felt">' + ikon + '<span><b>' + stor + '</b><small>' + lille + '</small></span></div>'; }
+  function noegle(ms){ return new Date(ms + 18e5).toISOString().slice(0, 13); }
+  function hjoerne(grader){ return T.hjoerner[Math.round(grader / 45) % 8]; }
+  fetch((vejr || boks).getAttribute(vejr ? 'data-vejr' : 'data-lige-nu'), {cache: 'no-cache'}).then(function(r){ return r.json(); }).then(function(data){
+    var ms = Date.now(), nu = data.timer[noegle(ms)];
+    if (!nu || ms - Date.parse(data.hentet) > 36 * 36e5) return;
+    if (vejr && T.himmel[nu.himmel]) {
+      vejr.innerHTML = felt(tegning(nu.himmel, erNat(ms)), tal(nu.luft) + '°', '<i class="v-skjult">' + T.himmel[nu.himmel] + ' </i>' + T.sted) +
+        felt(vindpil(nu.retning), tal(nu.vind) + ' m/s', '<i class="v-skjult">' + T.i + hjoerne(nu.retning) + '</i>') +
+        (nu.hav === null ? '' : felt(BOELGE, tal(nu.hav) + '°', T.hav));
+      vejr.hidden = false;
+    }
+    if (!boks || nu.stoed === null || nu.hav === null || nu.vandstand === null) return;
+    function saet(navn, tekst){ boks.querySelector('[data-' + navn + ']').textContent = tekst; }
+    saet('fra', T.fra + hjoerne(nu.retning));
+    saet('vind', tal(nu.vind) + ' m/s');
+    saet('stoed', tal(Math.max(nu.stoed, nu.vind)) + ' m/s');
+    saet('vandstand', (nu.vandstand > 0 ? '+' : '') + tal(nu.vandstand) + ' cm');
+    saet('hav', tal(nu.hav) + '°');
+    var s = sol(ms);
+    if (ms > s.ned) s = {op: sol(ms + 864e5).op};
+    saet('sol', (ms < s.op ? T.op + kl(s.op) : T.ned + kl(s.ned)) + '.');
+    boks.hidden = false;
+  }).catch(function(){});
 })();

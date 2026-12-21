@@ -1,0 +1,35 @@
+# Henter DMI's prognose for Askø fire gange i døgnet til "Lige nu på Askø" (forsiden og Sejlere).
+# Kan også startes i hånden under Actions → Lige nu → Run workflow.
+name: Lige nu
+on:
+  schedule:
+    - cron: "20 4,10,16,22 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: lige-nu
+  cancel-in-progress: false
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent tal fra DMI
+        run: python3 vejr-robot/hent.py
+      - name: Gem tallene
+        run: |
+          git config user.name "vejr-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lige-nu.json
+          if git diff --cached --quiet; then echo "Ingen ændringer"; exit 0; fi
+          git commit -m "Lige nu: nye tal fra DMI"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep 5
+          done
+          exit 1
