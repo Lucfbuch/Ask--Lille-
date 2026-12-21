@@ -286,7 +286,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
 
 // Årstider: siden skifter selv efter måneden. Vinter (jan-feb), forår (mar-maj), sommer (jun-aug),
 // efterår (sep-nov) og jul (december). Noget falder stille ned over toppen af siden: sne, æbleblomster,
-// sommerfugle eller blade. I december kommer en grankrans rundt om billederne (julepynt.js).
+// sommerfugle eller blade. I december kommer lidt gran og en sløjfe på billederne (julepynt.js).
 // Forhåndsvis med ?aarstid=vinter, foraar, sommer, efteraar eller jul, og en bestemt dag med ?dato=2027-03-28.
 // Helligdage regnes ud hvert år (påsken med den gregorianske påskeregel), så intet skal opdateres.
 // Forhåndsvis en dag med ?dato=2027-03-28.
@@ -424,7 +424,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     holder.appendChild(hare);
   }
 
-  // December: grankransen rundt om billederne (julepynt.js hentes kun i december).
+  // December: gran og sløjfe i hjørnet af billederne (julepynt.js hentes kun i december).
   if (aarstid === 'jul' && collage) {
     const j = document.createElement('script');
     j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julepynt.js?v=1');

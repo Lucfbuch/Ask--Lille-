@@ -1,28 +1,25 @@
-// Julepynten om billederne i toppen: en grankrans hele vejen rundt med lyskæde, kugler, kogler, bær og sløjfe.
-// Hentes af script.js i december. Kransen tegnes én gang på et lærred og kun igen, hvis billederne skifter størrelse.
-// Forsiden får guirlanden i to buer foroven med julehjerte og kugler. På undersiderne ligger den langs kanten,
-// så intet hænger ned foran ansigterne på billederne.
+// Julepynten på billederne i toppen: lidt gran, bær og en rød sløjfe i øverste højre hjørne.
+// Hentes af script.js i december. Tegnes én gang på et lærred og kun igen, hvis billederne skifter størrelse.
+// Lucas valgte den her rolige version; en hel krans med kugler og lys var alt for meget.
 (function () {
   const collage = document.querySelector('header.h-mag .h-mag-collage');
-  if (!collage || document.querySelector('.jul-krans')) return;
-  const forside = !collage.classList.contains('h-sub-collage');
+  if (!collage || document.querySelector('.jul-kvist')) return;
 
   const holder = document.createElement('div');
-  holder.className = 'krans-holder';
+  holder.className = 'kvist-holder';
   collage.before(holder);
   holder.appendChild(collage);
-  const krans = document.createElement('div');
-  krans.className = 'jul-krans';
-  krans.setAttribute('aria-hidden', 'true');
+  const kvistlag = document.createElement('div');
+  kvistlag.className = 'jul-kvist';
+  kvistlag.setAttribute('aria-hidden', 'true');
   const laerred = document.createElement('canvas');
-  const lyslag = document.createElement('div');
-  krans.append(laerred, lyslag);
-  holder.appendChild(krans);
+  kvistlag.append(laerred);
+  holder.appendChild(kvistlag);
 
   const KANT = 60; // så langt rækker lærredet ud over billederne
   const TAU = Math.PI * 2;
   let c, s, fro;
-  // Faste "tilfældige" tal, så kransen ser ens ud hver gang
+  // Faste "tilfældige" tal, så granen ser ens ud hver gang
   const rnd = () => ((fro = (fro * 9301 + 49297) % 233280) / 233280);
   const mellem = (a, b) => a + (b - a) * rnd();
 
@@ -63,27 +60,6 @@
     c.shadowColor = paa ? 'rgba(10,20,12,.42)' : 'transparent';
     c.shadowBlur = paa ? 7 * s : 0; c.shadowOffsetY = paa ? 3 * s : 0;
   }
-  function kugle(x, y, r, farver) {
-    c.save(); c.translate(x, y);
-    c.fillStyle = '#C9A45A'; c.fillRect(-r * .24, -r * 1.24, r * .48, r * .34);
-    skygge(true);
-    const g = c.createRadialGradient(-r * .35, -r * .4, r * .08, 0, 0, r * 1.05);
-    g.addColorStop(0, farver[0]); g.addColorStop(.42, farver[1]); g.addColorStop(1, farver[2]);
-    c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
-    skygge(false);
-    // genskin forneden og højlys foroven
-    c.strokeStyle = 'rgba(255,235,205,.28)'; c.lineWidth = r * .12;
-    c.beginPath(); c.arc(0, 0, r * .84, .35, 1.5); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,.75)';
-    c.beginPath(); c.ellipse(-r * .38, -r * .45, r * .2, r * .12, -.7, 0, TAU); c.fill();
-    c.restore();
-  }
-  const ROED = ['#F08A74', '#C13B2A', '#6E1A12'], GULD = ['#FBE7AE', '#D0A146', '#7D5A1C'];
-
-  function snor(x, y0, y1) {
-    c.strokeStyle = '#C9A45A'; c.lineWidth = 1.1 * s;
-    c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
-  }
   function baer(x, y) {
     [[-5, 2], [4, 4], [0, -5]].forEach(([dx, dy]) => {
       const r = 4.1 * s, bx = x + dx * s, by = y + dy * s;
@@ -92,42 +68,6 @@
       skygge(true); c.fillStyle = g; c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fill(); skygge(false);
       c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(bx - r * .35, by - r * .4, r * .2, 0, TAU); c.fill();
     });
-  }
-  function kogle(x, y, v, st) {
-    c.save(); c.translate(x, y); c.rotate(v); c.scale(s * st, s * st);
-    const omrids = () => { c.beginPath(); c.moveTo(0, 17); c.bezierCurveTo(-8, 12, -12, 0, -8, -9); c.bezierCurveTo(-5, -14, 5, -14, 8, -9); c.bezierCurveTo(12, 0, 8, 12, 0, 17); };
-    skygge(true); c.fillStyle = '#2E1A0D'; omrids(); c.fill(); skygge(false);
-    // skællene lægges nedefra og op, så de øverste dækker de nederste
-    for (let r = 0; r < 8; r++) {
-      const yy = 14 - r * 3.3, b = [2, 4.6, 6.8, 8.4, 9.2, 9, 7.8, 5.6][r], n = [1, 2, 3, 3, 4, 3, 3, 2][r], w = b * 2 / n;
-      for (let i = 0; i < n; i++) {
-        const xx = -b + w * (i + .5), ud = xx / 9 * 2.2;
-        const g = c.createLinearGradient(0, yy - 4, 0, yy + 3.5);
-        g.addColorStop(0, '#4A2C17'); g.addColorStop(.6, '#8B5A32'); g.addColorStop(1, '#CFA06C');
-        c.fillStyle = g; c.beginPath(); c.moveTo(xx - w * .5, yy - 3.4);
-        c.quadraticCurveTo(xx - w * .55 + ud, yy + 2, xx + ud, yy + 3.6);
-        c.quadraticCurveTo(xx + w * .55 + ud, yy + 2, xx + w * .5, yy - 3.4); c.fill();
-        c.strokeStyle = 'rgba(40,22,10,.75)'; c.lineWidth = .7; c.stroke();
-      }
-    }
-    c.restore();
-  }
-  // Flettet julehjerte
-  function hjerte(x, y, st) {
-    c.save(); c.translate(x, y); c.scale(s * st, s * st);
-    c.strokeStyle = '#C13B2A'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(-4, -13); c.quadraticCurveTo(0, -34, 4, -13); c.stroke();
-    c.rotate(Math.PI / 4);
-    const a = 11, h = 4, f = 2 * a / h; // fletningen er en firkant på højkant, buerne sidder på de to øverste sider
-    skygge(true);
-    c.fillStyle = '#B93424'; c.beginPath(); c.arc(-a, 0, a, Math.PI / 2, Math.PI * 1.5); c.lineTo(0, -a); c.lineTo(0, a); c.fill();
-    c.fillStyle = '#FBF6EA'; c.beginPath(); c.arc(0, -a, a, Math.PI, 0); c.lineTo(a, 0); c.lineTo(-a, 0); c.fill();
-    skygge(false);
-    for (let i = 0; i < h; i++) for (let j = 0; j < h; j++) {
-      c.fillStyle = (i + j) % 2 ? '#FBF6EA' : '#C13B2A';
-      c.fillRect(-a + i * f, -a + j * f, f + .3, f + .3);
-    }
-    c.restore();
   }
   function sloejfe(x, y, st, v) {
     c.save(); c.translate(x, y); c.rotate(v || 0); c.scale(s * st, s * st);
@@ -154,23 +94,6 @@
     c.restore();
   }
 
-  // Versioner: hvor granen ligger (tykkelse 0-1 langs kanten), hvor langt der er mellem lysene, og hvad der sidder på.
-  // Et sted på kanten er [side, t]: o(ven), h(øjre), n(eden), v(enstre), og t er 0-1 fra venstre eller oppefra.
-  const toning = (t, fra, til) => Math.max(0, Math.min(1, (t - fra) / (til - fra)));
-  const VERSIONER = {
-    // 1: et hjørne med gran, sløjfe og lidt bær
-    1: { tyk: (d, t) => d === 'o' ? toning(t, .58, 1) : d === 'h' ? toning(t, .3, 0) : 0, pynt: [[baer, 'o', .84]], sloejfe: [1, 0, .8] },
-    // 2: smal gran langs overkanten med små lys
-    2: { tyk: (d, t) => d === 'o' ? .62 : d === 'h' || d === 'v' ? .62 * toning(t, .16, 0) : 0, lys: 52, pynt: [] },
-    // 3: kun en lyskæde rundt om billederne
-    3: { tyk: () => 0, lys: 34, ledning: true, pynt: [] },
-    // 4: to hjørner over for hinanden, kun gran og bær
-    4: { tyk: (d, t) => d === 'o' ? toning(t, .36, 0) : d === 'v' ? toning(t, .26, 0) : d === 'n' ? toning(t, .64, 1) : toning(t, .74, 1), pynt: [[baer, 'o', .1], [baer, 'n', .9]] },
-    // 5: tynd gran hele vejen rundt, uden pynt
-    5: { tyk: () => .3, pynt: [] }
-  };
-  const VALG = VERSIONER[new URLSearchParams(location.search).get('pynt')] || VERSIONER[1];
-
   function tegn() {
     const B = collage.offsetWidth, H = collage.offsetHeight;
     if (!B || !H) return;
@@ -183,42 +106,17 @@
     c.setTransform(dpr, 0, 0, dpr, KANT * dpr, KANT * dpr);
     c.lineCap = 'round';
 
-    const paa = (d, t) => d === 'o' ? [t * B, 0] : d === 'h' ? [B, t * H] : d === 'n' ? [t * B, H] : [0, t * H];
-    // Kanten gås igennem med uret. Granen peger væk fra sit tykkeste sted, så grenene løber ud i spidser.
-    const linje = [], trin = 6 * s;
-    for (const [d, l] of [['o', B], ['h', H], ['n', B], ['v', H]]) {
-      const n = Math.round(l / trin);
-      for (let i = 0; i < n; i++) {
-        const t = d === 'o' || d === 'h' ? i / n : 1 - i / n, tyk = VALG.tyk(d, t), frem = VALG.tyk(d, Math.min(1, t + .02)) - tyk;
-        const akse = d === 'o' || d === 'n' ? 0 : Math.PI / 2;
-        linje.push([...paa(d, t), akse + (frem > .001 ? Math.PI : 0), tyk]);
-      }
-    }
+    // Granen er tykkest i hjørnet og løber ud i spidser til venstre og nedad: [x, y, retning, tykkelse]
+    const linje = [], trin = 6 * s, ud = .42 * B, ned = .3 * H;
+    for (let l = ud; l > 0; l -= trin) linje.push([B - l, 0, Math.PI, 1 - l / ud]);
+    for (let l = 0; l < ned; l += trin) linje.push([B, l, Math.PI / 2, 1 - l / ned]);
     for (let lag = 0; lag < 3; lag++) linje.forEach(([x, y, v, tyk], i) => {
       if (tyk <= .02 || (lag === 2 && i % 2)) return;
       const side = (i + lag) % 2 ? 1 : -1;
       kvist(x + mellem(-2, 2) * s, y + mellem(-2, 2) * s, v + side * mellem(.2, .75) * (.4 + .6 * tyk), mellem(15, 25) * s * (.35 + .65 * tyk), lag, .45 + .55 * tyk);
     });
-    const optaget = [];
-    VALG.pynt.forEach(([f, d, t, ...r]) => { const [x, y] = paa(d, t); optaget.push([x, y]); f(x, y, ...r); });
-    if (VALG.sloejfe) { const [x, y, st] = VALG.sloejfe; sloejfe(x * B - 3 * s, y * H + 1 * s, st, .12); }
-
-    if (VALG.ledning) {
-      c.strokeStyle = '#2F4A38'; c.lineWidth = 1.4; c.beginPath(); c.roundRect(0, 0, B, H, 4); c.stroke();
-    }
-    lyslag.textContent = '';
-    if (!VALG.lys) return;
-    const omkreds = VALG.ledning ? 2 * (B + H) : 0, antal = VALG.ledning ? Math.round(omkreds / VALG.lys) : Math.round(B / (VALG.lys * Math.max(s, .8)));
-    for (let n = 0; n < antal; n++) {
-      let x, y;
-      if (VALG.ledning) {
-        let l = (n + .5) * omkreds / antal;
-        if (l < B) [x, y] = [l, 0]; else if ((l -= B) < H) [x, y] = [B, l]; else if ((l -= H) < B) [x, y] = [B - l, H]; else [x, y] = [0, H - (l - B)];
-      } else { x = (n + .5) * B / antal; y = (n % 2 ? 4 : -4) * s; }
-      const l = document.createElement('i');
-      l.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;animation-delay:${-(n * 1.7 % 5).toFixed(1)}s`;
-      lyslag.appendChild(l);
-    }
+    baer(.84 * B, 0);
+    sloejfe(B - 3 * s, s, .8, .12);
   }
 
   let ventende = 0, maal = '';

@@ -1958,15 +1958,8 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .fac p{margin-top:2px;font-size:15px}
 }
 
-/* December: grankransen rundt om billederne i toppen (julepynt.js) */
-.krans-holder{position:relative;min-width:0}
-.jul-krans{position:absolute;inset:0;pointer-events:none;z-index:3}
-.jul-krans canvas{position:absolute;left:-60px;top:-60px;max-width:none}
-.jul-krans i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#FFF6D8;box-shadow:0 0 3px 1px #FFD98A,0 0 11px 4px rgba(255,190,90,.55);animation:jul-lys 5s ease-in-out infinite}
-@keyframes jul-lys{0%,100%{opacity:1}50%{opacity:.5}}
-@media(prefers-reduced-motion:reduce){.jul-krans i{animation:none}}
-html[data-aarstid=jul] .h-mag-collage figcaption{left:26px}
-html[data-aarstid=jul] .h-sub-arkiv .hm-stor figcaption{left:auto;right:26px}
-html[data-aarstid=jul] .krans-holder+.h-sub-kilde{margin-top:38px}
-@media(min-width:901px){html[data-aarstid=jul] .vejr:not([hidden]){bottom:calc(100% + 24px)}}
-@media(max-width:900px){html[data-aarstid=jul] .vejr:not([hidden]){margin-bottom:28px}}
+/* December: gran og sløjfe i hjørnet af billederne i toppen (julepynt.js) */
+.jul-kvist{position:absolute;inset:0;pointer-events:none;z-index:3}
+.jul-kvist canvas{position:absolute;left:-60px;top:-60px;max-width:none}
+@media(min-width:901px){html[data-aarstid=jul] .vejr:not([hidden]){bottom:calc(100% + 18px)}}
+@media(max-width:900px){html[data-aarstid=jul] .vejr:not([hidden]){margin-bottom:22px}}
