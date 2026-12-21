@@ -924,9 +924,9 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   const rute = document.querySelector('.s6-rute'), tegning = document.querySelector('.overfart .k-faerge');
   if (!rute || !tegning) return;
   const T = {
-    da: { knap: 'Sejl med færgen fra Kragenæs til Askø', tilbage: ' min. tilbage', hilsen: 'Hilsen til Bandholm! Derfra var vi fremme nu.', fremme: 'Velkommen til Askø.' },
-    en: { knap: 'Sail the ferry from Kragenæs to Askø', tilbage: ' min. to go', hilsen: 'Hello, Bandholm! From there we’d be here now.', fremme: 'Welcome to Askø.' },
-    de: { knap: 'Mit der Fähre von Kragenæs nach Askø fahren', tilbage: ' Min. übrig', hilsen: 'Gruß an Bandholm! Von dort wären wir schon da.', fremme: 'Willkommen auf Askø.' }
+    da: { knap: 'Sejl med færgen fra Kragenæs til Askø', tilbage: ' min. tilbage', hilsen: 'Hilsen til Bandholm! Derfra var vi fremme nu.', fremme: 'Velkommen til Askø og Lilleø.' },
+    en: { knap: 'Sail the ferry from Kragenæs to Askø', tilbage: ' min. to go', hilsen: 'Hello, Bandholm! From there we’d be here now.', fremme: 'Welcome to Askø and Lilleø.' },
+    de: { knap: 'Mit der Fähre von Kragenæs nach Askø fahren', tilbage: ' Min. übrig', hilsen: 'Gruß an Bandholm! Von dort wären wir schon da.', fremme: 'Willkommen auf Askø und Lilleø.' }
   }[(document.documentElement.lang || 'da').slice(0, 2)];
   if (!T) return;
   const OVERFART = 45, BANDHOLM = 30, ROLIGT = 200, ROLIGERE = 290, PAUSE = 4500;
