@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css?v=1">
-<link rel="stylesheet" href="../styles.css?v=100">
+<link rel="stylesheet" href="../styles.css?v=101">
 </head>
 <body class="mag">
 
@@ -563,7 +563,8 @@
         "Askø und Lilleø gehören zu den Æbleøerne, den Apfelinseln, zu denen auch Fejø und Femø zählen. Auf Askø und Lilleø liegen die Plantagen mit Äpfeln, Birnen und Pflaumen, und die Bäume geben den Rhythmus des Jahres vor: weiße und rosa Blüte im Mai, schwer behangene Äste im September und Oktober.",
         "Radeln Sie über den Damm von 1914 und kaufen Sie in der Saison Obst, Saft und andere regionale Produkte an den Verkaufsständen am Straßenrand."
       ],
-      link: { url: "https://www.visitlolland-falster.de/inselleben", txt: "Über die Apfelinseln →" }
+      link: { url: "https://www.visitlolland-falster.de/inselleben", txt: "Über die Apfelinseln →" },
+      insta: { url: "https://www.instagram.com/lilleovin/", txt: "Das Weingut auf Instagram" }
     },
     krukken: {
       titel: "Café Askø Krukken",
@@ -572,7 +573,8 @@
         "Das Inselcafé liegt am Askø Møllevej und serviert in gemütlicher Atmosphäre Mittagessen, Kaffee und selbstgebackenen Kuchen. Die Gastgeber machen auch eigene Marmeladen und Konfitüren zum Mitnehmen, darunter Feigenmarmelade aus der eigenen Feigenplantage. Es gibt auch alles zum Mitnehmen, falls Sie lieber auf einer Bank mit Meerblick oder zu Hause genießen oder eine Fähre erreichen müssen.",
         "Die Öffnungstage wechseln mit der Saison und werden auf der Facebook-Seite des Cafés angekündigt. Schauen Sie dort nach, bevor Sie vorbeikommen."
       ],
-      link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Öffnungstage auf Facebook →" }
+      link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Öffnungstage auf Facebook →" },
+      insta: { url: "https://www.instagram.com/askoekrukken/", txt: "Krukken auf Instagram" }
     },
     gaardbutik: {
       titel: "Der Hofladen auf Lilleø",
@@ -581,7 +583,8 @@
         "Im Hofladen finden Sie regionale Produkte von den Inseln, und er ist der einzige Händler des Lilleø-Weins: Wein aus Trauben, die auf Lilleø mitten im Meer wachsen.",
         "Eine Flasche Lilleø-Wein ist wohl das schönste Andenken der Inseln. Schauen Sie vorbei und probieren Sie, was zwei kleine Inseln können."
       ],
-      link: { url: "https://www.lilleovin.dk/", txt: "Über den Lilleø-Wein →" }
+      link: { url: "https://www.lilleovin.dk/", txt: "Über den Lilleø-Wein →" },
+      insta: { url: "https://www.instagram.com/lilleovin/", txt: "Das Weingut auf Instagram" }
     },
     fugle: {
       titel: "Vogelparadies",
@@ -685,6 +688,15 @@
       });
       link.hidden = false;
     } else { link.hidden = true; }
+    const gammel = modal.querySelector('.im-insta');
+    if(gammel) gammel.remove();
+    if(e.insta){
+      const ig = document.createElement('a');
+      ig.className = 'im-insta'; ig.href = e.insta.url;
+      ig.innerHTML = '<svg class="ig" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg>';
+      ig.append(e.insta.txt);
+      link.after(ig);
+    }
     modal.hidden = false; modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
     modal.querySelector('.im-luk').focus();

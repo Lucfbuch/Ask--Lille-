@@ -762,5 +762,5 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     });
   });
   const valgt=faner.find(f=>'#'+f.id===location.hash);
-  if(valgt){vaelg(valgt);if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')addEventListener('load',()=>requestAnimationFrame(()=>scrollBy({top:document.querySelector('#hverdagen .sek-label').getBoundingClientRect().top-(innerWidth>1100?195:150),behavior:'instant'})));}
+  if(valgt){vaelg(valgt);if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')addEventListener('load',()=>requestAnimationFrame(()=>{document.getElementById('hverdagen').scrollTop=0;scrollBy({top:document.querySelector('#hverdagen .sek-label').getBoundingClientRect().top-(innerWidth>1100?175:140),behavior:'instant'})}));}
 })();
