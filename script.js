@@ -335,7 +335,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
     // Askør og Lilleør, øernes æblegnomer. Kun på computere, aldrig på telefon og tablet.
     const m = document.createElement('script');
-    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=3');
+    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=4');
     document.body.appendChild(m);
   }
 
