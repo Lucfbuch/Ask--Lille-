@@ -15,9 +15,9 @@
   }
 
   const T = {
-    da: { til: 'Til dig', fra: 'fra Askø og Lilleø', ny: 'Øerne har fået ny hjemmeside.', knap: 'Pak den op' },
-    en: { til: 'For you', fra: 'from Askø and Lilleø', ny: 'The islands have a new website.', knap: 'Unwrap it' },
-    de: { til: 'Für dich', fra: 'von Askø und Lilleø', ny: 'Die Inseln haben eine neue Website.', knap: 'Auspacken' }
+    da: { til: 'Til dig', fra: 'fra Lucas', ny: 'Øerne har fået ny hjemmeside.', knap: 'Pak den op', tak: 'Tak til alle, der har sendt billeder til siden.', hjalp: 'Det har været en stor hjælp.' },
+    en: { til: 'For you', fra: 'from Lucas', ny: 'The islands have a new website.', knap: 'Unwrap it', tak: 'Thank you to everyone who sent photos for the site.', hjalp: 'It has been a great help.' },
+    de: { til: 'Für dich', fra: 'von Lucas', ny: 'Die Inseln haben eine neue Website.', knap: 'Auspacken', tak: 'Danke an alle, die Bilder für die Seite geschickt haben.', hjalp: 'Das war eine große Hilfe.' }
   }[document.documentElement.lang] || null;
   if (!T) return;
 
@@ -38,13 +38,21 @@
 .gave-kort button{margin-top:16px;border:0;border-radius:999px;background:#C13B2A;color:#fff;font:600 17px/1 'Source Sans 3',system-ui,sans-serif;padding:15px 26px;cursor:pointer}
 .gave-kort button:hover{background:#A5301F}
 .gave-kort button:focus-visible{outline:3px solid #21352B;outline-offset:3px}
+.gave-tak{position:absolute;box-sizing:border-box;width:248px;padding:18px 20px;text-align:center;background:#EFE3CB;color:#21352B;border-radius:8px;transform:rotate(2.5deg);
+  filter:drop-shadow(0 2px 2px rgba(8,18,12,.3)) drop-shadow(0 12px 18px rgba(8,18,12,.3))}
+.gave-tak p{margin:0}
+.gave-tak .g-tak{font:600 19px/1.28 'Source Serif 4',Georgia,serif;text-wrap:balance}
+.gave-tak .g-hj{font:400 16px/1.4 'Source Sans 3',system-ui,sans-serif;color:#4A5A5E;margin-top:5px}
 .gave.aabner{cursor:default}
+.gave.aabner .gave-tak{animation:gave-fald-tak .95s .08s cubic-bezier(.5,0,.9,.5) both}
 .gave.aabner .gave-kort{animation:gave-fald .95s cubic-bezier(.5,0,.9,.5) both;pointer-events:none}
 @keyframes gave-sving{0%{transform:rotate(7deg)}35%{transform:rotate(-8deg)}65%{transform:rotate(-1deg)}100%{transform:rotate(-3deg)}}
 @keyframes gave-fald{0%{transform:rotate(-3deg)}18%{transform:translateY(-10px) rotate(-1deg)}100%{transform:translate(-40px,115vh) rotate(-32deg)}}
-@media(max-width:620px){.gave-kort{width:248px}.gave-kort .g-til{font-size:33px}}
+@keyframes gave-fald-tak{0%{transform:rotate(2.5deg)}18%{transform:translateY(-8px) rotate(4deg)}100%{transform:translate(50px,115vh) rotate(34deg)}}
+@media(max-width:620px){.gave-tak{padding:14px 18px}.gave-tak .g-tak{font-size:18px}.gave-kort{width:248px}.gave-kort .g-til{font-size:33px}}
+@media(max-height:680px) and (max-width:779px){.gave-kort{padding:38px 20px 16px}.gave-kort .g-ny{margin-top:6px}.gave-kort button{margin-top:10px;padding:13px 24px}.gave-tak{padding:12px 16px}.gave-tak .g-hj{margin-top:2px}}
 @media(max-height:560px){.gave-kort{padding:34px 20px 14px}.gave-kort .g-ny{margin-top:6px}.gave-kort button{margin-top:9px;padding:12px 22px}}
-@media(prefers-reduced-motion:reduce){.gave-kort,.gave.aabner .gave-kort{animation:none}.gave{transition:opacity .4s}.gave.aabner{opacity:0}}
+@media(prefers-reduced-motion:reduce){.gave-kort,.gave.aabner .gave-kort,.gave.aabner .gave-tak{animation:none}.gave{transition:opacity .4s}.gave.aabner{opacity:0}}
 @media print{.gave{display:none}}`;
 
   const gave = document.createElement('div');
@@ -52,11 +60,11 @@
   gave.setAttribute('role', 'dialog');
   gave.setAttribute('aria-modal', 'true');
   gave.setAttribute('aria-label', T.til + ' ' + T.fra);
-  gave.innerHTML = `<canvas aria-hidden="true"></canvas><div class="gave-kort"><p class="g-til">${T.til}</p><p class="g-fra">${T.fra}</p><p class="g-ny">${T.ny}</p><button type="button">${T.knap}</button></div>`;
+  gave.innerHTML = `<canvas aria-hidden="true"></canvas><div class="gave-kort"><p class="g-til">${T.til}</p><p class="g-fra">${T.fra}</p><p class="g-ny">${T.ny}</p><button type="button">${T.knap}</button></div><div class="gave-tak"><p class="g-tak">${T.tak}</p><p class="g-hj">${T.hjalp}</p></div>`;
   document.head.appendChild(stil);
   document.body.prepend(gave);
 
-  const laerred = gave.querySelector('canvas'), kort = gave.querySelector('.gave-kort');
+  const laerred = gave.querySelector('canvas'), kort = gave.querySelector('.gave-kort'), tak = gave.querySelector('.gave-tak');
   const c = laerred.getContext('2d');
   const klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const del = (t, a, b) => klem((t - a) / (b - a));
@@ -260,10 +268,15 @@
     R = klem(Math.min(B * .27, syn * .19), 58, 165); baand = R * .4;
     mx = B / 2;
     // Sløjfe og kort skal tilsammen stå midt på skærmen
-    const kh = kort.offsetHeight, afstand = R * .62;
+    const ved = B >= 900 || (syn < 500 && B > syn);
+    tak.style.width = ved ? Math.min(248, B / 2 - kort.offsetWidth / 2 - 40) + 'px' : '';
+    const kh = kort.offsetHeight + (ved ? 0 : tak.offsetHeight - 4), afstand = R * .62;
     my = Math.max(R * .95, (syn - (R * .9 + afstand + kh)) / 2 + R * .9);
     kort.style.left = (mx - kort.offsetWidth / 2) + 'px';
     kort.style.top = (my + afstand) + 'px';
+    // Takkekortet: ved siden af på brede skærme, ellers lige under
+    tak.style.left = (ved ? mx + kort.offsetWidth / 2 + 26 : mx - tak.offsetWidth / 2 + 6) + 'px';
+    tak.style.top = (my + afstand + (ved ? Math.max(20, kort.offsetHeight - tak.offsetHeight - 12) : kort.offsetHeight - 4)) + 'px';
     kort.style.setProperty('--knude', -afstand + 'px');
     kort.style.setProperty('--snor', (afstand + 21 - baand * .4) + 'px');
     papir = lavPapir(); lavRul(); tegn(0);
@@ -271,7 +284,9 @@
 
   /* ---------- pak op ---------- */
   const faerdig = () => {
+    if (!gave.isConnected) return;
     gave.remove(); stil.remove();
+    document.dispatchEvent(new Event('gave-aabnet'));
     removeEventListener('keydown', tast, true); removeEventListener('resize', nyStr);
   };
   function pakOp(){
