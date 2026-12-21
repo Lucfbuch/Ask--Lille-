@@ -992,3 +992,8 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   knap.addEventListener('click', () => tur(true));
   if (!rolig) set.observe(knap);
 })();
+
+// Sejlere: på pc er der plads ved siden af taksterne, så betalingsguiden står åben fra start.
+if (matchMedia('(min-width:821px)').matches) {
+  document.querySelectorAll('.pris-guides .guide').forEach((g) => { g.open = true; });
+}
