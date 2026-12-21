@@ -207,7 +207,7 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 
 ## 13. Årstiderne (dec 2026)
 
-- `foraar.html`, `sommer.html`, `efteraar.html` og `vinter.html` (også i `en/` og `de/`) er rene billedgallerier med link fra Naturen på Øbo. Lucas vil have billeder og næsten ingen tekst.
+- `foraar.html`, `sommer.html`, `efteraar.html` og `vinter.html` (også i `en/` og `de/`) er rene billedgallerier med link fra Naturen på Øbo og fra billedbåndet "Øerne året rundt" på Turist (`.aar-baand`, billeder i `images/aarstider/baand-<årstid>.webp`, 840x1000). Lucas vil have billeder og næsten ingen tekst.
 - Siderne bygges af `python3 aarstider/byg.py` ud fra `aarstider/billeder.json`. Menu, footer og versionsnumre kommer fra `billedarkiv.html`, så byg igen, når de ændres.
 - Brug kun billeder, vi har lov til at vise. `kilde` i `billeder.json` er filnavnet på originalen.
 - Årstiden er tjekket 21. dec 2026 ud fra den dato, kameraet har gemt i originalerne (EXIF `DateTimeOriginal`). 45 af de 81 er læst direkte; resten er placeret efter samme fotografs billednumre eller motivet. Marts-maj er forår, juni-august sommer, september-november efterår, december-februar vinter. Snemanden er fra 28. november, men ligger under vinter, fordi der er sne. Filerne i `indsendte-billeder/` har mistet datoen, så slå op i originalen i mailen, når et nyt billede skal ind.

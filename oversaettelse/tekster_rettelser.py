@@ -260,3 +260,25 @@ FOER["index.html"] = [
   '<span class="n">2 </span><span>islands,</span> <span class="n">1 </span><span>causeway,</span> <em class="n">0 </em><em>stress.</em>',
   '<span class="n">2 </span><span>Inseln,</span> <span class="n">1 </span><span>Damm,</span> <em class="n">0 </em><em>Stress.</em>'),
 ]
+
+# Turist: årstidsbåndet
+RETTELSER.setdefault("turist.html", []).extend([
+ ('<p class="sek-label reveal">Natur</p>',
+  '<p class="sek-label reveal">Nature</p>',
+  '<p class="sek-label reveal">Natur</p>'),
+ ('<h2 class="reveal">Øerne året rundt</h2>',
+  '<h2 class="reveal">The islands all year round</h2>',
+  '<h2 class="reveal">Die Inseln rund ums Jahr</h2>'),
+ ('<a class="ab-tid" href="foraar.html"><img src="images/aarstider/baand-foraar.webp" width="840" height="1000" alt="Mælkebøtter i blomst mellem vinstokkene" loading="lazy" decoding="async"><h3>Forår</h3><span>Se billederne <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="foraar.html"><img src="images/aarstider/baand-foraar.webp" width="840" height="1000" alt="Dandelions in flower between the vines" loading="lazy" decoding="async"><h3>Spring</h3><span>See the pictures <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="foraar.html"><img src="images/aarstider/baand-foraar.webp" width="840" height="1000" alt="Blühender Löwenzahn zwischen den Weinreben" loading="lazy" decoding="async"><h3>Frühling</h3><span>Bilder ansehen <i aria-hidden="true">→</i></span></a>'),
+ ('<a class="ab-tid" href="sommer.html"><img src="images/aarstider/baand-sommer.webp" width="840" height="1000" alt="Sandstrand og stille vand" loading="lazy" decoding="async"><h3>Sommer</h3><span>Se billederne <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="sommer.html"><img src="images/aarstider/baand-sommer.webp" width="840" height="1000" alt="Sandy beach and calm water" loading="lazy" decoding="async"><h3>Summer</h3><span>See the pictures <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="sommer.html"><img src="images/aarstider/baand-sommer.webp" width="840" height="1000" alt="Sandstrand und ruhiges Wasser" loading="lazy" decoding="async"><h3>Sommer</h3><span>Bilder ansehen <i aria-hidden="true">→</i></span></a>'),
+ ('<a class="ab-tid" href="efteraar.html"><img src="images/aarstider/baand-efteraar.webp" width="840" height="1000" alt="Frugttræer med røde blade" loading="lazy" decoding="async"><h3>Efterår</h3><span>Se billederne <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="efteraar.html"><img src="images/aarstider/baand-efteraar.webp" width="840" height="1000" alt="Fruit trees with red leaves" loading="lazy" decoding="async"><h3>Autumn</h3><span>See the pictures <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="efteraar.html"><img src="images/aarstider/baand-efteraar.webp" width="840" height="1000" alt="Obstbäume mit roten Blättern" loading="lazy" decoding="async"><h3>Herbst</h3><span>Bilder ansehen <i aria-hidden="true">→</i></span></a>'),
+ ('<a class="ab-tid" href="vinter.html"><img src="images/aarstider/baand-vinter.webp" width="840" height="1000" alt="Æbletræ med røde æbler og sne" loading="lazy" decoding="async"><h3>Vinter</h3><span>Se billederne <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="vinter.html"><img src="images/aarstider/baand-vinter.webp" width="840" height="1000" alt="Apple tree with red apples and snow" loading="lazy" decoding="async"><h3>Winter</h3><span>See the pictures <i aria-hidden="true">→</i></span></a>',
+  '<a class="ab-tid" href="vinter.html"><img src="images/aarstider/baand-vinter.webp" width="840" height="1000" alt="Apfelbaum mit roten Äpfeln und Schnee" loading="lazy" decoding="async"><h3>Winter</h3><span>Bilder ansehen <i aria-hidden="true">→</i></span></a>'),
+])
