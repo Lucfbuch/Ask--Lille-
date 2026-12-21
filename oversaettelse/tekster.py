@@ -51,7 +51,7 @@ FOOT["en"] = f'''<footer>
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" role="img" aria-label="o" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
-        <p>Published by Askø/Lilleø Beboerforening, the islands' residents' association.<br>Two small islands in Smålandsfarvandet, and we love visitors.</p>
+        <p>In collaboration with Askø/Lilleø Beboerforening, the islands' residents' association.<br>Two small islands in Smålandsfarvandet, and we love visitors.</p>
       </div>
       <div>
         <h3 class="foot-h">Pages</h3>
@@ -74,7 +74,7 @@ FOOT["en"] = f'''<footer>
       </div>
     </div>
     <div class="foot-bund">
-      <span>© Askø/Lilleø Beboerforening · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
+      <span>Made by Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
     </div>
   </div>
 </footer>'''
@@ -83,7 +83,7 @@ FOOT["de"] = f'''<footer>
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" role="img" aria-label="o" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
-        <p>Herausgegeben von Askø/Lilleø Beboerforening, dem Bewohnerverein der Inseln.<br>Zwei kleine Inseln im Smålandsfahrwasser, und wir lieben Besucher.</p>
+        <p>In Zusammenarbeit mit Askø/Lilleø Beboerforening, dem Bewohnerverein der Inseln.<br>Zwei kleine Inseln im Smålandsfahrwasser, und wir lieben Besucher.</p>
       </div>
       <div>
         <h3 class="foot-h">Seiten</h3>
@@ -106,7 +106,7 @@ FOOT["de"] = f'''<footer>
       </div>
     </div>
     <div class="foot-bund">
-      <span>© Askø/Lilleø Beboerforening · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
+      <span>Erstellt von Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
     </div>
   </div>
 </footer>'''
@@ -513,9 +513,9 @@ SIDE["turist.html"] = [
  ('alt: "Flasker med Lundgaards Lilleø most"}',
   'alt: "Bottles of Lundgaard\'s Lilleø apple juice"}',
   'alt: "Flaschen mit Lundgaards Lilleø-Apfelsaft"}'),
- ('"<strong>Figensyltetøj fra Askø-Krukken.</strong> Bag caféen på Askø Møllevej 11 har Askø-Krukken sin egen figenlund med over 100 figentræer. Fignerne bliver til syltetøj i små portioner, også med rom eller gin, og produktionen er certificeret økologisk. Syltetøjet sælges i caféen, når den har åbent.",\n        "<strong>Lundgaards Lilleø most.</strong> Hans Lund Hansen dyrker æbler på sin plantage på godt fire hektar på Lilleø. Æblerne bliver til ufiltreret, koldpresset æblemost med frugt fra hans egen plantage. Mosten sælges hos købmanden på Askø, der er drevet af frivillige."',
-  '"<strong>Fig jam from Askø-Krukken.</strong> Behind the café at Askø Møllevej 11, Askø-Krukken has its own fig grove with more than 100 fig trees. The figs are made into jam in small batches, also with rum or gin, and the production is certified organic. The jam is sold in the café when it is open.",\n        "<strong>Lundgaard\'s Lilleø apple juice.</strong> Hans Lund Hansen grows apples in his orchard of just over four hectares on Lilleø. The apples become unfiltered, cold-pressed apple juice made with fruit from his own orchard. The juice is sold at the shop on Askø, which is run by volunteers."',
-  '"<strong>Feigenkonfitüre von Askø-Krukken.</strong> Hinter dem Café am Askø Møllevej 11 hat Askø-Krukken einen eigenen Feigenhain mit über 100 Feigenbäumen. Aus den Feigen wird in kleinen Mengen Konfitüre gekocht, auch mit Rum oder Gin, und die Herstellung ist bio-zertifiziert. Die Konfitüre gibt es im Café, wenn es geöffnet hat.",\n        "<strong>Lundgaards Lilleø-Apfelsaft.</strong> Hans Lund Hansen baut auf seiner gut vier Hektar großen Plantage auf Lilleø Äpfel an. Daraus wird naturtrüber, kaltgepresster Apfelsaft, nur mit Obst aus der eigenen Plantage. Der Saft wird im Laden auf Askø verkauft, der von Freiwilligen betrieben wird."'),
+ ('"<strong>Figensyltetøj og kompot fra Askø-Krukken.</strong> Bag caféen på Askø Møllevej 11 har Askø-Krukken sin egen figenlund med over 100 økologiske figentræer. Fignerne bliver håndplukket og nøje udvalgt til syltetøj i små portioner, og produktionen er certificeret økologisk, hvor alle ingredienser, også rom, er økologiske. Syltetøjet sælges i caféen, når den har åbent, men også i Askø Købmandshandel og flere steder på Lolland, Sjælland og Fyn.",\n        "<strong>Lundgaards Lilleø most.</strong> Hans Lund Hansen dyrker æbler på sin plantage på godt fire hektar på Lilleø. Æblerne bliver til ufiltreret, koldpresset æblemost med frugt fra hans egen plantage. Mosten sælges hos købmanden på Askø, der er drevet af frivillige."',
+  '"<strong>Fig jam and compote from Askø-Krukken.</strong> Behind the café at Askø Møllevej 11, Askø-Krukken has its own fig grove with more than 100 organic fig trees. The figs are picked by hand and carefully selected for jam made in small batches, and the production is certified organic, with every ingredient organic, the rum included. The jam is sold in the café when it is open, and also at Askø Købmandshandel and in several places on Lolland, Zealand and Funen.",\n        "<strong>Lundgaard\'s Lilleø apple juice.</strong> Hans Lund Hansen grows apples in his orchard of just over four hectares on Lilleø. The apples become unfiltered, cold-pressed apple juice made with fruit from his own orchard. The juice is sold at the shop on Askø, which is run by volunteers."',
+  '"<strong>Feigenkonfitüre und Feigenkompott von Askø-Krukken.</strong> Hinter dem Café am Askø Møllevej 11 hat Askø-Krukken einen eigenen Feigenhain mit über 100 Bio-Feigenbäumen. Die Feigen werden von Hand gepflückt und sorgfältig für Konfitüre in kleinen Mengen ausgewählt, und die Herstellung ist bio-zertifiziert, wobei alle Zutaten, auch der Rum, aus biologischem Anbau stammen. Die Konfitüre gibt es im Café, wenn es geöffnet hat, aber auch bei Askø Købmandshandel und an mehreren Orten auf Lolland, Seeland und Fünen.",\n        "<strong>Lundgaards Lilleø-Apfelsaft.</strong> Hans Lund Hansen baut auf seiner gut vier Hektar großen Plantage auf Lilleø Äpfel an. Daraus wird naturtrüber, kaltgepresster Apfelsaft, nur mit Obst aus der eigenen Plantage. Der Saft wird im Laden auf Askø verkauft, der von Freiwilligen betrieben wird."'),
 ] + VV
 
 SIDE["sejlere.html"] = [
