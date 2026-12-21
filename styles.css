@@ -1751,12 +1751,6 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .mag .kal-sek em{font-style:normal}
 .mag h2{text-wrap:balance}
 
-/* ---------- Lige nu på Askø (Sejlere): samme rækker som Havnefakta ---------- */
-.lige-nu{margin-top:34px}
-.mag .lige-nu h2{font-size:26px;line-height:1.2;margin:0 0 14px}
-.lige-nu .h-sub-fakta{margin-top:0}
-.lige-nu-note{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--graa);max-width:70ch}
-
 /* ---------- Vejret på Askø lige nu (forsiden, én linje lige over det store billede) ---------- */
 .h-mag-foto{position:relative;min-width:0}
 .vejr:not([hidden]){display:flex;align-items:center;gap:18px}
