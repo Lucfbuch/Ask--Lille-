@@ -2,9 +2,9 @@
    Kortet er ét SVG (billede + ruter + nåle). Ved valg af mål zoomer kortet ind på ruten,
    så det altid passer i sin ramme, og nålene holder samme størrelse på skærmen. */
 window.VV_MAAL = [
-  {id:'koebmand',   nr:1, navn:'Købmanden',              kort:'Dagligvarer, lokale produkter, kaffe og kage.', km:'2,1', gaa:25, cykel:8,  img:'images/koebmand.jpg',   link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider', x:566.9, y:778.2},
+  {id:'koebmand',   nr:1, navn:'Købmanden',              kort:'Dagligvarer, morgenbrød, lokale produkter og æblemost.', km:'2,1', gaa:25, cykel:8,  img:'images/koebmand.jpg',   link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider', x:566.9, y:778.2},
   {id:'kirke',      nr:2, navn:'Askø Kirke',             kort:'Den lille kirke med den gotiske altertavle.',   km:'2,2', gaa:27, cykel:9,  img:'images/kirke.jpg',      link:'turist.html#se-kirke', x:539.2, y:864.1},
-  {id:'krukken',    nr:3, navn:'Askø-Krukken',           kort:'Øens café: frokost, kaffe og kage.',            km:'2,3', gaa:27, cykel:9,  img:'images/krukken.jpg',    link:'turist.html#se-krukken', x:590.2, y:737.7},
+  {id:'krukken',    nr:3, navn:'Askø-Krukken',           kort:'Øens café: frokost, kaffe og hjemmebagt kage.',            km:'2,3', gaa:27, cykel:9,  img:'images/krukken.jpg',    link:'turist.html#se-krukken', x:590.2, y:737.7},
   {id:'shelter',    nr:4, navn:'Shelterpladsen',         kort:'Overnat i det fri ved den gamle skole.',        km:'2,3', gaa:27, cykel:9,  img:'',                      link:'turist.html#se-shelter', x:517.2, y:760.1},
   {id:'gaardbutik', nr:5, navn:'Gårdbutikken på Lilleø', kort:'Æbler, most og vin fra plantagerne.',           km:'3,6', gaa:44, cykel:15, img:'images/gaardbutik.jpg', link:'turist.html#se-gaardbutik', x:352.4, y:260.7}
 ];
