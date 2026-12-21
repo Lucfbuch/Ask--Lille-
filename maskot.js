@@ -1,6 +1,6 @@
-// Askør og Lilleør, øernes to æblegnomer. Findes kun på computere (script.js henter ikke filen på telefoner og tablets).
+// Askør og Lilleør, øernes to æblegnomer. Findes på computer og telefon (script.js henter ikke filen på tablets).
 // Forsiden: øverst til venstre kigger de sammen over linjen, hvor færgen sejler, med "Hvem er vi?". Trykker man, fortæller de,
-// hvem de er. Ruller man ned, ser de færgen komme og dukker sig ("Duk dig!"), og de er væk, til man er i toppen igen.
+// hvem de er. Ruller man ned, ser de færgen komme og dukker sig, og de er væk, til man er i toppen igen.
 // Bunden: når man ruller ned til den grønne bund, kommer én af dem (tilfældigt, aldrig begge) op over kanten og siger "Vidste du?".
 // Det sker højst én gang pr. besøg: kun på den første side, man lander på. Intet bliver gemt på enheden.
 // Forhåndsvis bunden med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
@@ -17,7 +17,7 @@
   if (!forside && !besoeg) return;
 
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', duk: 'Duk dig!', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
+    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
       'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
       'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
       'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
@@ -28,7 +28,7 @@
       'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
       'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
       'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who are we?', duk: 'Duck!', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
+    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
       'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
       'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
       'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
@@ -39,7 +39,7 @@
       'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
       'In the old days, cows were sailed over to Lilleø to graze.',
       'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', duk: 'Duck dich!', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
+    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
       '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
       'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
       'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
@@ -125,9 +125,7 @@
 .maskot-top.ned .li .maskot-haand{animation-delay:.17s}
 /* De ser færgen komme og dukker sig, så den sejler hen over dem */
 .maskot-top.ser .pupil{animation:none!important;transform:translate(-9%,1.500%);transition:transform .2s}
-.maskot.maskot-top .maskot-duk{position:absolute;left:34px;bottom:-36px;padding:3px 10px 4px;background:#FBF8F1;border-radius:9px;box-shadow:0 2px 10px rgba(20,41,60,.2);font-size:15px;line-height:21px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:12px 0;pointer-events:none;visibility:hidden}
-.maskot.maskot-top.dukker .maskot-duk{opacity:1;transform:none;visibility:visible;transition:transform .22s cubic-bezier(.3,1.7,.5,1),opacity .1s}
-.maskot.maskot-top:is(.ser,.dukker) .maskot-sig{opacity:0;transition:none;pointer-events:none}
+.maskot.maskot-top.ser .maskot-sig{opacity:0;transition:none;pointer-events:none}
 @keyframes mk-op{from{transform:translateY(105%)}to{transform:none}}
 .askoer{position:absolute;top:calc(100% + 14px);box-sizing:border-box;width:530px;min-height:252px;padding:26px 24px 12px 262px;background:#FBF8F1;border-radius:12px;box-shadow:0 10px 34px rgba(20,41,60,.2);font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;display:flex;flex-direction:column;animation:ak-ind .3s ease-out}
 .askoer[hidden]{display:none}
@@ -145,6 +143,16 @@
 @media(prefers-reduced-motion:reduce){.askoer,.askoer img{animation:none}}
 @media print{.askoer{display:none}}
 @media(prefers-reduced-motion:reduce){.maskot *{animation:none!important}.maskot.op :is(.maskot-fig,.maskot-haand){transform:none;clip-path:none}}
+@media(max-width:699px){
+/* Mindre på telefon; replik og kort beholder læsbar størrelse */
+.maskot:not(.maskot-top) .maskot-plads{transform:scale(.78);transform-origin:100% 100%}
+.maskot:not(.maskot-top) .maskot-sig{font-size:17px;line-height:24px}
+.maskot-kort{transform:scale(1.282);transform-origin:100% 100%}
+body.menu-aaben :is(.maskot-top,.askoer){display:none}
+.maskot.maskot-top .maskot-sig{font-size:13px;left:-20px;right:-20px;width:auto;bottom:-24px}
+.maskot-top .maskot-sig::after{inset:-30px 2px -6px}
+.askoer{left:12px;right:12px;width:auto;min-height:0;padding:20px 20px 8px 168px}
+.askoer img{width:72px;left:14px;bottom:20px}.askoer img+img{width:68px;left:86px}.askoer h2{font-size:19px}}
 @media print{.maskot{display:none}}`;
 
   const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
@@ -204,9 +212,6 @@
     kort.setAttribute('aria-label', 'Askør og Lilleør');
     kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><button type="button">${t.luk}</button></div>`;
     const navn = kort.querySelector('h2'), tekst = kort.querySelector('p'), [mere, luk] = kort.querySelectorAll('button');
-    const raab = document.createElement('span');
-    raab.className = 'maskot-duk'; raab.textContent = t.duk; raab.setAttribute('aria-hidden', 'true');
-    el.append(raab);
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
 
@@ -214,6 +219,16 @@
     // så mellem færgen (44 px) og sprogknappen, lidt mindre hvis det er nødvendigt
     const BRED = 110;
     function findPlads(){
+      // Telefon: ganske små, midt mellem navnet og sprogknappen
+      if (innerWidth < 700) {
+        const l = menu.querySelector('.brand').getBoundingClientRect().right, h = menu.querySelector('.nav-hoejre').getBoundingClientRect().left, k = Math.min(.48, (h - l - 8) / BRED);
+        if (k < .4) return false;
+        el.style.left = (l + h - BRED * k) / 2 + 'px';
+        el.style.width = BRED * k + 'px';
+        par.style.transform = `scale(${k})`;
+        kort.style.left = '';
+        return true;
+      }
       if (innerWidth < 1101) return false; // her har menuen ingen linje i toppen
       const ting = [...menu.querySelectorAll('.nav-inner a,.nav-inner button')].map(e => e.getBoundingClientRect()).filter(r => r.width).sort((a, b) => a.left - b.left);
       const kant = ting[0].left, slut = ting.filter(r => r.left < ting[0].right).reduce((m, r) => Math.max(m, r.right), 0), naeste = ting.find(r => r.left >= slut);
@@ -245,11 +260,7 @@
       ur = setTimeout(() => { el.classList.remove('ned'); rul(); }, 450);
     };
     // Færgen er lige ved dem: de dukker sig, og den sejler hen over
-    const duk = () => {
-      dukket = true; ned();
-      el.classList.add('dukker');
-      setTimeout(() => el.classList.remove('dukker'), 1300);
-    };
+    const duk = () => { dukket = true; ned(); };
     const rul = () => {
       if (scrollY > 60) kort.hidden = true;
       if (scrollY < 8) {
