@@ -52,7 +52,6 @@ SIDER_NY["oebo.html"] = [
  ('Naturen lige uden for døren', 'Nature right outside the door', 'Natur direkt vor der Tür'),
  ('Fasaner i grøftekanten, svaner i vigen og trækfugle over strandengene.', 'Pheasants in the verges, swans in the cove and migrating birds over the salt meadows.', 'Fasane am Wegesrand, Schwäne in der Bucht und Zugvögel über den Strandwiesen.'),
  ('Øen om vinteren', 'The island in winter', 'Die Insel im Winter'),
- ('Når sommergæsterne er taget hjem, bliver øerne stille. Det er de fleste helårsbeboeres yndlingstid.', 'When the summer visitors have gone home, the islands go quiet. For most year-round residents it is their favourite time.', 'Wenn die Sommergäste abgereist sind, wird es still auf den Inseln. Für die meisten Bewohner ist das die schönste Zeit.'),
  ('Nyt fra øerne', 'News from the islands', 'Neues von den Inseln'),
  ('Det, der sker herovre, står ikke i avisen. Det står i Facebook-grupperne.', 'What happens over here is not in the newspaper. It is in the Facebook groups.', 'Was hier passiert, steht nicht in der Zeitung. Es steht in den Facebook-Gruppen.'),
  ('Sommerhusene · januar', 'The summer houses · January', 'Die Ferienhäuser · Januar'),
@@ -86,16 +85,12 @@ SIDER_NY["oebo.html"] = [
  ('Kirkestien og kystruten ligger lige til en gåtur efter aftensmaden, og dæmningen til Lilleø er en af øernes fineste cykelture.', 'The church path and the coastal route are just right for a walk after dinner, and the causeway to Lilleø is one of the nicest bike rides on the islands.', 'Der Kirchweg und die Küstenroute eignen sich gut für einen Spaziergang nach dem Abendessen, und der Damm nach Lilleø ist eine der schönsten Radtouren der Inseln.'),
  ('Se stierne på kortet →', 'See the trails on the map →', 'Die Wege auf der Karte →'),
  ('Frossen strand med badebro, og folk der går ude på isen', 'Frozen beach with a jetty, and people walking out on the ice', 'Gefrorener Strand mit Badesteg, Menschen gehen auf dem Eis'),
- ('Når sommerhusene lukker ned, falder der ro over øerne. Strandene er tomme, lyset er lavt, og man hilser på alle, man møder på vejen.', 'When the summer houses close up, the islands go quiet. The beaches are empty, the light is low, and you say hello to everyone you meet on the road.', 'Wenn die Ferienhäuser schließen, wird es ruhig auf den Inseln. Die Strände sind leer, das Licht steht tief, und man grüßt jeden, dem man auf der Straße begegnet.'),
- ('Om vinteren er fællesskabet ekstra vigtigt. Købmanden, julebankoen og fællesspisningerne er der, man mødes.', 'In winter the community matters even more. The village shop, the Christmas bingo and the shared dinners are where people meet.', 'Im Winter ist die Gemeinschaft besonders wichtig. Man trifft sich im Kaufmannsladen, beim Weihnachtsbingo und beim gemeinsamen Essen.'),
  ('Lille træbro ud i vandet under en grå himmel', 'Small wooden jetty out into the water under a grey sky', 'Kleiner Holzsteg ins Wasser unter grauem Himmel'),
  ('Nyheder, aflysninger, samkørsel til færgen og ting til salg: meget af øernes hverdagssnak foregår i Facebook-grupperne.', "News, cancellations, lifts to the ferry and things for sale: much of the islands' everyday chat happens in the Facebook groups.", 'Neuigkeiten, Absagen, Mitfahrgelegenheiten zur Fähre und Dinge zu verkaufen: Vieles aus dem Inselalltag läuft über die Facebook-Gruppen.'),
  ('Det er også dér, beboerforeningen slår arrangementer og praktiske beskeder op, så grupperne er det bedste sted at holde sig opdateret.', "That is also where the residents' association posts events and practical notices, so the groups are the best place to keep up to date.", 'Dort veröffentlicht auch der Bewohnerverein Veranstaltungen und praktische Hinweise. Die Gruppen sind also der beste Ort, um auf dem Laufenden zu bleiben.'),
  ('Find Facebook-grupperne →', 'Find the Facebook groups →', 'Zu den Facebook-Gruppen →'),
  ('content="Praktisk information for helårs- og sommerhusbeboere på Askø og Lilleø: beboerforening, færge, Facebook-grupper og boliger til salg."', 'content="Practical information for year-round and summer residents on Askø and Lilleø: the residents\' association, the ferry, Facebook groups and homes for sale."', 'content="Praktische Informationen für Bewohner und Ferienhausbesitzer auf Askø und Lilleø: Bewohnerverein, Fähre, Facebook-Gruppen und Häuser zu verkaufen."'),
  ('alt="Gammelt bindingsværkshus under et stort træ i landsbyen"', 'alt="Old half-timbered house under a large tree in the village"', 'alt="Altes Fachwerkhaus unter einem großen Baum im Dorf"'),
- ('alt="Øboere i kajak ved havnen"', 'alt="Islanders in kayaks at the harbour"', 'alt="Inselbewohner im Kajak am Hafen"'),
- ('alt="Hest på en fold ved en gård på øen"', 'alt="Horse in a paddock by a farm on the island"', 'alt="Pferd auf einer Koppel bei einem Hof auf der Insel"'),
  ('alt="Askø-færgen på spejlblankt vand en stille sommerdag"', 'alt="The Askø ferry on mirror-calm water on a still summer day"', 'alt="Die Askø-Fähre auf spiegelglattem Wasser an einem stillen Sommertag"'),
  ('alt="Sommerhus i mørkt træ med terrasse og stort græsareal på Askø"', 'alt="Dark wooden summer house with a terrace and a large lawn on Askø"', 'alt="Ferienhaus aus dunklem Holz mit Terrasse und großer Rasenfläche auf Askø"'),
  ('alt="Havestol under en birk med udsigt over vandet"', 'alt="Garden chair under a birch tree looking out over the water"', 'alt="Gartenstuhl unter einer Birke mit Blick aufs Wasser"'),
@@ -116,7 +111,6 @@ SIDER_NY["oe-liv.html"] = [
  ('Sådan lever man på øerne', 'How people live on the islands', 'So lebt man auf den Inseln'),
  ('Butikken, havnen, plantagerne og naboerne. Tryk på et kort for at læse mere.', 'The shop, the harbour, the orchards and the neighbours. Tap a card to read more.', 'Der Laden, der Hafen, die Plantagen und die Nachbarn. Tippe auf eine Karte, um mehr zu lesen.'),
  ('Købmanden', 'The village shop', 'Der Kaufmannsladen'),
- ('Øens samlingspunkt, holdt åben af frivillige. Kaffe, kage og dagens snak.', "The island's meeting place, kept open by volunteers. Coffee, cake and the day's chat.", 'Der Treffpunkt der Insel, von Freiwilligen geöffnet gehalten. Kaffee, Kuchen und ein Schwatz.'),
  ('Læs mere →', 'Read more →', 'Mehr lesen →'),
  ('Havnen og sejlklubben', 'The harbour and the sailing club', 'Hafen und Segelclub'),
  ('Sejlklubben driver havnen på øens sydspids, med havnehus, 60 bådpladser og et fast årshjul.', "The sailing club runs the harbour at the island's southern tip, with a harbour house, 60 berths and a fixed yearly calendar.", 'Der Segelclub betreibt den Hafen an der Südspitze der Insel, mit Hafenhaus, 60 Liegeplätzen und einem festen Jahresablauf.'),
@@ -152,7 +146,6 @@ SIDER_NY["oe-liv.html"] = [
  ('<strong>Så er du medlem.</strong> Kontingentet betales en gang om året.', "<strong>That's it, you are a member.</strong> The fee is paid once a year.", '<strong>Schon bist du Mitglied.</strong> Der Beitrag wird einmal im Jahr bezahlt.'),
  ('De frivillige', 'The volunteers', 'Die Freiwilligen'),
  ('Købmanden drives af frivillige', 'The village shop is run by volunteers', 'Der Kaufmannsladen wird von Freiwilligen betrieben'),
- ('Hos øens købmand står frivillige klar med lokale produkter, kaffe og kage, postkort og T-shirts. Uden dem var der ingen butik. Vil du give en hånd med, så kig forbi og sig hej.', "At the island's shop, volunteers are ready with local produce, coffee and cake, postcards and T-shirts. Without them there would be no shop. If you would like to lend a hand, drop by and say hello.", 'Im Kaufmannsladen der Insel stehen Freiwillige mit regionalen Produkten, Kaffee und Kuchen, Postkarten und T-Shirts bereit. Ohne sie gäbe es keinen Laden. Wer mithelfen möchte, schaut einfach vorbei und sagt Hallo.'),
  ('Se købmandens åbningstider', 'Shop opening hours (in Danish)', 'Öffnungszeiten des Ladens (auf Dänisch)'),
  ('Følg købmanden på Facebook', 'Follow the shop on Facebook', 'Den Laden auf Facebook verfolgen'),
  ('Endnu en forening', 'One more association', 'Noch ein Verein'),
@@ -203,7 +196,6 @@ SIDER_NY["oe-liv.html"] = [
  ('Naboer om et bord med øl og mad i haven en sommeraften', 'Neighbours around a table with beer and food in the garden on a summer evening', 'Nachbarn an einem Tisch mit Bier und Essen im Garten an einem Sommerabend'),
  ('To frivillige i nissehuer ved juletræet i butikken', 'Two volunteers in Santa hats by the Christmas tree in the shop', 'Zwei Freiwillige mit Weihnachtsmützen am Weihnachtsbaum im Laden'),
  ('Den frivilligdrevne andelskøbmand åbnede i 2010 og blev hurtigt øens sociale samlingspunkt. Andelsforeningen driver butikken med frivillige kræfter, og Butiksforeningen ejer og vedligeholder bygningen.', "The volunteer-run co-operative shop opened in 2010 and quickly became the island's social meeting point. The co-operative runs the shop with volunteers, and the shop association owns and maintains the building.", 'Der von Freiwilligen geführte Genossenschaftsladen öffnete 2010 und wurde schnell zum Treffpunkt der Insel. Die Genossenschaft betreibt den Laden mit Freiwilligen, der Ladenverein besitzt und unterhält das Gebäude.'),
- ('Her handler man dagligvarer og lokale produkter, men mange kommer lige så meget for kaffen, kagen og en snak. Vil du give en hånd med, så kig forbi og sig hej.', 'People shop for groceries and local produce here, but many come just as much for the coffee, the cake and a chat. If you would like to lend a hand, drop by and say hello.', 'Hier kauft man Lebensmittel und regionale Produkte, aber viele kommen genauso wegen Kaffee, Kuchen und einem Schwatz. Wer mithelfen möchte, schaut einfach vorbei und sagt Hallo.'),
  ('Se købmandens åbningstider →', 'Shop opening hours (in Danish) →', 'Öffnungszeiten des Ladens (auf Dänisch) →'),
  ('Havnehuset på Askø med sejlbåde ved broen', 'The harbour house on Askø with sailing boats at the jetty', 'Das Hafenhaus auf Askø mit Segelbooten am Steg'),
  ('Askø Sejlklub blev stiftet i 1980 og har siden 2013 varetaget havnefogedfunktionen i Askø Havn. Klubben holder havnehuset klar til både medlemmer og tilsejlende gæster.', 'Askø Sejlklub was founded in 1980 and has been the harbour master at Askø harbour since 2013. The club keeps the harbour house ready for both members and visiting sailors.', 'Askø Sejlklub wurde 1980 gegründet und übernimmt seit 2013 die Aufgaben des Hafenmeisters im Hafen von Askø. Der Club hält das Hafenhaus für Mitglieder und Gastsegler bereit.'),
@@ -317,7 +309,6 @@ SIDER_NY["historie.html"] = [
  ('Tæt på katastrofe', 'Close to disaster', 'Knapp an der Katastrophe vorbei'),
  ('En kraftig stormflod presser vandet hårdt mod diget mellem Askø og Lilleø. Kun hurtig indsats fra lokale landmænd om natten forhindrer, at sommerhusområdet oversvømmes.', 'A severe storm flood pushes the water hard against the dike between Askø and Lilleø. Only quick work by local farmers during the night stops the summer house area from flooding.', 'Eine schwere Sturmflut drückt das Wasser hart gegen den Deich zwischen Askø und Lilleø. Nur der schnelle Einsatz der Landwirte in der Nacht verhindert, dass das Ferienhausgebiet überflutet wird.'),
  ('Ny andelskøbmand', 'A new co-operative shop', 'Ein neuer Genossenschaftsladen'),
- ('Den frivilligdrevne købmand åbner og bliver hurtigt øens sociale samlingspunkt: kaffe, kage og en snak, som stadig er en fast del af ø-livet.', "The volunteer-run village shop opens and quickly becomes the island's social meeting point: coffee, cake and a chat, still a fixed part of island life.", 'Der von Freiwilligen geführte Kaufmannsladen öffnet und wird schnell zum Treffpunkt der Insel: Kaffee, Kuchen und ein Schwatz gehören bis heute zum Inselleben.'),
  ('Først med fibernet', 'First with fibre broadband', 'Als Erste mit Glasfaser'),
  ('Askø bliver den første af Danmarks 27 småøer med fibernet, et vigtigt skridt for både helårsbeboere og sommerhusbeboere.', "Askø becomes the first of Denmark's 27 small islands with fibre broadband, an important step for year-round and summer residents alike.", 'Askø bekommt als erste der 27 kleinen dänischen Inseln Glasfaser, ein wichtiger Schritt für Bewohner und Ferienhausbesitzer.'),
  ('Kongeligt besøg', 'A royal visit', 'Königlicher Besuch'),
@@ -403,6 +394,3 @@ SIDER_NY["kalender.html"] = [
  ('alt="Svaner på vandet ved Askø"', 'alt="Swans on the water off Askø"', 'alt="Schwäne auf dem Wasser vor Askø"'),
 ]
 
-# Beredskabet på Øbo (dec 2026)
-from tekster import BEREDSKAB
-SIDER_NY["oebo.html"].append(BEREDSKAB)

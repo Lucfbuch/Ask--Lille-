@@ -9,6 +9,7 @@ SIDER = ["index.html", "turist.html", "sejlere.html", "oebo.html", "oe-liv.html"
 
 from tekster import FAELLES, SIDE, NAV, FOOT, FB_SEKTION
 from tekster_sider import SIDER_NY
+from tekster_rettelser import RETTELSER, FOER
 import json
 
 def hreflang(fil):
@@ -78,10 +79,15 @@ def byg(fil, sprog):
     if fil == "index.html":
         html, n = re.subn(r'<section class="tight" id="foelg-med">.*?</section>', FB_SEKTION[sprog], html, count=1, flags=re.S)
         if n != 1: fejl.append(f"[{hvor}] foelg-med-sektion ikke fundet")
+    for row in FOER.get(fil, []):
+        html = erstat(html, row[0], row[i], hvor)
     for row in SIDE.get(fil, []):
         html = erstat(html, row[0], row[i], hvor)
     for row in sorted(SIDER_NY.get(fil, []), key=lambda r: -len(r[0])):
         html = erstat_hel(html, row[0], row[i], hvor)
+    # nyere danske tekster, som de gamle rækker ikke længere rammer
+    for row in sorted(RETTELSER.get(fil, []), key=lambda r: -len(r[0])):
+        html = erstat(html, row[0], row[i], hvor)
     for row in FAELLES:
         html = html.replace(row[0], row[i])
     html = html.replace('<html lang="da">', f'<html lang="{sprog}">')
