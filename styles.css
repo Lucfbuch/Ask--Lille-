@@ -1427,9 +1427,9 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 /* ===== Magasin-masthead på pc (dec 2026, Lucas valgte forslag 4): stort logo øverst,
    alle seks menupunkter på én linje mellem to streger. Telefonens menu er uændret. ===== */
 @media(min-width:1101px){
-  .nav-inner.nav-delt{height:auto;grid-template-columns:1fr auto auto 1fr;grid-template-rows:70px 50px;column-gap:0;row-gap:0;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+  .nav-inner.nav-delt{height:auto;grid-template-columns:1fr auto auto 1fr;grid-template-rows:56px 40px;column-gap:0;row-gap:0}
   .nav-delt .nav-hoejre{display:contents}
-  .nav-delt .brand{grid-column:2/4;grid-row:1;font-size:34px;transition:font-size .35s cubic-bezier(.4,0,.2,1)}
+  .nav-delt .brand{grid-column:2/4;grid-row:1;font-size:30px}
   .nav-delt .sprog{grid-column:1;grid-row:1;justify-self:start}
   .nav-delt .sprog-menu{right:auto;left:0}
   .nav-hoejre .nav-cta{grid-column:4;grid-row:1;justify-self:end}
@@ -1441,11 +1441,16 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
   .nav-delt .nav-links a:hover{color:#9A3B26}
   nav.top,nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
   /* Ved scroll: menuen bliver lavere i stedet for at glide op; færgen følger underkanten */
-  nav.top.kompakt,nav.top.kompakt .nav-inner{transform:none}
-  nav.top.kompakt .nav-inner.nav-delt{grid-template-rows:50px 46px}
-  nav.top.kompakt .brand{font-size:26px}
-  body>.overfart{top:99px}
-  body>.overfart.op{transform:translateY(-24px)}
+  /* Højden i sidens layout er altid den samme (ellers hopper siden, og menuen ryster frem og tilbage ved grænsen).
+     Ved scroll glider menuen 16px op, og logo-rækken rykkes 8px ned og bliver mindre. */
+  nav.top.kompakt{transform:translateY(-16px)}
+  nav.top.kompakt .nav-inner{transform:none}
+  .nav-delt .brand,.nav-delt .sprog,.nav-hoejre .nav-cta{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .nav-delt .sprog{transform-origin:0 50%}.nav-hoejre .nav-cta{transform-origin:100% 50%}
+  nav.top.kompakt .nav-delt .brand{transform:translateY(8px) scale(.82)}
+  nav.top.kompakt .nav-delt .sprog,nav.top.kompakt .nav-hoejre .nav-cta{transform:translateY(8px) scale(.9)}
+  body>.overfart{top:75px}
+  body>.overfart.op{transform:translateY(-16px)}
 }
 @media(min-width:1101px) and (max-width:1280px){.nav-delt .nav-links{gap:28px}}
-@media(min-width:1101px){section[id]{scroll-margin-top:112px}.medlem{scroll-margin-top:130px}}
+@media(min-width:1101px){section[id]{scroll-margin-top:96px}.medlem{scroll-margin-top:110px}}
