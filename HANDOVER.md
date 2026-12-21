@@ -211,3 +211,7 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 - Siderne bygges af `python3 aarstider/byg.py` ud fra `aarstider/billeder.json`. Menu, footer og versionsnumre kommer fra `billedarkiv.html`, så byg igen, når de ændres.
 - Brug kun billeder, vi har lov til at vise. `kilde` i `billeder.json` er filnavnet på originalen.
 - Årstiden er tjekket 21. dec 2026 ud fra den dato, kameraet har gemt i originalerne (EXIF `DateTimeOriginal`). 45 af de 81 er læst direkte; resten er placeret efter samme fotografs billednumre eller motivet. Marts-maj er forår, juni-august sommer, september-november efterår, december-februar vinter. Snemanden er fra 28. november, men ligger under vinter, fordi der er sne. Filerne i `indsendte-billeder/` har mistet datoen, så slå op i originalen i mailen, når et nyt billede skal ind.
+
+## 14. Links til foreninger (dec 2026)
+
+- Foreninger, købmand, kirke og café skal linke til deres egen hjemmeside: `askoe-nyt.dk` (grundejerforening, vandværk og Kirkevig), `www.askoe-koebmand.dk`, `askø-sejlklub.dk` (skrives `xn--ask-sejlklub-xjb.dk`), `sogn.dk/askoe` og `askoe-krukken.dk`. Facebook kun, når der ikke er en hjemmeside (jagtforeningen). Beboerforeningen har kun denne side. Museets side, `askoemuseum.dk`, viser en fejl og må ikke linkes, før den virker.
