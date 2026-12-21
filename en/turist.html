@@ -543,7 +543,7 @@
         "Askø Museum is run by volunteers and collects the island's history: photographs, tools and stories from the days when the island had a dairy, a school and dozens of farms.",
         "The museum is in the outbuilding by the rectory, close to the church, but is only open a few days a year, mostly in summer. Opening days are posted in the island's Facebook group (in Danish)."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Ask about opening days in the Facebook group →" }
+      link: { url: "https://www.facebook.com/groups/41350540776", txt: "Ask about opening days in the Facebook group →" }
     },
     kirkesti: {
       titel: "Askø Church Path",
@@ -606,7 +606,7 @@
         "In summer, several islanders and holiday-home owners often put a table out by the road. Some sell bric-a-brac, old china and clothes, others sell potatoes, vegetables and fruit from their own gardens. In late summer and autumn there is also pick-your-own apples and pears in the orchards on Lilleø.",
         "It is seasonal, and what is out changes from week to week. So cycle slowly and look out for tables and signs at the roadside. Bring MobilePay or cash. Flea markets and pick-your-own are usually announced in the island's Facebook group (in Danish)."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "See posts in the Facebook group →" }
+      link: { url: "https://www.facebook.com/groups/41350540776", txt: "See posts in the Facebook group →" }
     },
     produkter: {
       titel: "Local produce",
@@ -650,7 +650,12 @@
       billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Photo coming soon</span><span class="ph-note">' + (e.note || '') + '</span></div>';
     }
     if(e.link){
-      link.href = e.link.url; link.textContent = e.link.txt; link.hidden = false;
+      link.href = e.link.url; link.textContent = '';
+      e.link.txt.split(/(\S+-\S+)/).forEach((d, i) => {
+        if(i % 2){ const s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = d; link.append(s); }
+        else if(d) link.append(d);
+      });
+      link.hidden = false;
     } else { link.hidden = true; }
     modal.hidden = false; modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';

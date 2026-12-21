@@ -543,7 +543,7 @@
         "Askø Museum drives af frivillige og samler øens historie: fotografier, redskaber og fortællinger fra dengang øen havde mejeri, skole og snesevis af landbrug.",
         "Museet ligger i sidebygningen ved Præstegården, tæt på kirken, men har kun åbent få dage om året, mest om sommeren. Åbningsdagene bliver slået op i øens Facebook-gruppe."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Spørg om åbningsdage i Facebook-gruppen →" }
+      link: { url: "https://www.facebook.com/groups/41350540776", txt: "Spørg om åbningsdage i Facebook-gruppen →" }
     },
     kirkesti: {
       titel: "Askø Kirkesti",
@@ -606,7 +606,7 @@
         "Om sommeren sætter flere øboere og sommerhusbeboere ofte et bord ud ved vejen. Nogle sælger lopper, gammelt porcelæn og tøj, andre sælger kartofler, grøntsager og frugt fra deres egen have. Sidst på sommeren og i efteråret er der også selvpluk af æbler og pærer i plantagerne på Lilleø.",
         "Det er sæsonbetonet, og hvad der står ude, skifter fra uge til uge. Så cykl stille og roligt og hold øje med borde og skilte ved vejkanten. Tag MobilePay eller kontanter med. Loppemarkeder og selvpluk bliver som regel slået op i øens Facebook-gruppe."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Se opslag i Facebook-gruppen →" }
+      link: { url: "https://www.facebook.com/groups/41350540776", txt: "Se opslag i Facebook-gruppen →" }
     },
     produkter: {
       titel: "Lokale produkter",
@@ -650,7 +650,12 @@
       billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">' + (e.note || '') + '</span></div>';
     }
     if(e.link){
-      link.href = e.link.url; link.textContent = e.link.txt; link.hidden = false;
+      link.href = e.link.url; link.textContent = '';
+      e.link.txt.split(/(\S+-\S+)/).forEach((d, i) => {
+        if(i % 2){ const s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = d; link.append(s); }
+        else if(d) link.append(d);
+      });
+      link.hidden = false;
     } else { link.hidden = true; }
     modal.hidden = false; modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';

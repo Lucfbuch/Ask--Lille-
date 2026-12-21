@@ -413,7 +413,7 @@ button.foto-kort:hover .fk-billede img{transform:scale(1.06)}
 .im-luk:hover{background:rgba(12,34,41,.85)}
 .im-link{display:inline-block;margin-top:6px;background:var(--aeble);color:#fff;text-decoration:none;
   font-weight:600;font-family:'Bricolage Grotesque',sans-serif;font-size:14px;padding:11px 22px;
-  border-radius:999px;transition:background .15s}
+  border-radius:999px;transition:background .15s;text-wrap:balance}
 .im-link:hover{background:var(--aeble-moerk)}
 .im-link[hidden]{display:none}
 @media(max-width:520px){.im-indhold{padding:20px 20px 24px}.im-indhold h3{font-size:22px}}

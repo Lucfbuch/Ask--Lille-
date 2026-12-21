@@ -543,7 +543,7 @@
         "Das Askø Museum wird von Freiwilligen betrieben und bewahrt die Geschichte der Insel: Fotos, Werkzeuge und Erzählungen aus der Zeit, als die Insel eine Meierei, eine Schule und Dutzende Höfe hatte.",
         "Das Museum liegt im Nebengebäude am Pfarrhof, nah an der Kirche, hat aber nur wenige Tage im Jahr geöffnet, meist im Sommer. Die Öffnungstage werden in der Facebook-Gruppe der Insel angekündigt (auf Dänisch)."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Nach Öffnungstagen in der Facebook-Gruppe fragen →" }
+      link: { url: "https://www.facebook.com/groups/41350540776", txt: "Nach Öffnungstagen in der Facebook-Gruppe fragen →" }
     },
     kirkesti: {
       titel: "Kirchenpfad von Askø",
@@ -606,7 +606,7 @@
         "Im Sommer stellen mehrere Inselbewohner und Ferienhausbesitzer oft einen Tisch an die Straße. Manche verkaufen Trödel, altes Porzellan und Kleidung, andere Kartoffeln, Gemüse und Obst aus dem eigenen Garten. Im Spätsommer und Herbst kann man in den Plantagen auf Lilleø außerdem Äpfel und Birnen selbst pflücken.",
         "Das ist saisonabhängig, und was draußen steht, wechselt von Woche zu Woche. Fahren Sie also gemütlich Rad und achten Sie auf Tische und Schilder am Straßenrand. Nehmen Sie Bargeld oder MobilePay mit. Flohmärkte und Selbstpflücken werden meist in der Facebook-Gruppe der Insel angekündigt (auf Dänisch)."
       ],
-      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Beiträge in der Facebook-Gruppe →" }
+      link: { url: "https://www.facebook.com/groups/41350540776", txt: "Beiträge in der Facebook-Gruppe →" }
     },
     produkter: {
       titel: "Produkte von der Insel",
@@ -650,7 +650,12 @@
       billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Foto folgt</span><span class="ph-note">' + (e.note || '') + '</span></div>';
     }
     if(e.link){
-      link.href = e.link.url; link.textContent = e.link.txt; link.hidden = false;
+      link.href = e.link.url; link.textContent = '';
+      e.link.txt.split(/(\S+-\S+)/).forEach((d, i) => {
+        if(i % 2){ const s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = d; link.append(s); }
+        else if(d) link.append(d);
+      });
+      link.hidden = false;
     } else { link.hidden = true; }
     modal.hidden = false; modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
