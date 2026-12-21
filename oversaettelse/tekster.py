@@ -115,7 +115,7 @@ FOOT["de"] = f'''<footer>
   </div>
 </footer>'''
 
-def _fb(label, h2, lede, kort, aabn, note, kalender, grupper):
+def _fb(label, h2, lede, kort, aabn, note, kalender, grupper, ig, ig_aabn):
     urls = ["https://www.facebook.com/groups/41350540776",
             "https://www.facebook.com/groups/274171836434132",
             "https://www.facebook.com/groups/146740974084389"]
@@ -134,6 +134,7 @@ def _fb(label, h2, lede, kort, aabn, note, kalender, grupper):
     <div class="grid-3">
 {k}
     </div>
+    <a class="ig-raekke reveal" href="https://www.instagram.com/askoe_lilleoe/"><svg class="ig" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span class="ig-tekst"><strong>{ig}</strong><span>@askoe_lilleoe</span></span><span class="pil">{ig_aabn}</span></a>
     <p class="kort-note reveal" style="margin-top:20px">{note}</p>
     <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px" class="reveal"><a class="btn btn-primary" href="kalender.html#kalender">{kalender}</a><a class="btn btn-ghost" href="kalender.html#grupper">{grupper}</a></p>
   </div>
@@ -147,7 +148,8 @@ FB_SEKTION = {
             ("Island nature", "Share sightings and photos of the wildlife and plants on Askø, Lilleø, Fejø, Femø and Møn.")],
            "Open the group →",
            "The groups are run by their own admins, so the descriptions here are only a guide.",
-           "See the calendar", "See all the groups"),
+           "See the calendar", "See all the groups",
+           "Photos from the islands on Instagram", "Open the profile →"),
  "de": _fb("Neuigkeiten & Veranstaltungen", "Was auf den Inseln los ist",
            "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Viele Termine findest du auch im <a href=\"kalender.html#kalender\">Kalender unter Aktivitäten</a> hier auf der Seite. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
            [("Askø & Lilleø", "Die große gemeinsame Gruppe für alle, die mit den Inseln verbunden sind."),
@@ -155,7 +157,8 @@ FB_SEKTION = {
             ("Natur der Inseln", "Beobachtungen und Fotos von Tieren und Pflanzen auf Askø, Lilleø, Fejø, Femø und Møn teilen.")],
            "Gruppe öffnen →",
            "Die Gruppen werden von ihren eigenen Administratoren betreut, die Beschreibungen hier sind daher nur ein Anhaltspunkt.",
-           "Zum Kalender", "Alle Gruppen ansehen"),
+           "Zum Kalender", "Alle Gruppen ansehen",
+           "Bilder von den Inseln auf Instagram", "Profil öffnen →"),
 }
 
 # Fælles tekster (vejviser-kortet findes på både turist og sejlere). Køres EFTER sidens egne par.
@@ -443,6 +446,8 @@ SIDE["turist.html"] = [
   '"The farm shop sells local produce from the islands, and it is the only place that sells Lilleø wine: wine made from grapes grown on Lilleø, out in the middle of the sea.",\n        "A bottle of Lilleø wine is probably the best souvenir the islands have. Drop by and taste what two small islands can do."',
   '"Im Hofladen finden Sie regionale Produkte von den Inseln, und er ist der einzige Händler des Lilleø-Weins: Wein aus Trauben, die auf Lilleø mitten im Meer wachsen.",\n        "Eine Flasche Lilleø-Wein ist wohl das schönste Andenken der Inseln. Schauen Sie vorbei und probieren Sie, was zwei kleine Inseln können."'),
  ('txt: "Læs om Lilleø-vinen →"', 'txt: "About Lilleø wine →"', 'txt: "Über den Lilleø-Wein →"'),
+ ('txt: "Krukken på Instagram"', 'txt: "Krukken on Instagram"', 'txt: "Krukken auf Instagram"'),
+ ('txt: "Vingården på Instagram"', 'txt: "The vineyard on Instagram"', 'txt: "Das Weingut auf Instagram"'),
  ('titel: "Fugleparadiset",\n      img: "images/fugle-daemning.jpg", alt: "Hættemåger letter fra dæmningen mellem Askø og Lilleø"', 'titel: "Birdlife",\n      img: "images/fugle-daemning.jpg", alt: "Black-headed gulls taking off from the causeway between Askø and Lilleø"', 'titel: "Vogelparadies",\n      img: "images/fugle-daemning.jpg", alt: "Lachmöwen fliegen vom Damm zwischen Askø und Lilleø auf"'),
  ('"De flade strandenge omkring øerne er et spisekammer for vadefugle, og over markerne kredser rovfuglene efter bytte. Forår og efterår passerer trækfuglene i store tal. Havørnen ses tit, og tårnfalke har ynglet i kirketårnet. Ude ved Østerhoved er der god chance for at se sæler og marsvin.",\n        "Tag kikkerten med og find en bænk med udsigt. Det bedste lys er tidlig morgen og sen eftermiddag.",\n        "Hent også den gratis app Merlin Bird ID, inden du tager afsted. Den lytter med gennem telefonens mikrofon og viser, hvilke fugle den kan høre. Det passer godt til Askø, hvor der er så stille, at fuglene er nemme at høre, også dem, der gemmer sig i hegn og strandenge."\n      ],\n      link: { url: "https://www.merlinbirds.org/", txt: "Hent Merlin-appen →" }',
   '"The flat salt meadows around the islands are a larder for waders, and birds of prey circle over the fields. In spring and autumn, migrating birds pass through in large numbers. White-tailed eagles are a common sight, and kestrels have nested in the church tower. Out at Østerhoved you have a good chance of seeing seals and harbour porpoises.",\n        "Bring binoculars and find a bench with a view. The best light is early morning and late afternoon.",\n        "It is also worth downloading the free app Merlin Bird ID before you set off. It listens through your phone\'s microphone and shows you which birds it can hear. That works well on Askø, where it is quiet enough to hear the birds clearly, even the ones hiding in the hedgerows and salt meadows."\n      ],\n      link: { url: "https://www.merlinbirds.org/", txt: "Get the Merlin app →" }',
