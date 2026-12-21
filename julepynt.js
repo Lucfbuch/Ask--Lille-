@@ -32,7 +32,7 @@
     ['#24502F', '#1E4529', '#2C5B37'],
     ['#3C7044', '#4B8150', '#34663D', '#6C9A66']
   ];
-  function kvist(x, y, v, laengde, lag) {
+  function kvist(x, y, v, laengde, lag, naal) {
     const krum = mellem(-0.35, 0.35), n = Math.round(laengde / (1.35 * s)), toner = TONER[lag];
     let px = x, py = y;
     const punkter = [];
@@ -48,7 +48,7 @@
     // Nålene samles pr. farve, så hver kvist kun kræver få strøg
     const farver = toner.map(() => new Path2D());
     punkter.forEach(([ax, ay, w], i) => {
-      const l = 8.5 * s * (1 - 0.55 * i / n);
+      const l = 8.5 * s * naal * (1 - 0.55 * i / n);
       for (const side of [-1, 1]) {
         const a = w + side * mellem(0.6, 1.05), r = l * mellem(0.75, 1.1);
         const f = farver[Math.floor(rnd() * toner.length)];
@@ -154,6 +154,23 @@
     c.restore();
   }
 
+  // Versioner: hvor granen ligger (tykkelse 0-1 langs kanten), hvor langt der er mellem lysene, og hvad der sidder på.
+  // Et sted på kanten er [side, t]: o(ven), h(øjre), n(eden), v(enstre), og t er 0-1 fra venstre eller oppefra.
+  const toning = (t, fra, til) => Math.max(0, Math.min(1, (t - fra) / (til - fra)));
+  const VERSIONER = {
+    // 1: et hjørne med gran, sløjfe og lidt bær
+    1: { tyk: (d, t) => d === 'o' ? toning(t, .58, 1) : d === 'h' ? toning(t, .3, 0) : 0, pynt: [[baer, 'o', .84]], sloejfe: [1, 0, .8] },
+    // 2: smal gran langs overkanten med små lys
+    2: { tyk: (d, t) => d === 'o' ? .62 : d === 'h' || d === 'v' ? .62 * toning(t, .16, 0) : 0, lys: 52, pynt: [] },
+    // 3: kun en lyskæde rundt om billederne
+    3: { tyk: () => 0, lys: 34, ledning: true, pynt: [] },
+    // 4: to hjørner over for hinanden, kun gran og bær
+    4: { tyk: (d, t) => d === 'o' ? toning(t, .36, 0) : d === 'v' ? toning(t, .26, 0) : d === 'n' ? toning(t, .64, 1) : toning(t, .74, 1), pynt: [[baer, 'o', .1], [baer, 'n', .9]] },
+    // 5: tynd gran hele vejen rundt, uden pynt
+    5: { tyk: () => .3, pynt: [] }
+  };
+  const VALG = VERSIONER[new URLSearchParams(location.search).get('pynt')] || VERSIONER[1];
+
   function tegn() {
     const B = collage.offsetWidth, H = collage.offsetHeight;
     if (!B || !H) return;
@@ -166,58 +183,38 @@
     c.setTransform(dpr, 0, 0, dpr, KANT * dpr, KANT * dpr);
     c.lineCap = 'round';
 
-    // Kransens linje med uret fra øverste venstre hjørne: [x, y, retning, tykkelse]
-    const linje = [], trin = 6 * s, haeng = forside ? 30 * s : 0;
-    // På undersiderne ligger kransen lidt længere ude, så den ikke dækker ansigter eller arkivets navn på billederne
-    const u = forside ? 0 : 11 * s;
-    const langs = (n, f) => { for (let i = 0; i < n; i++) linje.push(f(i / n)); };
-    const bue = t => haeng * Math.sin(Math.PI * ((t * 2) % 1)); // to buer
-    langs(Math.round(B / trin), t => [-u + t * (B + 2 * u), bue(t) - u, Math.atan2(bue(Math.min(.999, t + .005)) - bue(t), B * .005) * (forside ? 1 : 0), 1]);
-    langs(Math.round(H / trin), t => [B + u, -u + t * (H + 2 * u), Math.PI / 2, 1 - .3 * t]);
-    langs(Math.round(B / trin), t => [B + u - t * (B + 2 * u), H + u, Math.PI, .7]);
-    langs(Math.round(H / trin), t => [-u, H + u - t * (H + 2 * u), -Math.PI / 2, .7 + .3 * t]);
-
-    // Gran i tre lag: mørkt bagest, lyst forrest
-    c.save(); skygge(true); c.lineWidth = 11 * s; c.lineJoin = 'round'; c.strokeStyle = TONER[0][0];
-    c.beginPath(); linje.forEach(p => c.lineTo(p[0], p[1])); c.closePath(); c.stroke(); c.restore();
-    for (let lag = 0; lag < 3; lag++) {
-      linje.forEach(([x, y, v, tyk], i) => {
-        if (lag === 2 && i % 2) return;
-        const side = (i + lag) % 2 ? 1 : -1;
-        kvist(x + mellem(-2, 2) * s, y + mellem(-2, 2) * s, v + side * mellem(.3, lag === 2 ? .7 : .95), mellem(14, 26) * s * tyk, lag);
-      });
+    const paa = (d, t) => d === 'o' ? [t * B, 0] : d === 'h' ? [B, t * H] : d === 'n' ? [t * B, H] : [0, t * H];
+    // Kanten gås igennem med uret. Granen peger væk fra sit tykkeste sted, så grenene løber ud i spidser.
+    const linje = [], trin = 6 * s;
+    for (const [d, l] of [['o', B], ['h', H], ['n', B], ['v', H]]) {
+      const n = Math.round(l / trin);
+      for (let i = 0; i < n; i++) {
+        const t = d === 'o' || d === 'h' ? i / n : 1 - i / n, tyk = VALG.tyk(d, t), frem = VALG.tyk(d, Math.min(1, t + .02)) - tyk;
+        const akse = d === 'o' || d === 'n' ? 0 : Math.PI / 2;
+        linje.push([...paa(d, t), akse + (frem > .001 ? Math.PI : 0), tyk]);
+      }
     }
-
-    // Pynt på selve kransen, spredt så det aldrig ligger på række
-    const paa = (side, t) => side === 'o' ? [t * B, bue(t) - u] : side === 'h' ? [B + u, t * H] : side === 'n' ? [t * B, H + u] : [-u, t * H];
+    for (let lag = 0; lag < 3; lag++) linje.forEach(([x, y, v, tyk], i) => {
+      if (tyk <= .02 || (lag === 2 && i % 2)) return;
+      const side = (i + lag) % 2 ? 1 : -1;
+      kvist(x + mellem(-2, 2) * s, y + mellem(-2, 2) * s, v + side * mellem(.2, .75) * (.4 + .6 * tyk), mellem(15, 25) * s * (.35 + .65 * tyk), lag, .45 + .55 * tyk);
+    });
     const optaget = [];
-    const saet = (f, side, t, ...r) => { const p = paa(side, t); optaget.push([p[0], p[1], 13 * s]); f(p[0], p[1], ...r); };
-    [['o', .12], ['o', .4], ['o', .63], ['o', .9], ['h', .3], ['h', .62], ['v', .2], ['v', .52], ['v', .8], ['n', .2], ['n', .52], ['n', .8]].forEach(p => saet(baer, ...p));
-    [['h', .16, .3], ['h', .8, -.4], ['v', .36, -.3], ['n', .36, 1.3], ['n', .68, 1.8]].forEach(([a, t, v]) => saet(kogle, a, t, v, .85));
-    [['h', .46, 9, ROED], ['v', .66, 9, GULD], ['v', .1, 8, ROED], ['h', .92, 8, GULD], ['n', .06, 8, ROED]].forEach(([a, t, r, f]) => saet(kugle, a, t, r * s, f));
+    VALG.pynt.forEach(([f, d, t, ...r]) => { const [x, y] = paa(d, t); optaget.push([x, y]); f(x, y, ...r); });
+    if (VALG.sloejfe) { const [x, y, st] = VALG.sloejfe; sloejfe(x * B - 3 * s, y * H + 1 * s, st, .12); }
 
-    if (forside) {
-      // Det, der hænger under de to buer
-      const haengende = (t, ned, f) => { const [x, y] = paa('o', t); snor(x, y, y + ned * s); f(x, y + ned * s); };
-      haengende(.17, 38, (x, y) => kugle(x, y + 12 * s, 12 * s, GULD));
-      haengende(.26, 20, (x, y) => hjerte(x, y + 22 * s, 1.05));
-      haengende(.72, 34, (x, y) => kugle(x, y + 15 * s, 15 * s, ROED));
-      haengende(.81, 26, (x, y) => kugle(x, y + 11 * s, 11 * s, GULD));
-      saet(kogle, 'o', .19, .5, .85);
-      saet(kogle, 'o', .775, -.6, .85);
-      sloejfe(B / 2, 2 * s, 1.05); optaget.push([B / 2, 2 * s, 36 * s]);
-    } else {
-      saet(kogle, 'o', .27, 1.2, .85); saet(kugle, 'o', .52, 9 * s, GULD); saet(kogle, 'o', .76, 1.9, .85);
-      sloejfe(B, -4 * s, .85, .12); optaget.push([B, 0, 34 * s]);
+    if (VALG.ledning) {
+      c.strokeStyle = '#2F4A38'; c.lineWidth = 1.4; c.beginPath(); c.roundRect(0, 0, B, H, 4); c.stroke();
     }
-
-    // Lyskæden: små pærer, der ånder langsomt
     lyslag.textContent = '';
-    const afstand = Math.round(46 * s / trin);
-    for (let i = Math.round(afstand / 2), n = 0; i < linje.length; i += afstand, n++) {
-      const v = linje[i][2], ud = (n % 2 ? 7 : -7) * s;
-      const x = linje[i][0] - Math.sin(v) * ud, y = linje[i][1] + Math.cos(v) * ud;
-      if (optaget.some(([ox, oy, r]) => Math.hypot(ox - x, oy - y) < r)) continue;
+    if (!VALG.lys) return;
+    const omkreds = VALG.ledning ? 2 * (B + H) : 0, antal = VALG.ledning ? Math.round(omkreds / VALG.lys) : Math.round(B / (VALG.lys * Math.max(s, .8)));
+    for (let n = 0; n < antal; n++) {
+      let x, y;
+      if (VALG.ledning) {
+        let l = (n + .5) * omkreds / antal;
+        if (l < B) [x, y] = [l, 0]; else if ((l -= B) < H) [x, y] = [B, l]; else if ((l -= H) < B) [x, y] = [B - l, H]; else [x, y] = [0, H - (l - B)];
+      } else { x = (n + .5) * B / antal; y = (n % 2 ? 4 : -4) * s; }
       const l = document.createElement('i');
       l.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;animation-delay:${-(n * 1.7 % 5).toFixed(1)}s`;
       lyslag.appendChild(l);
