@@ -204,3 +204,9 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 - `billedarkiv.html` (også i `en/` og `de/`) viser kun de billeder, der står i `billedarkiv/billeder.json`. Læg **aldrig** et billede ind, før der er lov til det; skriv hvem der sagde ja i `--tilladelse`.
 - Når et arkiv siger ja: `python3 billedarkiv/arkiv.py tilfoej --data <mappe med data.json og zip> --kilde "Maribo" --tilladelse "..."`. Prøv først med `--proev`. Scriptet henter billederne, sorterer dem efter årti og emne, skriver kreditering og bygger alle tre sprog. `fjern --numre 10,29` tager dem af igen.
 - Billederne beskæres aldrig, så arkivernes vandmærke kan ses. Titler uden oversættelse vises på dansk på en/de; skriv dem ind under `titel` i `billeder.json` og kør `byg`.
+
+## 13. Årstiderne (dec 2026)
+
+- `foraar.html`, `sommer.html`, `efteraar.html` og `vinter.html` (også i `en/` og `de/`) er rene billedgallerier med link fra Naturen på Øbo. Lucas vil have billeder og næsten ingen tekst.
+- Siderne bygges af `python3 aarstider/byg.py` ud fra `aarstider/billeder.json`. Menu, footer og versionsnumre kommer fra `billedarkiv.html`, så byg igen, når de ændres.
+- Brug kun billeder, vi har lov til at vise. `kilde` i `billeder.json` er filnavnet på originalen.

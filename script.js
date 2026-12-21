@@ -754,11 +754,13 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     if(fokus)f.focus();
   }
   faner.forEach((f,i)=>{
-    f.addEventListener('click',()=>vaelg(f));
+    f.addEventListener('click',()=>{vaelg(f);history.replaceState(null,'','#'+f.id)}); // så er emnet valgt, når man går tilbage fra et galleri
     f.addEventListener('keydown',e=>{
       const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
       if(n===null)return;
       e.preventDefault();vaelg(faner[(n+faner.length)%faner.length],true);
     });
   });
+  const valgt=faner.find(f=>'#'+f.id===location.hash);
+  if(valgt){vaelg(valgt);if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward')addEventListener('load',()=>requestAnimationFrame(()=>scrollBy({top:document.querySelector('#hverdagen .sek-label').getBoundingClientRect().top-(innerWidth>1100?195:150),behavior:'instant'})));}
 })();

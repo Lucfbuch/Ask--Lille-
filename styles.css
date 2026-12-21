@@ -1621,3 +1621,43 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 @media(max-width:620px){.emne-valg{grid-template-columns:repeat(3,1fr);margin-bottom:0}.kort-4{margin-top:16px!important}}
 /* Billedkarrusel i dialogen: højere på mobil, så motivet ikke bliver skåret over */
 @media(max-width:620px){#infoModal .im-billede.karrusel{height:auto;aspect-ratio:5/3}}
+
+/* ===== Årstiderne: rene billedgallerier (dec 2026) ===== */
+.h-aar{padding-bottom:0}
+.aar-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.h-aar h1{margin:0}
+.aar-valg{display:flex;gap:26px;padding-bottom:12px}
+.aar-valg a{font-family:'Fraunces',Georgia,serif;font-size:20px;color:#5F5848;text-decoration:none;padding:6px 0 4px;border-bottom:2px solid transparent}
+.aar-valg a:hover{color:var(--blaek);border-color:rgba(63,106,76,.35)}
+.aar-valg a[aria-current]{color:#2F5A3C;border-color:#2F5A3C}
+.aar-linje{margin:14px 0 0;font-size:16px;color:#5F5848}
+.aar-galleri{padding:30px 28px 90px}
+/* Rækker, der altid fylder helt ud. Intet beskæres. */
+.aar-net{--hoej:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1560px;margin:0 auto}
+.aar-net a{flex:calc(var(--r)*100) 1 calc(var(--r)*var(--hoej));max-width:calc(var(--r)*560px);min-width:0;display:block;overflow:hidden;border-radius:3px;background:#E3DAC8;cursor:zoom-in}
+.aar-net img{display:block;width:100%;height:auto;aspect-ratio:var(--r);transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.aar-net a:hover img{transform:scale(1.025)}
+.aar-net a:focus-visible,.aar-valg a:focus-visible,.aar-naeste a:focus-visible{outline:2px solid var(--hav);outline-offset:3px}
+.aar-naeste{text-align:center;margin:56px 0 0}
+.aar-naeste a{font-family:'Fraunces',Georgia,serif;font-size:32px;color:var(--blaek);text-decoration:none}
+.aar-naeste em{color:#3F6A4C}
+.aar-naeste span{display:inline-block;transition:transform .25s}
+.aar-naeste a:hover span{transform:translateX(6px)}
+.aar-boks[open]{grid-template-rows:minmax(0,1fr)}
+.aar-boks .ab-billede{padding:60px 92px 36px}
+.aar-boks .ab-billede img{--bredde:min(100%,calc((100dvh - 96px)*var(--r)),1700px)}
+.aar-boks :is(.ab-forrige,.ab-naeste){top:calc(50% - 24px)}
+@media(max-width:1000px){.aar-net{--hoej:220px}}
+@media(max-width:760px){
+  .aar-valg{gap:20px;padding:0}
+  .aar-valg a{font-size:18px}
+  .aar-linje{font-size:15px;margin-top:12px}
+  .aar-galleri{padding:22px 12px 64px}
+  .aar-net{--hoej:190px;gap:8px}
+  .aar-boks .ab-billede{padding:70px 0 90px}
+  .aar-boks .ab-billede img{--bredde:min(100%,calc((100dvh - 160px)*var(--r)))}
+  .aar-boks :is(.ab-forrige,.ab-naeste){top:auto}
+}
+@media(prefers-reduced-motion:reduce){.aar-net img{transition:none}}
+/* Lille hilsen lige under overskriften */
+.velkommen{font-size:17px;color:#5F5848;margin:12px 0 0}
