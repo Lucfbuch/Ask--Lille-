@@ -570,6 +570,17 @@ footer a:hover{color:#fff}
 .aar-stop h3{font-size:20px;margin-bottom:6px}
 .aar-stop p{font-size:15px;color:var(--graa);max-width:54ch}
 .moerk .aar-stop p{color:rgba(232,240,236,.75)}
+.aar-dok{display:flex;align-items:center;gap:18px;margin-top:18px;padding:16px 20px;background:#FBF8F1;border:1px solid rgba(120,90,50,.18);border-radius:6px;text-decoration:none;color:var(--blaek);max-width:560px;box-shadow:0 10px 24px rgba(60,40,20,.07);transition:box-shadow .2s ease,transform .2s ease}
+.aar-dok:hover{box-shadow:0 14px 30px rgba(60,40,20,.12);transform:translateY(-1px)}
+.aar-dok:focus-visible{outline:2px solid var(--aeble);outline-offset:3px}
+.aar-dok-ark{flex:none;width:42px;height:54px;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:2px;padding:9px 7px;display:flex;flex-direction:column;gap:5px;box-shadow:2px 2px 0 rgba(0,0,0,.05)}
+.aar-dok-ark i{display:block;height:2px;background:#D8D2C6}.aar-dok-ark i:first-child{background:var(--aeble);width:70%}
+.aar-dok-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.aar-dok-k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B7477}
+.aar-dok strong{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:17px;line-height:1.25}
+.aar-dok-a{font-size:13.5px;color:var(--graa)}
+.aar-dok-pil{flex:none;color:var(--aeble);font-weight:600;font-size:15px}
+@media(max-width:520px){.aar-dok{align-items:flex-start;gap:14px;padding:14px 16px}.aar-dok-pil{display:none}.aar-dok-ark{width:34px;height:44px;padding:7px 5px;gap:4px}}
 
 .aar-stop.nu{
   background:var(--skum);border:1px solid var(--linje);border-radius:14px;
@@ -1408,7 +1419,7 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .mag .privat-afsnit h2{font-size:26px;line-height:1.2;max-width:none;margin:0}
 .privat-afsnit p{font-size:17px;line-height:1.7;color:#3A4A4E;max-width:62ch}
 .privat-afsnit p+p{margin-top:14px}
-.privat-afsnit a{color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
+.privat-afsnit a{white-space:nowrap;color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
 .privat-afsnit a:hover{text-decoration-color:var(--hav)}
 .foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
 @media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:16.5px}}
