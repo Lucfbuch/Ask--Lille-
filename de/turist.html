@@ -104,7 +104,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="krukken">
-        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/krukken-m.webp 800w, ../images/krukken.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/krukken.jpg" alt="Die Gastgeber vor dem gelben Giebel des Café Askø Krukken" loading="lazy"></picture></div>
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/figenlund-m.webp 800w, ../images/figenlund.webp 1587w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/figenlund.jpg" alt="Junge Feigenbäume in Reihen auf der Wiese im Feigenhain von Askø-Krukken" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Café Askø Krukken</h3>
           <p>Das Inselcafé serviert Mittagessen, Kaffee und selbstgebackenen Kuchen und macht eigene Marmelade, unter anderem aus Feigen.</p>
@@ -120,7 +120,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="produkter">
-        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/figensyltetoej-m.webp 480w, ../images/figensyltetoej.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/figensyltetoej.jpg" alt="Gläser mit Feigenkonfitüre von Askø-Krukken, gestapelt auf einer Gartenbank" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/lilleoe-most-m.webp 480w, ../images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/lilleoe-most.jpg" alt="Flaschen mit Lundgaards Lilleø-Apfelsaft" loading="lazy"></picture></div>
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/figen-glas-m.webp 560w, ../images/figen-glas.webp 952w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/figen-glas.jpg" alt="Ein Glas Feigenkonfitüre mit Rum von Askø-Krukken" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/lilleoe-most-m.webp 480w, ../images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/lilleoe-most.jpg" alt="Flaschen mit Lundgaards Lilleø-Apfelsaft" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Produkte von der Insel</h3>
           <p>Feigenkonfitüre von den eigenen Feigenbäumen von Askø-Krukken und Apfelsaft aus Lundgaards Plantage auf Lilleø.</p>
@@ -565,7 +565,7 @@
     },
     krukken: {
       titel: "Café Askø Krukken",
-      img: "../images/krukken.jpg", alt: "Die Gastgeber vor dem gelben Giebel des Café Askø Krukken",
+      img: ["../images/figenlund.jpg", "../images/figen-gryder.jpg"], alt: "Junge Feigenbäume in Reihen auf der Wiese im Feigenhain von Askø-Krukken",
       tekst: [
         "Das Inselcafé liegt am Askø Møllevej und serviert in gemütlicher Atmosphäre Mittagessen, Kaffee und selbstgebackenen Kuchen. Die Gastgeber machen auch eigene Marmeladen und Konfitüren zum Mitnehmen, darunter Feigenmarmelade aus der eigenen Feigenplantage. Es gibt auch alles zum Mitnehmen, falls Sie lieber auf einer Bank mit Meerblick genießen.",
         "Die Öffnungstage wechseln mit der Saison und werden auf der Facebook-Seite des Cafés angekündigt. Schauen Sie dort nach, bevor Sie vorbeikommen."
@@ -610,9 +610,9 @@
     },
     produkter: {
       titel: "Produkte von der Insel",
-      img: ["../images/figensyltetoej.jpg", "../images/lilleoe-most.jpg"], alt: "Feigenkonfitüre von Askø-Krukken und Flaschen mit Lundgaards Lilleø-Apfelsaft",
+      img: ["../images/figen-glas.jpg", "../images/lilleoe-most.jpg"], alt: "Feigenkonfitüre von Askø-Krukken und Flaschen mit Lundgaards Lilleø-Apfelsaft",
       tekst: [
-        "<strong>Feigenkonfitüre von Askø-Krukken.</strong> Hinter dem Café am Askø Møllevej 11 hat Askø-Krukken einen eigenen Feigenhain mit rund 85 Feigenbäumen. Aus den Feigen wird in kleinen Mengen Konfitüre gekocht, auch mit Rum oder Gin, und die Herstellung ist bio-zertifiziert. Die Konfitüre gibt es im Café, wenn es geöffnet hat.",
+        "<strong>Feigenkonfitüre von Askø-Krukken.</strong> Hinter dem Café am Askø Møllevej 11 hat Askø-Krukken einen eigenen Feigenhain mit über 100 Feigenbäumen. Aus den Feigen wird in kleinen Mengen Konfitüre gekocht, auch mit Rum oder Gin, und die Herstellung ist bio-zertifiziert. Die Konfitüre gibt es im Café, wenn es geöffnet hat.",
         "<strong>Lundgaards Lilleø-Apfelsaft.</strong> Hans Lund Hansen baut auf seiner gut vier Hektar großen Plantage auf Lilleø Äpfel an. Daraus wird naturtrüber, kaltgepresster Apfelsaft, nur mit Obst aus der eigenen Plantage. Der Saft wird im Laden auf Askø verkauft, der von Freiwilligen betrieben wird."
       ],
       link: null
@@ -692,7 +692,7 @@
   var INFO = {
     koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, frisches Brot, regionale Produkte und Apfelsaft.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'},
     kirke:      {titel:'Kirche von Askø', tekst:'Die kleine Kirche mit dem gotischen Altarbild.', link:'turist.html#se-kirke'},
-    krukken:    {titel:'Askø-Krukken', img:'../images/krukken.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},
+    krukken:    {titel:'Askø-Krukken', img:'../images/figenlund.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},
     shelter:    {titel:'Shelterplatz', img:'../images/shelter.jpg', tekst:'Übernachten unter freiem Himmel an der alten Schule.', link:'turist.html#se-shelter'},
     gaardbutik: {titel:'Hofladen auf Lilleø', img:'../images/gaardbutik.jpg', tekst:'Äpfel, Saft und Wein aus den Obstplantagen.', link:'turist.html#se-gaardbutik'}
   };

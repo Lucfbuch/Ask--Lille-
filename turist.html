@@ -104,7 +104,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="krukken">
-        <div class="fk-billede"><picture style="display:contents"><source srcset="images/krukken-m.webp 800w, images/krukken.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/krukken.jpg" alt="Værterne foran Café Askø Krukkens gule gavl" loading="lazy"></picture></div>
+        <div class="fk-billede"><picture style="display:contents"><source srcset="images/figenlund-m.webp 800w, images/figenlund.webp 1587w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/figenlund.jpg" alt="Unge figentræer på rækker i græsset i Askø-Krukkens figenlund" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Café Askø Krukken</h3>
           <p>Øens café serverer frokost, kaffe og hjemmebagt kage, og laver sin egen marmelade, blandt andet af figner.</p>
@@ -120,7 +120,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="produkter">
-        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="images/figensyltetoej-m.webp 480w, images/figensyltetoej.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/figensyltetoej.jpg" alt="Glas med figensyltetøj fra Askø-Krukken stablet på en bænk i haven" loading="lazy"></picture><picture style="display:contents"><source srcset="images/lilleoe-most-m.webp 480w, images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/lilleoe-most.jpg" alt="Flasker med Lundgaards Lilleø most" loading="lazy"></picture></div>
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="images/figen-glas-m.webp 560w, images/figen-glas.webp 952w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/figen-glas.jpg" alt="Et glas figensyltetøj med rom fra Askø-Krukken" loading="lazy"></picture><picture style="display:contents"><source srcset="images/lilleoe-most-m.webp 480w, images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/lilleoe-most.jpg" alt="Flasker med Lundgaards Lilleø most" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Lokale produkter</h3>
           <p>Figensyltetøj fra Askø-Krukkens egne figentræer og æblemost fra Lundgaards plantage på Lilleø.</p>
@@ -565,7 +565,7 @@
     },
     krukken: {
       titel: "Café Askø Krukken",
-      img: "images/krukken.jpg", alt: "Værterne foran Café Askø Krukkens gule gavl",
+      img: ["images/figenlund.jpg", "images/figen-gryder.jpg"], alt: "Unge figentræer på rækker i græsset i Askø-Krukkens figenlund",
       tekst: [
         "Øens café ligger på Askø Møllevej og serverer frokost, kaffe og hjemmebagt kage i hyggelige rammer. Værterne laver også deres egen marmelade og syltetøj, blandt andet figenmarmelade af figner fra deres egen plantage. Det kan du købe med hjem, og der er takeaway, hvis du hellere vil spise på en bænk med vandudsigt.",
         "Åbningsdagene skifter med sæsonen og slås op på caféens Facebook-side, så tjek den, inden du lægger vejen forbi."
@@ -610,9 +610,9 @@
     },
     produkter: {
       titel: "Lokale produkter",
-      img: ["images/figensyltetoej.jpg", "images/lilleoe-most.jpg"], alt: "Figensyltetøj fra Askø-Krukken og flasker med Lundgaards Lilleø most",
+      img: ["images/figen-glas.jpg", "images/lilleoe-most.jpg"], alt: "Figensyltetøj fra Askø-Krukken og flasker med Lundgaards Lilleø most",
       tekst: [
-        "<strong>Figensyltetøj fra Askø-Krukken.</strong> Bag caféen på Askø Møllevej 11 har Askø-Krukken sin egen figenlund med omkring 85 figentræer. Fignerne bliver til syltetøj i små portioner, også med rom eller gin, og produktionen er certificeret økologisk. Syltetøjet sælges i caféen, når den har åbent.",
+        "<strong>Figensyltetøj fra Askø-Krukken.</strong> Bag caféen på Askø Møllevej 11 har Askø-Krukken sin egen figenlund med over 100 figentræer. Fignerne bliver til syltetøj i små portioner, også med rom eller gin, og produktionen er certificeret økologisk. Syltetøjet sælges i caféen, når den har åbent.",
         "<strong>Lundgaards Lilleø most.</strong> Hans Lund Hansen dyrker æbler på sin plantage på godt fire hektar på Lilleø. Æblerne bliver til ufiltreret, koldpresset æblemost med frugt fra hans egen plantage. Mosten sælges hos købmanden på Askø, der er drevet af frivillige."
       ],
       link: null
@@ -692,7 +692,7 @@
   var INFO = {
     koebmand:   {titel:'Købmanden', tekst:'Dagligvarer, morgenbrød, lokale produkter og æblemost.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider →'},
     kirke:      {titel:'Askø Kirke', tekst:'Den lille kirke med den gotiske altertavle.', link:'turist.html#se-kirke'},
-    krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'Øens café med frokost, kaffe og hjemmebagt kage.', link:'turist.html#se-krukken'},
+    krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'Øens café med frokost, kaffe og hjemmebagt kage.', link:'turist.html#se-krukken'},
     shelter:    {titel:'Shelterpladsen', img:'images/shelter.jpg', tekst:'Overnat i det fri ved den gamle skole.', link:'turist.html#se-shelter'},
     gaardbutik: {titel:'Gårdbutikken på Lilleø', img:'images/gaardbutik.jpg', tekst:'Æbler, most og vin fra plantagerne.', link:'turist.html#se-gaardbutik'}
   };

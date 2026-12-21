@@ -90,9 +90,9 @@ RETTELSER['turist.html'] = [
  ("koebmand:   {titel:'Købmanden', tekst:'Dagligvarer, morgenbrød, lokale produkter og æblemost.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider →'},",
   "koebmand:   {titel:'The grocery shop', tekst:'Groceries, fresh bread, local produce and apple juice.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Opening hours (in Danish) →'},",
   "koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, frisches Brot, regionale Produkte und Apfelsaft.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'},"),
- ("krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'Øens café med frokost, kaffe og hjemmebagt kage.', link:'turist.html#se-krukken'},",
-  "krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'The island café: lunch, coffee and home-baked cake.', link:'turist.html#se-krukken'},",
-  "krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},"),
+ ("krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'Øens café med frokost, kaffe og hjemmebagt kage.', link:'turist.html#se-krukken'},",
+  "krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'The island café: lunch, coffee and home-baked cake.', link:'turist.html#se-krukken'},",
+  "krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},"),
 ]
 RETTELSER['sejlere.html'] = [
  ('<h3>Købmanden</h3>',
@@ -140,9 +140,9 @@ RETTELSER['sejlere.html'] = [
  ("koebmand:   {titel:'Købmanden', tekst:'Dagligvarer, morgenbrød, lokale produkter og æblemost.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Se åbningstider →'},",
   "koebmand:   {titel:'The grocery shop', tekst:'Groceries, fresh bread, local produce and apple juice.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Opening hours (in Danish) →'},",
   "koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, frisches Brot, regionale Produkte und Apfelsaft.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'},"),
- ("krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'Øens café med frokost, kaffe og hjemmebagt kage.', link:'turist.html#se-krukken'},",
-  "krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'The island café: lunch, coffee and home-baked cake.', link:'turist.html#se-krukken'},",
-  "krukken:    {titel:'Askø-Krukken', img:'images/krukken.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},"),
+ ("krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'Øens café med frokost, kaffe og hjemmebagt kage.', link:'turist.html#se-krukken'},",
+  "krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'The island café: lunch, coffee and home-baked cake.', link:'turist.html#se-krukken'},",
+  "krukken:    {titel:'Askø-Krukken', img:'images/figenlund.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},"),
 ]
 RETTELSER['oebo.html'] = [
  ('<figure><picture style="display:contents"><source srcset="images/oebo-kirke-sne.webp" type="image/webp"><img src="images/oebo-kirke-sne.jpg" alt="Askø Kirke i sne med lys i døren"></picture></figure>',
