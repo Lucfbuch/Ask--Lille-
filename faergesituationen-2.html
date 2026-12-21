@@ -9,16 +9,16 @@
 <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 
-<link rel="stylesheet" href="styles.css?v=105">
+<link rel="stylesheet" href="styles.css?v=107">
 <style>
 
 :root{--glod:#E8892B;--ild:#C13B2A;--kul:#17110D}
 .fk-hero{position:relative;overflow:hidden}
 .fk-gloeder{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .fk-hero .wrap{position:relative;z-index:2}
-.fk-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9A3B26;display:inline-flex;align-items:center;gap:10px}
+.fk-label{font-family:'Source Sans 3',system-ui,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9A3B26;display:inline-flex;align-items:center;gap:10px}
 .fk-label .prik{width:8px;height:8px;border-radius:50%;background:var(--ild);box-shadow:0 0 0 0 rgba(193,59,42,.6);animation:fk-puls 2s infinite}
 @keyframes fk-puls{0%{box-shadow:0 0 0 0 rgba(193,59,42,.55)}70%{box-shadow:0 0 0 10px rgba(193,59,42,0)}100%{box-shadow:0 0 0 0 rgba(193,59,42,0)}}
 
@@ -26,7 +26,7 @@
 .fk-tal{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(120,90,50,.25);border-bottom:1px solid rgba(120,90,50,.25)}
 .fk-tal div{padding:26px 22px 24px;border-right:1px solid rgba(120,90,50,.18)}
 .fk-tal div:first-child{padding-left:0}.fk-tal div:last-child{border-right:0}
-.fk-tal strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(38px,4.4vw,56px);line-height:1;color:var(--blaek);letter-spacing:-.02em}
+.fk-tal strong{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:clamp(38px,4.4vw,56px);line-height:1;color:var(--blaek);letter-spacing:-.02em}
 .fk-tal strong em{font-style:normal;color:#9A3B26}
 .fk-tal span{display:block;margin-top:10px;font-size:15px;line-height:1.45;color:var(--graa);max-width:24ch}
 @media(max-width:900px){.fk-tal{grid-template-columns:1fr 1fr}.fk-tal div{border-bottom:1px solid rgba(120,90,50,.18)}.fk-tal div:nth-child(2n){border-right:0}.fk-tal div:nth-child(2n+1){padding-left:0}.fk-tal div:nth-child(n+3){border-bottom:0}}
@@ -41,8 +41,8 @@
 .fk-tid li:last-child{padding-bottom:0}
 .fk-tid li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--papir,#F5EFE4);border:2px solid #9A3B26}
 .fk-tid li.varm::before{background:var(--ild);border-color:var(--ild);box-shadow:0 0 12px rgba(232,137,43,.7)}
-.fk-tid time{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:4px}
-.fk-tid strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;color:var(--blaek);margin-bottom:4px}
+.fk-tid time{display:block;font-family:'Source Sans 3',system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;margin-bottom:4px}
+.fk-tid strong{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:21px;line-height:1.25;color:var(--blaek);margin-bottom:4px}
 .fk-tid p{margin:0;color:var(--graa);font-size:16px;line-height:1.55}
 
 /* Hverdag */
@@ -56,9 +56,9 @@
 /* Citater */
 .fk-citater{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;align-items:end}
 .fk-citat{margin:0}
-.fk-citat blockquote{margin:0 0 16px;font-family:'Fraunces',Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.22;color:#fff}
+.fk-citat blockquote{margin:0 0 16px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(24px,2.4vw,32px);line-height:1.22;color:#fff}
 .fk-citat:first-child blockquote{font-size:clamp(32px,3.8vw,52px);line-height:1.08}
-.fk-citat figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#E9C9A0;line-height:1.6}
+.fk-citat figcaption{font-family:'Source Sans 3',system-ui,sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#E9C9A0;line-height:1.6}
 @media(max-width:900px){.fk-citater{grid-template-columns:1fr;gap:34px}}
 
 /* Pengene */
@@ -67,7 +67,7 @@
 .fk-penge>div+div{border-left:1px solid rgba(120,90,50,.2)}
 .fk-penge h3{font-size:22px;margin:0 0 12px}
 .fk-penge p{margin:0 0 10px;color:var(--graa);font-size:16px;line-height:1.6}
-.fk-penge .stort{font-family:'Fraunces',Georgia,serif;font-size:44px;line-height:1;color:var(--blaek);margin:4px 0 12px}
+.fk-penge .stort{font-family:'Source Serif 4',Georgia,serif;font-size:44px;line-height:1;color:var(--blaek);margin:4px 0 12px}
 .fk-penge .vi{background:#21352B}
 .fk-penge .vi h3,.fk-penge .vi .stort{color:#fff}
 .fk-penge .vi p{color:rgba(232,240,236,.78)}
@@ -78,15 +78,15 @@
 /* Krav */
 .fk-krav{list-style:none;margin:0;padding:0;counter-reset:krav;border-top:1px solid rgba(120,90,50,.25)}
 .fk-krav li{counter-increment:krav;display:grid;grid-template-columns:72px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(120,90,50,.18)}
-.fk-krav li::before{content:counter(krav,decimal-leading-zero);font-family:'Fraunces',Georgia,serif;font-size:40px;line-height:1;color:#9A3B26}
-.fk-krav strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(22px,2.3vw,28px);line-height:1.2;color:var(--blaek);margin-bottom:6px}
+.fk-krav li::before{content:counter(krav,decimal-leading-zero);font-family:'Source Serif 4',Georgia,serif;font-size:40px;line-height:1;color:#9A3B26}
+.fk-krav strong{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:clamp(22px,2.3vw,28px);line-height:1.2;color:var(--blaek);margin-bottom:6px}
 .fk-krav p{margin:0;color:var(--graa);font-size:16px;line-height:1.6;max-width:62ch}
 @media(max-width:620px){.fk-krav li{grid-template-columns:48px 1fr;gap:12px;padding:20px 0}.fk-krav li::before{font-size:30px}}
 
 /* Hjælp */
 .fk-hjaelp .kort h3{margin-top:0}
 .fk-kilder{margin-top:34px;border-top:1px solid rgba(120,90,50,.25);padding-top:18px}
-.fk-kilder summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;list-style:none}
+.fk-kilder summary{cursor:pointer;font-family:'Source Sans 3',system-ui,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#9A3B26;list-style:none}
 .fk-kilder summary::-webkit-details-marker{display:none}
 .fk-kilder summary::after{content:" +"}
 .fk-kilder[open] summary::after{content:" –"}
@@ -98,22 +98,22 @@
 @media(prefers-reduced-motion:reduce){.fk-label .prik{animation:none}}
 
 .v2 .fk-hero{padding:46px 0 0;background:var(--papir)}
-.v2 .fk-avishoved{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:3px solid var(--blaek);border-bottom:1px solid var(--blaek);padding:10px 0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blaek)}
+.v2 .fk-avishoved{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:3px solid var(--blaek);border-bottom:1px solid var(--blaek);padding:10px 0;font-family:'Source Sans 3',system-ui,sans-serif;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blaek)}
 .v2 .fk-avishoved .fk-label{font-size:11.5px}
 .v2 .fk-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:44px 0 56px;align-items:start}
-.v2 .fk-hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(54px,7.6vw,112px);line-height:.92;letter-spacing:-.03em;margin:0 0 26px;color:var(--blaek)}
+.v2 .fk-hero h1{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:clamp(54px,7.6vw,112px);line-height:.92;letter-spacing:-.03em;margin:0 0 26px;color:var(--blaek)}
 .v2 .fk-hero h1 em{font-style:italic;font-weight:500;color:#9A3B26}
 .v2 .fk-hero .lede{font-size:19px;line-height:1.65;color:var(--blaek);max-width:52ch}
 .v2 .fk-foto{position:relative;margin:0}
 .v2 .fk-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:3px;filter:saturate(.75) contrast(1.05)}
-.v2 .fk-foto figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--graa);margin-top:10px;line-height:1.5}
-.v2 .fk-stempel{position:absolute;top:22px;right:18px;transform:rotate(7deg);border:3px solid var(--ild);color:var(--ild);padding:10px 16px 8px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:26px;line-height:1;letter-spacing:.02em;text-transform:uppercase;background:rgba(245,239,228,.88);box-shadow:0 0 0 3px rgba(245,239,228,.88)}
-.v2 .fk-stempel small{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;font-weight:500;margin-top:4px}
+.v2 .fk-foto figcaption{font-family:'Source Sans 3',system-ui,sans-serif;font-size:11px;letter-spacing:.08em;color:var(--graa);margin-top:10px;line-height:1.5}
+.v2 .fk-stempel{position:absolute;top:22px;right:18px;transform:rotate(7deg);border:3px solid var(--ild);color:var(--ild);padding:10px 16px 8px;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:26px;line-height:1;letter-spacing:.02em;text-transform:uppercase;background:rgba(245,239,228,.88);box-shadow:0 0 0 3px rgba(245,239,228,.88)}
+.v2 .fk-stempel small{display:block;font-family:'Source Sans 3',system-ui,sans-serif;font-size:10px;letter-spacing:.2em;font-weight:500;margin-top:4px}
 .v2 .fk-glod{position:relative;height:150px;margin-top:-150px;pointer-events:none;background:linear-gradient(180deg,rgba(232,137,43,0),rgba(232,137,43,.10))}
 .v2 .fk-hurtig{display:grid;grid-template-columns:1fr 1fr;margin-top:36px;border-top:1px solid rgba(120,90,50,.3)}
 .v2 .fk-hurtig div{padding:18px 18px 16px 0;border-bottom:1px solid rgba(120,90,50,.18)}
 .v2 .fk-hurtig div:nth-child(2n){padding-left:18px;border-left:1px solid rgba(120,90,50,.18)}
-.v2 .fk-hurtig strong{display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(30px,3.2vw,42px);line-height:1;color:var(--blaek)}
+.v2 .fk-hurtig strong{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:clamp(30px,3.2vw,42px);line-height:1;color:var(--blaek)}
 .v2 .fk-hurtig strong em{font-style:normal;color:#9A3B26}
 .v2 .fk-hurtig span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--graa)}
 .v2 .fk-grid+.x{}
