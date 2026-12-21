@@ -36,6 +36,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 vagthund/tjek.py
       - name: Husk hvilke links der er nede
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "vagthund"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
