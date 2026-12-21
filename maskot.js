@@ -18,7 +18,7 @@
   if (!forside && !besoeg) return;
 
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er jeg?', navn: 'Jeg hedder Askør', om: 'Jeg bor mellem æbletræerne på Lilleø. Nogle gange kigger jeg op nederst på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
+    da: { sig: 'Vidste du?', hvem: 'Hvem er jeg?', navn: 'Jeg hedder Askør', om: 'Jeg bor mellem æbletræerne på Lilleø. Nogle gange dukker jeg op på siden og fortæller noget om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
       'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
       'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
       'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
@@ -29,7 +29,7 @@
       'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
       'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
       'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who am I?', navn: 'My name is Askør', om: 'I live among the apple trees on Lilleø. Sometimes I pop up at the bottom of the page and tell you something you may not have known about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
+    en: { sig: 'Did you know?', hvem: 'Who am I?', navn: 'My name is Askør', om: 'I live among the apple trees on Lilleø. Sometimes I pop up on the page and tell you something about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
       'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
       'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
       'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
@@ -40,7 +40,7 @@
       'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
       'In the old days, cows were sailed over to Lilleø to graze.',
       'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer bin ich?', navn: 'Ich heiße Askør', om: 'Ich wohne zwischen den Apfelbäumen auf Lilleø. Manchmal schaue ich unten auf der Seite hervor und erzähle etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
+    de: { sig: 'Schon gewusst?', hvem: 'Wer bin ich?', navn: 'Ich heiße Askør', om: 'Ich wohne zwischen den Apfelbäumen auf Lilleø. Manchmal tauche ich auf der Seite auf und erzähle etwas über die Inseln.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
       '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
       'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
       'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
