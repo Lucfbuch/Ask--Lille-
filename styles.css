@@ -1412,3 +1412,9 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .privat-afsnit a:hover{text-decoration-color:var(--hav)}
 .foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
 @media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:16.5px}}
+/* Historie: arkivfotos i topcollagen (dec 2026). Vandmærket nederst til venstre skal blive synligt. */
+.h-sub-arkiv img{object-position:left bottom}
+.h-sub-kilde{margin:12px 2px 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;line-height:1.5;color:#7A6E5E}
+.h-sub-arkiv .hm-stor figcaption{left:auto;right:12px}
+/* Julekuglerne ville hænge foran ansigterne på isbilledet; kun grenen bliver. */
+.h-sub-kol .jul-kvist :is(.kugle,.snor,.hat,.glans){display:none}
