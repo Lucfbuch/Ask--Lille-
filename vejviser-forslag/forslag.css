@@ -1,5 +1,5 @@
 /* Fælles for vejviser-forslagene (noindex) */
-.vf-topbar{position:sticky;top:0;z-index:50;background:rgba(245,239,228,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(120,90,50,.18);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
+.vf-topbar{position:sticky;top:0;z-index:50;background:rgba(245,239,228,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(120,90,50,.18);font-family:'Source Sans 3',system-ui,sans-serif;font-size:12px;letter-spacing:.04em}
 .vf-topbar .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .vf-topbar strong{color:#9A3B26;font-weight:500;text-transform:uppercase;letter-spacing:.14em}
 .vf-topbar a{color:var(--graa);text-decoration:none;padding:3px 0;border-bottom:1.5px solid transparent}
@@ -23,9 +23,9 @@
 .vf-pin.aktiv text{fill:#fff}
 .vf-pin--havn circle{fill:var(--hav);stroke:#fff}
 .vf-pin--havn text{fill:#fff;font-size:10px}
-.vf-tegnforklaring{position:absolute;left:12px;bottom:10px;display:flex;gap:12px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--blaek);background:rgba(255,255,255,.86);padding:5px 9px;border-radius:3px}
+.vf-tegnforklaring{position:absolute;left:12px;bottom:10px;display:flex;gap:12px;align-items:center;font-family:'Source Sans 3',system-ui,sans-serif;font-size:10.5px;color:var(--blaek);background:rgba(255,255,255,.86);padding:5px 9px;border-radius:3px}
 .vf-tegnforklaring i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--hav);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);vertical-align:-2px;margin-right:5px}
-.vf-kilde{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--graa);margin-top:12px}
+.vf-kilde{font-family:'Source Sans 3',system-ui,sans-serif;font-size:10.5px;color:var(--graa);margin-top:12px}
 .vf-kilde a{color:inherit}
 
 /* Kontakt til vandrestier: et lag, ikke et mål */

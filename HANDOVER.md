@@ -221,3 +221,8 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 ## 15. Undermenu på Turist, Sejlere og Øbo (dec 2026)
 
 Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører sammen. Hvert link i `.ubar` skal pege på et `id` på en `<section>` og stå i samme rækkefølge som på siden, ellers markerer script.js det forkerte punkt. Får en side et nyt afsnit, så ret begge steder på da/en/de.
+
+## Skrifter (21. dec 2026)
+- Source Serif 4 til overskrifter, Source Sans 3 til alt andet. Begge ligger i `fonts/` (OFL). Fraunces, Inter, IBM Plex Mono og Bricolage Grotesque bruges ikke mere.
+- Ingen kursiv og ingen versaler uden for pc-menuen. Etiketter (`.sek-label`) er grønne, oprette og 18px. Mindste tekst i styles.css er 13-14px.
+- `ch`-bredder er ganget med 1,18, fordi nullet er smallere i de nye skrifter.
