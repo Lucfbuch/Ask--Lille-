@@ -12,7 +12,7 @@ SIDER_NY["oebo.html"] = [
  ('Øbo & sommerhusbeboer · Askø & Lilleø', 'Residents & summer residents · Askø & Lilleø', 'Bewohner & Ferienhausbesitzer · Askø & Lilleø'),
  ('<a href="index.html">Forside</a> / Øbo & sommerhusbeboer', '<a href="index.html">Home</a> / Residents & summer residents', '<a href="index.html">Startseite</a> / Bewohner & Ferienhausbesitzer'),
  ('For helårs- og sommerhusbeboere', 'For year-round and summer residents', 'Für Bewohner und Ferienhausbesitzer'),
- ('Hjemme<br><em>på øen.</em>', 'At home<br><em>on the island.</em>', 'Zu Hause<br><em>auf der Insel.</em>'),
+ ('Hjemme<br><em>på øerne.</em>', 'At home<br><em>on the islands.</em>', 'Zu Hause<br><em>auf den Inseln.</em>'),
  ('Samlet praktisk information for dig, der bor på Askø eller Lilleø, hele året eller i weekender og ferier.', 'Practical information in one place for those who live on Askø or Lilleø, all year round or at weekends and in the holidays.', 'Praktische Informationen an einem Ort für alle, die auf Askø oder Lilleø wohnen, das ganze Jahr oder an Wochenenden und in den Ferien.'),
  ('Landsbyen på Askø', 'The village on Askø', 'Das Dorf auf Askø'),
  ('Hverdagen', 'Everyday life', 'Alltag'),
