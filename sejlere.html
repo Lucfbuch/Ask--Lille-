@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
-<link rel="stylesheet" href="styles.css?v=107">
+<link rel="stylesheet" href="styles.css?v=108">
 </head>
 <body class="mag">
 
@@ -82,6 +82,16 @@
       <div><small>Sejlbådspladser</small>17</div>
       <div><small>Jolle- & bådpladser</small>43</div>
       <div><small>Havnefoged</small><a href="#kontakt">Askø Sejlklub</a></div>
+    </div>
+    <div class="lige-nu" data-lige-nu="data/lige-nu.json" hidden>
+      <h2>Lige nu på Askø</h2>
+      <div class="h-sub-fakta">
+        <div><small data-fra></small><span data-vind></span></div>
+        <div><small>Vindstød</small><span data-stoed></span></div>
+        <div><small>Vandstand</small><span data-vandstand></span></div>
+        <div><small>Havet</small><span data-hav></span></div>
+      </div>
+      <p class="lige-nu-note"><span data-sol></span> Tallene er DMI’s prognose for den aktuelle time. Vandstanden er i forhold til normalt. Tjek altid farvandsudsigten, før du sejler ud.</p>
     </div>
   </div>
 </header>
@@ -322,7 +332,7 @@
   <button class="lb-pil lb-naeste" type="button" aria-label="Næste billede">&#8250;</button>
 </div>
 
-<script src="script.js?v=49"></script>
+<script src="script.js?v=50"></script>
 <script>
 (function(){
   const galleri = {
