@@ -654,7 +654,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   });
 })();
 
-// Kalender på Aktiviteter: data/kalender.json skrives hver nat af kalender-robot/hent.py
+// Kalender: data/kalender.json skrives hver nat af kalender-robot/hent.py
 (function(){
   var liste = document.querySelector('[data-kalender]');
   if (!liste) return;
