@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=85">
+<link rel="stylesheet" href="../styles.css?v=86">
 </head>
 <body class="mag">
 
@@ -109,7 +109,7 @@
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/krukken-m.webp 800w, ../images/krukken.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/krukken.jpg" alt="The hosts in front of the yellow gable of Café Askø Krukken" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Café Askø Krukken</h3>
-          <p>The island café serves lunch, coffee and cake, and makes lovely jam you can take home.</p>
+          <p>The island café serves lunch, coffee and cake, and makes jam from the figs in its own fig grove.</p>
           <span class="pil">Read more →</span>
         </div>
       </button>
@@ -142,6 +142,22 @@
         <div class="fk-tekst">
           <h3>Askø Museum</h3>
           <p>Old photos, tools and stories from the island, collected by volunteers. Only open a few days a year.</p>
+          <span class="pil">Read more →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="vejboder">
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/vejbod-loppe-m.webp 480w, ../images/vejbod-loppe.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/vejbod-loppe.jpg" alt="Flea market in front of a white house on Konemadevej, with jugs, china and old chairs" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/vejbod-aebler-m.webp 480w, ../images/vejbod-aebler.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/vejbod-aebler.jpg" alt="Crates of red apples on the grass by the road" loading="lazy"></picture><span class="fk-maerke">Summer only</span></div>
+        <div class="fk-tekst">
+          <h3>Roadside stalls and flea markets</h3>
+          <p>In summer, tables appear by the road with flea-market finds and vegetables and fruit from people's gardens.</p>
+          <span class="pil">Read more →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="produkter">
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/figensyltetoej-m.webp 480w, ../images/figensyltetoej.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/figensyltetoej.jpg" alt="Jars of fig jam from Askø-Krukken stacked on a garden bench" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/lilleoe-most-m.webp 480w, ../images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/lilleoe-most.jpg" alt="Bottles of Lundgaard's Lilleø apple juice" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Local produce</h3>
+          <p>Fig jam from Askø-Krukken's own fig trees and apple juice from Lundgaard's orchard on Lilleø.</p>
           <span class="pil">Read more →</span>
         </div>
       </button>
@@ -217,7 +233,7 @@
         <p>Start at the island's grocery shop, where volunteers are ready with coffee, cake, local produce and good advice on the day's route.</p>
       </div>
       <div class="stop reveal">
-        <span class="klok">Midday · Askø Mellevej</span>
+        <span class="klok">Midday · Askø Møllevej</span>
         <h3>Lunch at Krukken</h3>
         <p>Café Askø Krukken serves lunch, coffee and home-baked cake, and you can buy their own jam to take home. Opening days change with the season, so <a href="https://www.facebook.com/Askoe.Krukken/">check Krukken's Facebook page</a> before you cycle over.</p>
       </div>
@@ -553,7 +569,7 @@
       titel: "Café Askø Krukken",
       img: "../images/krukken.jpg", alt: "The hosts in front of the yellow gable of Café Askø Krukken",
       tekst: [
-        "The island café is on Askø Mellevej and serves lunch, coffee and home-baked cake in cosy surroundings. The hosts also make their own jams and preserves to take home, and there is takeaway if you would rather enjoy it on a bench with a sea view.",
+        "The island café is on Askø Møllevej and serves lunch, coffee and home-baked cake in cosy surroundings. The hosts also make organic fig jam from their own fig grove to take home, and there is takeaway if you would rather enjoy it on a bench with a sea view.",
         "Opening days change with the season and are posted on the café's Facebook page, so check it before you drop by."
       ],
       link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Opening days on Facebook →" }
@@ -585,6 +601,24 @@
       ],
       link: { url: "sejlere.html", txt: "About the harbour →" }
     },
+    vejboder: {
+      titel: "Roadside stalls and flea markets",
+      img: ["../images/vejbod-loppe.jpg", "../images/vejbod-aebler.jpg"], alt: "A flea market in front of a white house and crates of apples by the road",
+      tekst: [
+        "In summer, several islanders and holiday-home owners put a table out by the road. Some sell bric-a-brac, old china and clothes, others sell potatoes, vegetables and fruit from their own gardens. In late summer and autumn there is also pick-your-own apples and pears in the orchards on Lilleø.",
+        "It is seasonal, and what is out changes from week to week. So cycle slowly and look out for tables and signs at the roadside. Bring MobilePay or cash. Flea markets and pick-your-own are usually announced in the island's Facebook group (in Danish)."
+      ],
+      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "See posts in the Facebook group →" }
+    },
+    produkter: {
+      titel: "Local produce",
+      img: ["../images/figensyltetoej.jpg", "../images/lilleoe-most.jpg"], alt: "Fig jam from Askø-Krukken and bottles of Lundgaard's Lilleø apple juice",
+      tekst: [
+        "<strong>Fig jam from Askø-Krukken.</strong> Behind the café at Askø Møllevej 11, Askø-Krukken has its own fig grove with around 85 fig trees. The figs are made into jam in small batches, also with rum or gin, and the production is certified organic. The jam is sold in the café when it is open.",
+        "<strong>Lundgaard's Lilleø apple juice.</strong> Hans Lund Hansen grows apples in his orchard of just over four hectares on Lilleø. The apples become unfiltered, cold-pressed apple juice made with fruit from his own orchard. The juice is sold at the shop on Askø, which is run by volunteers."
+      ],
+      link: null
+    },
     shelter: {
       titel: "The shelter site",
       img: "../images/shelter.jpg", alt: "The two shelters on the grass by the old school on Askø",
@@ -609,7 +643,10 @@
     sidsteFokus = document.activeElement;
     titel.textContent = e.titel;
     tekst.innerHTML = e.tekst.map(t => '<p>' + t + '</p>').join('');
-    if(e.img){
+    billede.classList.toggle('im-duo', Array.isArray(e.img));
+    if(Array.isArray(e.img)){
+      billede.innerHTML = e.img.map((s, i) => '<img src="' + s + '" alt="' + (i ? '' : (e.alt || '')) + '">').join('');
+    } else if(e.img){
       billede.innerHTML = '<img src="' + e.img + '" alt="' + (e.alt || '') + '">';
     } else {
       billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Photo coming soon</span><span class="ph-note">' + (e.note || '') + '</span></div>';

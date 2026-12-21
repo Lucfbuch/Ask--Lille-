@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=85">
+<link rel="stylesheet" href="styles.css?v=86">
 </head>
 <body class="mag">
 
@@ -109,7 +109,7 @@
         <div class="fk-billede"><picture style="display:contents"><source srcset="images/krukken-m.webp 800w, images/krukken.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="images/krukken.jpg" alt="Værterne foran Café Askø Krukkens gule gavl" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Café Askø Krukken</h3>
-          <p>Øens café serverer frokost, kaffe og kage, og laver fin marmelade, du kan købe med hjem.</p>
+          <p>Øens café serverer frokost, kaffe og kage, og laver syltetøj af figner fra sin egen figenlund.</p>
           <span class="pil">Læs mere →</span>
         </div>
       </button>
@@ -142,6 +142,22 @@
         <div class="fk-tekst">
           <h3>Askø Museum</h3>
           <p>Gamle fotos, redskaber og fortællinger fra øen, samlet af frivillige. Har kun åbent få dage om året.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="vejboder">
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="images/vejbod-loppe-m.webp 480w, images/vejbod-loppe.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/vejbod-loppe.jpg" alt="Loppemarked foran et hvidt hus på Konemadevej med kander, porcelæn og gamle stole" loading="lazy"></picture><picture style="display:contents"><source srcset="images/vejbod-aebler-m.webp 480w, images/vejbod-aebler.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/vejbod-aebler.jpg" alt="Kasser med røde æbler i græsset ved vejen" loading="lazy"></picture><span class="fk-maerke">Om sommeren</span></div>
+        <div class="fk-tekst">
+          <h3>Vejboder og loppemarkeder</h3>
+          <p>Om sommeren står der borde ved vejen med loppefund og med grøntsager og frugt fra haverne.</p>
+          <span class="pil">Læs mere →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="produkter">
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="images/figensyltetoej-m.webp 480w, images/figensyltetoej.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/figensyltetoej.jpg" alt="Glas med figensyltetøj fra Askø-Krukken stablet på en bænk i haven" loading="lazy"></picture><picture style="display:contents"><source srcset="images/lilleoe-most-m.webp 480w, images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="images/lilleoe-most.jpg" alt="Flasker med Lundgaards Lilleø most" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Lokale produkter</h3>
+          <p>Figensyltetøj fra Askø-Krukkens egne figentræer og æblemost fra Lundgaards plantage på Lilleø.</p>
           <span class="pil">Læs mere →</span>
         </div>
       </button>
@@ -217,7 +233,7 @@
         <p>Start hos øens købmand, hvor frivillige står klar med kaffe, kage, lokale produkter og et godt råd om dagens rute.</p>
       </div>
       <div class="stop reveal">
-        <span class="klok">Middag · Askø Mellevej</span>
+        <span class="klok">Middag · Askø Møllevej</span>
         <h3>Frokost på Krukken</h3>
         <p>Café Askø Krukken laver frokost, kaffe og hjemmebagt kage, og du kan købe deres egen marmelade med hjem. Åbningsdagene skifter med sæsonen, så <a href="https://www.facebook.com/Askoe.Krukken/">tjek Krukkens Facebook-side</a>, inden du cykler derhen.</p>
       </div>
@@ -553,7 +569,7 @@
       titel: "Café Askø Krukken",
       img: "images/krukken.jpg", alt: "Værterne foran Café Askø Krukkens gule gavl",
       tekst: [
-        "Øens café ligger på Askø Mellevej og serverer frokost, kaffe og hjemmebagt kage i hyggelige rammer. Værterne laver også deres egen fine marmelade og syltetøj, som du kan købe med hjem, og der er takeaway, hvis du hellere vil nyde det på en bænk med vandudsigt.",
+        "Øens café ligger på Askø Møllevej og serverer frokost, kaffe og hjemmebagt kage i hyggelige rammer. Værterne laver også økologisk figensyltetøj af figner fra deres egen figenlund, som du kan købe med hjem, og der er takeaway, hvis du hellere vil nyde det på en bænk med vandudsigt.",
         "Åbningsdagene skifter med sæsonen og slås op på caféens Facebook-side, så tjek den, inden du lægger vejen forbi."
       ],
       link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Se åbningsdage på Facebook →" }
@@ -585,6 +601,24 @@
       ],
       link: { url: "sejlere.html", txt: "Om havnen →" }
     },
+    vejboder: {
+      titel: "Vejboder og loppemarkeder",
+      img: ["images/vejbod-loppe.jpg", "images/vejbod-aebler.jpg"], alt: "Loppemarked foran et hvidt hus og kasser med æbler ved vejen",
+      tekst: [
+        "Om sommeren sætter flere øboere og sommerhusbeboere et bord ud ved vejen. Nogle sælger lopper, gammelt porcelæn og tøj, andre sælger kartofler, grøntsager og frugt fra deres egen have. Sidst på sommeren og i efteråret er der også selvpluk af æbler og pærer i plantagerne på Lilleø.",
+        "Det er sæsonbetonet, og hvad der står ude, skifter fra uge til uge. Så cykl stille og roligt og hold øje med borde og skilte ved vejkanten. Tag MobilePay eller kontanter med. Loppemarkeder og selvpluk bliver som regel slået op i øens Facebook-gruppe."
+      ],
+      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Se opslag i Facebook-gruppen →" }
+    },
+    produkter: {
+      titel: "Lokale produkter",
+      img: ["images/figensyltetoej.jpg", "images/lilleoe-most.jpg"], alt: "Figensyltetøj fra Askø-Krukken og flasker med Lundgaards Lilleø most",
+      tekst: [
+        "<strong>Figensyltetøj fra Askø-Krukken.</strong> Bag caféen på Askø Møllevej 11 har Askø-Krukken sin egen figenlund med omkring 85 figentræer. Fignerne bliver til syltetøj i små portioner, også med rom eller gin, og produktionen er certificeret økologisk. Syltetøjet sælges i caféen, når den har åbent.",
+        "<strong>Lundgaards Lilleø most.</strong> Hans Lund Hansen dyrker æbler på sin plantage på godt fire hektar på Lilleø. Æblerne bliver til ufiltreret, koldpresset æblemost med frugt fra hans egen plantage. Mosten sælges hos købmanden på Askø, der er drevet af frivillige."
+      ],
+      link: null
+    },
     shelter: {
       titel: "Shelterpladsen",
       img: "images/shelter.jpg", alt: "De to sheltere på græsset ved den gamle skole på Askø",
@@ -609,7 +643,10 @@
     sidsteFokus = document.activeElement;
     titel.textContent = e.titel;
     tekst.innerHTML = e.tekst.map(t => '<p>' + t + '</p>').join('');
-    if(e.img){
+    billede.classList.toggle('im-duo', Array.isArray(e.img));
+    if(Array.isArray(e.img)){
+      billede.innerHTML = e.img.map((s, i) => '<img src="' + s + '" alt="' + (i ? '' : (e.alt || '')) + '">').join('');
+    } else if(e.img){
       billede.innerHTML = '<img src="' + e.img + '" alt="' + (e.alt || '') + '">';
     } else {
       billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Foto mangler</span><span class="ph-note">' + (e.note || '') + '</span></div>';
