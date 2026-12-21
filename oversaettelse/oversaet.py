@@ -93,7 +93,7 @@ def byg(fil, sprog):
         html = html.replace(row[0], row[i])
     html = html.replace('<html lang="da">', f'<html lang="{sprog}">')
     # stier til fælles filer
-    html = html.replace('href="styles.css', 'href="../styles.css').replace('href="fonts/', 'href="../fonts/').replace('src="script.js', 'src="../script.js')
+    html = html.replace('href="styles.css', 'href="../styles.css').replace('href="fonts/', 'href="../fonts/').replace('src="script.js', 'src="../script.js').replace('src="gave.js', 'src="../gave.js')
     html = re.sub(r"(?<![./\w])images/", "../images/", html)
     if "hreflang=\"x-default\"" not in html:
         html = html.replace("</title>", "</title>\n" + hreflang(fil), 1)
