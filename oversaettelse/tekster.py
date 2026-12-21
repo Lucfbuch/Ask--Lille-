@@ -71,10 +71,14 @@ FOOT["en"] = f'''<footer>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
           <li><a href="https://www.visitlolland-falster.com/island-holidays">Æbleøerne, the Apple Islands</a></li>
         </ul>
+        <h3 class="foot-h foot-kontakt">Contact</h3>
+        <ul>
+          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
+        </ul>
       </div>
     </div>
     <div class="foot-bund">
-      <span>Made by Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
+      <span>Made voluntarily by Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
     </div>
   </div>
 </footer>'''
@@ -103,10 +107,14 @@ FOOT["de"] = f'''<footer>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
           <li><a href="https://www.visitlolland-falster.de/inselleben">Æbleøerne, die Apfelinseln</a></li>
         </ul>
+        <h3 class="foot-h foot-kontakt">Kontakt</h3>
+        <ul>
+          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
+        </ul>
       </div>
     </div>
     <div class="foot-bund">
-      <span>Erstellt von Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
+      <span>Ehrenamtlich erstellt von Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
     </div>
   </div>
 </footer>'''
