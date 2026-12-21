@@ -14,7 +14,7 @@ NAV["en"] = f'''<nav class="top">
     <div class="nav-hoejre">
       <ul class="nav-links nav-hoejre-links">
         <li><a href="historie.html">History</a></li>
-        <li><a href="kalender.html">Activities</a></li>
+        <li><a href="kalender.html">Calendar</a></li>
       </ul>
       {{SPROG}}
       <a class="nav-cta" href="{BOOK}">Book the ferry</a>
@@ -34,7 +34,7 @@ NAV["de"] = f'''<nav class="top">
     <div class="nav-hoejre">
       <ul class="nav-links nav-hoejre-links">
         <li><a href="historie.html">Geschichte</a></li>
-        <li><a href="kalender.html">Aktivitäten</a></li>
+        <li><a href="kalender.html">Kalender</a></li>
       </ul>
       {{SPROG}}
       <a class="nav-cta" href="{BOOK}">Fähre buchen</a>
@@ -58,7 +58,7 @@ FOOT["en"] = f'''<footer>
           <li><a href="sejlere.html">Sailors</a></li>
           <li><a href="oebo.html">Residents & summer residents</a></li>
           <li><a href="historie.html">History</a></li>
-          <li><a href="kalender.html">Activities</a></li>
+          <li><a href="kalender.html">Calendar</a></li>
         </ul>
       </div>
       <div>
@@ -93,7 +93,7 @@ FOOT["de"] = f'''<footer>
           <li><a href="sejlere.html">Segler</a></li>
           <li><a href="oebo.html">Bewohner & Ferienhausbesitzer</a></li>
           <li><a href="historie.html">Geschichte</a></li>
-          <li><a href="kalender.html">Aktivitäten</a></li>
+          <li><a href="kalender.html">Kalender</a></li>
         </ul>
       </div>
       <div>
@@ -142,7 +142,7 @@ def _fb(label, h2, lede, kort, aabn, note, kalender, grupper, ig, ig_aabn):
 
 FB_SEKTION = {
  "en": _fb("News & events", "What's happening on the islands",
-           "Events, news and everyday island chat are posted in the islands' Facebook groups. You can also find many of the events in <a href=\"kalender.html#kalender\">the calendar under Activities</a> on this site. The posts are mostly in Danish, but everyone is welcome to ask questions in English.",
+           "Events, news and everyday island chat are posted in the islands' Facebook groups. You can also find many of the events in <a href=\"kalender.html#kalender\">the calendar</a> on this site. The posts are mostly in Danish, but everyone is welcome to ask questions in English.",
            [("Askø & Lilleø", "The big shared group for everyone with a connection to the islands."),
             ("Hygge og info", "Everyday posts about nature, animals, help and everything else on the islands."),
             ("Island nature", "Share sightings and photos of the wildlife and plants on Askø, Lilleø, Fejø, Femø and Møn.")],
@@ -151,7 +151,7 @@ FB_SEKTION = {
            "See the calendar", "See all the groups",
            "Photos from the islands on Instagram", "Open the profile →"),
  "de": _fb("Neuigkeiten & Veranstaltungen", "Was auf den Inseln los ist",
-           "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Viele Termine findest du auch im <a href=\"kalender.html#kalender\">Kalender unter Aktivitäten</a> hier auf der Seite. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
+           "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Viele Termine findest du auch im <a href=\"kalender.html#kalender\">Kalender</a> hier auf der Seite. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
            [("Askø & Lilleø", "Die große gemeinsame Gruppe für alle, die mit den Inseln verbunden sind."),
             ("Hygge og info", "Alltagsbeiträge über Natur, Tiere, Hilfe und alles andere auf den Inseln."),
             ("Natur der Inseln", "Beobachtungen und Fotos von Tieren und Pflanzen auf Askø, Lilleø, Fejø, Femø und Møn teilen.")],

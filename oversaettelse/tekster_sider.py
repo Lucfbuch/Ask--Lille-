@@ -1,4 +1,4 @@
-# Oversættelser af øbo, ø-liv, historie og aktiviteter: (dansk, engelsk, tysk).
+# Oversættelser af øbo, ø-liv, historie og kalender: (dansk, engelsk, tysk).
 # Hver dansk tekst erstattes kun som et helt tekststykke (mellem tags, i en JSON-streng eller som attributværdi).
 # Ændres dansk tekst på siderne, så ret den danske tekst her også og kør oversaet.py.
 SIDER_NY = {}
@@ -27,7 +27,7 @@ SIDER_NY["oebo.html"] = [
  ('Beboerforeningen', "The residents' association", 'Der Bewohnerverein'),
  ('Bliv medlem af ALB og få indflydelse', 'Join ALB and have a say', 'Mitglied im ALB werden und mitreden'),
  ('Arrangementer', 'Events', 'Veranstaltungen'),
- ('Aktiviteter', 'Activities', 'Aktivitäten'),
+ ('Kalender', 'Calendar', 'Kalender'),
  ('Datoer og nyt slås op på Facebook', 'Dates and news are posted on Facebook', 'Termine und Neuigkeiten stehen auf Facebook'),
  ('Bolig', 'Housing', 'Wohnen'),
  ('Til salg på øerne', 'For sale on the islands', 'Zu verkaufen auf den Inseln'),
@@ -131,7 +131,7 @@ SIDER_NY["oe-liv.html"] = [
  ('ALB repræsenterer øerne i dialogen med Lolland Kommune, færgefarten og Sammenslutningen af Danske Småøer.', 'ALB represents the islands in talks with Lolland Municipality, the ferry company and the Association of Danish Small Islands.', 'Der ALB vertritt die Inseln gegenüber der Kommune Lolland, der Fährgesellschaft und dem Verband der kleinen dänischen Inseln.'),
  ('Arrangementer', 'Events', 'Veranstaltungen'),
  ('Sommerudflugt, æblepluk, julebanko og fællesspisninger. Datoerne slås op i Facebook-gruppen Askø &amp; Lilleø.', 'Summer outing, apple picking, Christmas bingo and shared dinners. The dates are posted in the Facebook group Askø &amp; Lilleø.', 'Sommerausflug, Apfelpflücken, Weihnachtsbingo und gemeinsames Essen. Die Termine stehen in der Facebook-Gruppe Askø &amp; Lilleø.'),
- ('Se aktiviteter →', 'See activities →', 'Zu den Aktivitäten →'),
+ ('Se kalenderen →', 'See the calendar →', 'Zum Kalender →'),
  ('Beboerforeningen ALB', "The residents' association ALB", 'Der Bewohnerverein ALB'),
  ('<b>175 kr.</b> om året pr. person', '<b>DKK 175</b> a year per person', '<b>175 DKK</b> im Jahr pro Person'),
  ('Alle med adresse på Askø eller Lilleø kan blive medlem, og det samme kan sommerhusejere.', 'Anyone with an address on Askø or Lilleø can join, and so can summer house owners.', 'Mitglied werden kann jeder mit Adresse auf Askø oder Lilleø, ebenso Ferienhausbesitzer.'),
@@ -330,12 +330,12 @@ SIDER_NY["historie.html"] = [
  ('aria-label="Skift mellem vejen i 1976 og i 2026"', 'aria-label="Switch between the road in 1976 and in 2026"', 'aria-label="Zwischen der Straße 1976 und 2026 wechseln"'),
 ]
 SIDER_NY["kalender.html"] = [
- ('Aktiviteter · Askø & Lilleø', 'Activities · Askø & Lilleø', 'Aktivitäten · Askø & Lilleø'),
- ('<a href="index.html">Forside</a> / Aktiviteter', '<a href="index.html">Home</a> / Activities', '<a href="index.html">Startseite</a> / Aktivitäten'),
- ('Aktiviteter', 'Activities', 'Aktivitäten'),
- ('Det sker<br><em>på Facebook.</em>', 'It happens<br><em>on Facebook.</em>', 'Es passiert<br><em>auf Facebook.</em>'),
- ('Arrangementer, åbningsdage og nyt fra øerne bliver slået op i øernes Facebook-grupper, af dem, der står bag. Kalenderen herunder samler det, der står i de åbne grupper. Resten finder du i grupperne.', "Events, opening days and news from the islands are posted in the islands' Facebook groups by the people behind them. The calendar below collects what is posted in the open groups. You will find the rest in the groups.", 'Veranstaltungen, Öffnungstage und Neuigkeiten von den Inseln werden von den Veranstaltern selbst in den Facebook-Gruppen der Inseln gepostet. Der Kalender unten sammelt, was in den offenen Gruppen steht. Den Rest findest du in den Gruppen.'),
- ('<p class="sek-label reveal">Kalender</p>', '<p class="sek-label reveal">Calendar</p>', '<p class="sek-label reveal">Kalender</p>'),
+ ('Kalender · Askø & Lilleø', 'Calendar · Askø & Lilleø', 'Kalender · Askø & Lilleø'),
+ ('<a href="index.html">Forside</a> / Kalender', '<a href="index.html">Home</a> / Calendar', '<a href="index.html">Startseite</a> / Kalender'),
+ ('Kalender', 'Calendar', 'Kalender'),
+ ('Det sker<br><em>på øerne.</em>', "What's on<br><em>in the islands.</em>", 'Was los ist<br><em>auf den Inseln.</em>'),
+ ('Her er arrangementer og åbningsdage på Askø og Lilleø. Kalenderen er hentet fra øernes åbne Facebook-grupper, og længere nede på siden finder du alle grupperne.', "Events and opening days on Askø and Lilleø. The calendar is taken from the islands' open Facebook groups, and you will find all the groups further down the page.", 'Hier stehen Veranstaltungen und Öffnungstage auf Askø und Lilleø. Der Kalender stammt aus den offenen Facebook-Gruppen der Inseln, und weiter unten auf der Seite findest du alle Gruppen.'),
+ ('<p class="sek-label reveal">Arrangementer</p>', '<p class="sek-label reveal">Events</p>', '<p class="sek-label reveal">Veranstaltungen</p>'),
  ('Det næste, der sker', 'Coming up', 'Demnächst'),
  ('Kalenderen opdaterer sig selv hver nat ud fra øernes åbne Facebook-grupper. Nogle af grupperne er lukkede, så kalenderen er ikke altid komplet. Tjek derfor altid Facebook, før du tager af sted.', 'The calendar updates itself every night from the islands\' open Facebook groups. Some of the groups are closed, so the calendar is not always complete. Always check Facebook before you set off.', 'Der Kalender aktualisiert sich jede Nacht selbst aus den offenen Facebook-Gruppen der Inseln. Einige Gruppen sind geschlossen, deshalb ist der Kalender nicht immer vollständig. Schau also immer auf Facebook nach, bevor du losfährst.'),
  ('data-kalender="data/kalender.json"', 'data-kalender="../data/kalender.json"', 'data-kalender="../data/kalender.json"'),
@@ -383,7 +383,7 @@ SIDER_NY["kalender.html"] = [
  ('Nyt fra øerne, direkte', 'News from the islands, straight away', 'Neues von den Inseln, direkt'),
  ('Bliv medlem af gruppen Askø &amp; Lilleø, så ser du nyt fra øerne, så snart det bliver slået op.', 'Join the group Askø &amp; Lilleø, and you will see news from the islands as soon as it is posted.', 'Tritt der Gruppe Askø &amp; Lilleø bei, dann siehst du Neues von den Inseln, sobald es gepostet wird.'),
  ('Åbn gruppen på Facebook', 'Open the group on Facebook', 'Gruppe auf Facebook öffnen'),
- ('content="Sådan følger du med i, hvad der sker på Askø og Lilleø: øernes Facebook-grupper og -sider, færgens sejlplan og kirkens arrangementer."', 'content="How to keep up with what is happening on Askø and Lilleø: the islands\' Facebook groups and pages, the ferry timetable and church events."', 'content="So bleibst du auf dem Laufenden über Askø und Lilleø: die Facebook-Gruppen und -Seiten der Inseln, der Fährfahrplan und die Veranstaltungen der Kirche."'),
+ ('content="Kalender for Askø og Lilleø: se de næste arrangementer, og find øernes Facebook-grupper og -sider, færgens sejlplan og kirkens arrangementer."', 'content="Calendar for Askø and Lilleø: see the next events and find the islands\' Facebook groups and pages, the ferry timetable and church events."', 'content="Kalender für Askø und Lilleø: die nächsten Veranstaltungen, die Facebook-Gruppen und -Seiten der Inseln, der Fährfahrplan und die Veranstaltungen der Kirche."'),
  ('alt="Solnedgang over marken på Askø"', 'alt="Sunset over the field on Askø"', 'alt="Sonnenuntergang über dem Feld auf Askø"'),
  ('alt="Krokus i foråret"', 'alt="Crocuses in spring"', 'alt="Krokusse im Frühling"'),
  ('alt="Svaner på vandet ved Askø"', 'alt="Swans on the water off Askø"', 'alt="Schwäne auf dem Wasser vor Askø"'),
