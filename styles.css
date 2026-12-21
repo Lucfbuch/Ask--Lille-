@@ -1979,3 +1979,32 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 /* Chrome på iPhone sætter prikkede streger under tal og stednavne, den tror er adresser og mål (fx "2 øer" og "Smålandshavet").
    Det slås fra med <meta name="chrome" content="nointentdetection"> på alle sider; reglen her er en ekstra sikring. */
 chrome_annotation{border:0!important;text-decoration:none!important;background:none!important;color:inherit!important}
+
+/* ===== Forsidens top på telefon: luftfotoet af øerne lige under menuen (dec 2026) =====
+   Fotoet ligger i .h-top og vises kun her. På telefon viser collagen længere nede derfor ikke luftfotoet en gang til. */
+.h-top{display:none}
+@media(max-width:620px){
+  .h-mag:has(.h-top){padding-top:0}
+  /* Sneen og de andre årstider ligger over fotoet, men bag teksten */
+  .h-mag:has(.h-top)>.wrap{z-index:auto!important}
+  .h-mag:has(.h-top) .h-mag-foto{z-index:1}
+  .h-mag-tekst{display:grid;grid-template-columns:minmax(0,1fr)}
+  .h-mag-tekst>*{grid-column:1;position:relative;z-index:1;justify-self:start}
+  .h-mag-tekst>.h-top{display:block;z-index:0;justify-self:stretch;margin:0 -24px;overflow:hidden;background:#041119}
+  .h-top img{position:absolute;display:block;max-width:none;height:auto}
+  .h-mag-tekst>.hilsen{grid-row:1;margin:22px 0 0;background:#FFFCF6}
+  .h-mag-tekst>h1{margin-bottom:0}
+  .h-mag-tekst>.hero-lede{margin:22px 0 0}
+  .h-mag-tekst .btn-ghost{background:#F5EFE4}
+  .h-mag-collage:not(.h-sub-collage) .hm-stor{display:none}
+  .h-mag-tekst{grid-template-rows:auto minmax(0,1fr) auto auto auto auto}
+  .h-mag-tekst>.h-top{grid-row:1/5;--h:clamp(390px,74vh,560px);height:var(--h)}
+  .h-top img{height:calc(var(--h) - 4px);width:auto;left:calc(var(--h) * -.09);top:-48px}
+  .h-top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,17,25,0) 48%,rgba(4,17,25,.78) 68%,#041119 90%)}
+  .h-mag-tekst>.sek-label{grid-row:3;color:#fff}
+  .h-mag-tekst>h1{grid-row:4;color:#fff;padding-bottom:26px}
+  .h-mag-tekst>h1 em{color:#A9D68C}
+  .h-mag-tekst>.hero-actions{grid-row:5;justify-self:stretch;margin:20px 0 0;display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+  .h-mag-tekst>.hero-actions .btn{padding-left:6px;padding-right:6px}
+  .h-mag-tekst>.hero-lede{grid-row:6}
+}
