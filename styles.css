@@ -1397,3 +1397,14 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 @media(min-width:821px){.fac:last-child:nth-child(3n+2){grid-column:span 2}}
 @media(max-width:480px){.medlem-betal,.medlem-betal div{min-width:0}.medlem-betal div{column-gap:10px;padding:12px 10px 12px 14px}.medlem-betal b{font-size:17px}}
 @media(max-width:480px){.on-billeder figcaption{white-space:normal;right:12px;letter-spacing:.08em}}
+
+/* ---------- Ø-liv: ca. 800 mennesker (#hvem) ---------- */
+.oe-800-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center;border-top:1px solid rgba(120,90,50,.25);border-bottom:1px solid rgba(120,90,50,.25);padding:44px 0}
+.oe-800-tal{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(96px,13vw,176px);line-height:.85;letter-spacing:-.04em;color:#3F6A4C;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.12em}
+.oe-800-tal .ca{font-style:italic;font-size:.3em;letter-spacing:0;color:#3F6A4C}
+.oe-800-tal .lab{flex-basis:100%;margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--graa)}
+.oe-800-tekst h2{margin-bottom:14px}
+.oe-800-tekst p:last-child{font-size:18px;line-height:1.6;color:var(--blaek);max-width:46ch;margin:0}
+@media(max-width:820px){.oe-800-grid{grid-template-columns:1fr;gap:26px;padding:32px 0}.oe-800-tekst p:last-child{font-size:17px}}
+.mag section.oe-800{padding-top:8px;padding-bottom:20px}
+@media(max-width:620px){.oe-800-tal{font-size:104px}.oe-800-grid{gap:22px;padding:28px 0}.oe-800-tal .lab{margin-top:14px;font-size:11px}}
