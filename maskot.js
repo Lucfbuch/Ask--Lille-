@@ -60,7 +60,7 @@
 .maskot button:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
 .maskot svg{display:block}
 .maskot-ude{position:absolute;inset:0;overflow:hidden}
-.maskot-fig{position:absolute;left:0;bottom:0;transform:translateY(105%)}
+.maskot-fig{position:absolute;left:0;bottom:-1px;transform:translateY(105%)}
 .maskot img{display:block;max-width:none;width:100%;height:auto}
 .maskot-fig{width:68px;height:44px}
 .maskot-haand{position:absolute;top:39.500px;pointer-events:none;transform:translateY(52%);clip-path:inset(0 0 100% 0)}
