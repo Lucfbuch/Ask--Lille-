@@ -380,6 +380,22 @@ button.foto-kort .fk-tekst{text-align:left}
 button.foto-kort:hover{transform:translateY(-6px);box-shadow:0 24px 52px rgba(29,59,100,.16)}
 button.foto-kort:hover .fk-billede img{transform:scale(1.06)}
 
+/* Brede kort under seværdighederne (vejboder, lokale produkter): to billeder side om side */
+.fk-duo{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#FBF8F1}
+.fk-duo img{min-width:0}
+.fk-duo source{display:none}
+.fk-maerke{position:absolute;left:14px;top:14px;z-index:1;background:#FBF8F1;color:#21352B;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px 5px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+@media(min-width:621px){
+  .foto-kort--bred{grid-column:span 2;flex-direction:row}
+  .foto-kort--bred .fk-billede{flex:0 0 54%;aspect-ratio:auto;min-height:290px}
+  .foto-kort--bred .fk-tekst{padding:30px 30px 30px;justify-content:center}
+  .foto-kort--bred .fk-tekst h3{font-size:26px}
+  .foto-kort--bred .fk-tekst p{font-size:15px;max-width:34ch}
+  .foto-kort--bred .fk-tekst .pil{margin-top:10px}
+}
+.im-billede.im-duo{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--skum)}
+.im-billede.im-duo img{min-width:0}
+
 /* Info-modal (læs mere om seværdigheder) */
 .info-modal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;
   background:rgba(8,20,25,.55);backdrop-filter:blur(3px);padding:20px}

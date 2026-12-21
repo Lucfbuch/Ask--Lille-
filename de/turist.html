@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=85">
+<link rel="stylesheet" href="../styles.css?v=86">
 </head>
 <body class="mag">
 
@@ -145,6 +145,22 @@
           <span class="pil">Mehr lesen →</span>
         </div>
       </button>
+      <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="vejboder">
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/vejbod-loppe-m.webp 480w, ../images/vejbod-loppe.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/vejbod-loppe.jpg" alt="Flohmarkt vor einem weißen Haus am Konemadevej mit Kannen, Porzellan und alten Stühlen" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/vejbod-aebler-m.webp 480w, ../images/vejbod-aebler.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/vejbod-aebler.jpg" alt="Kisten mit roten Äpfeln im Gras am Straßenrand" loading="lazy"></picture><span class="fk-maerke">Nur im Sommer</span></div>
+        <div class="fk-tekst">
+          <h3>Straßenstände und Flohmärkte</h3>
+          <p>Im Sommer stehen Tische am Straßenrand, mit Flohmarktfunden und mit Gemüse und Obst aus den Gärten.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="produkter">
+        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/figensyltetoej-m.webp 480w, ../images/figensyltetoej.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/figensyltetoej.jpg" alt="Gläser mit Feigenkonfitüre von Askø-Krukken, gestapelt auf einer Gartenbank" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/lilleoe-most-m.webp 480w, ../images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/lilleoe-most.jpg" alt="Flaschen mit Lundgaards Lilleø-Apfelsaft" loading="lazy"></picture></div>
+        <div class="fk-tekst">
+          <h3>Produkte von der Insel</h3>
+          <p>Feigenkonfitüre von den eigenen Feigenbäumen von Askø-Krukken und Apfelsaft aus Lundgaards Plantage auf Lilleø.</p>
+          <span class="pil">Mehr lesen →</span>
+        </div>
+      </button>
     </div>
   </div>
 </section>
@@ -217,7 +233,7 @@
         <p>Im Kaufmannsladen der Insel bekommen Sie Apfelsaft und etwas Proviant für die Tour, und die Freiwilligen geben Ihnen gern einen Tipp für die Route.</p>
       </div>
       <div class="stop reveal">
-        <span class="klok">Mittags · Askø Mellevej</span>
+        <span class="klok">Mittags · Askø Møllevej</span>
         <h3>Mittagessen im Krukken</h3>
         <p>Das Café Askø Krukken bietet Mittagessen, Kaffee und selbstgebackenen Kuchen, und Sie können die hauseigene Marmelade mitnehmen. Die Öffnungstage wechseln mit der Saison, schauen Sie also <a href="https://www.facebook.com/Askoe.Krukken/">auf die Facebook-Seite des Krukken</a>, bevor Sie hinradeln.</p>
       </div>
@@ -553,7 +569,7 @@
       titel: "Café Askø Krukken",
       img: "../images/krukken.jpg", alt: "Die Gastgeber vor dem gelben Giebel des Café Askø Krukken",
       tekst: [
-        "Das Inselcafé liegt am Askø Mellevej und serviert in gemütlicher Atmosphäre Mittagessen, Kaffee und selbstgebackenen Kuchen. Die Gastgeber machen auch eigene Marmeladen und Konfitüren zum Mitnehmen, darunter Feigenmarmelade aus der eigenen Feigenplantage. Es gibt auch alles zum Mitnehmen, falls Sie lieber auf einer Bank mit Meerblick genießen.",
+        "Das Inselcafé liegt am Askø Møllevej und serviert in gemütlicher Atmosphäre Mittagessen, Kaffee und selbstgebackenen Kuchen. Die Gastgeber machen auch eigene Marmeladen und Konfitüren zum Mitnehmen, darunter Feigenmarmelade aus der eigenen Feigenplantage. Es gibt auch alles zum Mitnehmen, falls Sie lieber auf einer Bank mit Meerblick genießen.",
         "Die Öffnungstage wechseln mit der Saison und werden auf der Facebook-Seite des Cafés angekündigt. Schauen Sie dort nach, bevor Sie vorbeikommen."
       ],
       link: { url: "https://www.facebook.com/Askoe.Krukken/", txt: "Öffnungstage auf Facebook →" }
@@ -585,6 +601,24 @@
       ],
       link: { url: "sejlere.html", txt: "Über den Hafen →" }
     },
+    vejboder: {
+      titel: "Straßenstände und Flohmärkte",
+      img: ["../images/vejbod-loppe.jpg", "../images/vejbod-aebler.jpg"], alt: "Flohmarkt vor einem weißen Haus und Apfelkisten am Straßenrand",
+      tekst: [
+        "Im Sommer stellen mehrere Inselbewohner und Ferienhausbesitzer einen Tisch an die Straße. Manche verkaufen Trödel, altes Porzellan und Kleidung, andere Kartoffeln, Gemüse und Obst aus dem eigenen Garten. Im Spätsommer und Herbst kann man in den Plantagen auf Lilleø außerdem Äpfel und Birnen selbst pflücken.",
+        "Das ist saisonabhängig, und was draußen steht, wechselt von Woche zu Woche. Fahren Sie also gemütlich Rad und achten Sie auf Tische und Schilder am Straßenrand. Nehmen Sie Bargeld oder MobilePay mit. Flohmärkte und Selbstpflücken werden meist in der Facebook-Gruppe der Insel angekündigt (auf Dänisch)."
+      ],
+      link: { url: "https://www.facebook.com/groups/274171836434132", txt: "Beiträge in der Facebook-Gruppe →" }
+    },
+    produkter: {
+      titel: "Produkte von der Insel",
+      img: ["../images/figensyltetoej.jpg", "../images/lilleoe-most.jpg"], alt: "Feigenkonfitüre von Askø-Krukken und Flaschen mit Lundgaards Lilleø-Apfelsaft",
+      tekst: [
+        "<strong>Feigenkonfitüre von Askø-Krukken.</strong> Hinter dem Café am Askø Møllevej 11 hat Askø-Krukken einen eigenen Feigenhain mit rund 85 Feigenbäumen. Aus den Feigen wird in kleinen Mengen Konfitüre gekocht, auch mit Rum oder Gin, und die Herstellung ist bio-zertifiziert. Die Konfitüre gibt es im Café, wenn es geöffnet hat.",
+        "<strong>Lundgaards Lilleø-Apfelsaft.</strong> Hans Lund Hansen baut auf seiner gut vier Hektar großen Plantage auf Lilleø Äpfel an. Daraus wird naturtrüber, kaltgepresster Apfelsaft, nur mit Obst aus der eigenen Plantage. Der Saft wird im Laden auf Askø verkauft, der von Freiwilligen betrieben wird."
+      ],
+      link: null
+    },
     shelter: {
       titel: "Der Shelterplatz",
       img: "../images/shelter.jpg", alt: "Die zwei Shelter auf der Wiese an der alten Schule auf Askø",
@@ -609,7 +643,10 @@
     sidsteFokus = document.activeElement;
     titel.textContent = e.titel;
     tekst.innerHTML = e.tekst.map(t => '<p>' + t + '</p>').join('');
-    if(e.img){
+    billede.classList.toggle('im-duo', Array.isArray(e.img));
+    if(Array.isArray(e.img)){
+      billede.innerHTML = e.img.map((s, i) => '<img src="' + s + '" alt="' + (i ? '' : (e.alt || '')) + '">').join('');
+    } else if(e.img){
       billede.innerHTML = '<img src="' + e.img + '" alt="' + (e.alt || '') + '">';
     } else {
       billede.innerHTML = '<div class="ph ph--flad" style="height:100%"><span class="ph-ikon">📷</span><span class="ph-navn">Foto folgt</span><span class="ph-note">' + (e.note || '') + '</span></div>';
