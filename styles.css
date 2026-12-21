@@ -1352,6 +1352,8 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .im-billede .k-prikker button{width:8px;height:8px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.35);cursor:pointer;transition:background .3s,transform .3s}
 .im-billede .k-prikker button.vis{background:#fff;transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){.karrusel picture img,.im-billede.karrusel img{transition:none}}
+/* På mobil er billedet i Læs mere lavt, så pilene ligger i bunden og ikke oven i lukkeknappen */
+@media(max-width:520px){.im-billede .k-pil{top:auto;bottom:8px;transform:none;width:32px;height:32px;font-size:19px}.im-billede .k-pil.forrige{left:10px}.im-billede .k-pil.naeste{right:10px}}
 
 
 /* Øbo: færgesituationen (link til Bevar Bandholm) */
