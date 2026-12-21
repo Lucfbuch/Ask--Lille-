@@ -222,11 +222,11 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 
 Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører sammen. Hvert link i `.ubar` skal pege på et `id` på en `<section>` og stå i samme rækkefølge som på siden, ellers markerer script.js det forkerte punkt. Får en side et nyt afsnit, så ret begge steder på da/en/de.
 
-## 16. Med børn på Turist (dec 2026)
+## 16. "Askø for børn" på Turist (dec 2026)
 
 - `turist.html#boern` (da/en/de): legeplads, træningsbane, fodbold, volleyball, badebro og krabber. Det hele ligger samlet ved Østerhovedvej på nordsiden (kilde: OpenStreetMap og AskøNyt). Legepladsen er offentlig og drives af grundejerforeningen.
 - Målet "Legeplads og badebro" er også på vejviser-kortet (Turist og Sejlere, alle sprog). `data-vis-maal` på et link til `#kort` vælger et mål.
-- Billederne `images/boern-*` er Lucas' egne eller sendt ind til siden. Brug ikke billeder med børn uden lov fra forældrene.
+- Billederne `images/boern-*` er Lucas' egne, sendt ind til siden eller givet lov til af Per Skov Madsen (fodbold, volleyball, træning). Volleyballbilledet er med vilje lille, så man ikke kan genkende børnene. Brug ikke billeder med børn uden lov fra forældrene.
 
 ---
 

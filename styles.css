@@ -1940,7 +1940,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .stemning:has(.under)::before{background:linear-gradient(180deg,rgba(8,20,25,0) 22%,rgba(8,20,25,.62) 52%,rgba(8,20,25,.84) 100%)}
 }
 
-/* Turist: med børn. Tekst til venstre, et stort billede og tre små til højre */
+/* Turist: Askø for børn. Tekst til venstre, et stort billede og tre små til højre */
 .bo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:72px;align-items:start}
 .bo-top{grid-column:1;grid-row:1}
 .bo-top .sek-lede{margin-bottom:26px}
@@ -1949,7 +1949,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .bo-billeder figure{margin:0}
 .bo-billeder .bo-stor{grid-column:1/-1}
 .bo-billeder img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
-.bo-billeder .bo-stor img{aspect-ratio:1}
+.bo-billeder .bo-stor img{aspect-ratio:5/4;object-position:50% 58%}
 .bo-billeder figcaption{margin-top:8px;font-size:15px;line-height:1.35;color:var(--graa)}
 .bo-liste{list-style:none;margin:0;padding:0}
 .bo-liste li{padding:18px 0;border-top:1px solid rgba(120,90,50,.22)}
