@@ -209,7 +209,7 @@ a.kort:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,51,60,.10
   background:var(--skum);border:1px solid var(--linje);border-radius:14px;
   padding:22px 20px;text-decoration:none;transition:border-color .15s;display:block;
 }
-.p-kort:hover{border-color:var(--hav)}
+a.p-kort:hover{border-color:var(--hav)}
 .p-kort .mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tang);display:block;margin-bottom:8px}
 .p-kort strong{font-size:15px;display:block;margin-bottom:4px;font-family:'Bricolage Grotesque'}
 .p-kort span{font-size:13px;color:#5A6A6E}
@@ -1216,7 +1216,9 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
   /* Praktiske links: kompakte rækker med pil */
   .grid-4:has(>.p-kort){gap:8px!important;margin-top:26px!important}
   .p-kort{position:relative;padding:14px 40px 14px 16px;border-radius:10px}
-  .p-kort::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg);color:#9A3B26}
+  /* Kun links får pil; kort uden link (fx faste traditioner) er bare tekst */
+  div.p-kort{padding-right:16px}
+  a.p-kort::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-50%) rotate(45deg);color:#9A3B26}
   .p-kort .mono{font-size:10.5px;margin-bottom:3px}
   .p-kort strong{font-size:16px;margin-bottom:1px}
 
