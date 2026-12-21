@@ -243,10 +243,13 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 `julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
 
-## Maskotten "Vidste du?" (21. dec 2026)
-- `maskot.js` (hentes af `script.js`, men ikke juleaften og juledagene): når man ruller ned til den grønne bund, tager to hænder fat i kanten, og en lille gnom med æblehue kommer op og siger "Vidste du?". Lucas vil have den lille og sjælden: et lille øjeblik, aldrig noget man skal klikke væk.
-- Figuren er lavet af Lucas' far med ChatGPT (dec 2026). Originalen ligger i project-files `maskot/gnom/`; `images/maskot/` er den klippet i hoved og to hænder.
-- Den sidder på kanten af bunden, ikke fast på skærmen, så den aldrig følger med eller dækker noget. Er der tekst eller knapper lige over kanten, flytter den sig mod venstre eller bliver væk. Den dykker selv ned efter 14 sekunder.
-- Højst én gang pr. besøg: kun på den side, man lander på. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig.
+## Askør, øernes æblegnom (21. dec 2026)
+- Maskotten hedder **Askør** (ikke Asker). Han findes **kun på computere** (Lucas' valg): `script.js` henter slet ikke `maskot.js` på telefoner og tablets.
+- **Øverst på forsiden** (da/en/de) kigger han over linjen, hvor færgen sejler, til højre for "Book færgen", med teksten "Hvem er jeg?". Trykker man, kommer et lille kort med hele figuren, der fortæller, hvem han er. Han er der kun, når siden er rullet helt op, og kun når der er mindst 90 px luft til højre i menuen.
+- Kroppen (`images/maskot/askoer.webp`) er lavet i Lucas' Canva ud fra hans fars billede. Fuld størrelse uden baggrund: project-files `maskot/gnom/askoer-hel-figur.png`.
+- **Nederst:** `maskot.js` (hentes af `script.js`, men ikke juleaften og juledagene): når man ruller ned til den grønne bund, tager to hænder fat i kanten, og en lille gnom med æblehue kommer op og siger "Vidste du?". Lucas vil have den lille og sjælden: et lille øjeblik, aldrig noget man skal klikke væk.
+- Figuren er lavet af Lucas' far med ChatGPT (dec 2026). Originalen ligger i project-files `maskot/gnom/`; `images/maskot/` er den klippet i lag (hoved, øjne, pupiller, øjenlåg, blad og to hænder), så den kan kigge rundt, blinke og vippe med bladet. Øjnene følger musen.
+- Den sidder på kanten af bunden, ikke fast på skærmen, så den aldrig følger med eller dækker noget. Er der tekst eller knapper lige over kanten, flytter den sig mod venstre eller bliver væk. Den dykker selv ned efter 16 sekunder.
+- Nederst højst én gang pr. besøg: kun på den side, man lander på. Det afgøres ud fra, om man kom fra en af vores egne sider, så intet gemmes, og `privatliv.html` passer stadig.
 - Forhåndsvis med `?maskot` og rul ned i bunden.
 - Fakta står i `maskot.js` på da/en/de. Tilføj kun fakta med en kilde. "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).
