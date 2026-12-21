@@ -199,7 +199,7 @@ SIDE["index.html"] = [
  ('alt="Svaner på vandet i solnedgang ved Askø"', 'alt="Swans on the water at sunset off Askø"', 'alt="Schwäne bei Sonnenuntergang vor Askø"'),
  ('alt="En hest på en græsmark ved en gård på Askø"', 'alt="A horse in a field by a farm on Askø"', 'alt="Ein Pferd auf einer Weide bei einem Hof auf Askø"'),
  ('alt="Orange høgeurt i blomst på en eng ved Askø"', 'alt="Orange hawkweed flowering in a meadow on Askø"', 'alt="Orangerotes Habichtskraut auf einer Wiese bei Askø"'),
- ('<p class="sek-label">Smålandshavet · 54.9° N</p>', '<p class="sek-label">Smålandsfarvandet · 54.9° N</p>', '<p class="sek-label">Smålandsfahrwasser · 54.9° N</p>'),
+ ('<p class="sek-label">Smålandshavet</p>', '<p class="sek-label">Smålandsfarvandet</p>', '<p class="sek-label">Smålandsfahrwasser</p>'),
  ('Velkommen til Askø og Lilleø, hvor man vinker til alle, man møder. Her er æbleplantager, købmand og café, og fantastisk natur.', 'Welcome to Askø and Lilleø, where people wave to everyone they pass. There are apple orchards, a village shop and a café, and wonderful nature.', 'Willkommen auf Askø und Lilleø, wo man jedem zuwinkt. Es gibt Apfelplantagen, einen Dorfladen und ein Café, und wunderbare Natur.'),
  ('href="turist.html">Planlæg dit besøg</a>', 'href="turist.html">Plan your visit</a>', 'href="turist.html">Besuch planen</a>'),
  ('<figcaption>Askø og Lilleø fra luften</figcaption>', '<figcaption>Askø and Lilleø from the air</figcaption>', '<figcaption>Askø und Lilleø aus der Luft</figcaption>'),
