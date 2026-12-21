@@ -1784,3 +1784,12 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .ig-lille svg{flex:none;color:#3F6A4C}
 @media(min-width:901px){.bund{display:flex;justify-content:space-between;align-items:flex-end;gap:60px}.bund .sek-lede{margin-bottom:0}.bund-h{flex:none;padding-bottom:4px}.bund-kn{margin-top:0}}
 @media(max-width:620px){.bund-kn .btn{width:100%;text-align:center}}
+
+/* ===== Sejlere: kontakt til havnefogeden (dec 2026) ===== */
+.h-sub-fakta .fakta-link{display:inline-block;line-height:1.25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(20,41,76,.35)}
+.h-sub-fakta .fakta-link:hover{text-decoration-color:currentColor}
+.cta-knapper{display:flex;flex-wrap:wrap;gap:12px}
+.cta-knapper .btn{text-align:center;border:1.5px solid transparent}
+.mag .cta-banner .btn--linje{background:transparent;border:1.5px solid rgba(232,240,236,.55);color:#fff}
+.mag .cta-banner .btn--linje:hover{background:#fff;border-color:#fff;color:var(--hav)}
+@media(max-width:620px){.cta-knapper{width:100%;flex-direction:column}}
