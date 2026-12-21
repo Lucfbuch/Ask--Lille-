@@ -1975,3 +1975,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .fac h3{font-size:19px}
   .fac p{margin-top:2px;font-size:15px}
 }
+
+/* Chrome på iPhone sætter prikkede streger under tal og stednavne, den tror er adresser og mål (fx "2 øer" og "Smålandshavet").
+   Det slås fra med <meta name="chrome" content="nointentdetection"> på alle sider; reglen her er en ekstra sikring. */
+chrome_annotation{border:0!important;text-decoration:none!important;background:none!important;color:inherit!important}
