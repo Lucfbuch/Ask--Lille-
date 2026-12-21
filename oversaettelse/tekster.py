@@ -71,6 +71,10 @@ FOOT["en"] = f'''<footer>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
           <li><a href="https://www.visitlolland-falster.com/island-holidays">Æbleøerne, the Apple Islands</a></li>
         </ul>
+        <h3 class="foot-h foot-kontakt">Contact</h3>
+        <ul>
+          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
+        </ul>
       </div>
     </div>
     <div class="foot-bund">
@@ -102,6 +106,10 @@ FOOT["de"] = f'''<footer>
           <li><a href="kalender.html#grupper">Facebook-Gruppen</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
           <li><a href="https://www.visitlolland-falster.de/inselleben">Æbleøerne, die Apfelinseln</a></li>
+        </ul>
+        <h3 class="foot-h foot-kontakt">Kontakt</h3>
+        <ul>
+          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
         </ul>
       </div>
     </div>

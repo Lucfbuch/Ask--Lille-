@@ -1471,3 +1471,4 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .h-sub-arkiv .hm-stor figcaption{left:auto;right:12px}
 /* Julekuglerne ville hænge foran ansigterne på isbilledet; kun grenen bliver. */
 .h-sub-kol .jul-kvist :is(.kugle,.snor,.hat,.glans){display:none}
+footer .foot-kontakt{margin-top:28px}
