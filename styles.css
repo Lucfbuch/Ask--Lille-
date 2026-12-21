@@ -1653,7 +1653,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 @media(max-width:620px){
   .prak-net{gap:30px 20px;margin-top:28px}
   .prak-link svg{width:96px;height:63px;margin-bottom:12px}
-  .prak-link strong{font-size:20px;hyphens:auto}
+  .prak-link strong{font-size:20px}
   .prak-link span{font-size:14px}
 }
 /* Æblegrenen må ikke støde ind i tegningerne */
