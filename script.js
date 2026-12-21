@@ -44,6 +44,24 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
   if (a.getAttribute('href') === side) a.classList.add('aktiv');
 });
 
+// Karrusel: billederne ligger side om side og glider vandret. retning 1 = frem, -1 = tilbage.
+function karruselStart(imgs, i){
+  imgs.forEach((im, m) => { im.style.transition = 'none'; im.style.transform = 'translateX(' + (m === i ? 0 : 100) + '%)'; im.classList.toggle('vis', m === i); });
+  if (imgs[0]) imgs[0].offsetWidth;
+  imgs.forEach(im => { im.style.transition = ''; });
+}
+function karruselGlid(imgs, fra, til, retning){
+  if (fra === til) return;
+  const ind = imgs[til], ud = imgs[fra];
+  ind.style.transition = 'none';
+  ind.style.transform = 'translateX(' + (retning * 100) + '%)';
+  ind.offsetWidth;
+  ind.style.transition = '';
+  ind.style.transform = 'translateX(0)';
+  if (ud) ud.style.transform = 'translateX(' + (-retning * 100) + '%)';
+  imgs.forEach((im, m) => im.classList.toggle('vis', m === til));
+}
+
 // Læs mere-modal til billedkort (ø-liv, øbo, historie).
 // Siden lægger sine tekster i <script type="application/json" id="emne-data">.
 // turist.html har sin egen modal-kode og bruger ikke denne.
@@ -75,18 +93,20 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
       const prikker = document.createElement('div'); prikker.className = 'k-prikker';
       const knapper = e.billeder.map((b, n) => { const k = document.createElement('button'); k.type = 'button'; k.setAttribute('aria-label', UI.billede + ' ' + (n + 1)); k.addEventListener('click', () => vis(n)); return k; });
       prikker.append(...knapper);
-      const pil = (cls, txt, lbl, d) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'k-pil ' + cls; k.textContent = txt; k.setAttribute('aria-label', lbl); k.addEventListener('click', () => vis(i + d)); return k; };
-      function vis(n){
-        i = (n + imgs.length) % imgs.length;
-        imgs.forEach((im, m) => im.classList.toggle('vis', m === i));
+      const pil = (cls, txt, lbl, d) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'k-pil ' + cls; k.textContent = txt; k.setAttribute('aria-label', lbl); k.addEventListener('click', () => vis(i + d, d)); return k; };
+      function vis(n, retning){
+        const til = (n + imgs.length) % imgs.length;
+        karruselGlid(imgs, i, til, retning || (n > i ? 1 : -1));
+        i = til;
         knapper.forEach((k, m) => k.classList.toggle('vis', m === i));
       }
       billede.append(...imgs, pil('forrige', '‹', UI.forrige, -1), pil('naeste', '›', UI.naeste, 1), prikker);
-      let x0 = null;
-      billede.ontouchstart = ev => { x0 = ev.touches[0].clientX; };
-      billede.ontouchend = ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) vis(i + (dx < 0 ? 1 : -1)); x0 = null; };
-      modal.onkeydown = ev => { if (ev.key === 'ArrowRight') vis(i + 1); if (ev.key === 'ArrowLeft') vis(i - 1); };
-      vis(i);
+      let x0 = null, y0 = null;
+      billede.ontouchstart = ev => { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; };
+      billede.ontouchend = ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) vis(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); };
+      modal.onkeydown = ev => { if (ev.key === 'ArrowRight') vis(i + 1, 1); if (ev.key === 'ArrowLeft') vis(i - 1, -1); };
+      karruselStart(imgs, i);
+      knapper.forEach((k, m) => k.classList.toggle('vis', m === i));
     } else if (e.img){
       const img = document.createElement('img');
       img.src = e.img; img.alt = e.alt || '';
@@ -118,26 +138,57 @@ document.querySelectorAll('.nav-links a, .mobilmenu a').forEach(a => {
 })();
 
 
-// Billedkarrusel i kort: bladrer roligt, kun mens kortet er synligt
+// Billedkarrusel i kort: bladrer roligt, kun mens kortet er synligt.
+// Man kan også selv bladre på kortet med pilene eller ved at swipe, uden at åbne Læs mere.
 document.querySelectorAll('[data-karrusel]').forEach((k, nr) => {
   const imgs = [...k.querySelectorAll('img')];
   if (imgs.length < 2) return;
   const prikker = k.querySelector('.k-prikker');
   const p = imgs.map(() => document.createElement('i'));
   if (prikker) prikker.append(...p);
-  let i = 0, timer = null;
-  function vis(n){
-    i = n % imgs.length; k.dataset.nr = i;
-    imgs.forEach((im, m) => im.classList.toggle('vis', m === i));
+  let i = 0, timer = null, selv = false;
+  function hent(n){ const im = imgs[(n + imgs.length) % imgs.length]; if (im.loading === 'lazy') im.loading = 'eager'; }
+  function vis(n, retning){
+    const til = (n + imgs.length) % imgs.length;
+    karruselGlid(imgs, i, til, retning || 1);
+    i = til; k.dataset.nr = i;
     p.forEach((d, m) => d.classList.toggle('vis', m === i));
-    const naeste = imgs[(i + 1) % imgs.length]; if (naeste.loading === 'lazy') naeste.loading = 'eager';
+    hent(i + 1); hent(i - 1);
   }
-  vis(0);
+  function stop(){ selv = true; clearTimeout(timer); clearInterval(timer); }
+  karruselStart(imgs, 0);
+  p.forEach((d, m) => d.classList.toggle('vis', m === 0));
+  hent(1); hent(-1);
+
+  // Pile på kortet. Kortet er selv en knap, så pilene er spans, der ikke åbner Læs mere.
+  const pil = (cls, txt, d) => {
+    const s = document.createElement('span');
+    s.className = 'k-pil k-pil--kort ' + cls; s.textContent = txt; s.setAttribute('aria-hidden', 'true');
+    s.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); stop(); vis(i + d, d); });
+    return s;
+  };
+  k.append(pil('forrige', '‹', -1), pil('naeste', '›', 1));
+
+  // Swipe på billedet
+  let x0 = null, y0 = null, swipet = false;
+  k.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  k.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+      swipet = true; setTimeout(() => { swipet = false; }, 400);
+      stop(); vis(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+  const kort = k.closest('.foto-kort');
+  if (kort) kort.addEventListener('click', e => { if (swipet){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   new IntersectionObserver(es => es.forEach(e => {
     clearTimeout(timer); clearInterval(timer);
+    if (selv) return;
     // Flere karruseller på samme side skifter forskudt, ikke i takt
-    if (e.isIntersecting) timer = setTimeout(() => { vis(i + 1); timer = setInterval(() => vis(i + 1), 4500); }, 4500 + (nr % 2) * 2250);
+    if (e.isIntersecting) timer = setTimeout(() => { vis(i + 1, 1); timer = setInterval(() => vis(i + 1, 1), 4500); }, 4500 + (nr % 2) * 2250);
   }), { threshold: .3 }).observe(k);
 });
 
