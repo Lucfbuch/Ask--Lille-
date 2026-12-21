@@ -74,7 +74,7 @@ FOOT["en"] = f'''<footer>
       </div>
     </div>
     <div class="foot-bund">
-      <span>Made by Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
+      <span>Made voluntarily by Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Privacy and cookies</a></span>
     </div>
   </div>
 </footer>'''
@@ -106,7 +106,7 @@ FOOT["de"] = f'''<footer>
       </div>
     </div>
     <div class="foot-bund">
-      <span>Erstellt von Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
+      <span>Ehrenamtlich erstellt von Lucas Fugleholm Buch · <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a></span>
     </div>
   </div>
 </footer>'''
