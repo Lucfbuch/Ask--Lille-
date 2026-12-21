@@ -1423,3 +1423,29 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .privat-afsnit a:hover{text-decoration-color:var(--hav)}
 .foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
 @media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:16.5px}}
+
+/* ===== Magasin-masthead på pc (dec 2026, Lucas valgte forslag 4): stort logo øverst,
+   alle seks menupunkter på én linje mellem to streger. Telefonens menu er uændret. ===== */
+@media(min-width:1101px){
+  .nav-inner.nav-delt{height:auto;grid-template-columns:1fr auto auto 1fr;grid-template-rows:70px 50px;column-gap:0;row-gap:0;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+  .nav-delt .nav-hoejre{display:contents}
+  .nav-delt .brand{grid-column:2/4;grid-row:1;font-size:34px;transition:font-size .35s cubic-bezier(.4,0,.2,1)}
+  .nav-delt .sprog{grid-column:1;grid-row:1;justify-self:start}
+  .nav-delt .sprog-menu{right:auto;left:0}
+  .nav-hoejre .nav-cta{grid-column:4;grid-row:1;justify-self:end}
+  .nav-delt .nav-venstre{grid-column:1/3;grid-row:2;justify-self:end;padding-right:18px}
+  .nav-delt .nav-hoejre-links{grid-column:3/5;grid-row:2;justify-self:start;padding-left:18px}
+  .nav-inner.nav-delt::after{content:"";grid-column:1/-1;grid-row:2;align-self:stretch;border-top:1px solid rgba(27,42,46,.85);pointer-events:none}
+  .nav-delt .nav-links{gap:36px;align-self:center}
+  .nav-delt .nav-links a{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blaek);opacity:1;padding:6px 0}
+  .nav-delt .nav-links a:hover{color:#9A3B26}
+  nav.top,nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
+  /* Ved scroll: menuen bliver lavere i stedet for at glide op; færgen følger underkanten */
+  nav.top.kompakt,nav.top.kompakt .nav-inner{transform:none}
+  nav.top.kompakt .nav-inner.nav-delt{grid-template-rows:50px 46px}
+  nav.top.kompakt .brand{font-size:26px}
+  body>.overfart{top:99px}
+  body>.overfart.op{transform:translateY(-24px)}
+}
+@media(min-width:1101px) and (max-width:1280px){.nav-delt .nav-links{gap:28px}}
+@media(min-width:1101px){section[id]{scroll-margin-top:112px}.medlem{scroll-margin-top:130px}}
