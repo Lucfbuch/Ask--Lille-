@@ -1962,6 +1962,9 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .bo-liste li{padding:18px 0;border-top:1px solid rgba(120,90,50,.22)}
 .bo-liste h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
 .bo-liste p{font-size:16px;color:#3A4A4E;margin:0;max-width:61ch;text-wrap:pretty}
+.bo-liste .bo-vand{margin-top:10px}
+.bo-vand a{color:var(--aeble);font-weight:600;text-decoration:none}
+.bo-vand a:hover{text-decoration:underline}
 .bo-note{border-top:1px solid rgba(120,90,50,.22);padding-top:18px;margin:0 0 14px;font-size:16px;color:#3A4A4E;max-width:61ch}
 .bo-kort{display:inline-block;padding:6px 0;font-size:16px;font-weight:600;color:var(--aeble);text-decoration:none}
 .bo-kort:hover{text-decoration:underline}
