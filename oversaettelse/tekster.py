@@ -562,7 +562,7 @@ SIDE["sejlere.html"] = [
   '<nav class="ubar" aria-label="On this page">\n  <div class="ubar-r"><a href="#havnekort">Harbour map</a><a href="#vejviser">Find your way</a><a href="#faciliteter">Facilities</a><a href="#priser">Prices</a><a href="#kom-i-land">Going ashore</a><a href="#beredskab">Emergencies</a><a href="#kontakt">Contact</a></div>\n</nav>\n\n',
   '<nav class="ubar" aria-label="Auf dieser Seite">\n  <div class="ubar-r"><a href="#havnekort">Hafenkarte</a><a href="#vejviser">Wege</a><a href="#faciliteter">Ausstattung</a><a href="#priser">Preise</a><a href="#kom-i-land">An Land</a><a href="#beredskab">Notfall</a><a href="#kontakt">Kontakt</a></div>\n</nav>\n\n'),
  ('<p class="sek-label reveal">Havnen på kort</p>', '<p class="sek-label reveal">Harbour map</p>', '<p class="sek-label reveal">Hafenkarte</p>'),
- ('<h2 class="reveal">Sådan ligger tingene</h2>', '<h2 class="reveal">Where everything is</h2>', '<h2 class="reveal">Wo was liegt</h2>'),
+ ('<h2 class="reveal">Se havnen, før du kommer</h2>', '<h2 class="reveal">See the harbour before you arrive</h2>', '<h2 class="reveal">Sehen Sie den Hafen vor der Ankunft</h2>'),
  ('Luftfoto af Askø Havn med de vigtigste faciliteter markeret. Ikke et søkort. Brug altid et opdateret søkort og havnelods til selve indsejlingen og dybgangsforhold.',
   'Aerial photo of Askø harbour with the main facilities marked. Not a nautical chart. Always use an up-to-date chart and harbour pilot for the approach and depths.',
   'Luftbild des Hafens von Askø mit den wichtigsten Einrichtungen. Keine Seekarte. Verwenden Sie für die Ansteuerung und Wassertiefen immer eine aktuelle Seekarte und ein Hafenhandbuch.'),
