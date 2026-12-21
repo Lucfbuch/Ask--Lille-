@@ -1955,15 +1955,23 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 @media(max-width:620px){.bo-billeder figcaption{font-size:14px}}
 
 /* Sejlere, faciliteter: samme farvelagte tegninger som "Det praktiske" på Øbo, med lys kant, så de står klart på mørkegrøn */
-.fac-net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;margin-top:46px}
-.fac svg{display:block;width:124px;height:81px;margin-bottom:18px;overflow:visible}
-.fac h3{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.01em;color:#fff}
-.fac p{margin:5px 0 0;max-width:27ch;font-size:16px;line-height:1.45;color:rgba(232,240,236,.8);text-wrap:pretty}
-@media(max-width:1000px){.fac-net{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){
-  .fac-net{gap:30px 20px;margin-top:28px}
-  .fac svg{width:96px;height:63px;margin-bottom:12px}
-  .fac h3{font-size:19px}
-  .fac p{font-size:15px}
+/* Hele afsnittet skal kunne ses på én gang på en MacBook (1385x740), også på tysk */
+#faciliteter{padding:36px 0 38px}
+#faciliteter .sek-label{margin-bottom:4px}
+#faciliteter h2{max-width:none;margin-bottom:8px;font-size:clamp(29px,3vw,40px)}
+#faciliteter .sek-lede{max-width:none;text-wrap:pretty;margin-bottom:0;font-size:17px;line-height:1.5}
+.fac-net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px;margin-top:28px}
+.fac svg{display:block;width:86px;height:56px;margin-bottom:10px;overflow:visible}
+.fac h3{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em;color:#fff}
+.fac p{margin:3px 0 0;font-size:15.5px;line-height:1.4;color:rgba(232,240,236,.8);text-wrap:pretty}
+/* Smallere skærme: tegningen til venstre for teksten, så rækkerne bliver lave */
+@media(max-width:1000px){
+  .fac-net{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+  .fac{display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:16px;grid-template-rows:auto 1fr}
+  .fac svg{grid-row:1/span 2;width:74px;height:48px;margin:2px 0 0}
 }
-@media(max-width:350px){.fac h3{font-size:17px}}
+@media(max-width:620px){
+  .fac-net{grid-template-columns:1fr;gap:17px;margin-top:24px}
+  .fac h3{font-size:19px}
+  .fac p{margin-top:2px;font-size:15px}
+}
