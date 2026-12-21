@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
-<link rel="stylesheet" href="../styles.css?v=112">
+<link rel="stylesheet" href="../styles.css?v=113">
 </head>
 <body class="mag">
 
@@ -618,6 +618,7 @@
       img: "../images/fugle-daemning.jpg", alt: "Lachmöwen fliegen vom Damm zwischen Askø und Lilleø auf",
       tekst: [
         "Die flachen Salzwiesen rund um die Inseln sind eine Speisekammer für Watvögel, und über den Feldern kreisen Greifvögel. Im Frühjahr und Herbst ziehen Zugvögel in großer Zahl durch. Seeadler sieht man oft, und im Kirchturm haben Turmfalken gebrütet. Draußen bei Østerhoved stehen die Chancen gut, Robben und Schweinswale zu sehen.",
+        "<div class='im-fugle'><h4>Auf den Inseln gesehen</h4><dl><div><dt>Frühling</dt><dd>Kiebitz, Feldlerche, Brandgans, Schafstelze und Goldregenpfeifer</dd></div><div><dt>Sommer</dt><dd>Rauchschwalbe, Uferschwalbe, Graureiher, Turmfalke und Grünschenkel</dd></div><div><dt>Herbst und Winter</dt><dd>Singschwan, Ringelgans, Kornweihe, Seeadler und Kolkrabe</dd></div></dl><p class='im-kilde'>Die Liste ist eine Auswahl der Vögel, die in der jeweiligen Jahreszeit auf Askø und Lilleø gesehen wurden. Sie beruht auf 367 Beobachtungen, die Vogelfreunde im Laufe der Jahre in die DOFbasen eingetragen haben. Es gibt also noch mehr Arten zu entdecken. Quelle: <a href='https://doi.org/10.15468/tww7cj'>DOFbasen, DOF BirdLife, über GBIF</a> (CC BY-NC 4.0).</p></div>",
         "Nehmen Sie ein Fernglas mit und suchen Sie sich eine Bank mit Aussicht. Das schönste Licht gibt es frühmorgens und am späten Nachmittag.",
         "Laden Sie sich vor der Reise auch die kostenlose App Merlin Bird ID herunter. Sie hört über das Mikrofon des Handys mit und zeigt an, welche Vögel sie erkennt. Das passt gut zu Askø, denn hier ist es so ruhig, dass man die Vögel gut hört, auch die, die sich in Hecken und Salzwiesen verstecken."
       ],
@@ -673,7 +674,7 @@
     if(!e) return;
     sidsteFokus = document.activeElement;
     titel.textContent = e.titel;
-    tekst.innerHTML = e.tekst.map(t => '<p>' + t + '</p>').join('');
+    tekst.innerHTML = e.tekst.map(t => t.startsWith('<div') ? t : '<p>' + t + '</p>').join('');
     billede.classList.toggle('im-duo', Array.isArray(e.img));
     billede.classList.toggle('karrusel', !!e.billeder);
     billede.ontouchstart = billede.ontouchend = modal.onkeydown = null;
