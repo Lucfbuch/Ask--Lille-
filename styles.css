@@ -1815,3 +1815,14 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .ab-tid span{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.ab-tid img,.ab-tid i{transition:none}}
+
+/* ---------- Fugle efter årstid (boksen Fugleparadiset på Turist) ---------- */
+.im-fugle{margin:20px 0;padding:18px 0 4px;border-top:1px solid rgba(120,90,50,.2);border-bottom:1px solid rgba(120,90,50,.2)}
+.mag .im-fugle h4{font-size:20px;line-height:1.25;margin:0 0 10px;color:var(--blaek)}
+.im-fugle dl{margin:0 0 12px}
+.im-fugle dl div{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:5px 0;font-size:16px;line-height:1.5}
+.im-fugle dt{font-weight:600;color:#3F6A4C}
+.im-fugle dd{margin:0;color:var(--blaek)}
+.im-indhold .im-kilde{font-size:14.5px;line-height:1.5}
+.im-kilde a{color:inherit}
+@media(max-width:520px){.im-fugle dl div{grid-template-columns:1fr;gap:0}}
