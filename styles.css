@@ -1867,3 +1867,51 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .im-indhold .im-kilde{font-size:14.5px;line-height:1.5}
 .im-kilde a{color:inherit}
 @media(max-width:520px){.im-fugle dl div{grid-template-columns:1fr;gap:0}}
+
+/* ===== Undersiderne: strammet op (dec 2026) ===== */
+/* Samme hjørner og samme creme på alle kort */
+.mag .fac-grid,.mag .ktl-boks,.mag .split-billede,.mag .p-kort,.mag .foer-nu{border-radius:6px}
+.mag section:not(.moerk) .p-kort,.mag .aar-stop.nu{background:#FBF8F1;border-color:rgba(120,90,50,.18)}
+.mag .aar-stop.nu{border-radius:6px}
+/* Luft mellem overskrift og tekst i de grønne bannere */
+.cta-banner h2{margin-bottom:12px}
+.cta-banner p{text-wrap:pretty}
+.ktl-note{margin-top:0}
+.aar-naeste em{font-style:normal}
+/* De store fotobånd: teksten flugter med resten af siden og kan læses hen over billedet */
+.stemning .wrap{padding-left:24px;padding-right:24px}
+.stemning .citat,.stemning .under{text-wrap:balance}
+.stemning .under + p{font-size:14px!important}
+.stemning::before{background:linear-gradient(180deg,rgba(8,20,25,0) 25%,rgba(8,20,25,.72) 100%)}
+@media(min-width:901px){
+  .stemning::before{background:linear-gradient(90deg,rgba(8,20,25,.6) 0%,rgba(8,20,25,.35) 38%,rgba(8,20,25,0) 62%),linear-gradient(180deg,rgba(8,20,25,0) 35%,rgba(8,20,25,.6) 100%)}
+  /* Godt at vide: to spalter i stedet for en halvtom side */
+  .info-liste{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--linje);margin-top:32px}
+  /* Tidslinjen: årstal, overskrift og tekst på samme linje */
+  .historie-indhold .tidslinje,.historie-indhold .aar-stop{max-width:none}
+  .historie-indhold .aar-stop{display:grid;grid-template-columns:138px 250px minmax(0,1fr);column-gap:26px;align-items:baseline;padding-bottom:32px}
+  .historie-indhold .aar-stop>*{grid-column:3}
+  .historie-indhold .aar-stop>.aar{grid-column:1;margin:0}
+  .historie-indhold .aar-stop>h3{grid-column:2;margin:0;line-height:1.3}
+}
+@media(min-width:1001px){
+  /* Otte felter: fire i hver række, så der ikke står et tomt hul til sidst */
+  .fac-grid{grid-template-columns:repeat(4,1fr)}
+  .fac-grid .fac:last-child{grid-column:auto}
+  #grupper .grid-3{grid-template-columns:repeat(4,1fr);gap:16px}
+}
+.aar-stop p,.info-punkt p,.kort p{text-wrap:pretty}
+@media(min-width:901px){
+  .historie-indhold .aera-label{margin:28px 0 22px}
+  .historie-indhold .aar-stop.nu{padding-bottom:26px;margin-top:4px}
+  .historie-indhold .aar-stop.nu::before{top:30px}
+}
+/* Mobil: lige brede spalter, så pilen ikke støder ind i lange ord som Færgesituationen */
+@media(max-width:620px){.hop-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hop a{padding-left:12px;padding-right:16px}.hop strong{font-size:18px}.hop a::after{right:3px}}
+@media(max-width:375px){.hop strong{font-size:16px}.hop a{padding-left:9px}}
+/* Mobil: teksten ligger oven i færgen, så billedet dæmpes og skubbes op */
+@media(max-width:900px){
+  .stemning:has(.under){background-size:auto 130%!important;background-position:50% 100%!important}
+  .stemning:has(.under) .wrap{padding-bottom:30px}
+  .stemning:has(.under)::before{background:linear-gradient(180deg,rgba(8,20,25,0) 22%,rgba(8,20,25,.62) 52%,rgba(8,20,25,.84) 100%)}
+}
