@@ -25,14 +25,14 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `index.html` | Forside: hero med luftfoto, stats, 4 indgange, havnekort-teaser, årstider, kalender-teaser, CTA |
 | `turist.html` | Dagsturisten. Seværdigheder (8 klikbare kort m. modal) → dagsprogram → kort → sejler-CTA → praktisk |
 | `sejlere.html` | **Flagskibet.** Interaktivt havnekort, faciliteter, priser, kom i land |
-| `oebo.html` | Øboer og fritidsbeboere: praktisk, "overvejer du at flytte hertil" |
-| `oe-liv.html` | Ø-liv **og** foreninger (blev slået sammen — de overlappede) |
+| `oebo.html` | Alt for øboer, sommerhusbeboere og folk, der overvejer at flytte hertil: praktisk, beredskab, alle foreninger, hverdagen, færgesituationen. ALB og ASG står øverst ved siden af hinanden, resten i tre grupper under; skriv aldrig, at nogen er vigtigere |
+| `oe-liv.html` | **Kun en viderestilling** til `oebo.html` (slået sammen dec 2026). Også på en/ og de/ |
 | `historie.html` | Øernes historie |
 | `billedarkiv.html` | Gamle billeder efter årti og emne (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
 | `kalender.html` | **"Følg med"** (dec 2026): ingen datoer, kun links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
-| `foreninger.html` | **Kun en viderestilling** til `oe-liv.html#foreninger`. Rør den ikke — den holder gamle links i live |
+| `foreninger.html` | **Kun en viderestilling** til `oebo.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
-Navigationen har 6 punkter: Turist · Sejlere · Øbo · Ø-liv · Historie · Følg med.
+Navigationen har 5 punkter: Turist · Sejlere · Øbo · Historie · Aktiviteter.
 
 ---
 
