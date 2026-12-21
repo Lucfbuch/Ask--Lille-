@@ -217,7 +217,7 @@
 
       <div class="ktl-boks">
         <h3>Der Kaufmannsladen</h3>
-        <p>Ja, man kann auf der Insel einkaufen. Askø Købmand hat Lebensmittel, regionale Produkte, Kaffee und Kuchen, und Waren lassen sich telefonisch oder per E-Mail vorbestellen. Etwa 2 km vom Hafen: rund 25 Minuten zu Fuß oder wenige Minuten mit dem Rad.</p>
+        <p>Ja, man kann auf der Insel einkaufen. Askø Købmand hat Lebensmittel, frisches Brot, regionale Produkte und Apfelsaft, und Waren lassen sich telefonisch oder per E-Mail vorbestellen. Mittagessen, Kaffee und Kuchen gibt es im Café Askø Krukken. Etwa 2 km vom Hafen: rund 25 Minuten zu Fuß oder wenige Minuten mit dem Rad.</p>
         <div class="ktl-fakta">
           <div><span class="tal">~2 km</span><span class="lab">Vom Hafen</span></div>
         </div>
@@ -238,12 +238,12 @@
       <article class="bk reveal">
         <div class="bk-medie"><picture style="display:contents"><source srcset="../images/akuthjaelpere.webp" type="image/webp"><img src="../images/akuthjaelpere.jpg" alt="Zwei Ersthelfer in gelben Jacken messen bei der jährlichen Schulung den Blutdruck einer Frau" loading="lazy" width="952" height="714"></picture></div>
         <h3>Ersthelfer</h3>
-        <p>Wenn Sie 112 anrufen, schickt die Notrufzentrale die Ersthelfer der Insel zu Ihnen. Sie wohnen auf der Insel, sind von der Region Seeland in erweiterter Erster Hilfe ausgebildet und bleiben bei Ihnen, bis der Krankenwagen oder der Rettungshubschrauber da ist. Beim ärztlichen Bereitschaftsdienst werden sie nicht alarmiert.</p>
+        <p>Wenn Sie 112 anrufen, schickt die Notrufzentrale die Ersthelfer der Insel zu Ihnen. Sie wohnen auf der Insel, sind von der Region Seeland in erweiterter Erster Hilfe ausgebildet und bleiben bei Ihnen, bis der Krankenwagen oder der Rettungshubschrauber da ist.</p>
       </article>
       <article class="bk reveal">
         <div class="bk-medie"><picture style="display:contents"><source srcset="../images/brandbil.webp" type="image/webp"><img src="../images/brandbil.jpg" alt="Das rote Feuerwehrauto der Insel in seiner Garage, davor ein freiwilliger Feuerwehrmann in orangem Overall" loading="lazy" width="1200" height="900"></picture></div>
         <h3>Das Feuerwehrauto</h3>
-        <p>Askø hat ein eigenes Feuerwehrauto und freiwillige Feuerwehrleute, die kleinere Brände löschen können. Bei größeren Bränden kommt die Feuerwehr mit der Fähre von Lolland. Deshalb ist offenes Feuer im Ferienhausgebiet verboten.</p>
+        <p>Askø hat ein eigenes Feuerwehrauto und freiwillige Feuerwehrleute, die kleinere Brände löschen können. Bei größeren Bränden kommt die Feuerwehr mit der Fähre von Lolland. Bevor Sie ein Feuer anzünden, lesen Sie die Regeln auf der <a href="https://askoe-nyt.dk/b%c3%a5l-og-afbr%c3%a6nding" target="_blank" rel="noopener">Website des Grundeigentümervereins</a>. Es kann ein Verbot gelten.</p>
       </article>
       <article class="bk reveal">
         <div class="bk-medie bk-kort"><svg viewBox="84 690 860 645" role="img" aria-label="Karte von Askø mit den zwei Defibrillatoren: am Wasserwerk bei Askø By und im Hafenhaus"><image href="../images/kort-askoe.webp" x="0" y="0" width="1258" height="1463"/><circle class="aed-ref" cx="567" cy="778" r="10"/><text class="aed-ref-navn" x="550" y="766" text-anchor="end">Kaufmann</text><g class="aed-pin" transform="translate(629 802)"><circle r="30"/><path d="M0 9 C-3 6 -12 1 -12 -5 C-12 -10 -6 -12 0 -6 C6 -12 12 -10 12 -5 C12 1 3 6 0 9Z" transform="scale(1.5)"/></g><text class="aed-navn" x="673" y="815" text-anchor="start">Wasserwerk</text><g class="aed-pin" transform="translate(318 1290)"><circle r="30"/><path d="M0 9 C-3 6 -12 1 -12 -5 C-12 -10 -6 -12 0 -6 C6 -12 12 -10 12 -5 C12 1 3 6 0 9Z" transform="scale(1.5)"/></g><text class="aed-navn" x="362" y="1303" text-anchor="start">Hafenhaus</text></svg></div>
@@ -393,9 +393,9 @@
   var kort = document.querySelector('.vv-kort');
   if(!kort) return;
   var INFO = {
-    koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, regionale Produkte, Kaffee und Kuchen.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'},
+    koebmand:   {titel:'Kaufmannsladen', tekst:'Lebensmittel, frisches Brot, regionale Produkte und Apfelsaft.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Öffnungszeiten (auf Dänisch) →'},
     kirke:      {titel:'Kirche von Askø', tekst:'Die kleine Kirche mit dem gotischen Altarbild.', link:'turist.html#se-kirke'},
-    krukken:    {titel:'Askø-Krukken', img:'../images/krukken.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und Kuchen.', link:'turist.html#se-krukken'},
+    krukken:    {titel:'Askø-Krukken', img:'../images/krukken.jpg', tekst:'Das Inselcafé: Mittagessen, Kaffee und selbstgebackener Kuchen.', link:'turist.html#se-krukken'},
     shelter:    {titel:'Shelterplatz', img:'../images/shelter.jpg', tekst:'Übernachten unter freiem Himmel an der alten Schule.', link:'turist.html#se-shelter'},
     gaardbutik: {titel:'Hofladen auf Lilleø', img:'../images/gaardbutik.jpg', tekst:'Äpfel, Saft und Wein aus den Obstplantagen.', link:'turist.html#se-gaardbutik'}
   };
