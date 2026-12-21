@@ -1,6 +1,6 @@
 """Henter DMI's prognose for Askø og gemmer den i data/lige-nu.json.
 
-Siden viser selv tallene for den time, gæsten er på siden (script.js, "Lige nu på Askø").
+Siden viser selv tallene for den time, gæsten er på siden (vejrlinjen på forsiden, script.js).
 Derfor gør det ikke noget, at GitHub sommetider starter robotten et par timer for sent.
 DMI's data er gratis (CC BY 4.0) og kræver ingen nøgle.
 """
@@ -19,9 +19,9 @@ UD = Path(__file__).resolve().parent.parent / "data" / "lige-nu.json"
 TIMER = 54
 
 # Vejret måles på øen, vandet ud for kysten (modellens nærmeste punkt i havet).
-VEJR = ("harmonie_dini_sf", "11.49 54.89", ["temperature-2m", "wind-speed-10m", "wind-dir-10m", "gust-wind-speed-10m",
+VEJR = ("harmonie_dini_sf", "11.49 54.89", ["temperature-2m", "wind-speed-10m", "wind-dir-10m",
          "fraction-of-cloud-cover", "total-precipitation", "total-snowfall-rate-water-equivalent", "visibility"])
-VAND = ("dkss_idw", "11.50 54.88", ["water-temperature", "sea-mean-deviation"])
+VAND = ("dkss_idw", "11.50 54.88", ["water-temperature"])
 
 
 def hent(samling, punkt, felter):
@@ -84,17 +84,13 @@ def main():
         retning = tal(a, "wind-dir-10m", 0, 360)
         if luft is None or vind is None or retning is None:
             continue
-        stoed = tal(a, "gust-wind-speed-10m", 0, 100)
         hav = tal(b, "water-temperature", -3, 35)
-        stand = tal(b, "sea-mean-deviation", -4, 4)
         timer[t] = {
             "luft": round(luft - 273.15, 1),
             "himmel": himmel(a, vejr.get(t1, {})),
             "vind": round(vind, 1),
             "retning": round(retning),
-            "stoed": None if stoed is None else round(stoed, 1),
             "hav": None if hav is None else round(hav, 1),
-            "vandstand": None if stand is None else round(stand * 100),
         }
     if len(timer) < 12:
         sys.exit(f"Kun {len(timer)} timer fra DMI. Beholder de gamle tal.")

@@ -1,4 +1,4 @@
-# Henter DMI's prognose for Askø fire gange i døgnet til "Lige nu på Askø" (forsiden og Sejlere).
+# Henter DMI's prognose for Askø fire gange i døgnet til vejrlinjen på forsiden.
 # Kan også startes i hånden under Actions → Lige nu → Run workflow.
 name: Lige nu
 on:
