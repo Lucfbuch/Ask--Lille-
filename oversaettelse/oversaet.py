@@ -5,7 +5,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
 BASE = "https://askoe-lilleoe.dk/"
 BOOK = "https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK"
-SIDER = ["index.html", "turist.html", "sejlere.html", "oebo.html", "oe-liv.html", "historie.html", "kalender.html"]
+# oebo.html er ikke med: en/oebo.html og de/oebo.html rettes direkte (dec 2026).
+SIDER = ["index.html", "turist.html", "sejlere.html", "historie.html", "kalender.html"]
 
 from tekster import FAELLES, SIDE, NAV, FOOT, FB_SEKTION
 from tekster_sider import SIDER_NY

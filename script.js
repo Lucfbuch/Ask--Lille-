@@ -723,3 +723,21 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     }
   }).catch(function(){ if (tom) tom.hidden = false; });
 })();
+
+// Øbo: undermenuen dukker op, når hopknapperne er rullet forbi, og viser, hvor man er.
+(function(){
+  if(!document.querySelector('.ubar'))return;
+  const links=[...document.querySelectorAll('.ubar a')],sek=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const bar=document.querySelector('.ubar'),hop=document.querySelector('.hop'),nav=document.querySelector('nav.top');
+  function op(){
+    document.documentElement.style.setProperty('--nb',Math.round(nav.getBoundingClientRect().bottom)+'px');
+    bar.classList.toggle('vis',hop.getBoundingClientRect().bottom<nav.getBoundingClientRect().bottom);
+    let n=-1;sek.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
+    links.forEach((a,i)=>{const her=i===n;if(her&&!a.classList.contains('her')){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.offsetLeft-24,behavior:'smooth'})}a.classList.toggle('her',her)});
+  }
+  addEventListener('scroll',op,{passive:true});addEventListener('resize',op);nav.addEventListener('transitionend',op);op();
+  // Links til noget foldet åbner det først
+  function aabn(){const m=location.hash&&document.getElementById(location.hash.slice(1));if(!m)return;let d=m.closest('details');if(d&&!d.open){d.open=true;m.scrollIntoView()}}
+  addEventListener('hashchange',aabn);aabn();
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#medlem"]');if(a)setTimeout(aabn)});
+})();
