@@ -892,7 +892,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     if (!nu || ms - Date.parse(data.hentet) > 36 * 36e5) return;
     if (vejr && T.himmel[nu.himmel]) {
       vejr.innerHTML = felt(tegning(nu.himmel, erNat(ms)), tal(nu.luft) + '°', '<i class="v-skjult">' + T.himmel[nu.himmel] + ' </i>' + T.sted) +
-        felt(vindpil(nu.retning), tal(nu.vind) + ' m/s', '<span class="v-retning">' + T.i + hjoerne(nu.retning) + '</span>') +
+        felt(vindpil(nu.retning), tal(nu.vind) + ' m/s', '<i class="v-skjult">' + T.i + hjoerne(nu.retning) + '</i>') +
         (nu.hav === null ? '' : felt(BOELGE, tal(nu.hav) + '°', T.hav));
       vejr.hidden = false;
     }
