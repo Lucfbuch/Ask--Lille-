@@ -5,7 +5,6 @@
 // Det sker højst én gang pr. besøg: kun på den første side, man lander på. Intet bliver gemt på enheden.
 // Forhåndsvis bunden med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
 (function(){
-  if (document.querySelector('.gave,.julemand')) return;
   const bund = document.querySelector('body>footer'), menu = document.querySelector('nav.top');
   const forside = menu && document.querySelector('h1.nedtael');
   const besoeg = (() => {
@@ -195,8 +194,13 @@
   };
 
   document.head.appendChild(stil);
-  if (forside) toppen();
-  if (besoeg) bunden();
+  const start = () => {
+    if (forside) toppen();
+    if (besoeg) bunden();
+  };
+  // Ligger julegaven (gave.js) over siden, venter de, til den er pakket op
+  if (document.querySelector('.gave')) document.addEventListener('gave-aabnet', start, { once: true });
+  else start();
 
   // Forsiden: Askør og Lilleør kigger over færgens linje øverst til venstre, så længe siden er rullet helt op
   function toppen(){
