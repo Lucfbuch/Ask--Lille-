@@ -909,3 +909,72 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     boks.hidden = false;
   }).catch(function(){});
 })();
+
+// Ankomstafsnittet på forsiden: tryk på færgen, så sejler den til Askø, mens minutterne tæller ned.
+// Efter 30 minutter, den gamle overfartstid fra Bandholm, stopper den og kipper med flaget.
+(function () {
+  const rute = document.querySelector('.s6-rute'), tegning = document.querySelector('.overfart .k-faerge');
+  if (!rute || !tegning) return;
+  const T = {
+    da: { knap: 'Sejl med færgen fra Kragenæs til Askø', tilbage: ' min. tilbage', hilsen: 'Hilsen til Bandholm! Derfra var vi fremme nu.', fremme: 'Velkommen til Askø.' },
+    en: { knap: 'Sail the ferry from Kragenæs to Askø', tilbage: ' min. to go', hilsen: 'Hello, Bandholm! From there we’d be here now.', fremme: 'Welcome to Askø.' },
+    de: { knap: 'Mit der Fähre von Kragenæs nach Askø fahren', tilbage: ' Min. übrig', hilsen: 'Gruß an Bandholm! Von dort wären wir schon da.', fremme: 'Willkommen auf Askø.' }
+  }[(document.documentElement.lang || 'da').slice(0, 2)];
+  if (!T) return;
+  const OVERFART = 45, BANDHOLM = 30, MS_PR_MIN = 170, PAUSE = 4500;
+  const rolig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  const knap = document.createElement('button');
+  knap.type = 'button';
+  knap.className = 'rute-knap';
+  knap.setAttribute('aria-label', T.knap);
+  knap.innerHTML = '<span class="rute-faerge"><svg class="rute-flag" viewBox="0 0 14 18" width="14" height="18" aria-hidden="true"><path d="M12.4 18V1" stroke="#1D3B64" stroke-width="1.2"/><g><path d="M11.8 1.5H.8V9.5H11.8Z" fill="#C13B2A"/><path d="M8 1.5V9.5M.8 5.5H11.8" stroke="#fff" stroke-width="1.6"/></g></svg></span>';
+  knap.firstChild.appendChild(tegning.cloneNode(true));
+  rute.querySelector('i').replaceWith(knap);
+
+  const tekst = document.createElement('span'), oplaes = document.createElement('span');
+  tekst.className = 'rute-tekst';
+  tekst.setAttribute('aria-hidden', 'true');
+  // Skærmlæsere får kun hilsenen og ankomsten, ikke hvert minut
+  oplaes.className = 'v-skjult';
+  oplaes.setAttribute('role', 'status');
+  rute.append(tekst, oplaes);
+  rute.removeAttribute('aria-hidden');
+  rute.classList.add('rute-klar');
+
+  let sejler = false;
+  const vent = ms => new Promise(r => setTimeout(r, ms));
+  const placer = min => {
+    knap.style.setProperty('--r', (min / OVERFART).toFixed(4));
+    tekst.textContent = Math.ceil(OVERFART - min) + T.tilbage;
+  };
+  const sig = t => { tekst.textContent = oplaes.textContent = t; };
+  // Blød afgang og ankomst på hver af de to strækninger
+  const sejl = (fra, til) => rolig ? (placer(til), Promise.resolve()) : new Promise(faerdig => {
+    const start = performance.now(), varighed = (til - fra) * MS_PR_MIN;
+    requestAnimationFrame(function trin(nu) {
+      const t = Math.min(1, Math.max(0, (nu - start) / varighed));
+      placer(fra + (til - fra) * (t - Math.sin(2 * Math.PI * t) / (2 * Math.PI) * .7));
+      if (t < 1) requestAnimationFrame(trin); else faerdig();
+    });
+  });
+
+  knap.addEventListener('click', async () => {
+    if (sejler) return;
+    sejler = true;
+    oplaes.textContent = '';
+    rute.classList.add('sejler');
+    placer(0);
+    await vent(700);
+    await sejl(0, BANDHOLM);
+    await vent(350);
+    sig(T.hilsen);
+    rute.classList.add('hilser');
+    await vent(PAUSE);
+    rute.classList.remove('hilser');
+    await sejl(BANDHOLM, OVERFART);
+    sig(T.fremme);
+    rute.classList.remove('sejler');
+    sejler = false;
+  });
+})();
