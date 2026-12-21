@@ -1411,7 +1411,7 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .mag .privat-afsnit h2{font-size:26px;line-height:1.2;max-width:none;margin:0}
 .privat-afsnit p{font-size:17px;line-height:1.7;color:#3A4A4E;max-width:62ch}
 .privat-afsnit p+p{margin-top:14px}
-.privat-afsnit a{color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
+.privat-afsnit a{white-space:nowrap;color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
 .privat-afsnit a:hover{text-decoration-color:var(--hav)}
 .foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
 @media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:16.5px}}
