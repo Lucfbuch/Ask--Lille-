@@ -2,7 +2,8 @@
 // Forsiden: øverst til venstre kigger de sammen over linjen, hvor færgen sejler, med "Hvem er vi?". Trykker man, fortæller de,
 // hvem de er. Ruller man ned, ser de færgen komme og dukker sig, og de er væk, til man er i toppen igen.
 // Bunden: når man ruller ned til den grønne bund, kommer én af dem (tilfældigt, aldrig begge) op over kanten og siger "Vidste du?".
-// Det sker højst én gang pr. besøg: kun på den første side, man lander på. Intet bliver gemt på enheden.
+// Det sker altid på den første side, man lander på, og på cirka hver anden af de næste. Intet bliver gemt på enheden.
+// På telefon fylder bunden hele skærmen, så dér kommer de op over den tynde streg inde i bunden.
 // Forhåndsvis bunden med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
 (function(){
   const bund = document.querySelector('body>footer'), menu = document.querySelector('nav.top');
@@ -11,8 +12,9 @@
     if (!bund) return false;
     if (new URLSearchParams(location.search).has('maskot')) return true;
     const nav = performance.getEntriesByType('navigation')[0];
-    if (nav && nav.type !== 'navigate') return false;
-    try { return !document.referrer || new URL(document.referrer).host !== location.host; } catch (e) { return true; }
+    let ny = true;
+    try { ny = (!nav || nav.type === 'navigate') && (!document.referrer || new URL(document.referrer).host !== location.host); } catch (e) {}
+    return ny || Math.random() < .5;
   })();
   if (!forside && !besoeg) return;
 
@@ -147,6 +149,7 @@
 /* Mindre på telefon; replik og kort beholder læsbar størrelse */
 .maskot:not(.maskot-top) .maskot-plads{transform:scale(.78);transform-origin:100% 100%}
 .maskot:not(.maskot-top) .maskot-sig{font-size:17px;line-height:24px}
+.maskot.moerk .maskot-sig{color:#F3EDE0}
 .maskot-kort{transform:scale(1.282);transform-origin:100% 100%}
 body.menu-aaben :is(.maskot-top,.askoer){display:none}
 .maskot.maskot-top .maskot-sig{font-size:13px;left:-20px;right:-20px;width:auto;bottom:-24px}
@@ -309,6 +312,8 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   const valg = new URLSearchParams(location.search).get('maskot'), li = valg === 'lilleoer' || (valg !== 'askoer' && Math.random() < .5);
   const el = figur(li ? 'Lilleør' : 'Askør', plads(li, t.sig, replikKnap(t.sig)));
   el.firstChild.insertAdjacentHTML('beforeend', `<div class="maskot-kort" hidden><p aria-live="polite"></p><div><button type="button">${t.til}</button><button type="button">${t.vaek}</button></div></div>`);
+  const streg = innerWidth < 700 && bund.querySelector('.foot-bund'), kant = streg || bund;
+  if (streg) el.classList.add('moerk');
   const staa = el.firstChild, kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p');
   const [til, vaek] = kort.querySelectorAll('button'), sig = el.querySelector('.maskot-sig'), fig = el.querySelector('.maskot-fig');
 
@@ -336,6 +341,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   }
   // Helst til højre i sidens bredde, ellers længere mod venstre
   function findPlads(){
+    if (streg) { staa.style.right = '0px'; return frit(); }
     const w = bund.querySelector('.wrap'), c = w && getComputedStyle(w), r = w ? w.getBoundingClientRect() : bund.getBoundingClientRect();
     const h = Math.max(16, document.documentElement.clientWidth - r.right + (c ? parseFloat(c.paddingRight) : 0));
     for (const ekstra of [0, r.width * .3, r.width * .52]) {
@@ -368,7 +374,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   const TRIN = 250;
   function kig(){
     if (document.hidden) return;
-    const y = bund.getBoundingClientRect().top, ses = y > 110 && y < innerHeight - 24;
+    const y = kant.getBoundingClientRect().top, ses = y > 110 && y < innerHeight - 24;
     if (!fremme) {
       if (!indlaest(el)) return;
       if (!ses || Date.now() - rullet < 250 || !findPlads()) return;
@@ -382,7 +388,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     if (fremme > 16000) slut();
   }
 
-  bund.before(el);
+  kant.before(el);
   addEventListener('scroll', rul, { passive: true }); addEventListener('keydown', esc);
   const slipMus = foelgMus(el);
   ur = setInterval(kig, TRIN);
