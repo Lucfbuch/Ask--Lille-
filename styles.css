@@ -1794,6 +1794,13 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .mag .cta-banner .btn--linje:hover{background:#fff;border-color:#fff;color:var(--hav)}
 @media(max-width:620px){.cta-knapper{width:100%;flex-direction:column}}
 
+/* ===== Forsidens collage: hele billedet skal kunne ses på én skærm, også på en bærbar (dec 2026) =====
+   161px = menuen og vejrlinjen over billedet (137px) + 24px luft under. På høje skærme er størrelsen som før. */
+@media(min-width:901px){
+  .h-mag-collage:not(.h-sub-collage){width:100%;aspect-ratio:1/1.2625;min-height:460px;max-height:calc(100vh - 161px);max-height:calc(100svh - 161px);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+  .h-mag-collage:not(.h-sub-collage) figure{aspect-ratio:auto;min-height:0}
+}
+
 /* Turist: årstiderne som ét sammenhængende billedbånd, link til gallerierne */
 .aar-baand h2{margin-bottom:28px}
 .ab-raekke{display:grid;grid-template-columns:repeat(4,1fr);height:clamp(340px,32vw,520px)}
@@ -1815,3 +1822,14 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .ab-tid span{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.ab-tid img,.ab-tid i{transition:none}}
+
+/* ---------- Fugle efter årstid (boksen Fugleparadiset på Turist) ---------- */
+.im-fugle{margin:20px 0;padding:18px 0 4px;border-top:1px solid rgba(120,90,50,.2);border-bottom:1px solid rgba(120,90,50,.2)}
+.mag .im-fugle h4{font-size:20px;line-height:1.25;margin:0 0 10px;color:var(--blaek)}
+.im-fugle dl{margin:0 0 12px}
+.im-fugle dl div{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:5px 0;font-size:16px;line-height:1.5}
+.im-fugle dt{font-weight:600;color:#3F6A4C}
+.im-fugle dd{margin:0;color:var(--blaek)}
+.im-indhold .im-kilde{font-size:14.5px;line-height:1.5}
+.im-kilde a{color:inherit}
+@media(max-width:520px){.im-fugle dl div{grid-template-columns:1fr;gap:0}}
