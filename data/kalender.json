@@ -1,39 +1,20 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-20",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
-   "titel": {
-    "da": "Gløgg og æbleskiver på Krukken",
-    "en": "Gløgg and æbleskiver at Krukken",
-    "de": "Glühwein und æbleskiver im Krukken"
-   },
-   "sted": null,
-   "kort": {
-    "da": "Kom for at få gløgg og æbleskiver på Krukken i dag fra 13 til 17.",
-    "en": "Come to have gløgg and æbleskiver at Krukken today from 1 to 5 pm.",
-    "de": "Komm heute von 13 bis 17 Uhr auf Glühwein und æbleskiver ins Krukken."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163902064500777/"
-  },
-  {
    "dato": "2026-12-24",
    "slut": null,
    "tid": "12:00",
    "sluttid": "13:00",
    "titel": {
-    "da": "Ekstra åbent hos købmanden juleaftensdag",
-    "en": "Extra opening at the grocery store on Christmas Eve",
-    "de": "Extra Öffnung im Kaufmannsladen am Heiligabend"
+    "da": "Købmanden åbner juleaftensdag",
+    "en": "Grocery store open on Christmas Eve",
+    "de": "Laden öffnet am Heiligabend"
    },
    "sted": null,
    "kort": {
-    "da": "Købmanden holder åbent en time d. 24/12 fra kl. 12 til 13.",
-    "en": "The grocery store is open for one hour on Dec 24 from 12 to 1 pm.",
-    "de": "Der Laden hat am 24.12. von 12 bis 13 Uhr für eine Stunde geöffnet."
+    "da": "Købmanden holder åbent en time d. 24. december fra kl. 12 til 13.",
+    "en": "The grocery store is open for one hour on December 24 from 12 to 1 pm.",
+    "de": "Der Laden hat am 24. Dezember von 12 bis 13 Uhr für eine Stunde geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
