@@ -1,17 +1,17 @@
 // Julegaven (lanceringen juleaften 2026): forsiden er pakket ind i julepapir. Et tryk løsner sløjfen,
 // papiret rives op, og siden ligger inde bagved. Vises kun 24.-26. december 2026 og forsvinder af sig selv.
 // Forhåndsvis med ?gave (eller ?dato=2026-12-24). Der gemmes intet på enheden: gaven vises,
-// når man kommer udefra, og ikke når man klikker rundt på selve siden.
+// når man kommer udefra, og ikke når man genindlæser eller klikker rundt på selve siden.
 (function(){
   const q = new URLSearchParams(location.search);
   const nu = new Date();
   const to = n => String(n).padStart(2, '0');
   const dato = q.get('dato') || nu.getFullYear() + '-' + to(nu.getMonth() + 1) + '-' + to(nu.getDate());
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (nav && nav.type !== 'navigate') return; // genindlæst eller tilbage-knap: gaven er set
   if (!q.has('gave')) {
     if (dato < '2026-12-24' || dato > '2026-12-26' || location.hash) return;
-    const nav = performance.getEntriesByType('navigation')[0];
-    if (nav && nav.type === 'back_forward') return;
-    if (document.referrer && new URL(document.referrer).origin === location.origin && !(nav && nav.type === 'reload')) return;
+    if (document.referrer && new URL(document.referrer).origin === location.origin) return;
   }
 
   const T = {
