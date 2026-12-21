@@ -3,7 +3,9 @@
 name: Kalender
 on:
   schedule:
-    - cron: "15 3 * * *"   # ca. kl. 4 om natten dansk tid
+    # Kl. 4 om natten dansk tid (cron regner i UTC). GitHub kan starte jobbet forsinket.
+    - cron: "7 3 * 1-3,11,12 *"   # vintertid
+    - cron: "7 2 * 4-10 *"        # sommertid
   workflow_dispatch:
 permissions:
   contents: write
