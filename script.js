@@ -661,9 +661,9 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   var sprog = (document.documentElement.lang || 'da').slice(0, 2);
   if (['da', 'en', 'de'].indexOf(sprog) < 0) sprog = 'da';
   var T = {
-    da: {md: ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'], ug: ['søn','man','tir','ons','tor','fre','lør'], kl: 'kl. ', til: ' til ', se: 'Se opslaget på Facebook', aflyst: 'Aflyst', mere: 'Vis alle'},
-    en: {md: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], ug: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], kl: '', til: ' to ', se: 'See the post on Facebook', aflyst: 'Cancelled', mere: 'Show all'},
-    de: {md: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], ug: ['So','Mo','Di','Mi','Do','Fr','Sa'], kl: '', til: ' bis ', se: 'Zum Beitrag auf Facebook', aflyst: 'Abgesagt', mere: 'Alle zeigen'}
+    da: {md: ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'], mdl: ['Januar','Februar','Marts','April','Maj','Juni','Juli','August','September','Oktober','November','December'], ug: ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'], forrige: 'Forrige måned', naeste: 'Næste måned', kl: 'kl. ', til: ' til ', se: 'Se opslaget på Facebook', aflyst: 'Aflyst', mere: 'Vis alle #'},
+    en: {md: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mdl: ['January','February','March','April','May','June','July','August','September','October','November','December'], ug: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], forrige: 'Previous month', naeste: 'Next month', kl: '', til: ' to ', se: 'See the post on Facebook', aflyst: 'Cancelled', mere: 'Show all #'},
+    de: {md: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], mdl: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'], ug: ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], forrige: 'Voriger Monat', naeste: 'Nächster Monat', kl: '', til: ' bis ', se: 'Zum Beitrag auf Facebook', aflyst: 'Abgesagt', mere: 'Alle # zeigen'}
   }[sprog];
   var VIS = 6;
   function d(s){ var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
@@ -674,9 +674,68 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     return sprog === 'da' ? T.kl + s : sprog === 'de' ? s + ' Uhr' : s;
   }
   function dagTekst(x){ return x.getDate() + (sprog === 'en' ? ' ' : '. ') + T.md[x.getMonth()]; }
-  var tom = liste.parentNode.querySelector('.kal-tom');
+  var tom = liste.parentNode.querySelector('.kal-tom'), ark = document.querySelector('[data-kal-ark]');
+  function midnat(){ var x = new Date(); x.setHours(0, 0, 0, 0); return x; }
+
+  // Månedsbladet. punkter: [{fra, til, titel, aflyst, li}]
+  function tegnMaaned(punkter){
+    var idag = midnat(), nu = new Date(idag.getFullYear(), idag.getMonth(), 1);
+    // Bladet åbner på måneden med det næste arrangement; man kan bladre et år frem.
+    var foerst = punkter.length && punkter[0].fra > idag ? punkter[0].fra : idag;
+    var vist = new Date(foerst.getFullYear(), foerst.getMonth(), 1), sidst = new Date(nu.getFullYear() + 1, nu.getMonth(), 1);
+    if (vist > sidst) sidst = vist;
+    ark.textContent = '';
+    var top = el('div', 'kal-ark-top'), h = el('h2'), pile = el('div', 'kal-pile'), net = el('table', 'kal-net');
+    h.setAttribute('aria-live', 'polite');
+    function pil(navn, sti, retning){
+      var k = el('button'); k.type = 'button'; k.setAttribute('aria-label', navn);
+      k.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + sti + '"/></svg>';
+      k.addEventListener('click', function(){ vist = new Date(vist.getFullYear(), vist.getMonth() + retning, 1); tegn(); });
+      pile.appendChild(k); return k;
+    }
+    var bagud = pil(T.forrige, 'M15 5l-7 7 7 7', -1), frem = pil(T.naeste, 'M9 5l7 7-7 7', 1);
+    top.appendChild(h); top.appendChild(pile); ark.appendChild(top); ark.appendChild(net);
+    function vaelg(knap, paa){
+      net.querySelectorAll('[aria-pressed=true]').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+      knap.setAttribute('aria-pressed', 'true');
+      punkter.forEach(function(p){ p.li.classList.toggle('valgt', paa.indexOf(p) >= 0); if (paa.indexOf(p) >= 0) p.li.hidden = false; });
+      paa[0].li.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
+    function tegn(){
+      var y = vist.getFullYear(), m = vist.getMonth();
+      h.textContent = T.mdl[m] + ' '; h.appendChild(el('em', '', String(y)));
+      bagud.disabled = vist <= nu; frem.disabled = vist >= sidst;
+      net.textContent = '';
+      var hoved = net.appendChild(el('thead')).appendChild(el('tr')), krop = net.appendChild(el('tbody'));
+      for (var u = 1; u <= 7; u++) {
+        var th = el('th', '', T.ug[u % 7].slice(0, 2)); th.scope = 'col'; th.abbr = T.ug[u % 7]; hoved.appendChild(th);
+      }
+      var x = new Date(y, m, 1 - (vist.getDay() + 6) % 7);
+      do {
+        var tr = krop.appendChild(el('tr'));
+        for (var i = 0; i < 7; i++) {
+          (function(dag){
+            var paa = punkter.filter(function(p){ return p.fra <= dag && dag <= p.til && dag >= idag; });
+            var c = el(paa.length ? 'button' : 'span', 'kal-d', String(dag.getDate()));
+            if (dag.getMonth() !== m) c.classList.add('ude'); else if (dag < idag) c.classList.add('foer');
+            if (+dag === +idag) { c.classList.add('idag'); c.setAttribute('aria-current', 'date'); }
+            if (paa.length) {
+              c.type = 'button'; c.setAttribute('aria-pressed', 'false');
+              c.setAttribute('aria-label', dagTekst(dag) + ': ' + paa.map(function(p){ return (p.aflyst ? T.aflyst + ', ' : '') + p.titel; }).join(', '));
+              if (paa.every(function(p){ return p.aflyst; })) c.classList.add('aflyst');
+              c.addEventListener('click', function(){ vaelg(c, paa); });
+            }
+            tr.appendChild(el('td')).appendChild(c);
+          })(new Date(x));
+          x.setDate(x.getDate() + 1);
+        }
+      } while (x.getMonth() === m && x.getFullYear() === y);
+    }
+    tegn();
+  }
+  function ingen(){ if (tom) tom.hidden = false; if (ark) tegnMaaned([]); }
   fetch(liste.getAttribute('data-kalender'), {cache: 'no-cache'}).then(function(r){ return r.json(); }).then(function(data){
-    var nu = new Date(), idag = new Date(); idag.setHours(0, 0, 0, 0);
+    var nu = new Date(), idag = midnat(), punkter = [];
     // Slutter når sluttiden er gået; uden sluttid ved dagens udgang.
     function slutter(a){
       var x = d(a.slut || a.dato), k = (a.sluttid || '').split(':');
@@ -686,34 +745,35 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     var alle = (data.arrangementer || []).filter(function(a){
       return /^https:\/\/www\.facebook\.com\//.test(a.link) && slutter(a) > nu;
     });
-    if (!alle.length) { if (tom) tom.hidden = false; return; }
+    if (!alle.length) return ingen();
+    alle.sort(function(a, b){ return a.dato < b.dato ? -1 : a.dato > b.dato ? 1 : 0; });
     alle.forEach(function(a, i){
       var start = d(a.dato), li = el('li', 'kal-punkt' + (a.aflyst ? ' aflyst' : ''));
-      // Er det allerede i gang (flere dage), viser kalenderbladet i dag.
+      // Er det allerede i gang (flere dage), viser listen dagen i dag.
       var blad_dag = start < idag ? idag : start;
       if (i >= VIS) li.hidden = true;
       var blad = el('div', 'kal-blad');
-      blad.setAttribute('aria-hidden', 'true');
+      blad.appendChild(el('span', 'kal-dag', blad_dag.getDate() + (sprog === 'en' ? '' : '.')));
       blad.appendChild(el('span', 'kal-md', T.md[blad_dag.getMonth()]));
-      blad.appendChild(el('span', 'kal-dag', String(blad_dag.getDate())));
-      blad.appendChild(el('span', 'kal-ugedag', T.ug[blad_dag.getDay()]));
       var tekst = el('div', 'kal-tekst'), h = el('h3');
       if (a.aflyst) h.appendChild(el('span', 'kal-aflyst-tag', T.aflyst));
       h.appendChild(el('span', 'kal-titel', a.titel[sprog] || a.titel.da));
-      var meta = a.slut ? [dagTekst(start) + T.til + dagTekst(d(a.slut))] : [];
+      var meta = [a.slut ? dagTekst(start) + T.til + dagTekst(d(a.slut)) : T.ug[start.getDay()]];
       if (a.tid) meta.push(tidsrum(a));
       if (a.sted) meta.push(a.sted[sprog] || a.sted.da);
       tekst.appendChild(h);
-      if (meta.length) tekst.appendChild(el('p', 'kal-meta', meta.join(' · ')));
+      tekst.appendChild(el('p', 'kal-meta', meta.join(' · ')));
       if (a.kort) tekst.appendChild(el('p', 'kal-kort', a.kort[sprog] || a.kort.da));
       var link = el('a', '', T.se);
       link.href = a.link; link.rel = 'noopener';
       tekst.appendChild(link);
       li.appendChild(blad); li.appendChild(tekst);
       liste.appendChild(li);
+      punkter.push({fra: start, til: d(a.slut || a.dato), titel: a.titel[sprog] || a.titel.da, aflyst: a.aflyst, li: li});
     });
+    if (ark) tegnMaaned(punkter);
     if (alle.length > VIS) {
-      var knap = el('button', 'kal-mere', T.mere + ' ' + alle.length);
+      var knap = el('button', 'kal-mere', T.mere.replace('#', alle.length));
       knap.type = 'button';
       knap.addEventListener('click', function(){
         liste.querySelectorAll('.kal-punkt[hidden]').forEach(function(x){ x.hidden = false; });
@@ -721,7 +781,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       });
       liste.insertAdjacentElement('afterend', knap);
     }
-  }).catch(function(){ if (tom) tom.hidden = false; });
+  }).catch(function(){ if (!liste.children.length) ingen(); });
 })();
 
 // Øbo: undermenuen dukker op, når hopknapperne er rullet forbi, og viser, hvor man er.

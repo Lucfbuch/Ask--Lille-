@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css?v=1">
-<link rel="stylesheet" href="../styles.css?v=100">
+<link rel="stylesheet" href="../styles.css?v=101">
 </head>
 <body class="mag">
 
@@ -73,10 +73,14 @@
 <section class="tight kal-sek" id="kalender">
   <div class="wrap">
     <p class="sek-label reveal">Events</p>
-    <h2 class="reveal">Coming up</h2>
-    <p class="sek-lede reveal">The calendar updates itself every night from the islands' open Facebook groups. Some of the groups are closed, so the calendar is not always complete. Always check Facebook before you set off.</p>
-    <ol class="kal-liste" data-kalender="../data/kalender.json"></ol>
-    <p class="kal-tom" hidden>Nothing has been posted in the open groups right now. Have a look in the groups below.</p>
+    <div class="kal-to">
+      <div class="kal-ark" data-kal-ark></div>
+      <div class="kal-hoejre">
+        <ol class="kal-liste" data-kalender="../data/kalender.json"></ol>
+        <p class="kal-tom" hidden>Nothing has been posted in the open groups right now. Have a look in the groups below.</p>
+        <p class="kal-note">The calendar updates itself every night from the islands' open Facebook groups. Some of the groups are closed, so the calendar is not always complete. Always check Facebook before you set off.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -226,6 +230,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=47"></script>
+<script src="../script.js?v=48"></script>
 </body>
 </html>
