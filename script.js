@@ -929,7 +929,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     de: { knap: 'Mit der Fähre von Kragenæs nach Askø fahren', tilbage: ' Min. übrig', hilsen: 'Gruß an Bandholm! Von dort wären wir schon da.', fremme: 'Willkommen auf Askø.' }
   }[(document.documentElement.lang || 'da').slice(0, 2)];
   if (!T) return;
-  const OVERFART = 45, BANDHOLM = 30, MS_PR_MIN = 170, PAUSE = 4500;
+  const OVERFART = 45, BANDHOLM = 30, ROLIGT = 200, ROLIGERE = 290, PAUSE = 4500;
   const rolig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   const knap = document.createElement('button');
@@ -958,9 +958,9 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   };
   let hoert = false;
   const sig = t => { tekst.textContent = t; if (hoert) oplaes.textContent = t; };
-  // Blød afgang og ankomst på hver af de to strækninger
-  const sejl = (fra, til) => rolig ? (placer(til), Promise.resolve()) : new Promise(faerdig => {
-    const start = performance.now(), varighed = (til - fra) * MS_PR_MIN;
+  // Blød afgang og ankomst på hver af de to strækninger. Den sidste er kort, så den får mere tid pr. minut, ellers ser det ud, som om færgen sætter fart på.
+  const sejl = (fra, til, msPrMin) => rolig ? (placer(til), Promise.resolve()) : new Promise(faerdig => {
+    const start = performance.now(), varighed = (til - fra) * msPrMin;
     requestAnimationFrame(function trin(nu) {
       const t = Math.min(1, Math.max(0, (nu - start) / varighed));
       placer(fra + (til - fra) * (t - Math.sin(2 * Math.PI * t) / (2 * Math.PI) * .7));
@@ -977,13 +977,13 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     rute.classList.add('sejler');
     placer(0);
     await vent(700);
-    await sejl(0, BANDHOLM);
+    await sejl(0, BANDHOLM, ROLIGT);
     await vent(350);
     sig(T.hilsen);
     rute.classList.add('hilser');
     await vent(PAUSE);
     rute.classList.remove('hilser');
-    await sejl(BANDHOLM, OVERFART);
+    await sejl(BANDHOLM, OVERFART, ROLIGERE);
     sig(T.fremme);
     rute.classList.remove('sejler');
     sejler = false;
