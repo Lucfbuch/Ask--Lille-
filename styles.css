@@ -1573,7 +1573,7 @@ footer .foot-kontakt{margin-top:28px}
   .ab-forrige{left:20px}.ab-naeste{left:80px;right:auto}
 }
 
-/* Øbo: overblik med hopknapper, undermenu der følger med, og foreninger der foldes ud */
+/* Øbo, Turist og Sejlere: overblik med hopknapper, undermenu der følger med, og foreninger der foldes ud */
 :root{--nb:81px}
 @media(max-width:1100px){:root{--nb:44px}}
 /* hopknapper */
