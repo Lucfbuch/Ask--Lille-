@@ -1388,10 +1388,8 @@ button.kal-d.aflyst,button.kal-d.aflyst.ude{background:none;color:var(--graa);te
 .kal-mere{margin:4px 0 24px;background:none;border:1px solid var(--linje);border-radius:999px;padding:11px 20px;font:500 14px 'Inter',sans-serif;color:var(--blaek);cursor:pointer}
 .kal-mere:hover{border-color:var(--blaek)}
 .kal-tom{font-family:'Fraunces',Georgia,serif;font-size:21px;line-height:1.4;color:var(--blaek);padding-bottom:22px}
-.kal-note{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid rgba(120,90,50,.18);padding-top:20px;color:#A5301F}
-.kal-note p{font-size:15px;line-height:1.6;max-width:62ch}
-.kal-note strong{font-weight:700}
-.kal-obs{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#A5301F;color:#fff;font:700 19px/1 'Inter',sans-serif}
+.kal-note{font-size:14.5px;line-height:1.6;color:var(--graa);border-top:1px solid rgba(120,90,50,.18);padding-top:20px}
+.kal-note strong{font-weight:700;color:#A5301F}
 .kal-sek>.gren{translate:110px 30px}
 .kal-guide{margin-top:22px;border:1px solid rgba(120,90,50,.22);border-radius:6px;background:#FBF8F1}
 .kal-guide summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:4px 14px;align-items:center;padding:16px 20px}
