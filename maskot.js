@@ -1,6 +1,6 @@
 // Askør og Lilleør, øernes to æblegnomer. Findes kun på computere (script.js henter ikke filen på telefoner og tablets).
 // Forsiden: øverst til venstre kigger de sammen over linjen, hvor færgen sejler, med "Hvem er vi?". Trykker man, fortæller de,
-// hvem de er. Ruller man ned, sejler færgen ind i hovedet på dem. Så lyder det "Av for pokker!", og de er væk, til man er i toppen igen.
+// hvem de er. Ruller man ned, ser de færgen komme og dukker sig ("Duk dig!"), og de er væk, til man er i toppen igen.
 // Bunden: når man ruller ned til den grønne bund, kommer én af dem (tilfældigt, aldrig begge) op over kanten og siger "Vidste du?".
 // Det sker højst én gang pr. besøg: kun på den første side, man lander på. Intet bliver gemt på enheden.
 // Forhåndsvis bunden med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
@@ -17,7 +17,7 @@
   if (!forside && !besoeg) return;
 
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', av: 'Av for pokker!', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
+    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', duk: 'Duk dig!', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
       'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
       'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
       'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
@@ -28,7 +28,7 @@
       'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
       'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
       'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who are we?', av: 'Ow, blimey!', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
+    en: { sig: 'Did you know?', hvem: 'Who are we?', duk: 'Duck!', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
       'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
       'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
       'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
@@ -39,7 +39,7 @@
       'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
       'In the old days, cows were sailed over to Lilleø to graze.',
       'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', av: 'Aua, verflixt!', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
+    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', duk: 'Duck dich!', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
       '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
       'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
       'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
@@ -112,30 +112,22 @@
 .maskot-top{position:absolute;bottom:0}
 .maskot-par{position:absolute;left:0;bottom:0;width:110px;height:0;transform-origin:0 100%}
 .maskot-par .maskot-plads{left:0}
-.maskot-par .li{left:48px;--d:.7s;--s:.17s}
+.maskot-par .li{left:48px;--d:.7s}
 .maskot-top.igen .li{--d:.14s}
 .maskot.maskot-top .maskot-sig{right:auto;left:0;width:100%;text-align:center;bottom:-28px}
 .maskot.maskot-top .maskot-sig:hover{color:#B23425}
 .maskot-top.igen .maskot-fig{animation:mk-op .45s calc(.12s + var(--d,0s)) ease-out both}
 .maskot-top.igen .maskot-haand{animation-duration:.4s!important;animation-delay:var(--d,0s)!important}
 .maskot-top.igen .maskot-haand.h{animation:mk-haand .4s var(--d,0s) both}
-.maskot-top.ned .maskot-fig{animation-duration:.22s}
-.maskot-top.ned .maskot-haand{animation:mk-haand .22s .1s reverse both}
-/* De ser færgen komme, Askør får den i hovedet og skubber ind i Lilleør, og de ryger ned */
+.maskot-top.ned .maskot-fig{animation-duration:.2s;animation-timing-function:cubic-bezier(.2,.6,.5,1)}
+.maskot-top.ned .maskot-haand{animation:mk-haand .2s .1s reverse both}
+.maskot-top.ned .li .maskot-fig{animation-delay:.09s}
+.maskot-top.ned .li .maskot-haand{animation-delay:.17s}
+/* De ser færgen komme og dukker sig, så den sejler hen over dem */
 .maskot-top.ser .pupil{animation:none!important;transform:translate(-9%,1.500%);transition:transform .2s}
-.maskot-top.av .maskot-hoved{animation:mk-bums .75s var(--s,0s) cubic-bezier(.2,.8,.3,1) both!important}
-.maskot-top.av .laag{animation:mk-luk .08s var(--s,0s) both!important}
-.maskot-top.av .blad{animation:mk-bladav .75s var(--s,0s) ease-out both!important}
-.maskot-top.av .maskot-haand{animation:mk-greb .3s var(--s,0s) ease-out both!important}
-.maskot.maskot-top .maskot-av{position:absolute;left:34px;bottom:-36px;padding:3px 10px 4px;background:#FBF8F1;border-radius:9px;box-shadow:0 2px 10px rgba(20,41,60,.2);font-size:15px;line-height:21px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:12px 0;pointer-events:none;visibility:hidden}
-.maskot.maskot-top.av .maskot-av{opacity:1;transform:none;visibility:visible;transition:transform .22s cubic-bezier(.3,1.7,.5,1),opacity .1s}
-.maskot.maskot-top:is(.ser,.av) .maskot-sig{opacity:0;transition:none;pointer-events:none}
-.overfart.bums .k-faerge{animation:mk-gynge .7s ease-out;transform-origin:50% 90%}
-@keyframes mk-luk{from{transform:translateY(-41%)}to{transform:translateY(3%)}}
-@keyframes mk-bums{0%{transform:none}14%{transform:translate(9px,1px) rotate(13deg)}34%{transform:translate(4px,2px) rotate(-7deg)}54%{transform:translate(5px,1px) rotate(5deg)}76%{transform:translate(4px,1px) rotate(-1deg)}100%{transform:translate(4px,1px) rotate(2deg)}}
-@keyframes mk-bladav{0%{transform:none}18%{transform:rotate(-24deg)}42%{transform:rotate(16deg)}68%{transform:rotate(-9deg)}100%{transform:none}}
-@keyframes mk-greb{0%,100%{transform:none;clip-path:inset(0)}35%{transform:translateX(3px);clip-path:inset(0)}}
-@keyframes mk-gynge{0%,100%{transform:none}22%{transform:rotate(-9deg)}50%{transform:rotate(5deg)}76%{transform:rotate(-2deg)}}
+.maskot.maskot-top .maskot-duk{position:absolute;left:34px;bottom:-36px;padding:3px 10px 4px;background:#FBF8F1;border-radius:9px;box-shadow:0 2px 10px rgba(20,41,60,.2);font-size:15px;line-height:21px;font-weight:600;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:12px 0;pointer-events:none;visibility:hidden}
+.maskot.maskot-top.dukker .maskot-duk{opacity:1;transform:none;visibility:visible;transition:transform .22s cubic-bezier(.3,1.7,.5,1),opacity .1s}
+.maskot.maskot-top:is(.ser,.dukker) .maskot-sig{opacity:0;transition:none;pointer-events:none}
 @keyframes mk-op{from{transform:translateY(105%)}to{transform:none}}
 .askoer{position:absolute;top:calc(100% + 14px);box-sizing:border-box;width:530px;min-height:252px;padding:26px 24px 12px 262px;background:#FBF8F1;border-radius:12px;box-shadow:0 10px 34px rgba(20,41,60,.2);font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;display:flex;flex-direction:column;animation:ak-ind .3s ease-out}
 .askoer[hidden]{display:none}
@@ -152,7 +144,7 @@
 @keyframes ak-hop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.askoer,.askoer img{animation:none}}
 @media print{.askoer{display:none}}
-@media(prefers-reduced-motion:reduce){.maskot *,.overfart.bums .k-faerge{animation:none!important}.maskot.op :is(.maskot-fig,.maskot-haand){transform:none;clip-path:none}}
+@media(prefers-reduced-motion:reduce){.maskot *{animation:none!important}.maskot.op :is(.maskot-fig,.maskot-haand){transform:none;clip-path:none}}
 @media print{.maskot{display:none}}`;
 
   const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
@@ -212,9 +204,9 @@
     kort.setAttribute('aria-label', 'Askør og Lilleør');
     kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><button type="button">${t.luk}</button></div>`;
     const navn = kort.querySelector('h2'), tekst = kort.querySelector('p'), [mere, luk] = kort.querySelectorAll('button');
-    const av = document.createElement('span');
-    av.className = 'maskot-av'; av.textContent = t.av; av.setAttribute('aria-hidden', 'true');
-    el.append(av);
+    const raab = document.createElement('span');
+    raab.className = 'maskot-duk'; raab.textContent = t.duk; raab.setAttribute('aria-hidden', 'true');
+    el.append(raab);
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
 
@@ -237,11 +229,11 @@
       return true;
     }
 
-    let set = false, oppe = 0, ramt = false, ur, vent;
+    let set = false, oppe = 0, dukket = false, sidst = 0, ur, vent;
     const op = () => {
       if (!indlaest(el) || !findPlads()) return;
       clearTimeout(ur);
-      el.classList.remove('ned'); el.classList.add('op'); el.classList.toggle('igen', set);
+      el.classList.remove('ned', 'ser'); el.classList.add('op'); el.classList.toggle('igen', set);
       ur = setTimeout(() => { el.classList.add('klar'); }, set ? 350 : 3600);
       oppe = Date.now() + (set ? 400 : 2700);
       set = true;
@@ -249,34 +241,36 @@
     const ned = () => {
       if (!el.classList.contains('op')) return;
       clearTimeout(ur);
-      el.classList.remove('op', 'klar', 'igen', 'ser', 'av'); el.classList.add('ned');
-      ur = setTimeout(() => { el.classList.remove('ned'); rul(); }, 400);
+      el.classList.remove('op', 'klar', 'igen', 'foelg'); el.classList.add('ned');
+      ur = setTimeout(() => { el.classList.remove('ned'); rul(); }, 450);
     };
-    // Færgen rammer Askør i siden af hovedet
-    const bums = () => {
-      if (el.classList.contains('av')) return;
-      clearTimeout(ur);
-      el.classList.remove('klar', 'foelg'); el.classList.add('av');
-      overfart.classList.add('bums');
-      setTimeout(() => overfart.classList.remove('bums'), 800);
-      ramt = true;
-      ur = setTimeout(ned, 1500);
+    // Færgen er lige ved dem: de dukker sig, og den sejler hen over
+    const duk = () => {
+      dukket = true; ned();
+      el.classList.add('dukker');
+      setTimeout(() => el.classList.remove('dukker'), 1300);
     };
     const rul = () => {
       if (scrollY > 60) kort.hidden = true;
       if (scrollY < 8) {
+        // Holder færgen lige ved siden af dem (smalle skærme), er der ikke tid til at vente
+        if (scrollY > 0 && faerge && el.classList.contains('klar') && fig.getBoundingClientRect().left - faerge.getBoundingClientRect().right < 40) return duk();
         el.classList.remove('ser');
         if (!set || !kort.hidden || el.matches('.op,.ned')) return;
-        if (!ramt) return op();
-        // Har de fået færgen i hovedet, skal man være helt oppe, og så venter de lidt, før de tør kigge op igen
-        if (scrollY < 1 && !vent) vent = setTimeout(() => { vent = 0; ramt = false; rul(); }, 3000);
+        if (!dukket) return op();
+        // Har de dukket sig, skal man være helt oppe, og så venter de lidt, før de tør kigge op igen
+        if (scrollY < 1 && !vent) vent = setTimeout(() => { vent = 0; dukket = false; rul(); }, 1500);
         return;
       }
       clearTimeout(vent); vent = 0;
       if (!el.classList.contains('op')) return;
+      if (!el.classList.contains('ser') && faerge) sidst = faerge.getBoundingClientRect().right;
       if (!faerge || Date.now() < oppe) return ned();
       el.classList.add('ser');
-      if (faerge.getBoundingClientRect().right > fig.getBoundingClientRect().left + 7) bums();
+      // Jo hurtigere færgen sejler, jo før skal de ned
+      const snude = faerge.getBoundingClientRect().right, fart = Math.max(0, snude - sidst);
+      sidst = snude;
+      if (snude + 16 + Math.min(120, fart * 9) > fig.getBoundingClientRect().left) duk();
     };
     const lukKort = () => { if (!kort.hidden) { kort.hidden = true; if (scrollY < 8) op(); } };
     const visKort = () => {
