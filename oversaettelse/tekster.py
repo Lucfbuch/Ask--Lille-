@@ -115,50 +115,34 @@ FOOT["de"] = f'''<footer>
   </div>
 </footer>'''
 
-def _fb(label, h2, lede, kort, aabn, note, kalender, grupper, ig, ig_aabn):
-    urls = ["https://www.facebook.com/groups/41350540776",
-            "https://www.facebook.com/groups/274171836434132",
-            "https://www.facebook.com/groups/146740974084389"]
-    ikoner = ["💬", "🏘", "📷"]
-    k = "\n".join(f'''      <a class="kort reveal" href="{u}">
-        <span class="ikon">{ik}</span>
-        <h3>{t}</h3>
-        <p>{p}</p>
-        <span class="pil">{aabn}</span>
-      </a>''' for u, ik, (t, p) in zip(urls, ikoner, kort))
-    return f'''<section class="tight" id="facebook">
-  <div class="wrap">
-    <p class="sek-label reveal">{label}</p>
-    <h2 class="reveal">{h2}</h2>
-    <p class="sek-lede reveal">{lede}</p>
-    <div class="grid-3">
-{k}
-    </div>
-    <a class="ig-raekke reveal" href="https://www.instagram.com/askoe_lilleoe/"><svg class="ig" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span class="ig-tekst"><strong>{ig}</strong><span>@askoe_lilleoe</span></span><span class="pil">{ig_aabn}</span></a>
-    <p class="kort-note reveal" style="margin-top:20px">{note}</p>
-    <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px" class="reveal"><a class="btn btn-primary" href="kalender.html#kalender">{kalender}</a><a class="btn btn-ghost" href="kalender.html#grupper">{grupper}</a></p>
-  </div>
-</section>'''
-
+# Det korte felt nederst på forsiden: tekst, to knapper og Instagram.
 FB_SEKTION = {
- "en": _fb("News & events", "What's happening on the islands",
-           "Events, news and everyday island chat are posted in the islands' Facebook groups. You can also find many of the events in <a href=\"kalender.html#kalender\">the calendar</a> on this site. The posts are mostly in Danish, but everyone is welcome to ask questions in English.",
-           [("Askø & Lilleø", "The big shared group for everyone with a connection to the islands."),
-            ("Hygge og info", "Everyday posts about nature, animals, help and everything else on the islands."),
-            ("Island nature", "Share sightings and photos of the wildlife and plants on Askø, Lilleø, Fejø, Femø and Møn.")],
-           "Open the group →",
-           "The groups are run by their own admins, so the descriptions here are only a guide.",
-           "See the calendar", "See all the groups",
-           "Photos from the islands on Instagram", "Open the profile →"),
- "de": _fb("Neuigkeiten & Veranstaltungen", "Was auf den Inseln los ist",
-           "Veranstaltungen, Neuigkeiten und der Inselalltag werden in den Facebook-Gruppen der Inseln geteilt. Viele Termine findest du auch im <a href=\"kalender.html#kalender\">Kalender</a> hier auf der Seite. Die Beiträge sind meist auf Dänisch, aber Fragen auf Deutsch oder Englisch sind herzlich willkommen.",
-           [("Askø & Lilleø", "Die große gemeinsame Gruppe für alle, die mit den Inseln verbunden sind."),
-            ("Hygge og info", "Alltagsbeiträge über Natur, Tiere, Hilfe und alles andere auf den Inseln."),
-            ("Natur der Inseln", "Beobachtungen und Fotos von Tieren und Pflanzen auf Askø, Lilleø, Fejø, Femø und Møn teilen.")],
-           "Gruppe öffnen →",
-           "Die Gruppen werden von ihren eigenen Administratoren betreut, die Beschreibungen hier sind daher nur ein Anhaltspunkt.",
-           "Zum Kalender", "Alle Gruppen ansehen",
-           "Bilder von den Inseln auf Instagram", "Profil öffnen →"),
+ "en": '''<section class="tight" id="facebook">
+  <div class="wrap bund">
+    <div>
+      <p class="sek-label reveal">News & events</p>
+      <h2 class="reveal">What's happening on the islands</h2>
+      <p class="sek-lede reveal">Summer outings, apple picking and Christmas bingo. See what is next in the calendar, or follow the islands' Facebook groups. Most posts are in Danish, but questions in English are welcome.</p>
+    </div>
+    <div class="bund-h reveal">
+      <p class="bund-kn"><a class="btn btn-primary" href="kalender.html#kalender">See the calendar</a><a class="btn btn-ghost" href="kalender.html#grupper">See all the groups</a></p>
+      <a class="ig-lille" href="https://www.instagram.com/askoe_lilleoe/"><svg class="ig" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span>Photos from the islands on Instagram</span></a>
+    </div>
+  </div>
+</section>''',
+ "de": '''<section class="tight" id="facebook">
+  <div class="wrap bund">
+    <div>
+      <p class="sek-label reveal">Neuigkeiten & Veranstaltungen</p>
+      <h2 class="reveal">Was auf den Inseln los ist</h2>
+      <p class="sek-lede reveal">Sommerausflug, Apfelernte und Weihnachtsbingo. Die nächsten Termine stehen im Kalender, und in den Facebook-Gruppen der Inseln erfährst du mehr. Die Beiträge sind meist auf Dänisch, Fragen auf Deutsch oder Englisch sind willkommen.</p>
+    </div>
+    <div class="bund-h reveal">
+      <p class="bund-kn"><a class="btn btn-primary" href="kalender.html#kalender">Zum Kalender</a><a class="btn btn-ghost" href="kalender.html#grupper">Alle Gruppen ansehen</a></p>
+      <a class="ig-lille" href="https://www.instagram.com/askoe_lilleoe/"><svg class="ig" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/></svg><span>Bilder von den Inseln auf Instagram</span></a>
+    </div>
+  </div>
+</section>''',
 }
 
 # Fælles tekster (vejviser-kortet findes på både turist og sejlere). Køres EFTER sidens egne par.
@@ -199,7 +183,7 @@ SIDE["index.html"] = [
  ('alt="Svaner på vandet i solnedgang ved Askø"', 'alt="Swans on the water at sunset off Askø"', 'alt="Schwäne bei Sonnenuntergang vor Askø"'),
  ('alt="En hest på en græsmark ved en gård på Askø"', 'alt="A horse in a field by a farm on Askø"', 'alt="Ein Pferd auf einer Weide bei einem Hof auf Askø"'),
  ('alt="Orange høgeurt i blomst på en eng ved Askø"', 'alt="Orange hawkweed flowering in a meadow on Askø"', 'alt="Orangerotes Habichtskraut auf einer Wiese bei Askø"'),
- ('data-vejr="data/lige-nu.json" hidden><p class="vejr-t">Vejret på Askø lige nu</p>', 'data-vejr="../data/lige-nu.json" hidden><p class="vejr-t">The weather on Askø right now</p>', 'data-vejr="../data/lige-nu.json" hidden><p class="vejr-t">Das Wetter auf Askø gerade jetzt</p>'),
+ ('data-vejr="data/lige-nu.json" role="group" aria-label="Vejret på Askø lige nu"', 'data-vejr="../data/lige-nu.json" role="group" aria-label="The weather on Askø right now"', 'data-vejr="../data/lige-nu.json" role="group" aria-label="Das Wetter auf Askø gerade jetzt"'),
  ('<p class="sek-label">Smålandshavet · 54.9° N</p>', '<p class="sek-label">Smålandsfarvandet · 54.9° N</p>', '<p class="sek-label">Smålandsfahrwasser · 54.9° N</p>'),
  ('Velkommen til Askø og Lilleø, hvor man vinker til alle, man møder. Her er æbleplantager, købmand og café, og fantastisk natur.', 'Welcome to Askø and Lilleø, where people wave to everyone they pass. There are apple orchards, a village shop and a café, and wonderful nature.', 'Willkommen auf Askø und Lilleø, wo man jedem zuwinkt. Es gibt Apfelplantagen, einen Dorfladen und ein Café, und wunderbare Natur.'),
  ('href="turist.html">Planlæg dit besøg</a>', 'href="turist.html">Plan your visit</a>', 'href="turist.html">Besuch planen</a>'),

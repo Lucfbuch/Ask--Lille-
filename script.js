@@ -273,6 +273,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   document.querySelectorAll('header.h-mag, section, body > footer').forEach(sek => {
     if (sek.querySelector(':scope > .gren')) return;
     if (sek.classList.contains('stemning')) return; // fotobånd: ingen gren
+    if (sek.querySelector(':scope > .bund')) return; // det korte felt nederst på forsiden: ingen gren
     if (sek.offsetHeight < 380) return; // for lav til at bære en gren
     const g = skabelon.cloneNode(true);
     g.classList.remove('gren--h');
@@ -833,15 +834,15 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (!vejr && !boks) return;
   var sprog = (document.documentElement.lang || 'da').slice(0, 2);
   var T = {
-    da: {nu: 'Nu', kl: 'kl. ', fra: 'Vind fra ', i: 'fra ', hav: 'i havet',
+    da: {sted: 'på Askø', fra: 'Vind fra ', i: 'fra ', hav: 'i havet',
       himmel: {klart: 'Klart', letskyet: 'Let skyet', skyet: 'Skyet', regn: 'Regn', slud: 'Slud', sne: 'Sne', taage: 'Tåge'},
       hjoerner: ['nord', 'nordøst', 'øst', 'sydøst', 'syd', 'sydvest', 'vest', 'nordvest'],
       op: 'Solen står op ', ned: 'Solen går ned '},
-    en: {nu: 'Now', kl: '', fra: 'Wind from the ', i: 'from the ', hav: 'in the sea',
+    en: {sted: 'on Askø', fra: 'Wind from the ', i: 'from the ', hav: 'in the sea',
       himmel: {klart: 'Clear', letskyet: 'Partly cloudy', skyet: 'Cloudy', regn: 'Rain', slud: 'Sleet', sne: 'Snow', taage: 'Fog'},
       hjoerner: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'],
       op: 'Sunrise is at ', ned: 'Sunset is at '},
-    de: {nu: 'Jetzt', kl: '', fra: 'Wind aus ', i: 'aus ', hav: 'im Meer',
+    de: {sted: 'auf Askø', fra: 'Wind aus ', i: 'aus ', hav: 'im Meer',
       himmel: {klart: 'Klar', letskyet: 'Leicht bewölkt', skyet: 'Bewölkt', regn: 'Regen', slud: 'Schneeregen', sne: 'Schnee', taage: 'Nebel'},
       hjoerner: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'],
       op: 'Sonnenaufgang um ', ned: 'Sonnenuntergang um '}
@@ -890,17 +891,10 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     var ms = Date.now(), nu = data.timer[noegle(ms)];
     if (!nu || ms - Date.parse(data.hentet) > 36 * 36e5) return;
     if (vejr && T.himmel[nu.himmel]) {
-      var type = new URLSearchParams(location.search).get('v') || 'c', r = vejr.querySelector('.vejr-r'), h = '';
-      var vind = felt(vindpil(nu.retning), tal(nu.vind) + ' m/s', T.i + hjoerne(nu.retning)), hav = nu.hav === null ? '' : felt(BOELGE, tal(nu.hav) + '°', T.hav);
-      if (type === 'b') {
-        [0, 3, 6, 9, 12].forEach(function(t){
-          var x = data.timer[noegle(ms + t * 36e5)]; if (!x || !T.himmel[x.himmel]) return;
-          var time = new Date(ms + t * 36e5 + 18e5).toLocaleTimeString('en-GB', {timeZone: 'Europe/Copenhagen', hour: '2-digit', hour12: false}).slice(0, 2);
-          h += '<div class="v-time"><small>' + (t ? T.kl + time : T.nu) + '</small>' + tegning(x.himmel, erNat(ms + t * 36e5)) + '<b>' + tal(x.luft) + '°</b></div>';
-        });
-        h = '<div class="v-timer">' + h + '</div>';
-      } else h = felt(tegning(nu.himmel, erNat(ms)), tal(nu.luft) + '°', T.himmel[nu.himmel]) + vind + hav;
-      r.innerHTML = h; vejr.className = 'vejr vejr-' + type; vejr.hidden = false;
+      vejr.innerHTML = felt(tegning(nu.himmel, erNat(ms)), tal(nu.luft) + '°', '<i class="v-skjult">' + T.himmel[nu.himmel] + ' </i>' + T.sted) +
+        felt(vindpil(nu.retning), tal(nu.vind) + ' m/s', '<span class="v-retning">' + T.i + hjoerne(nu.retning) + '</span>') +
+        (nu.hav === null ? '' : felt(BOELGE, tal(nu.hav) + '°', T.hav));
+      vejr.hidden = false;
     }
     if (!boks || nu.stoed === null || nu.hav === null || nu.vandstand === null) return;
     function saet(navn, tekst){ boks.querySelector('[data-' + navn + ']').textContent = tekst; }
