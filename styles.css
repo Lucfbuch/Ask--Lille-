@@ -1393,9 +1393,31 @@ button.kal-d.aflyst,button.kal-d.aflyst.ude{background:none;color:var(--graa);te
 .kal-mere:hover{border-color:var(--blaek)}
 .kal-tom{font-family:'Fraunces',Georgia,serif;font-size:21px;line-height:1.4;color:var(--blaek);padding-bottom:22px}
 .kal-note{font-size:14.5px;line-height:1.6;color:var(--graa);border-top:1px solid rgba(120,90,50,.18);padding-top:20px}
+.kal-note strong{font-weight:700;color:#A5301F}
+.kal-sek>.gren{translate:110px 30px}
+.kal-guide{margin-top:22px;border:1px solid rgba(120,90,50,.22);border-radius:6px;background:#FBF8F1}
+.kal-guide summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:4px 14px;align-items:center;padding:16px 20px}
+.kal-guide summary::-webkit-details-marker{display:none}
+.kal-guide summary:focus-visible{outline:2px solid #21352B;outline-offset:2px;border-radius:6px}
+.kg-q{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:19px;line-height:1.25;color:var(--blaek)}
+.kg-v{font-size:14px;font-weight:500;color:#3F6A4C}
+.kal-guide summary:hover .kg-q{color:#3F6A4C}
+.kal-guide i{position:relative;width:16px;height:16px}
+.kal-guide i::before,.kal-guide i::after{content:"";position:absolute;background:#3F6A4C;left:1px;top:7px;width:14px;height:2px;transition:transform .2s}
+.kal-guide i::after{transform:rotate(90deg)}
+.kal-guide[open] i::after{transform:none}
+.kal-guide[open] .kg-v{visibility:hidden}
+.kg-i{padding:2px 20px 20px;font-size:15px;line-height:1.6;color:#3A4A4E}
+.kg-i ol{list-style:none;counter-reset:kg;margin:16px 0;padding:0;display:grid;gap:14px}
+.kg-i li{counter-increment:kg;position:relative;padding-left:42px}
+.kg-i li::before{content:counter(kg);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#3F6A4C;color:#fff;display:grid;place-items:center;font:600 15px/1 'Fraunces',Georgia,serif;font-variant-numeric:lining-nums}
+.kg-i strong{display:block;font-weight:600;color:var(--blaek);line-height:1.4;padding:3px 0 2px}
+.kg-i a{color:#3F6A4C;font-weight:500;text-decoration:underline;text-decoration-color:rgba(63,106,76,.4);text-underline-offset:3px}
+.kg-i a[href*="facebook.com"]::before{display:none!important}
 @media(max-width:1000px){.kal-to{gap:40px;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.kal-ark{padding:20px 16px}}
 @media(max-width:820px){.kal-to{grid-template-columns:minmax(0,1fr);gap:34px}.kal-ark{width:100%;max-width:480px;padding:18px 12px;min-height:0}.kal-ark-top{padding:0 6px}.mag .kal-ark h2{font-size:25px}
   .kal-punkt{grid-template-columns:58px minmax(0,1fr);gap:14px}.kal-d{width:41px}.kal-net td{padding:4px 0}}
+@media(max-width:480px){.kal-guide summary{grid-template-columns:minmax(0,1fr) 16px;padding:15px 16px}.kal-guide i{grid-column:2;grid-row:1}.kg-v{grid-row:2}.kal-guide[open] .kg-v{display:none}.kg-i{padding:0 16px 18px}}
 @media(max-width:350px){.mag .kal-ark h2{font-size:21px}}
 
 /* Sluttjek før launch (dec 2026): rødt kun på knapper, ingen emoji-ikoner */
@@ -1425,48 +1447,37 @@ button.kal-d.aflyst,button.kal-d.aflyst.ude{background:none;color:var(--graa);te
 @media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:16.5px}}
 
 /* ===== Magasin-masthead på pc (dec 2026, Lucas valgte forslag 4): stort logo øverst,
-   alle menupunkter på én linje under. Roligere udgave 21. dec 2026 (forslag 1): kun én streg,
-   og det er den, færgen sejler på. DA og Book færgen er ren tekst. Telefonens menu er uændret. ===== */
+   alle seks menupunkter på én linje under. Telefonens menu er uændret.
+   21. dec 2026: stregen mellem logo og menupunkter er fjernet (Lucas). Resten skal være som før: DA i kasse med dropdown,
+   Book færgen som rød knap, og underkantens streg med færgen fra skærmkant til skærmkant. ===== */
 @media(min-width:1101px){
-  /* Flex med ombrydning: øverst sprog | logo (absolut i midten) | Book; på næste linje står alle ord samlet i midten,
+  /* Flex med ombrydning: øverst sprog | logo (absolut i midten) | Book; på næste linje står alle seks ord samlet i midten,
      uanset hvor lange de er på da/en/de. */
   .nav-inner.nav-delt{display:flex;flex-wrap:wrap;align-items:center;position:relative;height:auto;column-gap:0;row-gap:0}
   .nav-delt .nav-hoejre{display:contents}
   .nav-delt .brand{position:absolute;left:50%;top:0;display:block;line-height:56px;font-size:30px;transform:translateX(-50%)}
   .nav-delt .sprog{order:1;height:56px;align-items:center}
-  /* Sprogene folder sig ud til siden på samme linje, så de aldrig ligger oven i færgen */
-  .nav-delt .sprog-menu{right:auto;left:calc(100% + 14px);top:0;height:56px;min-width:0;flex-direction:row;align-items:center;gap:14px;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
-  .nav-delt .sprog-menu a{padding:6px 0;font-family:'Inter',system-ui,sans-serif;font-size:14px;letter-spacing:.02em}
-  .nav-delt .sprog-menu a:hover,.nav-delt .sprog-menu a:focus-visible{background:none;text-decoration:underline;text-underline-offset:4px}
-  .nav-delt .sprog.knap>a[aria-current]::after{transform:rotate(-45deg)}
-  .nav-delt .sprog.knap.aaben>a[aria-current]::after{transform:rotate(135deg)}
+  .nav-delt .sprog-menu{right:auto;left:0}
   .nav-hoejre .nav-cta{order:2;margin-left:auto}
   .nav-inner.nav-delt::after{content:"";order:3;flex:0 0 100%;height:1px;pointer-events:none}
   .nav-delt .nav-venstre{order:4;margin-left:auto;padding-right:18px;height:39px;align-items:center}
   .nav-delt .nav-hoejre-links{order:5;margin-right:auto;padding-left:18px;height:39px;align-items:center}
-  .nav-delt .nav-links{gap:34px;transform:translateY(-7px)}
-  .nav-delt .nav-links a{font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:500;color:var(--blaek);opacity:1;padding:6px 0}
-  .nav-delt .sprog.knap>a[aria-current]{background:none;padding:6px 0;font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--graa)}
-  .nav-delt .sprog.knap>a[aria-current]:hover{color:var(--blaek)}
-  .nav-delt .sprog.knap>a[aria-current]::before{display:none}
-  .nav-hoejre .nav-cta,.nav-hoejre .nav-cta:hover{background:none;box-shadow:none;color:#9A3B26;padding:6px 0;border-radius:0;font-size:15px;font-weight:600}
-  .nav-hoejre .nav-cta:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+  .nav-delt .nav-links{gap:36px;transform:translateY(-4px)}
+  .nav-delt .nav-links a{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blaek);opacity:1;padding:6px 0}
   .nav-delt .nav-links a:hover{color:#9A3B26}
-  /* Siden man er på: grøn skrift i stedet for en streg mere */
-  .mag .nav-delt .nav-links a.aktiv{color:#3F6A4C;border-bottom-color:transparent}
-  nav.top,nav.top.ved-top{border-bottom:1px solid transparent}
+  nav.top,nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
   /* Ved scroll: menuen bliver lavere i stedet for at glide op; færgen følger underkanten */
   /* Højden i sidens layout er altid den samme (ellers hopper siden, og menuen ryster frem og tilbage ved grænsen).
      Ved scroll glider menuen 16px op, og logo-rækken rykkes 8px ned og bliver mindre. */
-  nav.top.kompakt{transform:translateY(-16px);box-shadow:none}
+  nav.top.kompakt{transform:translateY(-16px)}
   nav.top.kompakt .nav-inner{transform:none}
   .nav-delt .brand,.nav-delt .sprog,.nav-hoejre .nav-cta{transition:transform .35s cubic-bezier(.4,0,.2,1)}
   .nav-delt .sprog{transform-origin:0 50%}.nav-hoejre .nav-cta{transform-origin:100% 50%}
   nav.top.kompakt .nav-delt .brand{transform:translate(-50%,8px) scale(.82)}
   nav.top.kompakt .nav-delt .sprog,nav.top.kompakt .nav-hoejre .nav-cta{transform:translateY(8px) scale(.9)}
-  /* Færgens streg er menuens eneste streg og går lige så bredt som indholdet (.wrap) */
-  body>.overfart{top:75px;left:max(24px,calc((100% - 1092px)/2));right:max(24px,calc((100% - 1092px)/2))}
-  body>.overfart::before{width:100%;height:1px;background:#7F9DB2}
+  body>.overfart{top:75px}
+  /* Når sprogmenuen er åben, sejler færgen bag den */
+  body:has(nav.top .sprog.aaben)>.overfart{z-index:49}
   body>.overfart.op{transform:translateY(-16px)}
 }
 @media(min-width:1101px) and (max-width:1280px){.nav-delt .nav-links{gap:28px}}
