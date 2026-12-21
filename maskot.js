@@ -214,18 +214,17 @@
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
 
-    // Mellem færgen (44 px) og det første i menuen, lidt mindre hvis der er smalt. Ellers lige efter det første punkt
+    // Midt mellem sprogknappen og det næste punkt i menuen. Er der for smalt (de lange ord på engelsk og tysk),
+    // så mellem færgen (44 px) og sprogknappen, lidt mindre hvis det er nødvendigt
     const BRED = 110;
     function findPlads(){
       if (innerWidth < 1101) return false; // her har menuen ingen linje i toppen
       const ting = [...menu.querySelectorAll('.nav-inner a,.nav-inner button')].map(e => e.getBoundingClientRect()).filter(r => r.width).sort((a, b) => a.left - b.left);
-      const kant = ting[0].left;
-      let k = Math.min(1, (kant - 44 - 14) / BRED), x = Math.min(84, kant - 6 - BRED * k);
-      if (k < .72) {
-        const slut = ting.filter(r => r.left < ting[0].right).reduce((m, r) => Math.max(m, r.right), 0), naeste = ting.find(r => r.left >= slut);
-        k = naeste ? Math.min(1, (naeste.left - slut - 24) / BRED) : 0;
+      const kant = ting[0].left, slut = ting.filter(r => r.left < ting[0].right).reduce((m, r) => Math.max(m, r.right), 0), naeste = ting.find(r => r.left >= slut);
+      let k = 1, x = naeste ? (slut + naeste.left - BRED) / 2 : 0;
+      if (!naeste || x - slut < 12) {
+        k = Math.min(1, (kant - 44 - 14) / BRED); x = Math.min(84, kant - 6 - BRED * k);
         if (k < .72) return false;
-        x = slut + 12;
       }
       el.style.left = x + 'px';
       el.style.width = BRED * k + 'px';
