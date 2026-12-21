@@ -104,7 +104,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort reveal" data-emne="krukken">
-        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/figenlund-m.webp 800w, ../images/figenlund.webp 1587w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/figenlund.jpg" alt="Young fig trees in rows in the fig grove at Askø-Krukken" loading="lazy"></picture></div>
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/krukken-m.webp 800w, ../images/krukken.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/krukken.jpg" alt="The hosts in front of the yellow gable of Café Askø Krukken" loading="lazy"></picture></div>
         <div class="fk-tekst">
           <h3>Café Askø Krukken</h3>
           <p>The island café serves lunch, coffee and home-baked cake, and makes its own jam, including one from figs.</p>
@@ -120,7 +120,7 @@
         </div>
       </button>
       <button type="button" class="foto-kort foto-kort--bred reveal" data-emne="produkter">
-        <div class="fk-billede fk-duo"><picture style="display:contents"><source srcset="../images/figen-glas-m.webp 560w, ../images/figen-glas.webp 952w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/figen-glas.jpg" alt="A jar of fig jam with rum from Askø-Krukken" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/lilleoe-most-m.webp 480w, ../images/lilleoe-most.webp 900w" sizes="(max-width:620px) 46vw, 24vw" type="image/webp"><img src="../images/lilleoe-most.jpg" alt="Bottles of Lundgaard's Lilleø apple juice" loading="lazy"></picture></div>
+        <div class="fk-billede karrusel" data-karrusel><picture style="display:contents"><source srcset="../images/figen-glas-m.webp 800w, ../images/figen-glas.webp 1587w" sizes="(max-width:620px) 92vw, 30vw" type="image/webp"><img src="../images/figen-glas.jpg" alt="Fig compote and fig jam with rum from Askø-Krukken" loading="lazy" class="vis"></picture><picture style="display:contents"><source srcset="../images/figenlund-m.webp 800w, ../images/figenlund.webp 1587w" sizes="(max-width:620px) 92vw, 30vw" type="image/webp"><img src="../images/figenlund.jpg" alt="Rows of young fig trees in the fig grove at Askø-Krukken" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/figen-gryder-m.webp 700w, ../images/figen-gryder.webp 1190w" sizes="(max-width:620px) 92vw, 30vw" type="image/webp"><img src="../images/figen-gryder.jpg" alt="Figs in a large pot on the hob in the kitchen at Askø-Krukken" loading="lazy"></picture><picture style="display:contents"><source srcset="../images/lilleoe-most-m.webp 480w, ../images/lilleoe-most.webp 571w" sizes="(max-width:620px) 92vw, 30vw" type="image/webp"><img src="../images/lilleoe-most.jpg" alt="Bottles of Lundgaard's Lilleø apple juice" loading="lazy"></picture><span class="k-prikker" aria-hidden="true"></span></div>
         <div class="fk-tekst">
           <h3>Local produce</h3>
           <p>Fig jam from Askø-Krukken's own fig trees and apple juice from Lundgaard's orchard on Lilleø.</p>
@@ -565,7 +565,7 @@
     },
     krukken: {
       titel: "Café Askø Krukken",
-      img: ["../images/figenlund.jpg", "../images/figen-gryder.jpg"], alt: "Young fig trees in rows in the fig grove at Askø-Krukken",
+      img: "../images/krukken.jpg", alt: "The hosts in front of the yellow gable of Café Askø Krukken",
       tekst: [
         "The island café is on Askø Møllevej and serves lunch, coffee and home-baked cake in cosy surroundings. The hosts also make their own jams and preserves to take home, including fig jam from their own fig trees. There is also takeaway if you would rather enjoy it on a bench with a sea view.",
         "Opening days change with the season and are posted on the café's Facebook page, so check it before you drop by."
@@ -610,7 +610,7 @@
     },
     produkter: {
       titel: "Local produce",
-      img: ["../images/figen-glas.jpg", "../images/lilleoe-most.jpg"], alt: "Fig jam from Askø-Krukken and bottles of Lundgaard's Lilleø apple juice",
+      billeder: [{img: "../images/figen-glas.jpg", alt: "Fig compote and fig jam with rum from Askø-Krukken"}, {img: "../images/figenlund.jpg", alt: "Rows of young fig trees in the fig grove at Askø-Krukken"}, {img: "../images/figen-gryder.jpg", alt: "Figs in a large pot on the hob in the kitchen at Askø-Krukken"}, {img: "../images/lilleoe-most.jpg", alt: "Bottles of Lundgaard's Lilleø apple juice"}],
       tekst: [
         "<strong>Fig jam from Askø-Krukken.</strong> Behind the café at Askø Møllevej 11, Askø-Krukken has its own fig grove with more than 100 fig trees. The figs are made into jam in small batches, also with rum or gin, and the production is certified organic. The jam is sold in the café when it is open.",
         "<strong>Lundgaard's Lilleø apple juice.</strong> Hans Lund Hansen grows apples in his orchard of just over four hectares on Lilleø. The apples become unfiltered, cold-pressed apple juice made with fruit from his own orchard. The juice is sold at the shop on Askø, which is run by volunteers."
@@ -642,7 +642,30 @@
     titel.textContent = e.titel;
     tekst.innerHTML = e.tekst.map(t => '<p>' + t + '</p>').join('');
     billede.classList.toggle('im-duo', Array.isArray(e.img));
-    if(Array.isArray(e.img)){
+    billede.classList.toggle('karrusel', !!e.billeder);
+    billede.ontouchstart = billede.ontouchend = modal.onkeydown = null;
+    if(e.billeder){
+      // Karrusel: start på det billede, kortet viser lige nu
+      const kort = document.querySelector('.foto-kort[data-emne="' + key + '"] [data-karrusel]');
+      let i = kort ? (+kort.dataset.nr || 0) : 0;
+      billede.replaceChildren();
+      const imgs = e.billeder.map(b => { const img = document.createElement('img'); img.src = b.img; img.alt = b.alt || ''; return img; });
+      const prikker = document.createElement('div'); prikker.className = 'k-prikker';
+      const knapper = e.billeder.map((b, n) => { const k = document.createElement('button'); k.type = 'button'; k.setAttribute('aria-label', UI.billede + ' ' + (n + 1)); k.addEventListener('click', () => vis(n)); return k; });
+      prikker.append(...knapper);
+      const pil = (cls, txt, lbl, d) => { const k = document.createElement('button'); k.type = 'button'; k.className = 'k-pil ' + cls; k.textContent = txt; k.setAttribute('aria-label', lbl); k.addEventListener('click', () => vis(i + d)); return k; };
+      function vis(n){
+        i = (n + imgs.length) % imgs.length;
+        imgs.forEach((im, m) => im.classList.toggle('vis', m === i));
+        knapper.forEach((k, m) => k.classList.toggle('vis', m === i));
+      }
+      billede.append(...imgs, pil('forrige', '‹', UI.forrige, -1), pil('naeste', '›', UI.naeste, 1), prikker);
+      let x0 = null;
+      billede.ontouchstart = ev => { x0 = ev.touches[0].clientX; };
+      billede.ontouchend = ev => { if(x0 === null) return; const dx = ev.changedTouches[0].clientX - x0; if(Math.abs(dx) > 40) vis(i + (dx < 0 ? 1 : -1)); x0 = null; };
+      modal.onkeydown = ev => { if(ev.key === 'ArrowRight') vis(i + 1); if(ev.key === 'ArrowLeft') vis(i - 1); };
+      vis(i);
+    } else if(Array.isArray(e.img)){
       billede.innerHTML = e.img.map((s, i) => '<img src="' + s + '" alt="' + (i ? '' : (e.alt || '')) + '">').join('');
     } else if(e.img){
       billede.innerHTML = '<img src="' + e.img + '" alt="' + (e.alt || '') + '">';
@@ -692,7 +715,7 @@
   var INFO = {
     koebmand:   {titel:'The grocery shop', tekst:'Groceries, fresh bread, local produce and apple juice.', link:'http://www.askoe-koebmand.dk/%c3%a5bningstider', linktekst:'Opening hours (in Danish) →'},
     kirke:      {titel:'Askø Church', tekst:'The little church with the Gothic altarpiece.', link:'turist.html#se-kirke'},
-    krukken:    {titel:'Askø-Krukken', img:'../images/figenlund.jpg', tekst:'The island café: lunch, coffee and home-baked cake.', link:'turist.html#se-krukken'},
+    krukken:    {titel:'Askø-Krukken', img:'../images/krukken.jpg', tekst:'The island café: lunch, coffee and home-baked cake.', link:'turist.html#se-krukken'},
     shelter:    {titel:'Shelter site', img:'../images/shelter.jpg', tekst:'Sleep under the open sky by the old school.', link:'turist.html#se-shelter'},
     gaardbutik: {titel:'Farm shop on Lilleø', img:'../images/gaardbutik.jpg', tekst:'Apples, juice and wine from the orchards.', link:'turist.html#se-gaardbutik'}
   };
