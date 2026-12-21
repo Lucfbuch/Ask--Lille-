@@ -131,6 +131,10 @@ def find_links(filer):
                 fejl[f"intern:{fil}:{link}"] = f"På {fil} er der et link eller billede, der ikke findes: {link}"
             elif anker and maal.endswith(".html") and not anker_findes(tekst(maal), urllib.parse.unquote(anker)):
                 fejl[f"intern:{fil}:{link}"] = f"På {fil} peger et link på et afsnit, der ikke findes: {link}"
+    # Links, som script.js selv skriver ind på siderne, fx radaren i vejrlinjen.
+    for link in re.findall(r'href="(https?://[^"\s]+)"', tekst("script.js")):
+        if not urllib.parse.urlsplit(link).netloc.endswith(SPRING_OVER):
+            ude.setdefault(unescape(link).split("#")[0], []).append("script.js")
     return fejl, ude
 
 
