@@ -295,3 +295,12 @@ Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem 
 - Julegranen og påskeharen (som sidder på collagen) vises ikke i pc-toppen. Sneen falder ikke lige oven på teksten, fordi de hvide fnug lignede tegn ved siden af den hvide overskrift.
 - Luften ned til "Med færgen" (96 px) ligger nu på `.h-forside+.s6-ankomst`, fordi toppen ikke har luft forneden.
 - Luftfotoet er Anders Knudsens (Folketidende). Lov er der spurgt om, se billedrettigheder i projektets noter.
+
+## Julekanen i luftfotoet (24.-26. december)
+
+- På forsiden på pc flyver julekanen inde i selve luftfotoet: ind fra øst, lavt hen over sommerhusene og Askø by med stjernestøv efter sig, 12 gaver kastes ned og bliver liggende lidt, og så væk mod Femø. Telefon, tablet og undersiderne har stadig den tegnede julemand (`julemand.js`). `script.js` vælger mellem de to. Forhåndsvis med `?julekane`.
+- `julekane.js` i roden er en dannet fil (ca. 600 KB, 160 KB pakket) med three.js pakket ind, så siden ikke henter noget udefra. Kilden er `forside-top/julekane/kilde.js`. Byg: `cd forside-top/julekane && npm install && sh byg.sh`.
+- Kane, julemand og rensdyr er en 3D-model, der tegnes oven på fotoet med et kamera, der svarer til fotografens (horisonten `VH`, brændvidden `F`). Derfor passer størrelse, drejning og skygge af sig selv. Ruten står i `VEJ` (sekund, X, D, højde). Hold svinget blødt: Lucas syntes, den første udgave drejede underligt, da den vendte for skarpt.
+- Hver enhed (kanen, tre par rensdyr, Rudolf) følger ruten for sig, så spandet bøjer i svinget, og de krænger ind i kurven.
+- Uden 3D i browseren hentes den tegnede julemand i stedet. Ved `prefers-reduced-motion` vises ingen af dem.
+- Flyttes fotoet eller skiftes det ud, skal `VH`, `MAAL` (hvor gaverne lander) og `VEJ` passes til.
