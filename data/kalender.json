@@ -22,6 +22,29 @@
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/41350540776/permalink/10163800616250777/"
+  },
+  {
+   "dato": "2026-12-24",
+   "slut": null,
+   "tid": "12:00",
+   "sluttid": "13:00",
+   "titel": {
+    "da": "Købmanden har åbent juleaftensdag",
+    "en": "The grocery store is open on Christmas Eve",
+    "de": "Der Kaufmann hat an Heiligabend geöffnet"
+   },
+   "sted": {
+    "da": "Købmanden",
+    "en": "The grocery store",
+    "de": "Der Kaufmann"
+   },
+   "kort": {
+    "da": "Købmanden holder ekstra åbent en time fra kl. 12 til 13.",
+    "en": "The grocery store opens for an extra hour from 12 to 1 pm.",
+    "de": "Der Kaufmann hat von 12 bis 13 Uhr eine Stunde extra geöffnet."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
   }
  ]
 }
