@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 1, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 2, 3, 3  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 2, 4, 3  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 2  # univers.js og billederne univers*.webp på oversigten
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
@@ -116,15 +116,15 @@ NYE = {
         'da': dict(titel='Sejl til Bandholm', beskr='Et lille spil med Askør og Lilleør. Sejl færgen fra Askø til Bandholm, og pas på omkørslen til Kragenæs.',
                    ind='Sejl fra Askø til Bandholm på under 45 minutter, ellers har du tabt. Lige før havnen venter Lolland Kommune.',
                    regler=[('hav/kasse', 'Saml æbler'), ('hav/omkoersel', 'Ikke den vej'), ('hav/sejlbaad', 'Sejl udenom')], hvem='Hvem skal være kaptajn?',
-                   pc='Styr med musen eller med pil op og ned. Hver ting, du rammer, koster 8 minutter, og tre er for mange.', mobil='Træk færgen op og ned med fingeren. Hver ting, du rammer, koster 8 minutter, og tre er for mange.', point='Æbler', min='Minutter undervejs', enhed='min.', boss='Lolland Kommune'),
+                   pc='Styr med musen eller med pil op og ned. Hver ting, du rammer, koster 6 minutter.', mobil='Træk færgen op og ned med fingeren. Hver ting, du rammer, koster 6 minutter.', point='Æbler', min='Minutter undervejs', enhed='min.', boss='Lolland Kommune'),
         'en': dict(titel='Sail to Bandholm', beskr='A little game with Askør and Lilleør. Sail the ferry from Askø to Bandholm and watch out for the detour to Kragenæs.',
                    ind='Sail from Askø to Bandholm in under 45 minutes, or you lose. Lolland Municipality is waiting just before the harbour.',
                    regler=[('hav/kasse', 'Collect apples'), ('hav/omkoersel', 'Not that way'), ('hav/sejlbaad', 'Steer clear')], hvem='Who should be captain?',
-                   pc='Steer with the mouse or the up and down arrows. Everything you hit costs 8 minutes, and three is too many.', mobil='Drag the ferry up and down with your finger. Everything you hit costs 8 minutes, and three is too many.', point='Apples', min='Minutes on the way', enhed='min', boss='Lolland Municipality'),
+                   pc='Steer with the mouse or the up and down arrows. Everything you hit costs 6 minutes.', mobil='Drag the ferry up and down with your finger. Everything you hit costs 6 minutes.', point='Apples', min='Minutes on the way', enhed='min', boss='Lolland Municipality'),
         'de': dict(titel='Auf nach Bandholm', beskr='Ein kleines Spiel mit Askør und Lilleør. Fahr mit der Fähre von Askø nach Bandholm und meide die Umleitung nach Kragenæs.',
                    ind='Fahr in unter 45 Minuten von Askø nach Bandholm, sonst hast du verloren. Kurz vor dem Hafen wartet die Kommune Lolland.',
                    regler=[('hav/kasse', 'Äpfel sammeln'), ('hav/omkoersel', 'Nicht da lang'), ('hav/sejlbaad', 'Ausweichen')], hvem='Wer soll Kapitän sein?',
-                   pc='Steuere mit der Maus oder den Pfeilen nach oben und unten. Jeder Zusammenstoß kostet 8 Minuten, und drei sind zu viel.', mobil='Zieh die Fähre mit dem Finger nach oben und unten. Jeder Zusammenstoß kostet 8 Minuten, und drei sind zu viel.', point='Äpfel', min='Minuten unterwegs', enhed='Min.', boss='Kommune Lolland'),
+                   pc='Steuere mit der Maus oder den Pfeilen nach oben und unten. Jeder Zusammenstoß kostet 6 Minuten.', mobil='Zieh die Fähre mit dem Finger nach oben und unten. Jeder Zusammenstoß kostet 6 Minuten.', point='Äpfel', min='Minuten unterwegs', enhed='Min.', boss='Kommune Lolland'),
     },
     'vaettelysspil': {
         'da': dict(titel='Find vættelys', beskr='Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.',
