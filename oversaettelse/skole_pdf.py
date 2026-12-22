@@ -12,7 +12,7 @@ import tempfile
 ROD = pathlib.Path(__file__).resolve().parent.parent
 CHROME = os.environ.get("CHROME", "/opt/pw-browsers/chromium")
 
-MAIL = "jeanette_2@hotmail.com"
+MAIL = "lejboelle_2@hotmail.com"
 MOBILEPAY = "406036"
 KONTO = "0682 - 000 312 1615"
 SENG, SENG_MEDLEM, KOEKKEN = 200, 150, 500
