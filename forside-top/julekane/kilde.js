@@ -24,10 +24,12 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     [19.92, 1.15, 2.8, .15], [21.05, .65, 2.34, .11], [22.58, -.05, 2.28, .105], [23.96, -.6, 2.6, .13], [25.24, -.92, 3.3, .18], [26.46, -.98, 4.3, .24], [27.86, -.85, 5.8, .3],
     [29.81, -.55, 9, .44], [31.92, -.15, 15, .6], [34, .3, 25, .8], [36, .8, 40, 1], [37.91, 1.4, 60, 1.3]];
   const SLUT = 35;
-  // Hvor gaverne lander: [u, v i fotoet, og mellem hvilke sekunder kanen er der]. Sommerhusområdet, Askø by og Lilleø.
+  // Hvor gaverne lander: [u, v i fotoet, og mellem hvilke sekunder kanen er der]. Sommerhusområdet, Askø by, Lilleø
+  // og til sidst rækken af huse fra færgehavnen og op langs vestkysten (Lucas bad selv om dem).
   const MAAL = [[.668, .566, 2, 9], [.634, .538, 2, 9], [.612, .588, 2, 9], [.583, .548, 2, 9], [.556, .578, 2, 9], [.531, .546, 2, 9], [.508, .562, 2, 9],
     [.452, .458, 2, 9], [.436, .472, 2, 9], [.424, .452, 2, 9], [.41, .464, 2, 9], [.398, .447, 2, 9],
-    [.34, .366, 9.5, 15], [.385, .362, 9.5, 15], [.43, .36, 9.5, 15], [.49, .356, 9.5, 15], [.55, .357, 9.5, 15]];
+    [.34, .366, 9.5, 15], [.385, .362, 9.5, 15], [.43, .36, 9.5, 15], [.49, .356, 9.5, 15], [.55, .357, 9.5, 15],
+    [.088, .646, 23.5, 28], [.126, .613, 23.5, 28], [.157, .568, 23.5, 28], [.186, .513, 23.5, 28], [.207, .489, 23.5, 28], [.245, .467, 23.5, 28]];
   // Hilsenen over det mørke hav
   const HILS_T = 21.7, HILS_TEKST = { da: 'God jul til alle på Askø og Lilleø', en: 'Merry Christmas to everyone on Askø and Lilleø', de: 'Frohe Weihnachten an alle auf Askø und Lilleø' };
 
