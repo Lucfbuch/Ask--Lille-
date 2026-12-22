@@ -6,19 +6,21 @@
 // På telefon fylder bunden hele skærmen, så dér kommer de op over den tynde streg inde i bunden.
 // Undervejs: når man står stille et sted på siden, kan én af dem kigge frem ved kanten af et billede eller et felt:
 // op over kanten, ud fra siden eller hængende med hovedet nedad. Stedet er tilfældigt, men altid hvor der er tomt.
-// Første gang efter 1 minut på siden, eller når man har stået samme sted i 20 sekunder, så tidligst 4 minutter efter, og højst to gange (Lucas' ønske). Med ?maskot kommer de med det samme.
+// Er der ingen kant, kigger de ind fra siden af skærmen. Første gang efter 1 minut på hjemmesiden (20 sekunder, hvis man kommer fra en af vores
+// andre sider), eller når man har stået samme sted i 20 sekunder, så tidligst 4 minutter efter, og højst to gange (Lucas' ønske). Med ?maskot kommer de med det samme.
 // Forhåndsvis bunden og undervejs med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
 (function(){
   const bund = document.querySelector('body>footer'), menu = document.querySelector('nav.top');
   const forside = menu && document.querySelector('h1.nedtael');
   const proeve = new URLSearchParams(location.search).has('maskot');
+  // Kommer man fra en af vores andre sider, har man allerede været på hjemmesiden et stykke tid
+  let videre = false;
+  try { videre = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
   const besoeg = (() => {
     if (!bund) return false;
     if (proeve) return true;
     const nav = performance.getEntriesByType('navigation')[0];
-    let ny = true;
-    try { ny = (!nav || nav.type === 'navigate') && (!document.referrer || new URL(document.referrer).host !== location.host); } catch (e) {}
-    return ny || Math.random() < .5;
+    return ((!nav || nav.type === 'navigate') && !videre) || Math.random() < .5;
   })();
   if (!bund && !forside) return;
 
@@ -157,10 +159,13 @@
 .maskot-fri.haeng .maskot-sig{right:auto;left:42px;bottom:auto;top:4px}
 .maskot-fri.ud-h .maskot-sig{right:auto;left:52px;bottom:-10px}
 .maskot-fri.ud-v .maskot-sig{right:52px;bottom:-10px}
+/* Ved skærmens side er der intet at holde i, og hænderne ville gøre siden bredere */
+.maskot-fri.skaerm .maskot-haand{display:none}
 .maskot-fri .maskot-kort{right:auto;bottom:auto;transform:none!important;z-index:1}
 @media(prefers-reduced-motion:reduce){.maskot *{animation:none!important}.maskot.op :is(.maskot-fig,.maskot-haand){transform:none;clip-path:none}}
 @media(max-width:699px){
-.maskot.maskot-fri .maskot-sig{right:34px}.maskot-fri.haeng .maskot-sig{right:auto;left:34px}
+.maskot.maskot-fri .maskot-sig{right:34px}.maskot.maskot-fri.haeng .maskot-sig{right:auto;left:34px}
+.maskot.maskot-fri.ud-h .maskot-sig{right:auto;left:46px}.maskot.maskot-fri.ud-v .maskot-sig{right:46px}
 /* Mindre på telefon; replik og kort beholder læsbar størrelse */
 .maskot:not(.maskot-top) .maskot-plads{transform:scale(.78);transform-origin:100% 100%}
 .maskot:not(.maskot-top) .maskot-sig{font-size:17px;line-height:24px}
@@ -439,7 +444,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   function undervejs(){
     const lille = innerWidth < 700, S = lille ? .78 : 1, HALV = 34 * S, HOEJ = 46 * S, SIG = 96;
     const vist = new Set();
-    let el, spor, drift, tid = 0, proevet = 0, naeste = proeve ? 500 : 60000, rullet = Date.now(), fremme = 0, antal = 0, slipMus;
+    let el, spor, drift, tid = 0, proevet = 0, naeste = proeve ? 500 : videre ? 20000 : 60000, rullet = Date.now(), stille = Date.now(), sted = scrollY, fremme = 0, antal = 0, slipMus;
 
     const fast = e => { for (; e && e !== document.body; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) return true; return false; };
     const kanter = () => [...document.querySelectorAll('body img, body section, body article, body div, body figure, body aside')].filter(e => {
@@ -471,7 +476,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       const mulige = [], B = document.documentElement.clientWidth, H = innerHeight;
       for (const e of kanter()) {
         const q = e.getBoundingClientRect(), l = Math.max(q.left, 0) + 18 + HALV, h = Math.min(q.right, B) - 18 - HALV;
-        for (let n = 0; n < 3 && h > l; n++) {
+        for (let n = 0; n < 5 && h > l; n++) {
           const x = l + Math.random() * (h - l);
           if (q.bottom > 150 && q.bottom < H - 190 && x + HALV + SIG < B - 6) mulige.push({ e, slags: 'haeng', drej: 180, x, y: q.bottom, felt: [{ l: x - HALV - 4, r: x + HALV + 4, o: q.bottom + 2, b: q.bottom + HOEJ + 4 }, { l: x + HALV, r: x + HALV + SIG, o: q.bottom + 3, b: q.bottom + 27 }], prik: [x, q.bottom - 4, x, q.bottom + 4] });
           if (q.top > 300 && q.top < H - 40 && x - HALV - SIG > 6) mulige.push({ e, slags: 'op-over', drej: 0, x, y: q.top, felt: [{ l: x - HALV - 4, r: x + HALV + 4, o: q.top - HOEJ - 4, b: q.top - 2 }, { l: x - HALV - SIG, r: x - HALV, o: q.top - 27, b: q.top - 3 }], prik: [x, q.top + 4, x, q.top - 4] });
@@ -483,27 +488,39 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
           if (q.left - HOEJ - SIG > 6) mulige.push({ e, slags: 'ud-v', drej: -90, x: q.left, y, felt: [{ l: q.left - HOEJ - 4, r: q.left - 2, o: y - HALV - 4, b: y + HALV + 4 }, { l: q.left - HOEJ - SIG, r: q.left - HOEJ, o: y - 12, b: y + 12 }], prik: [q.left + 4, y, q.left - 4, y] });
         }
       }
-      for (let i = mulige.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mulige[i], mulige[j]] = [mulige[j], mulige[i]]; }
+      const bland = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } };
+      bland(mulige);
       // Med hovedet nedad er sjovest, så det bliver prøvet først
       mulige.sort((a, b) => (b.slags === 'haeng') - (a.slags === 'haeng'));
       if (Math.random() < .4) mulige.reverse();
-      return mulige.slice(0, 40).find(m => kant(m.e, ...m.prik) && ens(m.felt) && m.felt.every(a => tomt(a)));
+      const fundet = mulige.slice(0, 60).find(m => kant(m.e, ...m.prik) && ens(m.felt) && m.felt.every(a => tomt(a)));
+      if (fundet) return fundet;
+      // Er der ingen kant at holde i, kigger de ind fra siden af skærmen
+      const side = [];
+      for (let y = 150 + HALV; y < H - 170 - HALV; y += 22) for (const v of [0, 1])
+        side.push({ e: document.body, skaerm: 1, slags: v ? 'ud-h' : 'ud-v', drej: v ? 90 : -90, x: v ? 0 : B, y,
+          felt: v ? [{ l: 1, r: HOEJ + 4, o: y - HALV - 4, b: y + HALV + 4 }, { l: HOEJ, r: HOEJ + SIG, o: y - 12, b: y + 12 }]
+            : [{ l: B - HOEJ - 4, r: B - 1, o: y - HALV - 4, b: y + HALV + 4 }, { l: B - HOEJ - SIG, r: B - HOEJ, o: y - 12, b: y + 12 }],
+          prik: [0, 0, v ? 4 : B - 4, y] });
+      bland(side);
+      return side.find(m => ens(m.felt) && m.felt.every(a => tomt(a)));
     }
-    const ved = () => { const q = spor.e.getBoundingClientRect(); return { x: spor.slags === 'ud-h' ? q.right : spor.slags === 'ud-v' ? q.left : q.left + spor.dx, y: spor.slags === 'haeng' ? q.bottom : spor.slags === 'op-over' ? q.top : q.top + spor.dy }; };
+    const ved = () => { const q = spor.e.getBoundingClientRect(); return { x: spor.skaerm ? spor.x : spor.slags === 'ud-h' ? q.right : spor.slags === 'ud-v' ? q.left : q.left + spor.dx, y: spor.slags === 'haeng' ? q.bottom : spor.slags === 'op-over' ? q.top : q.top + spor.dy }; };
     const saet = () => { const p = ved(), o = drift.getBoundingClientRect(); el.style.left = p.x - o.left + 'px'; el.style.top = p.y - o.top + 'px'; };
 
     function frem(m){
       const q = m.e.getBoundingClientRect(), li = Math.random() < .5;
-      spor = m; m.dx = m.x - q.left; m.dy = m.y - q.top; vist.add(m.e);
+      spor = m; m.dx = m.x - q.left; m.dy = m.y - q.top; if (!m.skaerm) vist.add(m.e);
       el = figur(li ? 'Lilleør' : 'Askør', plads(li, t.sig) + replikKnap(t.sig) + `<div class="maskot-kort" hidden><p aria-live="polite"></p><div><button type="button">${t.til}</button><button type="button">${t.vaek}</button></div></div>`);
       el.classList.add('maskot-fri', m.slags);
+      if (m.skaerm) el.classList.add('skaerm');
       if (lys(m.prik[2], m.prik[3]) < 120) el.classList.add('moerk');
       el.drej = m.drej; el.style.setProperty('--drej', m.drej + 'deg');
       const kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p'), [til, vaek] = kort.querySelectorAll('button');
       let fortalt = 0;
       const vis = () => {
         tekst.textContent = fakta(); kort.hidden = false; el.classList.add('aaben');
-        if (++fortalt >= MEST) farvel(kort, tekst, til, vaek, false, vaekIgen);
+        if (++fortalt >= MEST) farvel(kort, tekst, til, vaek, false, () => vaekIgen());
         // Kortet lægger sig ved siden af hovedet og holder sig inde på skærmen
         const p = ved(), b = kort.offsetWidth, h = kort.offsetHeight, B = document.documentElement.clientWidth;
         const x = m.slags === 'ud-h' ? HOEJ + 10 : m.slags === 'ud-v' ? -HOEJ - 10 - b : -b / 2, y = m.slags === 'haeng' ? HOEJ + 10 : m.slags === 'op-over' ? -HOEJ - 10 - h : -h / 2;
@@ -517,16 +534,19 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       slipMus = foelgMus(el);
       fremme = 1; antal++;
     }
-    function vaekIgen(){
+    function vaekIgen(forbi){
       if (!el) return;
-      const g = el; el = null; fremme = 0; slipMus();
+      const g = el, saaLaenge = fremme; el = null; fremme = 0; slipMus();
       g.querySelector('.maskot-kort').hidden = true;
       g.classList.remove('op', 'klar'); g.classList.add('ned');
       setTimeout(() => g.remove(), 1500);
       naeste = tid + (proeve ? 2500 : 240000);
+      // Rullede man forbi, før man kunne nå at se dem, tæller det ikke, og de prøver igen om lidt
+      if (forbi && antal < 9 && saaLaenge < 7000) { antal--; naeste = tid + 8000; }
       if (antal >= 2) { clearInterval(ur); removeEventListener('scroll', rul); removeEventListener('keydown', esc); }
     }
-    const rul = () => { rullet = Date.now(); };
+    // Små ryk på siden tæller stadig som samme sted
+    const rul = () => { rullet = Date.now(); if (Math.abs(scrollY - sted) > 200) { sted = scrollY; stille = rullet; } };
     const esc = e => { if (e.key === 'Escape') vaekIgen(); };
     const TRIN = 250;
     function kig(){
@@ -535,7 +555,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       const andre = document.querySelector('.maskot-top.op,.maskot.op:not(.maskot-fri):not(.maskot-top),.askoer:not([hidden])');
       if (!el) {
         const y = bund.getBoundingClientRect().top;
-        if (andre || y < innerHeight || Date.now() - rullet < 700 || (tid < naeste && !(antal === 0 && tid >= proevet && Date.now() - rullet >= 20000)) || document.body.classList.contains('menu-aaben')) return;
+        if (andre || y < innerHeight || Date.now() - rullet < 700 || (tid < naeste && !(antal === 0 && tid >= proevet && Date.now() - stille >= 20000)) || document.body.classList.contains('menu-aaben')) return;
         const m = find();
         if (m) frem(m); else { proevet = tid + 2000; if (tid >= naeste) naeste = tid + 2000; }
         return;
@@ -545,11 +565,11 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
         return;
       }
       const p = ved();
-      if (andre || !spor.e.isConnected || p.y < 90 || p.y > innerHeight + 20) return vaekIgen();
+      if (andre || !spor.e.isConnected || p.y < 90 || p.y > innerHeight + 20) return vaekIgen(true);
       saet();
       if (el.classList.contains('aaben') || el.matches(':hover,:focus-within')) return;
       fremme += TRIN;
-      if (fremme > 15000) vaekIgen();
+      if (fremme > 20000) vaekIgen();
     }
     drift = document.createElement('div');
     drift.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:3';
