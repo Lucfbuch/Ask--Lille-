@@ -1975,3 +1975,44 @@ chrome_annotation{border:0!important;text-decoration:none!important;background:n
   .h-sub .h-mag-grid{align-items:start}
   .h-sub .h-mag-grid>:not(.h-sub-tekst){margin-top:48px}
 }
+
+/* ===== Forsidens top på telefon: luftfotoet af øerne lige under menuen (dec 2026) =====
+   Fotoet ligger i .h-top og vises kun her. På telefon viser collagen længere nede derfor ikke luftfotoet en gang til. */
+.h-top{display:none}
+@media(max-width:620px){
+  .h-mag:has(.h-top){padding-top:0}
+  /* Sneen og de andre årstider ligger over fotoet, men bag teksten */
+  .h-mag:has(.h-top)>.wrap{z-index:auto!important}
+  .h-mag:has(.h-top) .h-mag-foto{z-index:1}
+  .h-mag-tekst{display:grid;grid-template-columns:minmax(0,1fr)}
+  .h-mag-tekst>*{grid-column:1;position:relative;z-index:1;justify-self:start}
+  .h-mag-tekst>.h-top{display:block;z-index:0;justify-self:stretch;margin:0 -24px;overflow:hidden;background:#041119}
+  .h-top img{position:absolute;display:block;max-width:none;height:auto}
+  .h-mag-tekst>.hilsen{grid-row:1;margin:22px 0 0;background:#FFFCF6}
+  .h-mag-tekst>h1{margin-bottom:0}
+  .h-mag-tekst>.hero-lede{margin:22px 0 0}
+  .h-mag-tekst .btn-ghost{background:#F5EFE4}
+  .h-mag-collage:not(.h-sub-collage) .hm-stor{display:none}
+  .h-mag-tekst>.sek-label{grid-row:2;margin-top:24px}
+  .h-mag-tekst>.hilsen+.sek-label{margin-top:14px}
+  .h-mag-tekst>h1{grid-row:3}
+  .h-mag-tekst>.h-top{grid-row:4/6;margin-top:-26px;height:calc(77vw + 124px);background:linear-gradient(transparent 40%,#041119 60%)}
+  .h-top picture{position:absolute;left:-5vw;top:0;width:112vw;height:77.4vw;-webkit-mask-image:linear-gradient(transparent 0,#000 24%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 24%,#000 86%,transparent 100%)}
+  .h-top img{width:100%;height:100%}
+  .h-mag-tekst>.hero-actions{grid-row:5;align-self:end;justify-self:stretch;margin:0 0 22px}
+  .h-mag-tekst .btn-ghost{border-color:#F5EFE4}
+  .h-mag-tekst>.hero-lede{grid-row:6}
+}
+
+/* ===== Telefon: menuen og færgen skal altid kunne ses (dec 2026) =====
+   Chrome på iPhone lægger sommetider sin adresselinje oven på sidens top, fx når siden genindlæses.
+   script.js opdager det og sætter --daekket, så menuen og færgen rykker ned under linjen.
+   Ingen flytning eller sløring af menuen ved scroll på telefon: fastlåste elementer med transform og backdrop-filter er ustabile i iOS. */
+body>.overfart{margin-top:var(--daekket,0px)}
+nav.top{top:var(--daekket,0px)}
+html.daekket body{padding-top:var(--daekket,0px)}
+html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--daekket,0px);background:#F5EFE4}
+@media(max-width:620px){
+  .mag nav.top:not(.ved-top){background:rgba(245,239,228,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav.top.kompakt,nav.top.kompakt .nav-inner,body>.overfart.op{transform:none}
+}
