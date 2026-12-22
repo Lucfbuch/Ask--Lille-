@@ -585,6 +585,14 @@ footer a:hover{color:#fff}
 .aar-dok strong{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:17px;line-height:1.25}
 .aar-dok-a{font-size:15px;color:var(--graa)}
 .aar-dok-pil{flex:none;color:var(--aeble);font-weight:600;font-size:16px}
+.aar-stop p.aar-kilde{margin-top:12px;font-size:15px;line-height:1.5}
+.aar-kilde a{color:inherit;text-decoration:underline;text-decoration-color:rgba(120,90,50,.45);text-underline-offset:3px}
+.aar-kilde a:hover{color:var(--aeble);text-decoration-color:currentColor}
+.aar-stop p+p{margin-top:12px}
+.hist-bog{margin:32px 0;padding-top:28px;border-top:1px solid rgba(232,240,236,.18);max-width:640px}
+.hist-bog p{margin:0;font-size:17px;color:rgba(232,240,236,.85)}
+.hist-bog p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.aar-dok-bog{flex:none;width:42px;height:56px;border-radius:2px 4px 4px 2px;background:linear-gradient(90deg,#1B3A26 0 6px,#2F5A3C 6px);box-shadow:2px 3px 0 #E4DCCB,3px 4px 0 rgba(0,0,0,.12)}
 @media(max-width:520px){.aar-dok{align-items:flex-start;gap:14px;padding:14px 16px}.aar-dok-pil{display:none}.aar-dok-ark{width:34px;height:44px;padding:7px 5px;gap:4px}}
 
 .aar-stop.nu{
