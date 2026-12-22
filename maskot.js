@@ -23,7 +23,7 @@
   if (!bund && !forside) return;
 
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
+    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
       'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
       'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
       'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
@@ -34,7 +34,7 @@
       'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
       'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
       'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', fakta: [
+    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
       'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
       'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
       'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
@@ -45,7 +45,7 @@
       'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
       'In the old days, cows were sailed over to Lilleø to graze.',
       'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', fakta: [
+    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
       '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
       'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
       'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
@@ -146,6 +146,7 @@
 .askoer button:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
 @keyframes ak-ind{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes ak-hop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.maskot-farvel{display:block;margin-top:6px;color:#4A5A5E}
 @media(prefers-reduced-motion:reduce){.askoer,.askoer img{animation:none}}
 @media print{.askoer{display:none}}
 .maskot.moerk .maskot-sig{color:#F3EDE0}
@@ -178,6 +179,24 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
   let nr = 0;
   const fakta = () => f[nr++ % f.length];
+  // Højst to "Vidste du?" ad gangen (Lucas' ønske). Efter den anden siger de farvel og går selv efter 12 sekunder,
+  // lidt senere, hvis musen stadig er på kortet
+  const MEST = 2;
+  const farvel = (kort, tekst, flere, luk, begge, gaa) => {
+    const s = document.createElement('span');
+    s.className = 'maskot-farvel'; s.textContent = t.smutter[begge ? 1 : 0];
+    tekst.append(s);
+    const fokus = document.activeElement === flere;
+    flere.hidden = true; luk.textContent = t.farvel;
+    if (fokus) luk.focus({ preventScroll: true, focusVisible: false });
+    let n = 0;
+    const proev = () => {
+      if (kort.hidden || !kort.isConnected) return;
+      if (n++ < 6 && matchMedia('(hover:hover)').matches && kort.matches(':hover')) return setTimeout(proev, 3000);
+      gaa();
+    };
+    setTimeout(proev, 12000);
+  };
 
   // Hovedet over en kant, med hænderne foran. Lilleørs billeder begynder med li-
   const plads = (li, replik, mere = '') => `<div class="maskot-plads${li ? ' li' : ''}"><div class="maskot-ude"><button type="button" class="maskot-fig" aria-label="${replik}"><span class="maskot-hoved">${billede((li ? 'li-' : '') + 'oejne', 'lag')}${billede((li ? 'li-' : '') + 'pupil', 'lag pupil')}${billede((li ? 'li-' : '') + 'laag', 'lag laag')}${billede((li ? 'li-' : '') + 'hoved')}${billede((li ? 'li-' : '') + 'blad', 'blad')}</span></button></div>
@@ -281,9 +300,9 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       return true;
     }
 
-    let set = false, oppe = 0, dukket = false, sidst = 0, ur, vent;
+    let set = false, oppe = 0, dukket = false, sidst = 0, fortalt = 0, ur, vent;
     const op = () => {
-      if (!indlaest(el) || !findPlads()) return;
+      if (fortalt >= MEST || !indlaest(el) || !findPlads()) return; // har de fortalt to ting, er de gået for denne gang
       clearTimeout(ur);
       el.classList.remove('ned', 'ser'); el.classList.add('op'); el.classList.toggle('igen', set);
       ur = setTimeout(() => { el.classList.add('klar'); }, set ? 350 : 3600);
@@ -327,7 +346,10 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       mere.focus({ preventScroll: true, focusVisible: false });
     };
     sig.onclick = fig.onclick = fig2.onclick = visKort;
-    mere.onclick = () => { navn.textContent = t.sig; tekst.textContent = fakta(); mere.textContent = t.til; };
+    mere.onclick = () => {
+      navn.textContent = t.sig; tekst.textContent = fakta(); mere.textContent = t.til;
+      if (++fortalt >= MEST) farvel(kort, tekst, mere, luk, true, lukKort);
+    };
     luk.onclick = lukKort;
     addEventListener('keydown', e => { if (e.key === 'Escape') lukKort(); });
     document.addEventListener('pointerdown', e => { if (!kort.contains(e.target)) lukKort(); });
@@ -370,10 +392,12 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   }
 
   let rullet = 0, fremme = 0, ur;
+  let fortalt = 0;
   const vis = fokus => {
     tekst.textContent = fakta();
     kort.hidden = false; el.classList.add('aaben');
     if (fokus) til.focus({ preventScroll: true });
+    if (++fortalt >= MEST) farvel(kort, tekst, til, vaek, false, slut);
   };
   const slut = () => {
     clearInterval(ur);
@@ -476,8 +500,10 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       if (lys(m.prik[2], m.prik[3]) < 120) el.classList.add('moerk');
       el.drej = m.drej; el.style.setProperty('--drej', m.drej + 'deg');
       const kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p'), [til, vaek] = kort.querySelectorAll('button');
+      let fortalt = 0;
       const vis = () => {
         tekst.textContent = fakta(); kort.hidden = false; el.classList.add('aaben');
+        if (++fortalt >= MEST) farvel(kort, tekst, til, vaek, false, vaekIgen);
         // Kortet lægger sig ved siden af hovedet og holder sig inde på skærmen
         const p = ved(), b = kort.offsetWidth, h = kort.offsetHeight, B = document.documentElement.clientWidth;
         const x = m.slags === 'ud-h' ? HOEJ + 10 : m.slags === 'ud-v' ? -HOEJ - 10 - b : -b / 2, y = m.slags === 'haeng' ? HOEJ + 10 : m.slags === 'op-over' ? -HOEJ - 10 - h : -h / 2;
@@ -486,7 +512,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       };
       el.querySelector('.maskot-sig').onclick = el.querySelector('.maskot-fig').onclick = e => { if (kort.hidden) { vis(); if (!e.detail) til.focus({ preventScroll: true }); } };
       til.onclick = vis;
-      vaek.onclick = () => { antal = 9; vaekIgen(); };
+      vaek.onclick = () => { if (fortalt < MEST) antal = 9; vaekIgen(); };
       drift.append(el); saet();
       slipMus = foelgMus(el);
       fremme = 1; antal++;
