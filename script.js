@@ -355,9 +355,11 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (fest) document.documentElement.dataset.fest = fest;
 
   // Juleaften og juledagene: julemanden flyver hen over siden (julemand.js hentes kun de dage).
-  if (fest === 'juleaften' || fest === 'jul' || q.has('gave')) {
+  // På forsiden på pc flyver kanen i stedet inde i selve luftfotoet (julekane.js). Forhåndsvis med ?julekane.
+  if (fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane')) {
     const j = document.createElement('script');
-    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julemand.js?v=1');
+    const iFoto = document.querySelector('.h-forside .h-luft') && matchMedia('(min-width:901px)').matches;
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, iFoto ? 'julekane.js?v=1' : 'julemand.js?v=1');
     document.body.appendChild(j);
   }
   if (!document.querySelector('.spil, .uni') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
