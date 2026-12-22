@@ -158,7 +158,7 @@
   // --- Søg -------------------------------------------------------------------------------------------------
   function ramt(s, q) {
     let p = 0;
-    for (const o of s.o) p = Math.max(p, o === q ? 100 : o.startsWith(q) ? 85 : q.length > 4 && o.includes(q) ? 60 : 0);
+    for (const o of s.o) p = Math.max(p, o === q ? 100 : o.startsWith(q) ? 85 : o.length > 3 && q.startsWith(o) && q.length - o.length < 3 ? 80 : q.length > 4 && o.includes(q) ? 60 : 0);
     if (p) return p + (s.o[0].startsWith(q) ? 6 : 0) - Math.min(s.o.length, 8);
     const i = s.b.findIndex(o => o.startsWith(q) || q.length > 4 && o.includes(q));
     if (i >= 0) return 34 - Math.min(i, 24) / 2;
