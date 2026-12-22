@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 1, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 1, 2, 2  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 2, 3, 3  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_UNI, V_KORT = 1, 2  # univers.js og billederne univers*.webp på oversigten
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
                ind='Askør og Lilleør plukker æbler på Lilleø. Grib så mange, du kan, på ét minut.', hvem='Hvem vil du være?', begge='Begge to (to spillere)',
@@ -113,17 +114,17 @@ def byg(sprog):
 NYE = {
     'faergespil': {
         'da': dict(titel='Sejl til Bandholm', beskr='Et lille spil med Askør og Lilleør. Sejl færgen fra Askø til Bandholm, og pas på omkørslen til Kragenæs.',
-                   ind='Styr færgen fra Askø til Bandholm så hurtigt, du kan. Lige før havnen venter Lolland Kommune.',
+                   ind='Sejl fra Askø til Bandholm på under 45 minutter, ellers har du tabt. Lige før havnen venter Lolland Kommune.',
                    regler=[('hav/kasse', 'Saml æbler'), ('hav/omkoersel', 'Ikke den vej'), ('hav/sejlbaad', 'Sejl udenom')], hvem='Hvem skal være kaptajn?',
-                   pc='Styr med musen eller med pil op og ned.', mobil='Træk færgen op og ned med fingeren.', point='Æbler', min='Minutter undervejs', enhed='min.', boss='Lolland Kommune', final='Final boss'),
+                   pc='Styr med musen eller med pil op og ned. Hver ting, du rammer, koster 8 minutter, og tre er for mange.', mobil='Træk færgen op og ned med fingeren. Hver ting, du rammer, koster 8 minutter, og tre er for mange.', point='Æbler', min='Minutter undervejs', enhed='min.', boss='Lolland Kommune'),
         'en': dict(titel='Sail to Bandholm', beskr='A little game with Askør and Lilleør. Sail the ferry from Askø to Bandholm and watch out for the detour to Kragenæs.',
-                   ind='Steer the ferry from Askø to Bandholm as fast as you can. Lolland Municipality is waiting just before the harbour.',
+                   ind='Sail from Askø to Bandholm in under 45 minutes, or you lose. Lolland Municipality is waiting just before the harbour.',
                    regler=[('hav/kasse', 'Collect apples'), ('hav/omkoersel', 'Not that way'), ('hav/sejlbaad', 'Steer clear')], hvem='Who should be captain?',
-                   pc='Steer with the mouse or the up and down arrows.', mobil='Drag the ferry up and down with your finger.', point='Apples', min='Minutes on the way', enhed='min', boss='Lolland Municipality', final='Final boss'),
+                   pc='Steer with the mouse or the up and down arrows. Everything you hit costs 8 minutes, and three is too many.', mobil='Drag the ferry up and down with your finger. Everything you hit costs 8 minutes, and three is too many.', point='Apples', min='Minutes on the way', enhed='min', boss='Lolland Municipality'),
         'de': dict(titel='Auf nach Bandholm', beskr='Ein kleines Spiel mit Askør und Lilleør. Fahr mit der Fähre von Askø nach Bandholm und meide die Umleitung nach Kragenæs.',
-                   ind='Steuere die Fähre so schnell du kannst von Askø nach Bandholm. Kurz vor dem Hafen wartet die Kommune Lolland.',
+                   ind='Fahr in unter 45 Minuten von Askø nach Bandholm, sonst hast du verloren. Kurz vor dem Hafen wartet die Kommune Lolland.',
                    regler=[('hav/kasse', 'Äpfel sammeln'), ('hav/omkoersel', 'Nicht da lang'), ('hav/sejlbaad', 'Ausweichen')], hvem='Wer soll Kapitän sein?',
-                   pc='Steuere mit der Maus oder den Pfeilen nach oben und unten.', mobil='Zieh die Fähre mit dem Finger nach oben und unten.', point='Äpfel', min='Minuten unterwegs', enhed='Min.', boss='Kommune Lolland', final='Endgegner'),
+                   pc='Steuere mit der Maus oder den Pfeilen nach oben und unten. Jeder Zusammenstoß kostet 8 Minuten, und drei sind zu viel.', mobil='Zieh die Fähre mit dem Finger nach oben und unten. Jeder Zusammenstoß kostet 8 Minuten, und drei sind zu viel.', point='Äpfel', min='Minuten unterwegs', enhed='Min.', boss='Kommune Lolland'),
     },
     'vaettelysspil': {
         'da': dict(titel='Find vættelys', beskr='Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.',
@@ -152,11 +153,10 @@ def byg_ny(sprog, navn):
         regler = ''.join(f'\n      <li><img src="{p}images/spil/{i}.webp?v=1" alt="">{x}</li>' for i, x in t['regler'])
         tegning = fakta = ''
         hud = f'''<div class="spil-point" role="img" aria-label="{t['point']}"><img src="{p}images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>5</b></div>
-    <div class="spil-tid hav-min" role="img" aria-label="{t['min']}">{UR}<span><b>0</b> {t['enhed']}</span></div>'''
+    <div class="spil-tid hav-min" role="img" aria-label="{t['min']}">{UR}<span><b>0</b> <i>/ 45</i> {t['enhed']}</span></div>'''
         ekstra = f'''
   <div class="hav-vej" aria-hidden="true" hidden><span>Askø</span><div><i></i></div><span>Bandholm</span></div>
-  <div class="hav-boss" aria-hidden="true" hidden><span>{t['boss']}</span><div><i></i></div></div>
-  <div class="hav-banner" aria-hidden="true" hidden><small>{t['final']}</small>{t['boss']}</div>'''
+  <div class="hav-boss" aria-hidden="true" hidden><span>{t['boss']}</span><div><i></i></div></div>'''
     else:
         regler = ''.join(f'\n      <li><span class="vaet-ikon {i}" aria-hidden="true"></span>{x}: {n}</li>' for i, x, n in t['regler'])
         tegning = f'\n    <figure class="vaet-tegning"><img src="{p}images/spil/strand/blaeksprutte.webp?v=1" alt="" width="640" height="162"><figcaption>{t["tegning"]}</figcaption></figure>'
@@ -219,14 +219,14 @@ UNI = {
 
 def byg_uni(sprog):
     t = UNI[sprog]
-    fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [])
+    fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [f'spil-faelles.js?v={V_FAELLES}', f'univers.js?v={V_UNI}'])
     link = lambda k, h: f'<a class="uni-spil uni-{k}" href="{h}.html"><span><b>{t[k][0]}</b>{t[k][1]}</span></a>'
     u = f'{p}images/spil/univers'
     fil.write_text(ind(s, f'''<main>
 <div class="uni">
   <div class="uni-tekst"><h1>{t['titel']}</h1><p>{t['ind']}</p></div>
   <div class="uni-kort">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="{u}-hoej.webp?v=1" width="1100" height="1760"><img src="{u}.webp?v=1" srcset="{u}-m.webp?v=1 1200w, {u}.webp?v=1 2200w" sizes="100vw" alt="" width="2200" height="1240" fetchpriority="high"></picture>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="{u}-hoej.webp?v={V_KORT}" width="1100" height="1760"><img src="{u}.webp?v={V_KORT}" srcset="{u}-m.webp?v={V_KORT} 1200w, {u}.webp?v={V_KORT} 2200w" sizes="100vw" alt="" width="2200" height="1240" fetchpriority="high"></picture>
     {link('a', 'aeblespil')}
     {link('f', 'faergespil')}
     {link('v', 'vaettelysspil')}
