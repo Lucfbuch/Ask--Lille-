@@ -5,6 +5,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 /* resultatet står nede i vandet, så man kan se Bandholm */
 .spil-hav .spil-slut{top:auto;bottom:clamp(14px,4%,40px)}
 .spil-strand{background:#d8c196}
+.spil-strand .spil-start{top:clamp(18px,7%,90px)}
 .spil-hav .spil-regler{gap:20px}
 .spil-hav .spil-regler li{flex-direction:column;gap:6px;font-size:15px}
 .spil-hav .spil-regler img{width:auto;height:52px}

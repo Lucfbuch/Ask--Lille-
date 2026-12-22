@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 1, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 1, 1, 1  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 1, 2, 2  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
                ind='Askør og Lilleør plukker æbler på Lilleø. Grib så mange, du kan, på ét minut.', hvem='Hvem vil du være?', begge='Begge to (to spillere)',
@@ -127,15 +127,15 @@ NYE = {
     },
     'vaettelysspil': {
         'da': dict(titel='Find vættelys', beskr='Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.',
-                   ind='Et vættelys er den forstenede spids af en blæksprutte, der levede i havet for over 66 millioner år siden.', tegning='Den brune spids er det, der blev til vættelyset.',
+                   ind='Et vættelys er den forstenede spids af en blæksprutte, der levede i havet for over 66 millioner år siden. Man kan finde dem på Askø og Lilleø, så kig godt efter.', tegning='Den brune spids er det, der blev til vættelyset.',
                    regler=[('v', 'Vættelys', '1'), ('s', 'Forstenet søpindsvin', '3')], hvem='Hvem skal med på stranden?',
                    pc='Klik på dem, du finder. Du kan skubbe stenene væk med et klik.', mobil='Tryk på dem, du finder. Du kan skubbe stenene væk med et tryk.', point='Point', tid='Tid tilbage'),
         'en': dict(titel='Find the belemnites', beskr='A little game with Askør and Lilleør. Find belemnites and fossil sea urchins among the stones on the beach.',
-                   ind='A belemnite is the fossil tip of a squid-like animal that lived in the sea more than 66 million years ago.', tegning='The brown tip is the part that turned into the fossil.',
+                   ind='A belemnite is the fossil tip of a squid-like animal that lived in the sea more than 66 million years ago. You can find them on Askø and Lilleø, so look closely.', tegning='The brown tip is the part that turned into the fossil.',
                    regler=[('v', 'Belemnite', '1'), ('s', 'Fossil sea urchin', '3')], hvem='Who is coming to the beach?',
                    pc='Click the ones you find. A click also pushes stones aside.', mobil='Tap the ones you find. A tap also pushes stones aside.', point='Points', tid='Time left'),
         'de': dict(titel='Finde Donnerkeile', beskr='Ein kleines Spiel mit Askør und Lilleør. Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen am Strand.',
-                   ind='Ein Donnerkeil ist die versteinerte Spitze eines Tintenfischs, der vor über 66 Millionen Jahren im Meer lebte.', tegning='Aus der braunen Spitze wurde der Donnerkeil.',
+                   ind='Ein Donnerkeil ist die versteinerte Spitze eines Tintenfischs, der vor über 66 Millionen Jahren im Meer lebte. Man kann sie auf Askø und Lilleø finden, also schau genau hin.', tegning='Aus der braunen Spitze wurde der Donnerkeil.',
                    regler=[('v', 'Donnerkeil', '1'), ('s', 'Versteinerter Seeigel', '3')], hvem='Wer kommt mit an den Strand?',
                    pc='Klick an, was du findest. Mit einem Klick schiebst du auch Steine weg.', mobil='Tipp an, was du findest. So schiebst du auch Steine weg.', point='Punkte', tid='Verbleibende Zeit'),
     },
