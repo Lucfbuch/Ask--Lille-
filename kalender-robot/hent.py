@@ -161,11 +161,13 @@ I dag er det {idag} (dansk tid). Nedenfor står nye opslag fra øernes Facebook-
 
 Find de opslag, der annoncerer et arrangement med en bestemt dato, som folk på eller omkring øerne kan komme til:
 fx fællesspisning, koncert, foredrag, loppemarked, generalforsamling, gudstjeneste, café-dag, banko, arbejdsdag, udflugt.
-Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, faste åbningstider uden særlig anledning,
+Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, åbningstider,
 og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på lørdag") ud fra hvornår opslaget blev slået op.
 Mange opslag har en plakat som billede: læs den, for datoer og klokkeslæt står ofte kun dér. Billederne følger efter opslagene,
 hver med id'et på det opslag, det hører til. Brug kun tekst på billedet, og gæt aldrig ud fra selve motivet.
-Har caféen eller købmanden særlige åbningsdage på bestemte datoer (fx i julen eller vinteren), så tag dem med.
+Kalenderen er kun for særlige ting, der sker. Åbningstider hører aldrig til i den, heller ikke ekstra åbningstid eller særlige
+åbningsdage hos caféen (Askø-Krukken) eller købmanden i julen, vinteren eller ferien. Sker der noget særligt samme dag
+(fx gløgg og æbleskiver, smagning, musik), er det et arrangement, men de dage, hvor der bare er åbent, springes over.
 Nævner et opslag flere datoer, så lav et arrangement for hver eneste dato med samme id, også datoerne på plakaten.
 Kig også i kommentarerne: er det aflyst, så sæt "aflyst": true.
 Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dato som et arrangement for sig.
@@ -184,7 +186,7 @@ Svar KUN med JSON i denne form:
 }}]}}
 
 Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Gløgg og æbleskiver på Krukken" eller
-"Julebanko i forsamlingshuset". Skriv "Åbent på Askø-Krukken" om caféens åbningsdage (det hedder "på Krukken", ikke "i"). Undgå tomme titler som "Åbent hus", "Åbent på øen" eller "Arrangement", og skriv ingen datoer i titlen.
+"Julebanko i forsamlingshuset". Det hedder "på Krukken", ikke "i Krukken". Undgå tomme titler som "Åbent hus", "Åbent på øen" eller "Arrangement", og skriv ingen datoer i titlen.
 Find stedet i opslaget, kommentarerne, "ekstra", gruppens navn (Askø Købmandshandel = købmanden) eller i "slaaet_op_af",
 når det er en forretning eller forening (fx Askø-Krukken = caféen Krukken). Skriv aldrig privatpersoners navne.
 "sted" er et konkret sted (fx "Askø-Krukken", "Købmanden", "Forsamlingshuset"), ikke bare "Askø og Lilleø"; ellers null. "kort" er én almindelig sætning på højst 110 tegn.
@@ -250,6 +252,14 @@ def tekst3(v, maks):
     return ud
 
 
+# Sikkerhedsnet, hvis modellen alligevel tager en åbningstid med. "Åbent hus" er et rigtigt arrangement.
+AABNINGSTID = re.compile(r"^((ekstra|særlige?|vinter|jule|ferie)[ -]?)?(åben(?!t? (hus|værksted|atelier|have))|åbningstid|åbningsdag)", re.I)
+
+
+def er_aabningstid(a):
+    return bool(AABNINGSTID.match(a["titel"]["da"]))
+
+
 def rens(fundne, kendte_id):
     ud = []
     for a in fundne:
@@ -285,6 +295,7 @@ def flet(gamle, nye, idag):
     # når modellen melder samme opslag og dato igen (fx aflyst eller nyt klokkeslæt), og ryger ud, når dagen er gået.
     fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
     alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet] + nye
+    alle = [a for a in alle if not er_aabningstid(a)]
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
     unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in alle}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
