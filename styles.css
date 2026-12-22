@@ -2032,3 +2032,8 @@ html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:
   .mag nav.top:not(.ved-top){background:rgba(245,239,228,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
   nav.top.kompakt,nav.top.kompakt .nav-inner,body>.overfart.op{transform:none}
 }
+
+/* Telefon og tablet: færgens streg er også synlig helt oppe i toppen, som på computer (Lucas' ønske) */
+@media(max-width:1100px){
+  body:not(.menu-aaben):not(.foto-top) nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
+}
