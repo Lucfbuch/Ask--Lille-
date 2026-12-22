@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
-<link rel="stylesheet" href="../styles.css?v=128">
+<link rel="stylesheet" href="../styles.css?v=129">
 </head>
 <body class="mag">
 
@@ -197,23 +197,40 @@
     <div class="bo-tekst">
       <ul class="bo-liste">
         <li class="reveal">
-          <h3>Playground and fitness area</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Playground and fitness area</h3><i aria-hidden="true"></i></summary>
           <p>There is a slide, swings, climbing nets and a balance trail. Right next to it is a fitness area with wall bars and pull-up bars for older children and adults. There are tables and benches, so you can eat your packed lunch here.</p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Football and volleyball</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Football and volleyball</h3><i aria-hidden="true"></i></summary>
           <p>There is a football pitch with goals and nets, and a volleyball court. Bring your own ball.</p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Jetty and shallow water</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Jetty and shallow water</h3><i aria-hidden="true"></i></summary>
           <p>The water stays shallow a long way out, so small children can paddle close to the shore. From the end of the jetty, older children can go for a swim. There is also a small sandy beach with shallow water by the harbour.</p>
           <p class="bo-vand">The bathing water by the harbour is tested every summer and has been given the top rating, “excellent”, year after year. <a href="https://www.lolland.dk/fritid/naturoplevelser/strande" target="_blank" rel="noopener">See the results from Lolland Municipality (in Danish) →</a></p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Crabs and small creatures</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Crabs and small creatures</h3><i aria-hidden="true"></i></summary>
           <p>Bring a fishing net and a bucket, and look for crabs among the stones at the water's edge.</p>
+          </details>
         </li>
       </ul>
+      <script>
+      /* Telefon: teksterne foldes sammen under overskrifterne. Større skærme: alt står åbent. */
+      (function(){
+        var mq=matchMedia('(max-width:620px)'),fold=document.querySelectorAll('.bo-fold');
+        function stil(){fold.forEach(function(d){d.open=!mq.matches;d.firstElementChild.tabIndex=mq.matches?0:-1;});}
+        fold.forEach(function(d){d.firstElementChild.addEventListener('click',function(e){if(!mq.matches)e.preventDefault();});});
+        stil();mq.addEventListener('change',stil);
+      })();
+      </script>
       <p class="bo-note reveal">Always keep an eye on children near the water. There is a lifebuoy by the steps to the jetty.</p>
       <a class="bo-kort reveal" href="#kort" data-vis-maal="legeplads">See the way on the map →</a>
     </div>

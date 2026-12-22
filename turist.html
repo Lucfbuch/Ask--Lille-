@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
-<link rel="stylesheet" href="styles.css?v=128">
+<link rel="stylesheet" href="styles.css?v=129">
 </head>
 <body class="mag">
 
@@ -197,23 +197,40 @@
     <div class="bo-tekst">
       <ul class="bo-liste">
         <li class="reveal">
-          <h3>Legeplads og træningsbane</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Legeplads og træningsbane</h3><i aria-hidden="true"></i></summary>
           <p>Her er rutsjebane, gynger, klatrenet og balancebane. Lige ved siden af står en træningsbane med ribber og stænger til de større børn og de voksne. Der er borde og bænke, så I kan spise madpakken her.</p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Fodbold og volleyball</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Fodbold og volleyball</h3><i aria-hidden="true"></i></summary>
           <p>Der er en fodboldbane med mål og net og en volleyballbane. Tag selv en bold med.</p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Badebro og lavt vand</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Badebro og lavt vand</h3><i aria-hidden="true"></i></summary>
           <p>Vandet er lavt langt ud, så små børn kan soppe inde ved land. Fra enden af badebroen kan de større komme ud at svømme. Ved havnen er der også en lille sandstrand med lavt vand.</p>
           <p class="bo-vand">Badevandet ved havnen bliver målt hver sommer og har år efter år fået den bedste karakter, "udmærket". <a href="https://www.lolland.dk/fritid/naturoplevelser/strande" target="_blank" rel="noopener">Se målingerne hos Lolland Kommune →</a></p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Krabber og smådyr</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Krabber og smådyr</h3><i aria-hidden="true"></i></summary>
           <p>Tag et fiskenet og en spand med, og kig efter krabber mellem stenene i vandkanten.</p>
+          </details>
         </li>
       </ul>
+      <script>
+      /* Telefon: teksterne foldes sammen under overskrifterne. Større skærme: alt står åbent. */
+      (function(){
+        var mq=matchMedia('(max-width:620px)'),fold=document.querySelectorAll('.bo-fold');
+        function stil(){fold.forEach(function(d){d.open=!mq.matches;d.firstElementChild.tabIndex=mq.matches?0:-1;});}
+        fold.forEach(function(d){d.firstElementChild.addEventListener('click',function(e){if(!mq.matches)e.preventDefault();});});
+        stil();mq.addEventListener('change',stil);
+      })();
+      </script>
       <p class="bo-note reveal">Hold altid øje med børnene ved vandet. Der hænger en redningskrans ved trappen til badebroen.</p>
       <a class="bo-kort reveal" href="#kort" data-vis-maal="legeplads">Se vejen på kortet →</a>
     </div>
