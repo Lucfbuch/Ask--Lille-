@@ -1,8 +1,8 @@
 // Små tekster, som scriptet selv skriver, på sidens sprog
 const UI = ({
-  da: { billede: 'Billede', forrige: 'Forrige billede', naeste: 'Næste billede', fotoMangler: 'Foto mangler', kopieret: 'Kopieret' },
-  en: { billede: 'Photo', forrige: 'Previous photo', naeste: 'Next photo', fotoMangler: 'Photo missing', kopieret: 'Copied' },
-  de: { billede: 'Bild', forrige: 'Vorheriges Bild', naeste: 'Nächstes Bild', fotoMangler: 'Foto fehlt', kopieret: 'Kopiert' }
+  da: { billede: 'Billede', forrige: 'Forrige billede', naeste: 'Næste billede', fotoMangler: 'Foto mangler', kopieret: 'Kopieret', soeg: 'Søg' },
+  en: { billede: 'Photo', forrige: 'Previous photo', naeste: 'Next photo', fotoMangler: 'Photo missing', kopieret: 'Copied', soeg: 'Search' },
+  de: { billede: 'Bild', forrige: 'Vorheriges Bild', naeste: 'Nächstes Bild', fotoMangler: 'Foto fehlt', kopieret: 'Kopiert', soeg: 'Suchen' }
 })[(document.documentElement.lang || 'da').slice(0, 2)] || {};
 
 // Links til andre hjemmesider åbner i en ny fane, så vores side bliver stående. Links mellem
@@ -258,6 +258,27 @@ document.querySelectorAll('[data-karrusel]').forEach((k, nr) => {
   addEventListener('pageshow', maal);
   addEventListener('scroll', maal, { passive: true });
   [0, 300, 1000, 2500].forEach(ms => setTimeout(maal, ms));
+})();
+
+// Søgning: forstørrelsesglasset ved "Book færgen". Selve søgningen ligger i soeg.js.
+(function () {
+  const hoejre = document.querySelector('nav.top .nav-hoejre'), sprog = hoejre && hoejre.querySelector('.sprog');
+  const mig = document.querySelector('script[src*="script.js"]');
+  if (!sprog || !mig) return;
+  const k = document.createElement('button');
+  k.type = 'button'; k.className = 'soeg-knap';
+  k.setAttribute('aria-label', UI.soeg); k.setAttribute('aria-expanded', 'false');
+  k.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+  const vent = () => { k.dataset.vent = '1'; };
+  k.addEventListener('click', vent);
+  sprog.after(k);
+  // Plads til "Book færgen", som er længere på engelsk og tysk
+  const book = hoejre.querySelector('.nav-cta'), maal = () => { if (book && book.offsetWidth) hoejre.style.setProperty('--bookbredde', book.offsetWidth + 'px'); };
+  maal(); addEventListener('resize', maal); if (document.fonts) document.fonts.ready.then(maal);
+  const s = document.createElement('script');
+  s.src = mig.src.replace(/script\.js.*$/, 'soeg.js?v=1');
+  s.onload = () => k.removeEventListener('click', vent);
+  document.body.appendChild(s);
 })();
 
 // Sprogvælger: det aktuelle sprog er en knap ("DA ▾"), de andre ligger i en lille menu.

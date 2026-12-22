@@ -2164,3 +2164,42 @@ section:has(>.wrap>.bogreol) .gren{display:none}
   .bog-om .btn{margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){.bog{transition:none}}
+
+/* ===== Søgning (dec 2026): forstørrelsesglas ved "Book færgen", panel under menuen. Se soeg.js ===== */
+.soeg-knap{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--blaek);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.soeg-knap:hover,.soeg-knap[aria-expanded=true]{background:#E8DECB}
+.soeg-knap:focus-visible{outline:2px solid #3F6A4C;outline-offset:1px}
+@media(max-width:1100px){.nav-hoejre:has(.soeg-knap){gap:4px}.nav-hoejre .nav-cta{order:1;margin-left:6px}}
+@media(min-width:1101px){.nav-hoejre .soeg-knap{grid-column:5;justify-self:end;margin-right:calc(var(--bookbredde,103px) + 12px)}}
+.soeg-panel{position:fixed;z-index:60;top:calc(65px + var(--daekket,0px));left:0;right:0;display:flex;flex-direction:column;background:#FFFCF6;box-shadow:0 24px 60px rgba(20,30,30,.28);font-family:'Source Sans 3',system-ui,sans-serif;color:var(--blaek);overflow:hidden}
+.soeg-panel[hidden]{display:none}
+@media(min-width:1101px){.soeg-panel{top:73px;left:auto;right:calc(max(50% - 570px,0px) + 24px);width:470px;border-radius:16px}}
+.soeg-felt{flex:none;display:flex;align-items:center;gap:10px;height:52px;margin:14px 14px 0;padding:0 4px 0 16px;background:#fff;border:1px solid rgba(27,42,46,.45);border-radius:99px}
+.soeg-felt:focus-within{border-color:#3F6A4C;box-shadow:0 0 0 3px rgba(63,106,76,.22)}
+.soeg-felt svg{flex:none}
+.soeg-felt input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:400 18px 'Source Sans 3',system-ui,sans-serif;color:var(--blaek)}
+.soeg-felt input::placeholder{color:#5A625F;opacity:1}
+.soeg-luk{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:15px;color:var(--graa);cursor:pointer}
+.soeg-luk:hover{color:var(--blaek)}
+.soeg-krop{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.soeg-status{margin:0 10px 10px;font-size:15px;line-height:1.4;color:var(--graa)}
+.soeg-status b{font-weight:600;color:var(--blaek)}
+.soeg-status.intet b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin-bottom:4px;overflow-wrap:anywhere}
+.soeg-liste{list-style:none;margin:0;padding:0}
+.soeg-liste li+li{border-top:1px solid rgba(120,90,50,.18)}
+.soeg-liste a{display:flex;align-items:center;gap:16px;padding:12px 10px;color:inherit;text-decoration:none;border-radius:8px}
+.soeg-liste a:hover,.soeg-liste a.valgt{background:#EFE6D6}
+.soeg-t{flex:1;min-width:0}
+.soeg-liste b{display:block;font:600 19px/1.25 'Source Serif 4',Georgia,serif}
+.soeg-liste small{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:var(--graa);overflow-wrap:anywhere}
+.soeg-liste mark{background:none;color:#9A3B26}
+.soeg-liste small mark{color:var(--blaek);font-weight:600}
+.soeg-liste em{flex:none;max-width:34%;font-style:normal;font-size:14px;font-weight:600;color:#3F6A4C;text-align:right}
+.soeg-proev{display:flex;flex-wrap:wrap;gap:8px;padding:0 6px 4px}
+.soeg-proev button,.soeg-flere{min-height:44px;padding:0 18px;border:1px solid rgba(63,106,76,.4);border-radius:99px;background:none;font:600 16px 'Source Sans 3',system-ui,sans-serif;color:#2F5A3C;cursor:pointer}
+.soeg-proev button:hover,.soeg-flere:hover{background:#EFE6D6}
+.soeg-flere{display:block;margin:12px auto 0}
+.soeg-spoerg{display:inline-block;margin:12px 10px 4px;padding:6px 0;font-size:16px;font-weight:600;color:var(--hav)}
+/* Rammen, der viser, hvor man er landet */
+.soeg-ramt{border-radius:8px;animation:soeg-ramt 4.2s ease-out both!important}
+@keyframes soeg-ramt{0%,70%{box-shadow:0 0 0 6px #F5EFE4,0 0 0 9px #3F6A4C}100%{box-shadow:0 0 0 6px rgba(245,239,228,0),0 0 0 9px rgba(63,106,76,0)}}
