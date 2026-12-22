@@ -1,6 +1,7 @@
 // Julekanen inde i forsidens luftfoto på pc, juleaften og de to juledage. Hentes af script.js i stedet for julemand.js.
 // Kilden til julekane.js i roden. Byg med:  cd forside-top/julekane && npm install && npm run byg
 //
+// Turen: ind fra øst over sommerhusene og Askø by, en runde over Lilleø, lavt hen over det mørke hav med en julehilsen, og væk i horisonten.
 // Kane, julemand og rensdyr er en lille 3D-model (three.js), som tegnes oven på fotoet med et kamera, der svarer til fotografens:
 // samme horisont og samme perspektiv. Derfor passer størrelse, drejning, krængning og skygge på jorden af sig selv, hele vejen.
 // Stjernestøv, gaveskygger og glimt tegnes på et almindeligt lærred nedenunder.
@@ -14,14 +15,21 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   // ---- fotoets kamera. Enheden er kameraets højde over havet (1). X er mod højre, D er afstanden ind i billedet.
   const VH = .16;            // horisonten i fotoet (andel af højden fra toppen)
   const F = 1.1;             // brændvidde i forhold til fotoets bredde
-  const KM = .06;            // så stor er en meter af modellen (kanen er meget større end en rigtig, ellers kunne man ikke se den)
-  // Ruten: [sekund, X, D, højde]. Ind fra øst over havet, lavt hen over sommerhusene og Askø by i en blød højrekurve, væk mod Femø.
-  const VEJ = [[0, 5.2, 5, .3], [2.6, 2.75, 3.95, .28], [4.6, 1.15, 3.52, .27], [6.2, .22, 3.58, .27], [7.6, -.5, 4.15, .275], [9, -1.12, 5.1, .29],
-    [10.5, -1.8, 6.7, .33], [12.1, -2.7, 9.4, .39], [13.8, -4, 14.5, .48], [15.5, -5.9, 23, .6], [17, -8, 33, .7], [18.5, -10.4, 45, .8]];
-  const SLUT = 15.6;
-  // Hvor gaverne lander (u, v i fotoet): sommerhusområdet og Askø by
-  const MAAL = [[.668, .566], [.634, .538], [.612, .588], [.583, .548], [.556, .578], [.531, .546], [.508, .562],
-    [.452, .458], [.436, .472], [.424, .452], [.41, .464], [.398, .447]];
+  const KM = .052;           // så stor er en meter af modellen (kanen er meget større end en rigtig, ellers kunne man ikke se den)
+  // Ruten: [sekund, X, D, højde]. Ind fra øst, lavt hen over sommerhusene og Askø by, en runde over Lilleø, tilbage øst om Askø,
+  // lavt og langsomt hen over det mørke hav foran øen (her kommer hilsenen), og så væk mod horisonten mellem Femø og Fejø.
+  // Lavet med farter pr. punkt, så svingene er bløde (højst ca. 45 grader i sekundet). Ret ikke et enkelt punkt uden at se hele turen.
+  const VEJ = [[0, 5.2, 5, .3], [2.6, 2.75, 3.95, .28], [4.44, 1.15, 3.52, .27], [5.68, .22, 3.58, .27], [6.95, -.5, 4.15, .275], [8.39, -1.05, 5.2, .28], [9.78, -1.3, 6.5, .26],
+    [11.04, -1.05, 7.7, .24], [12.21, -.15, 8.3, .24], [13.39, .9, 8.15, .24], [14.69, 1.8, 7.3, .27], [16.08, 2.3, 6, .3], [17.46, 1.95, 4.7, .28], [18.76, 1.55, 3.6, .22],
+    [19.92, 1.15, 2.8, .15], [21.05, .65, 2.34, .11], [22.58, -.05, 2.28, .105], [23.96, -.6, 2.6, .13], [25.24, -.92, 3.3, .18], [26.46, -.98, 4.3, .24], [27.86, -.85, 5.8, .3],
+    [29.81, -.55, 9, .44], [31.92, -.15, 15, .6], [34, .3, 25, .8], [36, .8, 40, 1], [37.91, 1.4, 60, 1.3]];
+  const SLUT = 35;
+  // Hvor gaverne lander: [u, v i fotoet, og mellem hvilke sekunder kanen er der]. Sommerhusområdet, Askø by og Lilleø.
+  const MAAL = [[.668, .566, 2, 9], [.634, .538, 2, 9], [.612, .588, 2, 9], [.583, .548, 2, 9], [.556, .578, 2, 9], [.531, .546, 2, 9], [.508, .562, 2, 9],
+    [.452, .458, 2, 9], [.436, .472, 2, 9], [.424, .452, 2, 9], [.41, .464, 2, 9], [.398, .447, 2, 9],
+    [.34, .366, 9.5, 15], [.385, .362, 9.5, 15], [.43, .36, 9.5, 15], [.49, .356, 9.5, 15], [.55, .357, 9.5, 15]];
+  // Hilsenen over det mørke hav
+  const HILS_T = 21.7, HILS_TEKST = { da: 'God jul til alle på Askø og Lilleø', en: 'Merry Christmas to everyone on Askø and Lilleø', de: 'Frohe Weihnachten an alle auf Askø und Lilleø' };
 
   function sted(t) {
     t = Math.max(0, Math.min(VEJ[VEJ.length - 1][0], t));
@@ -76,7 +84,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     const saek = M({ map: stoej('#7b5a34', ['#4f381d', '#a17d4c', '#5f4526'], 3200, 6), roughness: 1 });
     const rudolfNaese = new T.MeshStandardMaterial({ color: '#ff2a1c', emissive: '#ff1a0c', emissiveIntensity: 2.2, roughness: .3 });
 
-    const kugle = (mat, x, y, z, sx, sy = sx, sz = sx) => { const m = new T.Mesh(new T.SphereGeometry(1, 20, 14), mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); return m; };
+    const kugle = (mat, x, y, z, sx, sy = sx, sz = sx) => { const m = new T.Mesh(new T.SphereGeometry(1, 26, 18), mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); return m; };
     function stang(mat, a, b, ra, rb = ra) {             // kegle mellem to punkter med runde ender
       a = new T.Vector3(...a); b = new T.Vector3(...b); const d = b.clone().sub(a), l = d.length(), g = new T.Group();
       const c = new T.Mesh(new T.CylinderGeometry(rb, ra, l, 12), mat); c.position.y = l / 2;
@@ -199,6 +207,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   const SKYGGE = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const k = c.getContext('2d'); k.scale(2, 1);
     const rr = k.createRadialGradient(32, 32, 0, 32, 32, 32); rr.addColorStop(0, 'rgba(4,18,26,1)'); rr.addColorStop(.55, 'rgba(4,18,26,.55)'); rr.addColorStop(1, 'rgba(4,18,26,0)'); k.fillStyle = rr; k.fillRect(0, 0, 64, 64); return c; })();
 
+  const sprog = (document.documentElement.lang || 'da').slice(0, 2), hils = document.createElement('div');
+  hils.setAttribute('aria-hidden', 'true');
+  hils.style.cssText = "position:absolute;left:0;top:0;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;color:#FFF3D6;text-shadow:0 0 14px rgba(255,200,90,.55),0 2px 10px rgba(0,10,25,.85)";
+  const l1 = document.createElement('div'), l2 = document.createElement('div'); l1.textContent = HILS_TEKST[sprog] || HILS_TEKST.da; l2.textContent = 'Ho ho ho!';
+  l2.style.cssText = 'font-size:1.45em;color:#FFD98A;margin-top:.1em'; hils.append(l1, l2);
   let x0 = 0, y0 = 0, w = 1, h = 1, dpr = 1, CW = 1, CH = 1;
   function maal() {
     const a = luft.getBoundingClientRect(), b = foto.getBoundingClientRect();
@@ -210,6 +223,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     const f = F * w, n = .05, fa = 300;
     cam.projectionMatrix.set(2 * f / CW, 0, -(2 * (x0 + .5 * w) / CW - 1), 0, 0, 2 * f / CH, -(1 - 2 * (y0 + VH * h) / CH), 0, 0, 0, -(fa + n) / (fa - n), -2 * fa * n / (fa - n), 0, 0, -1, 0);
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    hils.style.fontSize = Math.max(16, Math.min(36, w * .028)) + 'px';
   }
   // et punkt i verden (three.js-koordinater) -> sted i fotoet (u, v)
   const iFoto = (p) => ({ u: .5 + F * p.x / -p.z, v: VH + F * (w / h) * (1 - p.y) / -p.z });
@@ -220,14 +234,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
   function nyTur(nu) {
     start = nu; sidst = 0; stoev = []; bag0 = null;
-    kast = MAAL.map(([u, v], i) => {
+    kast = MAAL.map(([u, v, fra, til], i) => {
       const maalet = paaJord(u, v), fald = tilf(1.25, 1.7); let bedst = 0, bd = 1e9;
-      for (let t = 2; t < SLUT - 2; t += .05) {              // slip gaven, når den med kanens fart lander nærmest målet
+      for (let t = fra; t < til; t += .05) {              // slip gaven, når den med kanens fart lander nærmest målet
         const p = sted(t), fart = sted(t + .1).sub(p).multiplyScalar(10 * fald * .55), d = Math.hypot(p.x + fart.x - maalet.x, p.z + fart.z - maalet.z);
         if (d < bd) { bd = d; bedst = t; }
       }
       pakker[i].visible = false;
-      return { u, v, maalet, t0: bedst + tilf(-.1, .1), fald, akse: new T.Vector3(tilf(-1, 1), tilf(-1, 1), tilf(-1, 1)).normalize(), snur: tilf(5, 9), hvil: tilf(0, 6.28), landet: false, fra: null };
+      return { u, v, maalet, stor: Math.max(1, Math.min(1.9, -maalet.z / 4.4)), t0: bedst + tilf(-.1, .1), fald, akse: new T.Vector3(tilf(-1, 1), tilf(-1, 1), tilf(-1, 1)).normalize(), snur: tilf(5, 9), hvil: tilf(0, 6.28), landet: false, fra: null };
     });
   }
 
@@ -237,7 +251,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, CW, CH);
     const px = (u) => x0 + u * w, py = (v) => y0 + v * h;
     const flyver = t <= SLUT, ude = Math.max(0, Math.min(1, (SLUT + 6 - t) / 1.5));          // gaverne bliver liggende lidt og forsvinder så
-    const syn = Math.min(1, (SLUT - t) / 1.5);
+    const syn = Math.min(1, (SLUT - t) / 2);
 
     // spandet
     for (const e of enheder) e.ydre.visible = flyver;
@@ -259,7 +273,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
         const a = l.a.indre.localToWorld(X.copy(l.pa)), b = l.b.indre.localToWorld(Y.copy(l.pb)), d = Z.copy(b).sub(a), len = d.length();
         l.m.position.copy(a); l.m.quaternion.setFromUnitVectors(OP, d.normalize()); l.m.scale.set(l.tyk, len, l.tyk);
       }
-      const p0 = enheder[0].ydre.position; naer = Math.min(1, 3.9 / -p0.z);
+      const p0 = enheder[0].ydre.position; naer = Math.min(1.5, 3.9 / -p0.z);
       sol.target.position.copy(p0); sol.position.set(p0.x - 1.1, p0.y + 2.6, p0.z + 1.5); sol.target.updateMatrixWorld();
       jord.material.opacity = .32 * Math.max(0, Math.min(1, (9 - -p0.z) / 3)) * Math.max(0, syn);
       bag = iFoto(enheder[0].indre.localToWorld(X.set(-1.9, 1.1, 0)));
@@ -270,11 +284,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     kast.forEach((a, i) => {
       const f = (t - a.t0) / a.fald, pk = pakker[i]; if (f < 0) return;
       if (!a.fra) { a.fra = enheder[0].indre.localToWorld(new T.Vector3(-1, 2.2, 0)); pk.visible = true; }
-      const f1 = Math.min(1, f), st = KM * (.8 - .42 * f1);
+      const f1 = Math.min(1, f), st = KM * (.9 - .45 * f1) * a.stor;        // gaverne på Lilleø er længere væk og gøres lidt større, så de kan ses
       pk.scale.setScalar(st * Math.min(1, ude * 1.2));
       pk.position.set(a.fra.x + (a.maalet.x - a.fra.x) * f1, a.fra.y * (1 - f1 * f1) + st * .4 * f1, a.fra.z + (a.maalet.z - a.fra.z) * f1);
       if (f < 1) pk.quaternion.setFromAxisAngle(a.akse, a.snur * (t - a.t0)); else pk.rotation.set(0, a.hvil, 0);
-      const s2 = iFoto(pk.position), x = px(s2.u), y = py(s2.v), bred = w * .0075;
+      const s2 = iFoto(pk.position), x = px(s2.u), y = py(s2.v), bred = w * .0075 * a.stor * 4.2 / -a.maalet.z;
       g.save(); g.globalAlpha = .36 * ude * f1 * f1; g.drawImage(SKYGGE, px(a.u) - bred * .6, py(a.v) - bred * .18, bred * 1.5, bred * .5); g.restore();
       if (f < 1 && Math.random() < .5) stoev.push({ u: s2.u, v: s2.v, vu: tilf(-.004, .004), vv: tilf(-.01, .002), liv: 0, max: tilf(.4, .9), st: tilf(.0016, .0032), nr: 1, tv: tilf(0, 6) });
       if (f >= 1 && !a.landet) { a.landet = true; a.tl = t;
@@ -285,7 +299,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
     // stjernestøv efter kanen
     if (bag && bag0 && dt > 0) {
-      const vu = (bag.u - bag0.u) / dt, vv = (bag.v - bag0.v) / dt, n = Math.round(380 * dt * (.3 + .7 * naer) * Math.max(0, syn) + Math.random()), bred = .011 * naer;
+      const vu = (bag.u - bag0.u) / dt, vv = (bag.v - bag0.v) / dt, n = Math.round(380 * dt * (.3 + .7 * Math.min(1, naer)) * Math.max(0, syn) + Math.random()), bred = .011 * naer;
       stoev.push({ u: bag.u, v: bag.v, vu: 0, vv: 0, liv: 0, max: 1.1, st: .012 * naer, nr: 1, tv: 0, skaer: .1 });
       for (let i = 0; i < n; i++) { const lang = Math.random() * dt;
         stoev.push({ u: bag.u - vu * lang + tilf(-bred, bred), v: bag.v - vv * lang + tilf(-bred, bred) * 1.4, vu: vu * tilf(.02, .16) + tilf(-.004, .004), vv: vv * tilf(.02, .16) + tilf(-.003, .008),
@@ -307,9 +321,18 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     g.restore();
     r.render(sc, cam);
 
+    // "God jul ..." står i det mørke hav bag kanen, mens den flyver lavt forbi
+    const ht = t - HILS_T, hsyn = Math.max(0, Math.min(1, ht / .9, (7.8 - ht) / 1.2));
+    if (hsyn > 0) {
+      const hh = hils.offsetHeight, top = Math.min(y0 + .868 * h, CH - 84 - hh), hb = hils.offsetWidth / w;
+      hils.style.transform = 'translate(' + (px(.62) - hils.offsetWidth / 2).toFixed(1) + 'px,' + (top + (1 - Math.min(1, ht / .9)) * 10).toFixed(1) + 'px)';
+      if (ht < 2.2) for (let n = 0; n < 3; n++) stoev.push({ u: .62 + tilf(-.5, .5) * hb, v: (top - y0 + tilf(0, hh)) / h, vu: tilf(-.004, .004), vv: tilf(-.012, .004), liv: 0, max: tilf(.5, 1.3), st: tilf(.0016, .004), nr: Math.random() < .2 ? 3 : 1, tv: tilf(0, 6) });
+    }
+    hils.style.opacity = hsyn.toFixed(3);
+
     if (t > SLUT + 6.2) {
       igang = false; g.clearRect(0, 0, CW, CH); pakker.forEach(p => { p.visible = false; }); r.render(sc, cam);
-      if (++tur < 4) setTimeout(flyv, 40000);
+      if (++tur < 3) setTimeout(flyv, 50000);
       return;
     }
     requestAnimationFrame(tegn);
@@ -325,7 +348,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     try { byg(); } catch (e) {                               // ingen 3D i browseren: så den tegnede julemand som på de andre sider
       const j = document.createElement('script'); j.src = document.querySelector('script[src*="julekane.js"]').src.replace(/julekane\.js.*/, 'julemand.js?v=1'); document.body.appendChild(j); return;
     }
-    luft.appendChild(lag); luft.appendChild(lag3); flyv();
+    luft.appendChild(lag); luft.appendChild(lag3); luft.appendChild(hils); flyv();
   }
   if (document.querySelector('.gave')) document.addEventListener('gave-aabnet', () => setTimeout(begynd, 700), { once: true });
   else setTimeout(begynd, 1500);
