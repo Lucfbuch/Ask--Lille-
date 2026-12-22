@@ -2037,3 +2037,10 @@ html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:
 @media(max-width:1100px){
   body:not(.menu-aaben):not(.foto-top) nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
 }
+
+/* Café Askø Krukken på forsiden: begge værter og navnet på gavlen skal kunne ses (Lucas' ønske).
+   Hele billedets bredde vises og toner ud i mørkt, hvor teksten står. */
+.s6-o[href$="#se-krukken"]{background:#101C19}
+.s6-o[href$="#se-krukken"] img{inset:0 0 auto;height:auto;aspect-ratio:3/2;max-height:100%;object-position:50% 20%;transform-origin:50% 0;
+  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.s6-o[href$="#se-krukken"]::after{background:linear-gradient(180deg,rgba(8,20,25,0) 36%,rgba(8,20,25,.5) 72%,rgba(8,20,25,.6) 100%)}
