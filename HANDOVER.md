@@ -49,6 +49,7 @@ Navigationen har 5 punkter: Turist · Sejlere · Øbo · Historie · Kalender.
 6. **Verificér fakta mod kilden, og gæt aldrig på tal.** Vi har spurgt Lucas direkte, når vi var i tvivl (fx havnetaksterne).
 7. **Kopiér ikke Askø Sejlklubs fotos** — vi har bevidst ladet være uden tilladelse.
 8. Alt indhold er på **dansk**, i en varm og ligefrem tone. Ingen udråbstegn-salg.
+9. **Links til andre hjemmesider åbner i ny fane, vores egne sider i samme fane** (Lucas, dec 2026). `script.js` klarer det for alle links, også nye, så du skal ikke skrive `target` på dem.
 
 ## 3b. Vedligeholdelsesfri side (Lucas' regel, dec 2026)
 

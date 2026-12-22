@@ -5,6 +5,16 @@ const UI = ({
   de: { billede: 'Bild', forrige: 'Vorheriges Bild', naeste: 'Nächstes Bild', fotoMangler: 'Foto fehlt', kopieret: 'Kopiert' }
 })[(document.documentElement.lang || 'da').slice(0, 2)] || {};
 
+// Links til andre hjemmesider åbner i en ny fane, så vores side bliver stående. Links mellem
+// vores egne sider, mailto: og tel: bliver i samme fane. Det afgøres ved klikket, så det også
+// gælder links, der bygges eller skifter adresse undervejs.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !/^https?:$/.test(a.protocol)) return;
+  const vores = [location.hostname, 'askoe-lilleoe.dk', 'www.askoe-lilleoe.dk'].includes(a.hostname);
+  if (!vores){ a.target = '_blank'; a.relList.add('noopener'); }
+}, true);
+
 // Scroll reveal
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vist'); io.unobserve(e.target); } });
