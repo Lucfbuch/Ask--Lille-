@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Vagthund: tjekker hver dag, at askoe-lilleoe.dk virker, og siger til på GitHub, når noget er i stykker.
 
-Den tjekker tre ting:
+Den tjekker fire ting:
   1. Siderne: svarer de alle, og er certifikatet (hængelåsen) gyldigt?
   2. Robotterne: har vejret og kalenderen kørt for nylig?
   3. Links: findes de sider, billeder og hjemmesider, vi henviser til?
+  4. Sprog: har den engelske og den tyske side de samme afsnit som den danske?
 
 Finder den noget, opretter den en sag (issue) og nævner ejeren i den. GitHub sender så en mail.
 Der er højst én åben sag ad gangen. Nye fejl kommer som en kommentar, og sagen lukkes, når alt virker igen.
@@ -225,6 +226,39 @@ def proeve():
     github("PATCH", f"issues/{sag['number']}", {"state": "closed"})
 
 
+def afsnit(html):
+    """Sidens skelet: alle id'er og antallet af overskrifter. Teksten tæller ikke med."""
+    html = re.sub(r"<script.*?</script>", "", html, flags=re.S)
+    ider = sorted(set(re.findall(r'<(?:section|article|div|header|h[1-4]|details|nav|a|button|p|li|figure)\b[^>]*\bid="([^"]+)"', html)))
+    return ider, len(re.findall(r"<h2\b", html)), len(re.findall(r"<h3\b", html))
+
+
+def tjek_sprog(filer):
+    """Den engelske og den tyske side skal have de samme afsnit som den danske."""
+    fejl = {}
+    for fil in filer:
+        if fil.startswith(("en/", "de/")):
+            continue
+        dansk = afsnit((ROD / fil).read_text(encoding="utf-8"))
+        for sprog, navn in (("en", "engelske"), ("de", "tyske")):
+            anden = ROD / sprog / fil
+            if not anden.exists():
+                continue
+            ider, h2, h3 = afsnit(anden.read_text(encoding="utf-8"))
+            mangler = sorted(set(dansk[0]) - set(ider))
+            ekstra = sorted(set(ider) - set(dansk[0]))
+            if mangler or ekstra or (h2, h3) != dansk[1:]:
+                dele = []
+                if mangler:
+                    dele.append("mangler afsnittene " + ", ".join(mangler))
+                if ekstra:
+                    dele.append("har afsnit, den danske ikke har: " + ", ".join(ekstra))
+                if (h2, h3) != dansk[1:]:
+                    dele.append(f"har {h2 + h3} overskrifter, den danske har {dansk[1] + dansk[2]}")
+                fejl[f"sprog:{sprog}/{fil}"] = f"Den {navn} udgave af {fil} følger ikke den danske: den " + "; ".join(dele) + "."
+    return fejl
+
+
 def main():
     if "--proeve" in sys.argv:
         return proeve()
@@ -235,6 +269,7 @@ def main():
         fejl.update(tjek_robotter())
     egne, ude = find_links(filer)
     fejl.update(egne)
+    fejl.update(tjek_sprog(filer))
     print(f"Tjekker {len(filer)} sider og {len(ude)} fremmede links.")
     fejl.update(tjek_fremmede(ude))
     print("\n".join(fejl.values()) or "Alt virker.")
