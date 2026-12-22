@@ -6,6 +6,7 @@
 // På telefon fylder bunden hele skærmen, så dér kommer de op over den tynde streg inde i bunden.
 // Undervejs: når man står stille et sted på siden, kan én af dem kigge frem ved kanten af et billede eller et felt:
 // op over kanten, ud fra siden eller hængende med hovedet nedad. Stedet er tilfældigt, men altid hvor der er tomt.
+// Første gang efter 1 minut på siden, eller når man har stået samme sted i 20 sekunder, så tidligst 4 minutter efter, og højst to gange (Lucas' ønske). Med ?maskot kommer de med det samme.
 // Forhåndsvis bunden og undervejs med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
 (function(){
   const bund = document.querySelector('body>footer'), menu = document.querySelector('nav.top');
@@ -212,7 +213,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   const start = () => {
     if (forside) toppen();
     if (besoeg) bunden();
-    if (bund && (besoeg || Math.random() < .3)) undervejs();
+    if (bund) undervejs();
   };
   // Ligger julegaven (gave.js) over siden, venter de, til den er pakket op
   if (document.querySelector('.gave')) document.addEventListener('gave-aabnet', start, { once: true });
@@ -414,7 +415,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   function undervejs(){
     const lille = innerWidth < 700, S = lille ? .78 : 1, HALV = 34 * S, HOEJ = 46 * S, SIG = 96;
     const vist = new Set();
-    let el, spor, drift, naeste = Date.now() + (proeve ? 500 : 4000 + Math.random() * 5000), rullet = 0, fremme = 0, antal = 0, slipMus;
+    let el, spor, drift, tid = 0, proevet = 0, naeste = proeve ? 500 : 60000, rullet = Date.now(), fremme = 0, antal = 0, slipMus;
 
     const fast = e => { for (; e && e !== document.body; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) return true; return false; };
     const kanter = () => [...document.querySelectorAll('body img, body section, body article, body div, body figure, body aside')].filter(e => {
@@ -496,20 +497,21 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       g.querySelector('.maskot-kort').hidden = true;
       g.classList.remove('op', 'klar'); g.classList.add('ned');
       setTimeout(() => g.remove(), 1500);
-      naeste = Date.now() + (proeve ? 2500 : 25000 + Math.random() * 25000);
-      if (antal > 2) { clearInterval(ur); removeEventListener('scroll', rul); removeEventListener('keydown', esc); }
+      naeste = tid + (proeve ? 2500 : 240000);
+      if (antal >= 2) { clearInterval(ur); removeEventListener('scroll', rul); removeEventListener('keydown', esc); }
     }
     const rul = () => { rullet = Date.now(); };
     const esc = e => { if (e.key === 'Escape') vaekIgen(); };
     const TRIN = 250;
     function kig(){
-      if (document.hidden) return;
+      if (document.hidden) return; // tiden tæller kun, mens siden er fremme
+      tid += TRIN;
       const andre = document.querySelector('.maskot-top.op,.maskot.op:not(.maskot-fri):not(.maskot-top),.askoer:not([hidden])');
       if (!el) {
         const y = bund.getBoundingClientRect().top;
-        if (andre || y < innerHeight || Date.now() < naeste || Date.now() - rullet < 700 || scrollY < 120 || document.body.classList.contains('menu-aaben')) return;
+        if (andre || y < innerHeight || Date.now() - rullet < 700 || (tid < naeste && !(antal === 0 && tid >= proevet && Date.now() - rullet >= 20000)) || document.body.classList.contains('menu-aaben')) return;
         const m = find();
-        if (m) frem(m); else naeste = Date.now() + 1000;
+        if (m) frem(m); else { proevet = tid + 1000; if (tid >= naeste) naeste = tid + 1000; }
         return;
       }
       if (!el.classList.contains('op')) {
