@@ -1695,7 +1695,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 
 /* Øbo, "Det praktiske": små farvelagte tegninger i samme streg og palet som færgen i menuen */
 #praktisk h2{text-wrap:balance}
-.prak-net{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 32px;margin-top:46px}
+.prak-net{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px;margin-top:46px}
 .prak-link{display:block;text-decoration:none;color:var(--blaek)}
 .prak-link svg{display:block;width:124px;height:81px;margin-bottom:18px;fill:none;stroke:#1D3B64;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
 .prak-link strong{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.01em;text-decoration:underline transparent;text-decoration-thickness:1.5px;text-underline-offset:5px;transition:text-decoration-color .2s}
@@ -1703,9 +1703,13 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .prak-link:hover svg{transform:translateY(-4px)}
 .prak-link:hover strong{text-decoration-color:currentColor}
 .prak-link:focus-visible{outline:2px solid var(--hav);outline-offset:8px;border-radius:4px}
-@media(max-width:1000px){.prak-net{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){
-  .prak-net{gap:30px 20px;margin-top:28px}
+  .prak-net{grid-template-columns:1fr 1fr;gap:30px 20px;margin-top:28px}
+  /* Ulige antal: det sidste punkt fylder hele rækken med tegningen til venstre */
+  .prak-link:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:96px 1fr;column-gap:20px;align-items:center}
+  .prak-link:last-child:nth-child(odd) svg{grid-row:1/3;margin-bottom:0}
+  .prak-link:last-child:nth-child(odd) strong{align-self:end}
+  .prak-link:last-child:nth-child(odd) span{align-self:start}
   .prak-link svg{width:96px;height:63px;margin-bottom:12px}
   .prak-link strong{font-size:20px}
   .prak-link span{font-size:15px}
@@ -2046,3 +2050,21 @@ html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:
 .s6-o[href$="#se-krukken"] img{inset:0 0 auto;height:auto;aspect-ratio:3/2;max-height:100%;object-position:50% 20%;transform-origin:50% 0;
   -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .s6-o[href$="#se-krukken"]::after{background:linear-gradient(180deg,rgba(8,20,25,0) 36%,rgba(8,20,25,.5) 72%,rgba(8,20,25,.6) 100%)}
+
+/* Turist: film om Askø. Kun links, ingen indlejrede afspillere (de sætter cookies) */
+.film-grid{display:grid;grid-template-columns:5fr 7fr;gap:28px 64px;align-items:start}
+.film-raekke{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(120,90,50,.22)}
+.film-raekke a{display:flex;align-items:center;gap:20px;padding:18px 0;border-top:1px solid rgba(120,90,50,.22);color:var(--blaek);text-decoration:none}
+.fr-play{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #3F6A4C;display:grid;place-items:center;transition:background .2s}
+.fr-play::before{content:"";margin-left:4px;border-left:13px solid #3F6A4C;border-top:8px solid transparent;border-bottom:8px solid transparent;transition:border-color .2s}
+.film-raekke a:hover .fr-play{background:#3F6A4C}
+.film-raekke a:hover .fr-play::before{border-left-color:#fff}
+.fr-t{flex:1;min-width:0}
+.fr-t strong{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.fr-t span{display:block;margin-top:3px;font-size:16px;line-height:1.45;color:var(--graa)}
+.fr-se{flex:none;font-size:16px;color:#3F6A4C}
+.fr-se b{display:inline-block;font-weight:400;transition:transform .25s}
+.film-raekke a:hover .fr-se b{transform:translateX(4px)}
+.film-raekke a:focus-visible{outline:2px solid var(--hav);outline-offset:4px;border-radius:4px}
+@media(max-width:900px){.film-grid{grid-template-columns:1fr}#film .gren{display:none}}
+@media(max-width:620px){.fr-se{display:none}.film-raekke a{gap:16px;padding:16px 0}.fr-t strong{font-size:19px}}

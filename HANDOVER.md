@@ -275,3 +275,8 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 ## Leje af den gamle skole (PDF)
 
 Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem i `oversaettelse/skole_pdf.py`, og kør `python3 oversaettelse/skole_pdf.py`, så bygges dansk, engelsk og tysk på én gang.
+
+## Film og affald (22. dec 2026)
+
+- "Askø på film" (`#film` på Turist, da/en/de) er kun links til TV Midtvest og YouTube. Indlejr ikke afspillerne, for de sætter cookies.
+- "Affald" under "Det praktiske" på Øbo linker til REFA's side om Askø Containerplads. Skriv ikke åbningstider eller regler; den frie adgang er en forsøgsordning hos REFA.
