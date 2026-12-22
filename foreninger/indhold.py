@@ -1,7 +1,7 @@
 """Teksterne til foreningernes undersider på dansk, engelsk og tysk.
 
 Hver forening har: fil (sidens navn), gruppe (hvor den står på Øbo), navn, kort (linjen på Øbo),
-lede, fakta (båndet under overskriften, kan være tomt) og afsnit (overskrift + tekst).
+lede og afsnit (overskrift + tekst).
 {BESTYRELSE}, {VEDTAEGTER} og {DOKUMENTER} fyldes ud fra foreninger/beboerforeningen.json.
 Skriv ingen navne, priser eller datoer ind for andre end Beboerforeningen: de har deres egne sider.
 """
@@ -26,10 +26,6 @@ FORENINGER = [
             da='Beboerforeningen er for alle med hus på øerne, både fastboende og sommerhusfolk. Den står bag årets fælles arrangementer, lejer cykler, sheltere og værelser ud og taler øernes sag over for kommunen.',
             en='Askø/Lilleø Beboerforening is for everyone with a house on the islands, year-round residents and summer house owners alike. It organises the year’s shared events, rents out bikes, shelters and rooms, and speaks for the islands with the municipality.',
             de='Askø/Lilleø Beboerforening ist für alle mit einem Haus auf den Inseln, ob fest wohnend oder mit Sommerhaus. Der Verein organisiert die gemeinsamen Veranstaltungen, vermietet Fahrräder, Shelter und Zimmer und vertritt die Inseln gegenüber der Kommune.'),
-        fakta=dict(
-            da=[('Kontingent', '175 kr. om året'), ('MobilePay', '872921'), ('Beboerhus', 'Den gamle skole'), ('Generalforsamling', 'Om foråret')],
-            en=[('Membership', 'DKK 175 a year'), ('MobilePay', '872921'), ('Meeting place', 'The old school'), ('Annual meeting', 'In spring')],
-            de=[('Beitrag', '175 DKK im Jahr'), ('MobilePay', '872921'), ('Treffpunkt', 'Die alte Schule'), ('Jahresversammlung', 'Im Frühjahr')]),
         afsnit=[
             dict(id='om',
                  h=dict(da='Hvad foreningen laver', en='What the association does', de='Was der Verein macht'),
@@ -93,17 +89,13 @@ FORENINGER = [
             da='Grundejerforeningen passer sommerhusområdet Askø Strandvig: veje, kloak, rensningsanlæg, dræn og fællesarealer. Vandværket hører med og leverer vand til hele Askø.',
             en='Askø Strandvig Grundejerforening looks after the summer house area Askø Strandvig: roads, sewers, the sewage plant, drainage and the shared green areas. The waterworks is part of it and supplies all of Askø with water.',
             de='Askø Strandvig Grundejerforening kümmert sich um das Sommerhausgebiet Askø Strandvig: Straßen, Kanalisation, Kläranlage, Dränage und Gemeinschaftsflächen. Das Wasserwerk gehört dazu und versorgt ganz Askø mit Wasser.'),
-        fakta=dict(
-            da=[('Opstod efter', 'Udstykningen i 1967'), ('Sommerhusgrunde', 'Omkring 260'), ('Blad', 'AskøNyt'), ('Hjemmeside', 'askoe-nyt.dk', ASG)],
-            en=[('Founded after', 'The 1967 subdivision'), ('Summer house plots', 'About 260'), ('Magazine', 'AskøNyt'), ('Website', 'askoe-nyt.dk', ASG)],
-            de=[('Entstanden nach', 'Der Parzellierung 1967'), ('Sommerhausgrundstücke', 'Rund 260'), ('Zeitschrift', 'AskøNyt'), ('Website', 'askoe-nyt.dk', ASG)]),
         knap=dict(href=ASG, da='Gå til askoe-nyt.dk', en='Go to askoe-nyt.dk', de='Zu askoe-nyt.dk'),
         afsnit=[
             dict(id='om',
                  h=dict(da='Hvad foreningen laver', en='What the association does', de='Was der Verein macht'),
-                 da='<p>Foreningen opstod, da den gamle Kirkevig blev udstykket til sommerhusgrunde i 1967. Den står for stamvejene, kloakken, rensningsanlægget og drænene i Askø Strandvig og for fritidshusene på nordsiden af Østerhovedvej. Til hverdag bliver der slået græs på fællesarealerne og passet badebro.</p><p>Bestyrelsen tager sig også af lokalplaner, ansøgninger og dispensationer og er en stemme i de lokale sager, fx færgen og internettet.</p>',
-                 en='<p>The association was formed when the old bay Kirkevig was divided into summer house plots in 1967. It is responsible for the main roads, the sewers, the sewage plant and the drains in Askø Strandvig, and for the holiday homes on the north side of Østerhovedvej. From day to day it mows the shared green areas and looks after the bathing jetty.</p><p>The board also deals with local plans, applications and exemptions, and has a say in local matters such as the ferry and the internet connection.</p>',
-                 de='<p>Der Verein entstand, als die alte Bucht Kirkevig 1967 in Sommerhausgrundstücke aufgeteilt wurde. Er ist für die Hauptwege, die Kanalisation, die Kläranlage und die Dränage in Askø Strandvig zuständig, ebenso für die Ferienhäuser an der Nordseite des Østerhovedvej. Im Alltag wird auf den Gemeinschaftsflächen Gras gemäht und der Badesteg gepflegt.</p><p>Der Vorstand kümmert sich auch um Bebauungspläne, Anträge und Ausnahmen und hat eine Stimme in örtlichen Fragen wie der Fähre und dem Internet.</p>'),
+                 da='<p>Foreningen opstod, da den gamle Kirkevig blev udstykket til sommerhusgrunde i 1967. Der er omkring 260 grunde. Foreningen står for stamvejene, kloakken, rensningsanlægget og drænene i Askø Strandvig og for fritidshusene på nordsiden af Østerhovedvej. Til hverdag bliver der slået græs på fællesarealerne og passet badebro.</p><p>Bestyrelsen tager sig også af lokalplaner, ansøgninger og dispensationer og er en stemme i de lokale sager, fx færgen og internettet.</p>',
+                 en='<p>The association was formed when the old bay Kirkevig was divided into summer house plots in 1967. There are about 260 plots. The association is responsible for the main roads, the sewers, the sewage plant and the drains in Askø Strandvig, and for the holiday homes on the north side of Østerhovedvej. From day to day it mows the shared green areas and looks after the bathing jetty.</p><p>The board also deals with local plans, applications and exemptions, and has a say in local matters such as the ferry and the internet connection.</p>',
+                 de='<p>Der Verein entstand, als die alte Bucht Kirkevig 1967 in Sommerhausgrundstücke aufgeteilt wurde. Es gibt rund 260 Grundstücke. Der Verein ist für die Hauptwege, die Kanalisation, die Kläranlage und die Dränage in Askø Strandvig zuständig, ebenso für die Ferienhäuser an der Nordseite des Østerhovedvej. Im Alltag wird auf den Gemeinschaftsflächen Gras gemäht und der Badesteg gepflegt.</p><p>Der Vorstand kümmert sich auch um Bebauungspläne, Anträge und Ausnahmen und hat eine Stimme in örtlichen Fragen wie der Fähre und dem Internet.</p>'),
             dict(id='anlaeg',
                  h=dict(da='Rensningsanlæg og legeplads', en='Sewage plant and playground', de='Kläranlage und Spielplatz'),
                  da='<p>I 2011 blev rensningsanlægget bygget om til et moderne biologisk anlæg, og grundejerne betalte selv.</p><p>Naturlegepladsen ved Nordstranden stod færdig i 2014. Den er betalt med støtte fra staten, og den er ikke kun for grundejerne. Alle må bruge den.</p>',
@@ -142,10 +134,6 @@ FORENINGER = [
             da='Der står to foreninger bag købmanden på Askø. Butiksforeningen ejer huset, og andelsforeningen driver butikken med frivillige.',
             en='Two associations are behind the village shop on Askø. Askø Butiksforening owns the building, and the cooperative Askø Købmand runs the shop with volunteers.',
             de='Hinter dem Kaufmannsladen auf Askø stehen zwei Vereine. Askø Butiksforening gehört das Haus, und die Genossenschaft Askø Købmand betreibt den Laden mit Freiwilligen.'),
-        fakta=dict(
-            da=[('Brugsen', '1920 til 1983'), ('Butiksforeningen', 'Siden 1983'), ('Andelsforeningen', 'Siden 2010'), ('Hjemmeside', 'askoe-koebmand.dk', KOEB)],
-            en=[('The co-op', '1920 to 1983'), ('Butiksforeningen', 'Since 1983'), ('The cooperative', 'Since 2010'), ('Website', 'askoe-koebmand.dk', KOEB)],
-            de=[('Der Konsum', '1920 bis 1983'), ('Butiksforeningen', 'Seit 1983'), ('Die Genossenschaft', 'Seit 2010'), ('Website', 'askoe-koebmand.dk', KOEB)]),
         knap=dict(href=KOEB, da='Gå til askoe-koebmand.dk', en='Go to askoe-koebmand.dk', de='Zu askoe-koebmand.dk'),
         afsnit=[
             dict(id='butiksforeningen',
@@ -179,10 +167,6 @@ FORENINGER = [
             da='Menighedsrådet passer Askø Kirke og står bag gudstjenester og arrangementer i kirken.',
             en='The parish council looks after Askø Church and is behind the services and events in the church.',
             de='Der Kirchengemeinderat kümmert sich um die Kirche von Askø und steht hinter den Gottesdiensten und Veranstaltungen in der Kirche.'),
-        fakta=dict(
-            da=[('Pastorat', 'Bandholm-Askø'), ('Provsti', 'Maribo Domprovsti'), ('Kirken', 'Fra omkring 1500'), ('Hjemmeside', 'sogn.dk/askoe', 'https://sogn.dk/askoe')],
-            en=[('Pastorate', 'Bandholm-Askø'), ('Deanery', 'Maribo Domprovsti'), ('The church', 'From about 1500'), ('Website', 'sogn.dk/askoe', 'https://sogn.dk/askoe')],
-            de=[('Pastorat', 'Bandholm-Askø'), ('Propstei', 'Maribo Domprovsti'), ('Die Kirche', 'Von etwa 1500'), ('Website', 'sogn.dk/askoe', 'https://sogn.dk/askoe')]),
         knap=dict(href='https://sogn.dk/askoe', da='Gå til sogn.dk/askoe', en='Go to sogn.dk/askoe', de='Zu sogn.dk/askoe'),
         afsnit=[
             dict(id='sognet',
@@ -212,10 +196,6 @@ FORENINGER = [
             da='Sejlklubben passer Askø Havn. Det er klubbens folk, der er havnefoged, og som holder havnen i orden året rundt.',
             en='The sailing club looks after Askø Harbour. The harbour master comes from the club, and its members keep the harbour in good order all year round.',
             de='Der Segelclub kümmert sich um den Hafen von Askø. Der Club stellt den Hafenmeister, und seine Mitglieder halten den Hafen das ganze Jahr über in Ordnung.'),
-        fakta=dict(
-            da=[('Stiftet', '24. maj 1980'), ('Passer havnen', 'Siden 2013'), ('Bådpladser', '60'), ('Hjemmeside', 'askø-sejlklub.dk', SEJL)],
-            en=[('Founded', '24 May 1980'), ('Runs the harbour', 'Since 2013'), ('Berths', '60'), ('Website', 'askø-sejlklub.dk', SEJL)],
-            de=[('Gegründet', '24. Mai 1980'), ('Betreibt den Hafen', 'Seit 2013'), ('Liegeplätze', '60'), ('Website', 'askø-sejlklub.dk', SEJL)]),
         knap=dict(href=SEJL, da='Gå til askø-sejlklub.dk', en='Go to askø-sejlklub.dk', de='Zu askø-sejlklub.dk'),
         afsnit=[
             dict(id='klubben',
@@ -249,7 +229,6 @@ FORENINGER = [
             da='Jagtforeningen samler øens jægere. Den har ingen hjemmeside, så her står kun det, vi ved.',
             en='The hunting association brings the island’s hunters together. It has no website, so this page only says what we know.',
             de='Der Jagdverein versammelt die Jäger der Insel. Er hat keine Website, daher steht hier nur, was wir wissen.'),
-        fakta=dict(da=[], en=[], de=[]),
         afsnit=[
             dict(id='kontakt',
                  h=dict(da='Sådan får du fat i foreningen', en='How to reach the association', de='So erreichst du den Verein'),
@@ -273,7 +252,6 @@ FORENINGER = [
             da='Digelaget har ansvaret for digerne, der holder havet ude fra de lave dele af Askø.',
             en='The dike guild is responsible for the dikes that keep the sea out of the low-lying parts of Askø.',
             de='Der Deichverband ist für die Deiche zuständig, die das Meer von den tief liegenden Teilen Askøs fernhalten.'),
-        fakta=dict(da=[], en=[], de=[]),
         afsnit=[
             dict(id='om',
                  h=dict(da='Hvem er med', en='Who the members are', de='Wer dabei ist'),
@@ -301,10 +279,6 @@ FORENINGER = [
             da='Pumpelaget holder den gamle Kirkevig tør. Det hedder egentlig Landindvindingslaget Askø Kirkevig.',
             en='The pump guild keeps the old bay Kirkevig dry. Its formal name is Landindvindingslaget Askø Kirkevig.',
             de='Der Pumpverband hält die alte Bucht Kirkevig trocken. Offiziell heißt er Landindvindingslaget Askø Kirkevig.'),
-        fakta=dict(
-            da=[('Kirkevigen tørlagt', '1868'), ('Areal', '75,5 hektar'), ('Pumpehuset', 'El siden 1960'), ('Dokumenter', 'askoe-nyt.dk', ASG + '/landindvindingslaget-ask%C3%B8-kirkevig')],
-            en=[('Kirkevig drained', '1868'), ('Area', '75.5 hectares'), ('The pump house', 'Electric since 1960'), ('Documents', 'askoe-nyt.dk', ASG + '/landindvindingslaget-ask%C3%B8-kirkevig')],
-            de=[('Kirkevig trockengelegt', '1868'), ('Fläche', '75,5 Hektar'), ('Das Pumpenhaus', 'Elektrisch seit 1960'), ('Dokumente', 'askoe-nyt.dk', ASG + '/landindvindingslaget-ask%C3%B8-kirkevig')]),
         afsnit=[
             dict(id='om',
                  h=dict(da='Hvad laget laver', en='What the guild does', de='Was der Verband macht'),

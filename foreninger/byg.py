@@ -73,11 +73,6 @@ def byg(sprog, f):
     s = en(s, r'<li><a href="oebo\.html">', '<li><a class="aktiv" href="oebo.html">', count=1)
     oebo = re.search(r'<a class="aktiv" href="oebo\.html">(.*?)</a>', s)[1]
 
-    fakta = ''
-    for x in f['fakta'][sprog]:
-        v = f'<a class="fakta-link" href="{x[2]}">{x[1]}</a>' if len(x) > 2 else x[1]
-        fakta += f'<div><small>{x[0]}</small>{v}</div>'
-    fakta = f'\n    <div class="h-sub-fakta">{fakta}</div>' if fakta else ''
     knap = f'\n      <div class="hero-actions"><a class="btn btn-ghost" href="{f["knap"]["href"]}">{f["knap"][sprog]} {PIL}</a></div>' if f.get('knap') else ''
 
     afsnit = ''
@@ -107,7 +102,7 @@ def byg(sprog, f):
       <p class="sek-label">{f['label'][sprog]}</p>
       <h1>{titel}</h1>
       <p class="hero-lede">{f['lede'][sprog]}</p>{knap}
-    </div>{fakta}
+    </div>
   </div>
 </header>
 
