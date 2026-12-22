@@ -5,6 +5,13 @@ const UI = ({
   de: { billede: 'Bild', forrige: 'Vorheriges Bild', naeste: 'Nächstes Bild', fotoMangler: 'Foto fehlt', kopieret: 'Kopiert', soeg: 'Suchen' }
 })[(document.documentElement.lang || 'da').slice(0, 2)] || {};
 
+// Havnetaksterne: Lolland Havne laver en ny side hvert år (takster-2027-for-lystsejlere osv.).
+// Knappen på Sejlere går direkte til årets side. Uden script går den til oversigten, hvor siden kan vælges.
+// Vagthunden tjekker hver dag, at årets side findes.
+document.querySelectorAll('a[data-takster]').forEach(a => {
+  a.href = 'https://lollandhavne.lolland.dk/lystbaadehavne/takster-' + new Date().getFullYear() + '-for-lystsejlere';
+});
+
 // Links til andre hjemmesider åbner i en ny fane, så vores side bliver stående. Links mellem
 // vores egne sider, mailto: og tel: bliver i samme fane. Det afgøres ved klikket, så det også
 // gælder links, der bygges eller skifter adresse undervejs.
@@ -12,8 +19,37 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]');
   if (!a || !/^https?:$/.test(a.protocol)) return;
   const vores = [location.hostname, 'askoe-lilleoe.dk', 'www.askoe-lilleoe.dk'].includes(a.hostname);
-  if (!vores){ a.target = '_blank'; a.relList.add('noopener'); }
+  // På telefon og tablet bliver linket i samme fane, så tilbage-knappen fører hjem til os igen.
+  const finger = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (vores) return;
+  if (finger) a.removeAttribute('target');
+  else { a.target = '_blank'; a.relList.add('noopener'); }
 }, true);
+
+// Årstidssiderne (Forår, Sommer, Efterår, Vinter) kan åbnes fra både Turist og Øbo. Stien øverst
+// og stregen i menuen følger den side, man kom fra, og huskes, mens man bladrer mellem årstiderne.
+(() => {
+  const brod = document.querySelector('.aar-valg') && document.querySelector('.brod');
+  if (!brod) return;
+  let fra = null;
+  try {
+    const r = document.referrer ? new URL(document.referrer) : null;
+    const side = r && r.hostname === location.hostname ? r.pathname.split('/').pop() : '';
+    if (side === 'turist.html') fra = 'turist';
+    else if (side === 'oebo.html') fra = 'oebo';
+    else if (/^(foraar|sommer|efteraar|vinter)\.html$/.test(side)) fra = sessionStorage.getItem('aarstid-fra');
+    if (fra) sessionStorage.setItem('aarstid-fra', fra); else sessionStorage.removeItem('aarstid-fra');
+  } catch (e) {}
+  if (fra !== 'turist') return;
+  const menu = document.querySelector('nav a[href="turist.html"]');
+  const navn = { da: 'Året rundt', en: 'All year round', de: 'Das ganze Jahr' }[document.documentElement.lang] || 'Året rundt';
+  const led = brod.querySelectorAll('a');
+  if (led.length < 3 || !menu) return;
+  led[1].href = 'turist.html'; led[1].textContent = menu.textContent;
+  led[2].href = 'turist.html#natur'; led[2].textContent = navn;
+  document.querySelectorAll('nav a.aktiv').forEach(a => a.classList.remove('aktiv'));
+  document.querySelectorAll('nav a[href="turist.html"]').forEach(a => a.classList.add('aktiv'));
+})();
 
 // Scroll reveal
 const io = new IntersectionObserver((entries) => {
@@ -168,7 +204,9 @@ document.querySelectorAll('[data-karrusel]').forEach((k, nr) => {
   function stop(){ selv = true; clearTimeout(timer); clearInterval(timer); }
   karruselStart(imgs, 0);
   p.forEach((d, m) => d.classList.toggle('vis', m === 0));
-  hent(1); hent(-1);
+  // Nabobillederne hentes først, når kortet er tæt på skærmen. Kort i en fane, der ikke er åbnet, henter ingenting.
+  const taet = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ taet.disconnect(); hent(i + 1); hent(i - 1); } }, { rootMargin: '300px' });
+  taet.observe(k);
 
   // Pile på kortet. Kortet er selv en knap, så pilene er spans, der ikke åbner Læs mere.
   const pil = (cls, txt, d) => {
@@ -864,13 +902,13 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (!vejr) return;
   var sprog = (document.documentElement.lang || 'da').slice(0, 2);
   var T = {
-    da: {sted: 'på Askø', radar: 'Vejrradaren for Askø hos DMI', i: 'fra ', hav: 'i havet',
+    da: {sted: 'på Askø', radar: 'Radar: vejrradaren for Askø hos DMI', i: 'fra ', hav: 'i havet',
       himmel: {klart: 'Klart', letskyet: 'Let skyet', skyet: 'Skyet', regn: 'Regn', slud: 'Slud', sne: 'Sne', taage: 'Tåge'},
       hjoerner: ['nord', 'nordøst', 'øst', 'sydøst', 'syd', 'sydvest', 'vest', 'nordvest']},
-    en: {sted: 'on Askø', radar: 'Weather radar for Askø at DMI (in Danish)', i: 'from the ', hav: 'in the sea',
+    en: {sted: 'on Askø', radar: 'Radar: weather radar for Askø at DMI (in Danish)', i: 'from the ', hav: 'in the sea',
       himmel: {klart: 'Clear', letskyet: 'Partly cloudy', skyet: 'Cloudy', regn: 'Rain', slud: 'Sleet', sne: 'Snow', taage: 'Fog'},
       hjoerner: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest']},
-    de: {sted: 'auf Askø', radar: 'Wetterradar für Askø beim DMI (auf Dänisch)', i: 'aus ', hav: 'im Meer',
+    de: {sted: 'auf Askø', radar: 'Radar: Wetterradar für Askø beim DMI (auf Dänisch)', i: 'aus ', hav: 'im Meer',
       himmel: {klart: 'Klar', letskyet: 'Leicht bewölkt', skyet: 'Bewölkt', regn: 'Regen', slud: 'Schneeregen', sne: 'Schnee', taage: 'Nebel'},
       hjoerner: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest']}
   }[sprog];
