@@ -1,0 +1,74 @@
+/* Askør og Lilleørs spil: oversigten (spil.html), "Sejl til Bandholm" og "Find vættelys". Bygger oven på aeblespil.css */
+.spil-alle{display:inline-block;margin-top:12px;padding:6px 4px;font:600 16px/1.3 'Source Sans 3',system-ui,sans-serif;color:#2F5A3A;text-decoration:underline;text-underline-offset:3px}
+a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}
+.spil-hav{background:linear-gradient(#5ca4dc,#cce8f2 27%,#7fbdd0 27.5%,#2f86a8 60%,#1f6d93)}
+/* resultatet står nede i vandet, så man kan se Bandholm */
+.spil-hav .spil-slut{top:auto;bottom:clamp(14px,4%,40px)}
+.spil-strand{background:#d8c196}
+.spil-strand .spil-start{top:clamp(18px,7%,90px)}
+.spil-hav .spil-regler{gap:20px}
+.spil-hav .spil-regler li{flex-direction:column;gap:6px;font-size:15px}
+.spil-hav .spil-regler img{width:auto;height:52px}
+.spil-strand .spil-regler{gap:22px}
+.hav-min span{font-weight:600;font-size:17px;white-space:nowrap}
+.spil-hud .hav-min b{display:inline-block;min-width:1.15em}
+.hav-min.straf{animation:hav-straf .7s}
+@keyframes hav-straf{20%,60%{background:#B23425;color:#fff}40%{background:#FBF8F1;color:#1B2A2E}}
+.hav-vej{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:min(360px,34vw);height:32px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#16303D;pointer-events:none}
+.hav-vej div{flex:1;height:4px;border-radius:4px;background:rgba(251,248,241,.85);position:relative}
+.hav-vej i{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#B23425;border:3px solid #FBF8F1;box-sizing:content-box;box-shadow:0 1px 5px rgba(20,41,60,.35)}
+.hav-boss{position:absolute;right:16px;top:74px;width:min(300px,56vw);padding:8px 16px 12px;box-sizing:border-box;border-radius:14px;background:#26343F;color:#fff;font-weight:600;font-size:16px;pointer-events:none;box-shadow:0 3px 14px rgba(20,41,60,.3)}
+.hav-boss div{height:9px;margin-top:5px;border-radius:9px;background:#0f191f;overflow:hidden}
+.hav-boss i{display:block;height:100%;width:100%;border-radius:9px;background:#E0523F;transition:width .25s}
+.hav-banner{position:absolute;left:0;right:0;top:34%;text-align:center;font:600 clamp(38px,7vw,84px)/1.04 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 3px 22px rgba(10,28,40,.55),0 1px 3px rgba(10,28,40,.6);pointer-events:none;animation:hav-ban 2.5s both}
+.hav-banner small{display:block;font:600 clamp(18px,2.4vw,27px)/1.3 'Source Sans 3',system-ui,sans-serif;letter-spacing:0}
+@keyframes hav-ban{0%{opacity:0;transform:scale(1.5)}12%,80%{opacity:1;transform:none}100%{opacity:0}}
+.spil-boble{position:absolute;left:0;top:0;max-width:min(330px,64vw);padding:9px 15px 10px;box-sizing:border-box;width:max-content;border-radius:14px;background:#FBF8F1;color:#1B2A2E;font-size:18px;font-weight:600;line-height:1.25;box-shadow:0 4px 16px rgba(20,41,60,.28);pointer-events:none;z-index:1}
+.spil-boble::after{content:"";position:absolute;left:var(--spids,30px);bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#FBF8F1}
+.spil-boble.ny{animation:boble-ind .18s ease-out}
+@keyframes boble-ind{from{opacity:0}}
+.vaet-ikon{width:34px;height:34px;flex:none;background:url(images/spil/strand/fund.webp?v=1) 0 0/800% auto no-repeat;display:block}
+.vaet-ikon.v{background-position:0 0}
+.vaet-ikon.s{background-position:0 100%}
+.spil-point .vaet-ikon{width:42px;height:42px;margin:0 -2px}
+.vaet-tegning{margin:14px 0 0}
+.vaet-tegning img{display:block;width:min(300px,86%);height:auto;margin:0 auto}
+.vaet-tegning figcaption{margin-top:6px;font-size:15px;line-height:1.35;color:#4A5A5E}
+.spil-strand .spil-panel{box-shadow:0 10px 34px rgba(70,46,14,.38)}
+.spil-panel p.spil-fakta{margin-top:12px;padding-top:12px;border-top:1px solid #D9CDB4}
+/* Oversigten */
+.uni{position:relative;overflow:hidden;background:#479dc2;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:540px;max-height:1100px}
+.uni-kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:2200/1240;width:max(100%,calc((100svh - 65px)*1.7742))}
+.uni-kort picture,.uni-kort img{display:block;width:100%;height:100%}
+.uni-tekst{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4.6vh,48px);text-align:center;padding:0 16px;color:#fff;pointer-events:none}
+.uni-tekst h1{margin:0;font:600 clamp(32px,4.3vw,60px)/1.08 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 14px rgba(12,52,76,.4)}
+.uni-tekst p{margin:8px auto 0;max-width:none;font:500 clamp(17px,1.5vw,21px)/1.4 'Source Sans 3',system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px rgba(12,52,76,.55)}
+.uni-spil{position:absolute;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.uni-spil span{position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;padding:10px 20px 11px;border-radius:14px;background:#FBF8F1;color:#4A5A5E;font:400 16px/1.3 'Source Sans 3',system-ui,sans-serif;text-align:center;box-shadow:0 5px 18px rgba(12,42,60,.32);transition:transform .18s,background-color .18s,color .18s}
+.uni-spil b{display:block;font:600 24px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.01em;color:#B23425;transition:color .18s}
+.uni-spil:is(:hover,:focus-visible) span{background:#B23425;color:#fff;transform:translateX(-50%) translateY(-4px)}
+.uni-spil:is(:hover,:focus-visible) b{color:#fff}
+.uni-spil:focus-visible{outline:0}.uni-spil:focus-visible span{outline:3px solid #21352B;outline-offset:3px}
+.uni-a{left:4%;top:26%;width:27%;height:41%}.uni-a span{top:88%}
+.uni-f{left:77%;top:26%;width:19%;height:22%}.uni-f span{bottom:103%}
+.uni-v{left:42%;top:68%;width:29%;height:13%}.uni-v span{top:112%}
+@media(max-aspect-ratio:1/1){
+.uni{height:auto;min-height:0;max-height:none}
+.uni-kort{position:relative;left:0;top:0;transform:none;width:100%;aspect-ratio:1100/1760}
+.uni-tekst{top:clamp(16px,3vw,44px)}
+.uni-a{left:0;top:15%;width:53%;height:27%}.uni-a span{top:84%}
+.uni-f{left:55%;top:32%;width:42%;height:16%}.uni-f span{top:98%;bottom:auto}
+.uni-v{left:14%;top:80%;width:72%;height:16%}.uni-v span{top:-10%}}
+@media(max-width:620px){
+.uni-tekst h1{font-size:28px}.uni-tekst p{font-size:16px;margin-top:3px}
+.uni-spil span{padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-spil b{font-size:19px}
+.spil-hav .spil-regler{gap:12px}.spil-strand .spil-regler{gap:14px;font-size:15px}.spil-hav .spil-regler img{height:44px}
+.hav-vej{top:66px;width:calc(100% - 32px);font-size:14px;height:22px}
+.hav-boss{top:96px;right:12px;padding:6px 14px 11px}
+.spil-boble{font-size:16px;padding:7px 12px 8px}
+.spil-alle{margin-top:8px}
+.vaet-tegning{margin-top:10px}.vaet-tegning img{width:min(230px,80%)}
+.spil-hud .hav-min{padding:0 14px 0 11px;gap:6px}}
+@media(max-height:640px){.vaet-tegning{display:none}.spil-hav .spil-regler img{height:34px}.spil-alle{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.hav-banner,.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span{transition:none}}
+@media print{.uni{display:none}}
