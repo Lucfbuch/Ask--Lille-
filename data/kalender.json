@@ -1,6 +1,30 @@
 {
  "arrangementer": [
   {
+   "dato": "2026-12-22",
+   "slut": null,
+   "tid": "13:00",
+   "sluttid": "17:00",
+   "titel": {
+    "da": "Åbent på Askø-Krukken",
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
+   },
+   "sted": {
+    "da": "Askø-Krukken",
+    "en": "Askø-Krukken",
+    "de": "Askø-Krukken"
+   },
+   "kort": {
+    "da": "Caféen serverer gløgg og æbleskiver.",
+    "en": "The café serves mulled wine and æbleskiver.",
+    "de": "Das Café serviert Glühwein und Äbleskiver."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/groups/41350540776/permalink/10163902064500777/",
+   "slaaet_op": "2026-12-19T10:56:43.000Z"
+  },
+  {
    "dato": "2026-12-24",
    "slut": null,
    "tid": "11:00",
@@ -16,12 +40,13 @@
     "de": "Kirche von Askø"
    },
    "kort": {
-    "da": "Der holdes julegudstjeneste i Askø Kirke juleaftensdag.",
-    "en": "A Christmas service is held in Askø Church on Christmas Eve.",
-    "de": "In der Kirche von Askø findet am Heiligabend ein Weihnachtsgottesdienst statt."
+    "da": "Der holdes julegudstjeneste i kirken.",
+    "en": "A Christmas service is held in the church.",
+    "de": "In der Kirche findet ein Weihnachtsgottesdienst statt."
    },
    "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163800616250777/"
+   "link": "https://www.facebook.com/groups/41350540776/permalink/10163800616250777/",
+   "slaaet_op": "2026-12-03T15:47:07.000Z"
   },
   {
    "dato": "2026-12-24",
@@ -39,12 +64,109 @@
     "de": "Der Kaufmann"
    },
    "kort": {
-    "da": "Købmanden holder ekstra åbent en time fra kl. 12 til 13.",
-    "en": "The grocery store opens for an extra hour from 12 to 1 pm.",
-    "de": "Der Kaufmann hat von 12 bis 13 Uhr eine Stunde extra geöffnet."
+    "da": "Købmanden holder ekstra åbent i en time.",
+    "en": "The grocery store opens for an extra hour.",
+    "de": "Der Kaufmann hat eine Stunde extra geöffnet."
    },
    "aflyst": false,
-   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
+   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/",
+   "slaaet_op": "2026-12-18T12:37:36.000Z"
+  },
+  {
+   "dato": "2026-12-29",
+   "slut": null,
+   "tid": "13:00",
+   "sluttid": "17:00",
+   "titel": {
+    "da": "Åbent på Askø-Krukken",
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
+   },
+   "sted": {
+    "da": "Askø-Krukken",
+    "en": "Askø-Krukken",
+    "de": "Askø-Krukken"
+   },
+   "kort": {
+    "da": "Caféen serverer gløgg, æbleskiver og menuer.",
+    "en": "The café serves mulled wine, æbleskiver and dishes.",
+    "de": "Das Café serviert Glühwein, Äbleskiver und Gerichte."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
+   "slaaet_op": "2026-12-22T15:57:05.000Z"
+  },
+  {
+   "dato": "2026-12-30",
+   "slut": null,
+   "tid": "13:00",
+   "sluttid": "17:00",
+   "titel": {
+    "da": "Åbent på Askø-Krukken",
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
+   },
+   "sted": {
+    "da": "Askø-Krukken",
+    "en": "Askø-Krukken",
+    "de": "Askø-Krukken"
+   },
+   "kort": {
+    "da": "Caféen serverer gløgg, æbleskiver og menuer.",
+    "en": "The café serves mulled wine, æbleskiver and dishes.",
+    "de": "Das Café serviert Glühwein, Äbleskiver und Gerichte."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
+   "slaaet_op": "2026-12-22T15:57:05.000Z"
+  },
+  {
+   "dato": "2027-01-02",
+   "slut": null,
+   "tid": "13:00",
+   "sluttid": "17:00",
+   "titel": {
+    "da": "Åbent på Askø-Krukken",
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
+   },
+   "sted": {
+    "da": "Askø-Krukken",
+    "en": "Askø-Krukken",
+    "de": "Askø-Krukken"
+   },
+   "kort": {
+    "da": "Caféen serverer gløgg og æbleskiver.",
+    "en": "The café serves mulled wine and æbleskiver.",
+    "de": "Das Café serviert Glühwein und Äbleskiver."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/100064760108751/posts/1638876018281053",
+   "slaaet_op": "2026-12-18T09:12:35.000Z"
+  },
+  {
+   "dato": "2027-01-03",
+   "slut": null,
+   "tid": "13:00",
+   "sluttid": "16:00",
+   "titel": {
+    "da": "Åbent på Askø-Krukken",
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
+   },
+   "sted": {
+    "da": "Askø-Krukken",
+    "en": "Askø-Krukken",
+    "de": "Askø-Krukken"
+   },
+   "kort": {
+    "da": "Caféen serverer gløgg og æbleskiver.",
+    "en": "The café serves mulled wine and æbleskiver.",
+    "de": "Das Café serviert Glühwein und Äbleskiver."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/100064760108751/posts/1638876018281053",
+   "slaaet_op": "2026-12-18T09:12:35.000Z"
   }
  ]
 }

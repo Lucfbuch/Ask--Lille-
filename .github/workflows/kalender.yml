@@ -1,4 +1,4 @@
-# Opdaterer kalenderen på kalender.html hver nat ud fra øernes åbne Facebook-grupper.
+# Opdaterer kalenderen på kalender.html hver nat ud fra øernes åbne Facebook-grupper og Askø-Krukkens side.
 # Kan også startes i hånden under Actions → Kalender → Run workflow.
 name: Kalender
 on:
