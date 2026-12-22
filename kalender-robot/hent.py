@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 GRUPPER = [
     "https://www.facebook.com/groups/41350540776",        # Askø & Lilleø
     "https://www.facebook.com/groups/2340616252724182",   # Askø Købmandshandel
-    "https://www.facebook.com/groups/581956602891388",    # Nyheder fra Askø og Lilleø
+    "https://www.facebook.com/groups/581956602891388",    # Nyheder fra Askø og Lilleø (vises ikke længere på siden)
 ]
 KRUKKENS_SIDE = "https://www.facebook.com/Askoe.Krukken/"
 # Holder forbruget under Apifys gratis 5 dollar om måneden. Regnet med 1 cent pr. opslag i grupperne og 0,7 cent
