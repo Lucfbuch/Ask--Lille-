@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
 <link rel="stylesheet" href="../styles.css?v=132">
 <link rel="stylesheet" href="../aeblespil.css?v=1">
-<link rel="stylesheet" href="../spil.css?v=2">
+<link rel="stylesheet" href="../spil.css?v=3">
 </head>
 <body class="mag">
 
@@ -60,18 +60,17 @@
 
   <div class="spil-hud" hidden>
     <div class="spil-point" role="img" aria-label="Apples"><img src="../images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>5</b></div>
-    <div class="spil-tid hav-min" role="img" aria-label="Minutes on the way"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><span><b>0</b> min</span></div>
+    <div class="spil-tid hav-min" role="img" aria-label="Minutes on the way"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><span><b>0</b> <i>/ 45</i> min</span></div>
     <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Paused"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
   <div class="hav-vej" aria-hidden="true" hidden><span>Askø</span><div><i></i></div><span>Bandholm</span></div>
   <div class="hav-boss" aria-hidden="true" hidden><span>Lolland Municipality</span><div><i></i></div></div>
-  <div class="hav-banner" aria-hidden="true" hidden><small>Final boss</small>Lolland Municipality</div>
   <div class="spil-boble" aria-hidden="true" hidden></div>
 
   <div class="spil-panel spil-start">
     <h1>Sail to Bandholm</h1>
-    <p>Steer the ferry from Askø to Bandholm as fast as you can. Lolland Municipality is waiting just before the harbour.</p>
+    <p>Sail from Askø to Bandholm in under 45 minutes, or you lose. Lolland Municipality is waiting just before the harbour.</p>
     <ul class="spil-regler">
       <li><img src="../images/spil/hav/kasse.webp?v=1" alt="">Collect apples</li>
       <li><img src="../images/spil/hav/omkoersel.webp?v=1" alt="">Not that way</li>
@@ -82,7 +81,7 @@
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Steer with the mouse or the up and down arrows.</span><span class="spil-mobil">Drag the ferry up and down with your finger.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Steer with the mouse or the up and down arrows. Everything you hit costs 8 minutes, and three is too many.</span><span class="spil-mobil">Drag the ferry up and down with your finger. Everything you hit costs 8 minutes, and three is too many.</span></p>
     <a class="spil-alle" href="spil.html">All games</a>
   </div>
 
@@ -142,7 +141,7 @@
 </footer>
 
 <script src="../script.js?v=77"></script>
-<script src="../spil-faelles.js?v=1"></script>
-<script src="../faergespil.js?v=2"></script>
+<script src="../spil-faelles.js?v=2"></script>
+<script src="../faergespil.js?v=3"></script>
 </body>
 </html>
