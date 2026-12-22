@@ -5,30 +5,32 @@
   const { lav, B, clamp, lerp, glid, r, valg, rolig, sprog } = SpilFaelles;
   const T = {
     da: {
-      min: 'min.', slut: n => `${n} minutter`, godt: 'Så hurtigt kom I til Bandholm. Turen til Kragenæs tager 45.', sloevt: 'I nåede frem, men så kunne I næsten lige så godt have sejlet til Kragenæs. Men kun næsten.', rekord: 'Det er din hurtigste tur indtil nu.', bedst: n => `Din hurtigste tur er ${n} minutter.`,
+      min: 'min.', slut: n => `${n} minutter`, godt: 'Så hurtigt kom I til Bandholm. Turen til Kragenæs tager 45.', tab: 'Åh nej, vi ender i Kragenæs!', tabt: 'Du tabte', tabtTekst: 'Der gik 45 minutter. Så kunne I lige så godt have sejlet til Kragenæs. Prøv igen!', marsvin: 'Se, marsvin!', rekord: 'Det er din hurtigste tur indtil nu.', bedst: n => `Din hurtigste tur er ${n} minutter.`,
       klar: 'Så sejler vi til Bandholm!', kasse: 'Æbler! Dem får vi brug for.', av: ['Av!', 'Hov, undskyld!', 'Den så jeg ikke.'], oer: ['Uhh, jeg bliver helt ør!', 'Nej, vi skulle jo til Bandholm!', 'Nu er vi begge to helt øre.'], forbi: ['Kragenæs? Nej tak.', 'Den vej tager 45 minutter.', 'Kragenæs må vente.', 'Vi kører ikke den omvej.'],
-      boss: 'Final boss', bossnavn: 'Lolland Kommune', bossInd: 'Stop! Har I søgt om lov?', kast: ['Sagen skal i udvalg!', 'Vi sender den i høring!', 'Udfyld blanket 7B!', 'Der er 12 ugers svartid!', 'Sejl til Kragenæs!', 'Vi skal lige spare lidt.'], ramt: ['Av, mit bilag!', 'Ikke i arkivet!', 'Det skal jeg have på skrift!'], tom: 'Saml flere æbler!', kastnu: 'Kast æbler på den!', bossDoed: 'Okay, okay! Godkendt!', hjem: 'Der er Bandholm!', ankommet: 'Hej Bandholm!', stempel: 'GODKENDT'
+      bossInd: 'Stop! Har I søgt om lov?', kast: ['Sagen skal i udvalg!', 'Vi sender den i høring!', 'Udfyld blanket 7B!', 'Der er 12 ugers svartid!', 'Sejl til Kragenæs!', 'Vi skal lige spare lidt.'], ramt: ['Av, mit bilag!', 'Ikke i arkivet!', 'Det skal jeg have på skrift!'], tom: 'Saml flere æbler!', kastnu: 'Kast æbler på den!', bossDoed: 'Okay, okay! Godkendt!', hjem: 'Der er Bandholm!', ankommet: 'Hej Bandholm!', stempel: 'GODKENDT'
     },
     en: {
-      min: 'min', slut: n => `${n} minutes`, godt: 'That is how fast you got to Bandholm. The trip to Kragenæs takes 45.', sloevt: 'You made it, but you could almost have sailed to Kragenæs instead. Almost.', rekord: 'That is your fastest trip so far.', bedst: n => `Your fastest trip is ${n} minutes.`,
+      min: 'min', slut: n => `${n} minutes`, godt: 'That is how fast you got to Bandholm. The trip to Kragenæs takes 45.', tab: 'Oh no, we are ending up in Kragenæs!', tabt: 'You lost', tabtTekst: 'It took 45 minutes. You might as well have sailed to Kragenæs. Try again!', marsvin: 'Look, porpoises!', rekord: 'That is your fastest trip so far.', bedst: n => `Your fastest trip is ${n} minutes.`,
       klar: 'Off to Bandholm!', kasse: 'Apples! We will need those.', av: ['Ouch!', 'Oops, sorry!', 'I did not see that one.'], oer: ['Ooh, my head is spinning!', 'No, we were going to Bandholm!', 'Now we are both dizzy.'], forbi: ['Kragenæs? No thanks.', 'That way takes 45 minutes.', 'Kragenæs can wait.', 'We are not taking that detour.'],
-      boss: 'Final boss', bossnavn: 'Lolland Municipality', bossInd: 'Stop! Do you have a permit?', kast: ['This needs a committee!', 'We need a public hearing!', 'Fill in form 7B!', 'Allow 12 weeks for a reply!', 'Sail to Kragenæs!', 'We have to save a little.'], ramt: ['Ow, my appendix!', 'Not the archive!', 'I want that in writing!'], tom: 'Collect more apples!', kastnu: 'Throw apples at it!', bossDoed: 'Okay, okay! Approved!', hjem: 'There is Bandholm!', ankommet: 'Hello Bandholm!', stempel: 'APPROVED'
+      bossInd: 'Stop! Do you have a permit?', kast: ['This needs a committee!', 'We need a public hearing!', 'Fill in form 7B!', 'Allow 12 weeks for a reply!', 'Sail to Kragenæs!', 'We have to save a little.'], ramt: ['Ow, my appendix!', 'Not the archive!', 'I want that in writing!'], tom: 'Collect more apples!', kastnu: 'Throw apples at it!', bossDoed: 'Okay, okay! Approved!', hjem: 'There is Bandholm!', ankommet: 'Hello Bandholm!', stempel: 'APPROVED'
     },
     de: {
-      min: 'Min.', slut: n => `${n} Minuten`, godt: 'So schnell wart ihr in Bandholm. Die Fahrt nach Kragenæs dauert 45.', sloevt: 'Ihr seid angekommen, aber fast hättet ihr auch nach Kragenæs fahren können. Aber nur fast.', rekord: 'Das ist deine schnellste Fahrt bisher.', bedst: n => `Deine schnellste Fahrt: ${n} Minuten.`,
+      min: 'Min.', slut: n => `${n} Minuten`, godt: 'So schnell wart ihr in Bandholm. Die Fahrt nach Kragenæs dauert 45.', tab: 'Oh nein, wir landen in Kragenæs!', tabt: 'Verloren', tabtTekst: 'Es sind 45 Minuten vergangen. Da hättet ihr auch nach Kragenæs fahren können. Versuch es noch einmal!', marsvin: 'Guck mal, Schweinswale!', rekord: 'Das ist deine schnellste Fahrt bisher.', bedst: n => `Deine schnellste Fahrt: ${n} Minuten.`,
       klar: 'Auf nach Bandholm!', kasse: 'Äpfel! Die brauchen wir.', av: ['Aua!', 'Huch, Entschuldigung!', 'Den habe ich nicht gesehen.'], oer: ['Uii, mir ist ganz schwindelig!', 'Nein, wir wollten doch nach Bandholm!', 'Jetzt ist uns beiden schwindelig.'], forbi: ['Kragenæs? Nein danke.', 'Da entlang dauert es 45 Minuten.', 'Kragenæs kann warten.', 'Den Umweg fahren wir nicht.'],
-      boss: 'Endgegner', bossnavn: 'Kommune Lolland', bossInd: 'Halt! Habt ihr das beantragt?', kast: ['Das muss in den Ausschuss!', 'Erst die Anhörung!', 'Formular 7B ausfüllen!', '12 Wochen Bearbeitungszeit!', 'Fahrt nach Kragenæs!', 'Wir müssen etwas sparen.'], ramt: ['Aua, meine Anlage!', 'Nicht ins Archiv!', 'Das will ich schriftlich!'], tom: 'Sammelt mehr Äpfel!', kastnu: 'Bewerft sie mit Äpfeln!', bossDoed: 'Schon gut! Genehmigt!', hjem: 'Da ist Bandholm!', ankommet: 'Hallo Bandholm!', stempel: 'GENEHMIGT'
+      bossInd: 'Halt! Habt ihr das beantragt?', kast: ['Das muss in den Ausschuss!', 'Erst die Anhörung!', 'Formular 7B ausfüllen!', '12 Wochen Bearbeitungszeit!', 'Fahrt nach Kragenæs!', 'Wir müssen etwas sparen.'], ramt: ['Aua, meine Anlage!', 'Nicht ins Archiv!', 'Das will ich schriftlich!'], tom: 'Sammelt mehr Äpfel!', kastnu: 'Bewerft sie mit Äpfeln!', bossDoed: 'Schon gut! Genehmigt!', hjem: 'Da ist Bandholm!', ankommet: 'Hallo Bandholm!', stempel: 'GENEHMIGT'
     }
   }, t = T[sprog] || T.da;
 
-  const MIN = .42, VEJ = 46, HP = 12;   // spillets minutter pr. sekund, sekunder til bossen, bossens liv
+  // Spillets minutter pr. sekund (langsommere hos kommunen), minutter for hvert sammenstød, grænsen, sekunder til kommunen og dens liv.
+  // En ren tur tager cirka 26 minutter, så man kan nå det med to sammenstød. Tre giver over 45, og så har man tabt.
+  const MIN = .44, MIN_BOSS = .15, STRAF = 8, MAKS = 45, VEJ = 46, HP = 12;
   let W, H, HY, yMin, yMax, FW, fx, V, off = 0;
   const sk = y => .12 + .98 * Math.pow(clamp((y - HY) / (H - HY), 0, 1.2), .55);
-  const f = { y: 0, til: 0, v: 0, vip: 0, ryst: 0, saar: 0, drej: 0, frem: 0 };
-  let ting = [], aebler = [], papir = [], skum = [], tekst = [], boss = null, fase = 'sejl', faseT = 0, minutter = 0, kasser = 0, naeste = 0, omveje = 0, forbiNr = 0, fart = 1, havn = 0, bedst = 0, taster = new Set(), sidsteY = 0, kasseVent = 0, sagtKasse = false, dyster = 0, banner = 0;
+  const f = { y: 0, til: 0, v: 0, vip: 0, ryst: 0, saar: 0, drej: 0, frem: 0, vaek: 0 };
+  let ting = [], aebler = [], papir = [], skum = [], tekst = [], boss = null, fase = 'sejl', faseT = 0, minutter = 0, kasser = 0, naeste = 0, omveje = 0, forbiNr = 0, fart = 1, havn = 0, bedst = 0, taster = new Set(), sidsteY = 0, kasseVent = 0, sagtKasse = false, dyster = 0;
 
   const S = lav({ start, trin, tegn, maal, forfra });
-  const elMin = S.$('.hav-min b'), elAeb = S.$('.spil-point b'), elVej = S.$('.hav-vej i'), elVejB = S.$('.hav-vej'), elBoss = S.$('.hav-boss'), elLiv = S.$('.hav-boss i'), elBan = S.$('.hav-banner');
+  const elMin = S.$('.hav-min b'), elAeb = S.$('.spil-point b'), elVej = S.$('.hav-vej i'), elVejB = S.$('.hav-vej'), elBoss = S.$('.hav-boss'), elLiv = S.$('.hav-boss i');
   const hos = n => () => { const g = plads(n); return [g[0], g[1] - 640 * g[2]]; };
   const kapt = () => S.hvem, makker = () => S.hvem === 'a' ? 'l' : 'a';
 
@@ -39,10 +41,10 @@
     gY0 = HY; hav.maal(); land();
   }
   let gY0 = 0;
-  function forfra() { ting = []; aebler = []; papir = []; tekst = []; boss = null; fase = 'start'; havn = 0; dyster = 0; fart = .45; f.til = lerp(yMin, yMax, W < 700 ? .97 : .80); f.y = f.til; f.drej = f.saar = 0; f.frem = 0; elVejB.hidden = elBoss.hidden = elBan.hidden = true; }
+  function forfra() { f.vaek = 0; dyr = []; ting = []; aebler = []; papir = []; tekst = []; boss = null; fase = 'start'; havn = 0; dyster = 0; fart = .45; f.til = lerp(yMin, yMax, W < 700 ? .97 : .80); f.y = f.til; f.drej = f.saar = 0; f.frem = 0; elVejB.hidden = elBoss.hidden = true; }
   function start() {
-    ting = []; aebler = []; papir = []; tekst = []; boss = null; fase = 'sejl'; faseT = 0; minutter = 0; kasser = 5; naeste = 1.4; omveje = 0; havn = 0; f.saar = f.drej = 0; f.frem = 0; dyster = 0; banner = 0; kasseVent = 3.2; sagtKasse = false; taster.clear(); ptr = null; f.til = lerp(yMin, yMax, .55);
-    elAeb.textContent = kasser; elVejB.hidden = false; elBoss.hidden = elBan.hidden = true; if (new URLSearchParams(location.search).has('boss')) { faseT = VEJ; kasser = 15; } S.lyd('horn'); S.boble(t.klar, hos(kapt()));
+    f.vaek = 0; dyr = []; marVent = 4; ting = []; aebler = []; papir = []; tekst = []; boss = null; fase = 'sejl'; faseT = 0; minutter = 0; kasser = 5; naeste = 1.4; omveje = 0; havn = 0; f.saar = f.drej = 0; f.frem = 0; dyster = 0; kasseVent = 3.2; sagtKasse = sagtMar = false; taster.clear(); ptr = null; f.til = lerp(yMin, yMax, .55);
+    elAeb.textContent = kasser; elVejB.hidden = false; elBoss.hidden = true; if (new URLSearchParams(location.search).has('boss')) { faseT = VEJ; kasser = 15; } S.lyd('horn'); S.boble(t.klar, hos(kapt()));
   }
 
   // ---------- Hvad der kommer flydende
@@ -66,8 +68,40 @@
     if (q.slags === 'kasse') { q.vaek = 1; kasser = Math.min(30, kasser + 5); elAeb.textContent = kasser; const p = elAeb.parentNode; p.classList.remove('plus'); void p.offsetWidth; p.classList.add('plus'); S.lyd('find'); S.fig[makker()].jubel(); tekst.push({ s: '+5', x: q.x, y: q.y - FW * .3 * sk(q.y), t: 0, farve: '#3F6A2C' }); if (!sagtKasse) { sagtKasse = true; S.boble(t.kasse, hos(makker())); } return; }
     if (f.saar > 0 || f.drej > 0) return;
     if (q.slags === 'omkoersel') {
-      q.vaek = 1; f.drej = 2.6; boed(5); S.lyd('oer'); S.fig.a.oer = S.fig.l.oer = 3.2; S.boble(t.oer[omveje % 3], hos(omveje % 2 ? makker() : kapt()), 2.8); omveje++;
-    } else { q.stoed = 1; q.vyk = Math.sign(q.y - f.y || 1) * H * .32; q.vxk = V * .7; f.saar = 1.5; f.ryst = 1; boed(2); S.lyd('bump'); if (!banner) S.boble(valg(t.av), hos(kapt()), 1.5); plask(q.x, q.y, 10); }
+      q.vaek = 1; f.drej = 2.6; boed(STRAF); S.lyd('oer'); S.fig.a.oer = S.fig.l.oer = 3.2; S.boble(t.oer[omveje % 3], hos(omveje % 2 ? makker() : kapt()), 2.8); omveje++;
+    } else { q.stoed = 1; q.vyk = Math.sign(q.y - f.y || 1) * H * .32; q.vxk = V * .7; f.saar = 1.5; f.ryst = 1; boed(STRAF); S.lyd('bump'); S.boble(valg(t.av), hos(kapt()), 1.5); plask(q.x, q.y, 10); }
+  }
+
+  // ---------- Marsvin og svaner: kun til pynt, dem kan man ikke ramme
+  let dyr = [], marVent = 4, svaneVent = 1;
+  const SPRING = 1.25, DYK = .7;   // sekunder over og under vandet
+  function dyrTrin(dt, v) {
+    marVent -= dt; svaneVent -= dt;
+    if (marVent < 0 && (fase === 'sejl' || fase === 'hjem')) { // to eller tre følges med færgen et stykke
+      marVent = r(9, 13); const oppe = f.y > lerp(yMin, yMax, .5), y = oppe ? lerp(yMin, yMax, r(0, .16)) : lerp(yMin, yMax, r(.84, 1)), n = valg([2, 2, 3]), x = Math.min(W * .84, fx + FW * r(1.2, 1.9));
+      for (let i = 0; i < n; i++) dyr.push({ slags: 'marsvin', x: x - i * FW * .34, y: clamp(y + (i % 2 ? 1 : -1) * H * .02, yMin * .98, yMax), t: -i * .38, nr: 3, oppe: false });
+      if (S.tilstand === 'spil' && !S.taler() && !sagtMar) { sagtMar = true; S.boble(t.marsvin, hos(makker())); }
+    }
+    if (svaneVent < 0 && fase !== 'havn') { // svanerne ligger enten langt ude eller helt tæt på, uden for færgens vej
+      svaneVent = r(9, 14); const y = Math.random() < .55 ? lerp(HY, H, r(.13, .20)) : H * .985, n = valg([1, 2, 2, 3]);
+      for (let i = 0; i < n; i++) dyr.push({ slags: 'svane', x: W + FW * (.3 + i * .36 * sk(y)), y: y + (i % 2 ? -1 : 0) * H * .014, t: 0, f: r(0, 6), st: i ? r(.8, .95) : 1 });
+    }
+    for (const q of dyr) {
+      const s = sk(q.y); q.t += dt;
+      if (q.slags === 'svane') { q.x -= v * .85 * s * dt; continue; }
+      q.x -= v * .22 * s * dt; const k = q.t % (SPRING + DYK), oppe = q.t > 0 && k < SPRING;
+      if (oppe !== q.oppe) { q.oppe = oppe; const p = marSted(q); plask(oppe ? p.x0 : p.x1, q.y, 7); if (!oppe) { q.x += FW * .25 * s; if (!--q.nr) q.vaek = 1; } }
+    }
+    dyr = dyr.filter(q => !q.vaek && q.x > -FW);
+  }
+  let sagtMar = false;
+  const marSted = q => { const s = sk(q.y), b = FW * .50 * s, k = clamp((q.t % (SPRING + DYK)) / SPRING, 0, 1), l = b * 1.15; return { b, k, x0: q.x - l * .5, x1: q.x + l * .5, x: q.x + (k - .5) * l, h: Math.sin(k * Math.PI) * b * .62 - b * .30 }; };
+  function dyrTegn(c, q) {
+    const s = sk(q.y);
+    if (q.slags === 'svane') { const b = FW * .30 * s * q.st, vip = rolig ? 0 : Math.sin(S.ur * 1.8 + q.f); flyd(c, B.svane, q.x, q.y + vip * 1.3 * s, b, .93, vip * .02); kant(c, q.x - b * .08, q.y, b * .7, s); return; }
+    if (!q.oppe) return; const p = marSted(q), i = B.marsvin, h = p.b * i.height / i.width;
+    ellipse(c, p.x, q.y, p.b * .36, p.b * .05, 'rgba(8,40,62,.28)');
+    c.save(); c.beginPath(); c.rect(p.x - p.b, q.y - p.b * 2, p.b * 2, p.b * 2); c.clip(); c.translate(p.x, q.y - p.h); c.rotate(lerp(-.75, .75, p.k)); c.drawImage(i, -p.b / 2, -h / 2, p.b, h); c.restore();
   }
 
   // ---------- Lolland Kommune
@@ -104,27 +138,28 @@
   let ptr = null;
   function trin(dt) {
     faseT += dt; const d = (taster.has('ArrowDown') || taster.has('s') ? 1 : 0) - (taster.has('ArrowUp') || taster.has('w') ? 1 : 0), spil = S.tilstand === 'spil';
-    if (spil && fase !== 'havn') { if (d) { f.til = clamp(f.y + d * H * .16, yMin, yMax); ptr = null; } else if (ptr !== null) f.til = clamp(ptr, yMin, yMax); }
+    if (spil && fase !== 'havn' && fase !== 'tabt') { if (d) { f.til = clamp(f.y + d * H * .16, yMin, yMax); ptr = null; } else if (ptr !== null) f.til = clamp(ptr, yMin, yMax); }
     const vm = f.drej > 0 ? .12 : 1; f.v += (clamp((f.til - f.y) * 6, -H * .85, H * .85) * vm - f.v) * Math.min(1, dt * 9); f.y += f.v * dt;
-    f.saar = Math.max(0, f.saar - dt); f.ryst = Math.max(0, f.ryst - dt * 2); f.drej = Math.max(0, f.drej - dt); banner = Math.max(0, banner - dt); if (!banner && !elBan.hidden) elBan.hidden = true;
-    let maalFart = fase === 'start' ? .45 : fase === 'boss' ? .55 : fase === 'havn' ? clamp((.98 - havn) * 3, 0, 1) : lerp(1, 1.4, clamp(faseT / VEJ, 0, 1)); if (f.drej > 0) maalFart = -.35; else if (f.saar > .9) maalFart *= .4;
-    fart = lerp(fart, maalFart, Math.min(1, dt * 3)); const v = V * fart; off += v * dt; dyster = lerp(dyster, fase === 'boss' ? 1 : 0, Math.min(1, dt * 1.2));
+    f.saar = Math.max(0, f.saar - dt); f.ryst = Math.max(0, f.ryst - dt * 2); f.drej = Math.max(0, f.drej - dt);
+    let maalFart = fase === 'start' ? .45 : fase === 'boss' ? .55 : fase === 'tabt' ? 0 : fase === 'havn' ? clamp((.98 - havn) * 3, 0, 1) : lerp(1, 1.4, clamp(faseT / VEJ, 0, 1)); if (f.drej > 0) maalFart = fase === 'tabt' ? 0 : -.35; else if (f.saar > .9) maalFart *= .4;
+    fart = lerp(fart, maalFart, Math.min(1, dt * 3)); const v = V * fart; off += v * dt; dyster = lerp(dyster, fase === 'boss' ? 1 : 0, Math.min(1, dt * 1.2)); dyrTrin(dt, v);
     if (spil) {
-      if (fase !== 'havn') minutter += dt * MIN * (f.drej > 0 ? 0 : 1);
-      if (fase === 'sejl') { spawn(dt); if (faseT > VEJ) { fase = 'boss'; faseT = 0; ting = ting.filter(q => q.x < W * .8); boss = { x: W + FW, y: lerp(yMin, yMax, .45), t: 0, hp: HP, ramt: 0, arm: 0, kast: 1, til: 0, maal: lerp(yMin, yMax, .4), nr: 0, ord: 0 }; kasseVent = 3; elBoss.hidden = false; elLiv.style.width = '100%'; elBan.hidden = false; banner = 2.5; S.boble(null); S.lyd('boss'); } }
-      else if (fase === 'boss') { if (boss.t > 2.6) spawn(dt); if (boss.t < 2.5 && boss.t + dt >= 2.5) S.boble(t.bossInd, () => [boss.x - FW * .1, boss.y - FW * 1.1 * sk(boss.y)], 1.7); if (!boss.sagt && boss.t > 5.4) { boss.sagt = 1; S.boble(t.kastnu, hos(kapt()), 1.6); } bossTrin(dt); kastTrin(dt); }
+      if (fase !== 'havn' && fase !== 'tabt') { minutter += dt * (fase === 'boss' ? MIN_BOSS : MIN) * (f.drej > 0 ? 0 : 1); if (minutter >= MAKS) tab(); }
+      if (fase === 'sejl') { spawn(dt); if (faseT > VEJ) { fase = 'boss'; faseT = 0; ting = ting.filter(q => q.x < W * .8); boss = { x: W + FW, y: lerp(yMin, yMax, .45), t: 0, hp: HP, ramt: 0, arm: 0, kast: 1, til: 0, maal: lerp(yMin, yMax, .4), nr: 0, ord: 0 }; kasseVent = 3; elBoss.hidden = false; elLiv.style.width = '100%'; S.boble(null); S.lyd('boss'); } }
+      else if (fase === 'boss') { if (boss.t > 2.6) spawn(dt); if (boss.t < 1.5 && boss.t + dt >= 1.5) S.boble(t.bossInd, () => [boss.x - FW * .1, boss.y - FW * 1.1 * sk(boss.y)], 1.7); if (!boss.sagt && boss.t > 4) { boss.sagt = 1; S.boble(t.kastnu, hos(kapt()), 1.6); } bossTrin(dt); kastTrin(dt); }
       else if (fase === 'hjem') { if (faseT > 2.4) { fase = 'havn'; faseT = 0; f.til = havnY(); } }
       else if (fase === 'havn') { havn = Math.min(1, havn + dt / 3.6); f.til = havnY(); f.frem = lerp(f.frem, 1, Math.min(1, dt * .9)); if (havn >= 1 && !f.fremme) { f.fremme = 1; S.lyd('horn'); S.boble(t.ankommet, hos(kapt()), 2.2); S.fig.a.jubel(true, 1.4); S.fig.l.jubel(true, 1.4); } if (faseT > 6) faerdig(); }
+      else if (fase === 'tabt') { f.vaek = glid(clamp((faseT - 1) / 2.6, 0, 1)); if (faseT > 3.8) tabt(); }
       if (fase !== 'havn') f.fremme = 0;
-      elMin.textContent = Math.floor(minutter); elVej.style.left = (fase === 'sejl' ? faseT / VEJ * 66 : fase === 'boss' ? 68 : fase === 'hjem' ? 70 + faseT * 4 : lerp(80, 97, havn)) + '%';
+      elMin.textContent = Math.min(MAKS, Math.floor(minutter)); elMin.parentNode.parentNode.classList.toggle('knap', minutter >= MAKS - STRAF); elVej.style.left = (fase === 'sejl' ? faseT / VEJ * 66 : fase === 'boss' ? 68 : fase === 'hjem' ? 70 + faseT * 4 : fase === 'tabt' ? vejStop : lerp(80, 97, havn)) + '%';
     }
     for (const q of ting) {
       q.t += dt; const s = sk(q.y);
       if (q.slags === 'sag') { q.x -= (v + V * q.vx * 1.9) * s * dt; q.vh -= FW * 2.2 * dt; q.h = Math.max(FW * .10, q.h + q.vh * dt); q.f += dt * 4; }
       else { q.x -= v * (1 + q.vx) * s * dt; q.y += q.vy * dt; if (q.y < yMin || q.y > yMax) { q.vy *= -1; q.y = clamp(q.y, yMin, yMax); } if (q.stoed) { q.x += q.vxk * dt; q.y = clamp(q.y + q.vyk * dt, yMin, yMax + 20); q.vxk *= Math.exp(-2.4 * dt); q.vyk *= Math.exp(-2.4 * dt); } }
-      if (spil && !q.stoed && fase !== 'havn') {
+      if (spil && !q.stoed && fase !== 'havn' && fase !== 'tabt') {
         const b = SLAGS[q.slags], hb = q.slags === 'sag' ? FW * .09 : FW * b[0] * b[1] * .5, dx = q.x - fx, tol = FW * .5 * .9 * sk(f.y) + hb * s, ty = H * (q.slags === 'kasse' ? .075 : q.slags === 'sag' ? .05 : .046);
-        if (Math.abs(dx) < tol && Math.abs(q.y - f.y) < ty) { if (q.slags === 'sag') { if (f.saar <= 0) { q.vaek = 1; f.saar = 1.2; f.ryst = 1; boed(3); S.lyd('bump'); sagspapir(q.x, q.y - FW * .2, 6); } } else ramt(q); }
+        if (Math.abs(dx) < tol && Math.abs(q.y - f.y) < ty) { if (q.slags === 'sag') { if (f.saar <= 0) { q.vaek = 1; f.saar = 1.2; f.ryst = 1; boed(STRAF); S.lyd('bump'); sagspapir(q.x, q.y - FW * .2, 6); } } else ramt(q); }
         else if (q.slags === 'omkoersel' && !q.forbi && q.x < fx - FW * .5) { q.forbi = 1; if (!S.taler()) { S.boble(t.forbi[forbiNr++ % t.forbi.length], hos(forbiNr % 2 ? kapt() : makker()), 1.9); S.fig[kapt()].jubel(); } }
       }
       if (!rolig && Math.random() < dt * 3 && q.x > -20 && q.x < W + 20 && q.slags !== 'sag') skum.push({ x: q.x + r(-.1, .3) * FW * s, y: q.y + 2, vx: -v * s, vy: 0, t: 0, s: r(4, 9) * s, flad: 1 });
@@ -143,14 +178,18 @@
   const havnX = b => W < 700 ? W * .43 : W - b * .93;
   const havnY = () => lerp(yMin, yMax, .22);
   function plask(x, y, n) { for (let i = 0; i < n; i++) skum.push({ x: x + r(-14, 14), y, vx: r(-70, 70), vy: r(-190, -50), t: 0, s: r(1.5, 4), g: 620 }); }
+  // 45 minutter er gået: færgen driver af mod Kragenæs
+  let vejStop = 0;
+  function tab() { vejStop = parseFloat(elVej.style.left) || 0; minutter = MAKS; fase = 'tabt'; faseT = 0; f.vaek = 0; f.drej = 3.8; f.saar = 0; aebler = []; ting = ting.filter(q => q.slags !== 'sag'); S.lyd('oer'); S.fig.a.oer = S.fig.l.oer = 6; S.boble(t.tab, hos(kapt()), 3); }
+  function tabt() { S.lyd('bump'); S.slut(t.tabt, t.tabtTekst); elVejB.hidden = elBoss.hidden = true; fase = 'fremme'; }
   function faerdig() {
     const m = Math.max(1, Math.floor(minutter)), rek = bedst && m < bedst; S.lyd('slut');
-    S.slut(t.slut(m), (m < 45 ? t.godt : t.sloevt) + (rek ? ' ' + t.rekord : bedst ? ' ' + t.bedst(Math.min(m, bedst)) : '')); bedst = bedst ? Math.min(bedst, m) : m; elVejB.hidden = true; S.fig.a.vink = S.fig.l.vink = 60; fase = 'fremme';
+    S.slut(t.slut(m), t.godt + (rek ? ' ' + t.rekord : bedst ? ' ' + t.bedst(Math.min(m, bedst)) : '')); bedst = bedst ? Math.min(bedst, m) : m; elVejB.hidden = true; S.fig.a.vink = S.fig.l.vink = 60; fase = 'fremme';
   }
 
   // ---------- Tegning
   const FH = 639 / 900, VL = .945; // færgens højde og vandlinje i billedet
-  const fpos = () => { const s = sk(f.y), b = FW * s; return { s, b, x: fx + f.frem * Math.max(0, havnX(W < 700 ? W * 1.32 : Math.max(W * .58, 640)) - b * .47 - fx), y: f.y + (rolig ? 0 : Math.sin(S.ur * 2.1) * 2.2 * s) }; };
+  const fpos = () => { const s = sk(f.y), b = FW * s; return { s, b, x: fx + f.frem * Math.max(0, havnX(W < 700 ? W * 1.32 : Math.max(W * .58, 640)) - b * .47 - fx) - f.vaek * (fx + b * .7), y: f.y + (rolig ? 0 : Math.sin(S.ur * 2.1) * 2.2 * s) }; };
   function plads(n) { const p = fpos(), bov = n === kapt(), k = p.b / 900; return [p.x + (bov ? 306 : -297) * k, p.y - (VL * 639 - (bov ? 505 : 470)) * k, k * .265]; }
   function ellipse(c, x, y, a, b, farve) { c.fillStyle = farve; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); }
   function spejl(c, i, x, y, b, vl, al = .20) { const h = b * i.height / i.width; c.save(); c.globalAlpha *= al; c.translate(x, y); c.scale(1, -.42); c.drawImage(i, 0, 0, i.width, i.height * vl, -b / 2, -h * vl, b, h * vl); c.restore(); }
@@ -160,7 +199,7 @@
   const kant = (c, x, y, b, s) => { c.save(); c.strokeStyle = 'rgba(240,250,252,.62)'; c.lineWidth = Math.max(1.5, 2.6 * s); c.lineCap = 'round'; c.beginPath(); for (let i = 0; i <= 16; i++) { const k = i / 16, xx = x - b / 2 + b * k, yy = y + Math.sin(k * Math.PI) * b * .022 + Math.sin(k * 21 + S.ur * 5) * 1.1 * s; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); c.restore(); };
   function faergeTegn(c) {
     const p = fpos(), i = B.faerge, h = p.b * FH, blink = f.saar > 0 && f.drej <= 0 && Math.sin(S.ur * 28) > .2; let dr = 1;
-    if (f.drej > 0) { const k = 1 - f.drej / 2.6; dr = Math.cos(glid(k) * Math.PI * 4); for (let j = 0; j < 4; j++) { c.strokeStyle = `rgba(240,250,252,${.5 * Math.sin(k * Math.PI)})`; c.lineWidth = 3; c.beginPath(); const a0 = -S.ur * 7 + j * 1.6; c.ellipse(p.x, p.y, p.b * (.40 + j * .09), p.b * (.10 + j * .026), 0, a0, a0 + 3.6); c.stroke(); } }
+    if (f.drej > 0) { const k = 1 - f.drej / (fase === 'tabt' ? 3.8 : 2.6); dr = Math.cos(glid(k) * Math.PI * 4); for (let j = 0; j < 4; j++) { c.strokeStyle = `rgba(240,250,252,${.5 * Math.sin(k * Math.PI)})`; c.lineWidth = 3; c.beginPath(); const a0 = -S.ur * 7 + j * 1.6; c.ellipse(p.x, p.y, p.b * (.40 + j * .09), p.b * (.10 + j * .026), 0, a0, a0 + 3.6); c.stroke(); } }
     c.save(); c.translate(p.x + (f.ryst ? Math.sin(S.ur * 60) * 5 * f.ryst : 0), p.y); if (Math.abs(dr) < .16) dr = .16 * (Math.sign(dr) || 1);
     ellipse(c, p.b * .02, p.b * .012, p.b * .53, p.b * .075, 'rgba(8,40,62,.36)'); spejl(c, i, 0, 0, p.b * dr, VL, .22);
     c.scale(dr, 1); c.rotate((rolig ? 0 : Math.sin(S.ur * 1.7) * .010) - f.v / H * .05 - (fart - .8) * .010); if (blink) c.globalAlpha = .55;
@@ -193,11 +232,12 @@
   function moelle(c, x, h, fase) { const y = HY + 1; c.strokeStyle = 'rgba(250,252,253,.92)'; c.lineCap = 'round'; c.lineWidth = Math.max(1.4, h * .03); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.stroke(); c.lineWidth = Math.max(1.2, h * .024); for (let i = 0; i < 3; i++) { const v = (rolig ? .4 : S.ur * .9) + fase + i * 2.094; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + Math.cos(v) * h * .55, y - h + Math.sin(v) * h * .55); c.stroke(); } }
   function tegn(c) {
     hav.tegn(); const bb = bakker.width, lx = -(((off * .05) % bb) + bb) % bb; c.globalAlpha = 1 - dyster * .25; for (let x = lx; x < W; x += bb) { c.drawImage(bakker, x, HY - 58); for (const [m, h] of [[.12, 40], [.155, 46], [.19, 41], [.62, 34], [.65, 38]]) moelle(c, x + bb * m, h * clamp(H / 700, .8, 1.3), m * 30); } c.globalAlpha = 1;
+    for (const q of dyr) if (q.y < yMin * .98) dyrTegn(c, q); // langt ude, bag havnen
     if (havn > 0) { // Bandholm glider ind fra højre
       const i = B.havn, y = lerp(yMin, yMax, .06), bred = W < 700 ? W * 1.32 : Math.max(W * .58, 640), x = lerp(W + 20, havnX(bred), 1 - Math.pow(1 - havn, 2)), h = bred * i.height / i.width;
       const yy = y + h * .16; ellipse(c, x + bred * .55, yy - h * .02, bred * .55, h * .06, 'rgba(8,40,62,.35)'); c.drawImage(i, 0, 0, i.width, i.height * .93, x, yy - h * .93, bred, h * .93); kant(c, x + bred * .5, yy - h * .03, bred * .9, 1);
     }
-    const alle = ting.map(q => [q.y, () => tingTegn(c, q)]); if (boss) alle.push([boss.y, () => bossTegn(c)]); alle.push([f.y, () => { for (const q of skum) if (q.flad) skumTegn(c, q); faergeTegn(c); }]); alle.sort((a, b) => a[0] - b[0]); for (const q of alle) q[1]();
+    const alle = ting.map(q => [q.y, () => tingTegn(c, q)]); for (const q of dyr) if (q.y >= yMin * .98) alle.push([q.y, () => dyrTegn(c, q)]); if (boss) alle.push([boss.y, () => bossTegn(c)]); alle.push([f.y, () => { for (const q of skum) if (q.flad) skumTegn(c, q); faergeTegn(c); }]); alle.sort((a, b) => a[0] - b[0]); for (const q of alle) q[1]();
     for (const a of aebler) { const s = sk(a.y0), d = FW * .10 * s; ellipse(c, a.x, a.y0, d * .5, d * .14, 'rgba(8,40,62,.28)'); c.save(); c.translate(a.x, a.y0 - a.h); c.rotate(a.rot); c.drawImage(B[a.slags], -d * .6, -d * .6, d * 1.2, d * 1.2); c.restore(); }
     for (const q of skum) if (!q.flad) skumTegn(c, q);
     for (const p of papir) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(1, .35 + .65 * Math.abs(Math.cos(p.f))); c.globalAlpha = clamp((3 - p.t) * 1.5, 0, 1); const q = FW * .055 * p.s; c.fillStyle = p.farve; c.shadowColor = 'rgba(8,40,62,.25)'; c.shadowBlur = 5; c.fillRect(-q, -q * 1.3, q * 2, q * 2.6); c.shadowBlur = 0; c.fillStyle = 'rgba(70,90,100,.45)'; for (let i = 0; i < 4; i++) c.fillRect(-q * .7, -q * .9 + i * q * .5, q * (i === 3 ? .8 : 1.4), q * .13); c.restore(); }
@@ -242,5 +282,5 @@ gl_FragColor=vec4(c,1.);}`;
   addEventListener('keydown', e => { const k = tast(e); if (S.tilstand === 'spil' && !S.pause && !e.metaKey && !e.ctrlKey && ['ArrowUp', 'ArrowDown', 'w', 's'].includes(k)) { taster.add(k); e.preventDefault(); } });
   addEventListener('keyup', e => { const k = tast(e); if (taster.delete(k) && !taster.size) { f.til = f.y + f.v * .08; ptr = null; } }); addEventListener('blur', () => taster.clear());
 
-  S.koer(['hav/faerge', 'hav/faerge-for', 'hav/boss', 'hav/omkoersel', 'hav/boeje-roed', 'hav/boeje-groen', 'hav/sejlbaad', 'hav/kasse', 'hav/sag', 'hav/havn', 'roed', 'groen']);
+  S.koer(['hav/faerge', 'hav/faerge-for', 'hav/boss', 'hav/marsvin', 'hav/svane', 'hav/omkoersel', 'hav/boeje-roed', 'hav/boeje-groen', 'hav/sejlbaad', 'hav/kasse', 'hav/sag', 'hav/havn', 'roed', 'groen']);
 })();

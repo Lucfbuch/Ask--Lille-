@@ -13,7 +13,7 @@ const SpilFaelles = (() => {
   for (const R of Object.values(RIG)) { R.form = R.ojne.map(formOeje); R.ramme = R.ojne.map(p => { const x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }); }
   function figur(navn) {
     const R = RIG[navn], ark = navn === 'a' ? 'askoer' : 'lilleoer';
-    const g = { navn, tid: r(0, 9), hoved: 0, blad: 0, flet: 0, hop: 0, hopv: 0, ix: 0, iy: 0, luk: 0, mund: 0, blink: r(1, 4), lukker: 0, glad: 0, stor: false, oer: 0, kast: 0, kig: [0, 0], vink: 0 };
+    const g = { navn, tid: r(0, 9), hoved: 0, blad: 0, flet: 0, hop: 0, hopv: 0, ix: 0, iy: 0, luk: 0, mund: 0, blink: r(1, 4), lukker: 0, glad: 0, stor: false, oer: 0, kast: 0, kig: [0, 0], vink: 0, ben: false }; // ben: tegn også benene (oversigten)
     let c;
     const lag = n => { const [x, y, w, h, X, Y] = R.lag[n]; c.drawImage(B[ark], x, y, w, h, X, Y, w * 2, h * 2); };
     const om = (x, y, rot, f) => { c.save(); c.translate(x, y); c.rotate(rot); c.translate(-x, -y); f(); c.restore(); };
@@ -63,7 +63,7 @@ const SpilFaelles = (() => {
       const vinker = g.vink > 0; if (vinker) om(...R.vinkled, (navn === 'a' ? 1 : -1) * (Math.sin(g.tid * 9) * .12 + .02), () => lag('vink'));
       c.save(); c.translate(0, -aand);
       om(...R.hals, g.hoved + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); });
-      c.restore(); lag('krop');
+      c.restore(); if (g.ben) { lag('benV'); lag('benH'); } lag('krop');
       if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n));
       const op = g.kast > 0 ? Math.sin(Math.min(1, (1 - g.kast) * 1.5) * Math.PI) : g.glad > 0 && g.stor ? 1 : 0;
       if (!(vinker && navn === 'l')) arm(lerp(hx, hx + 150, op), lerp(hy, 380, op), false);
@@ -121,5 +121,5 @@ const SpilFaelles = (() => {
     }).catch(e => { console.error(e); boks.classList.add('fejl'); });
     return S;
   }
-  return { lav, B, clamp, lerp, glid, r, valg, rolig, sprog };
+  return { lav, figur, RIG, hent, B, clamp, lerp, glid, r, valg, rolig, sprog };
 })();
