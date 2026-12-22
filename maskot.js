@@ -349,9 +349,10 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     function findPlads(){
       // Telefon: ganske små, midt mellem navnet og sprogknappen
       if (innerWidth < 700) {
-        const l = menu.querySelector('.brand').getBoundingClientRect().right, h = menu.querySelector('.nav-hoejre').getBoundingClientRect().left, k = Math.min(.48, (h - l - 8) / BRED);
-        if (k < .4) return false;
-        el.style.left = (l + h - BRED * k) / 2 + 'px';
+        const l = menu.querySelector('.brand').getBoundingClientRect().right, h = menu.querySelector('.nav-hoejre').getBoundingClientRect().left, k = Math.max(.44, Math.min(.48, (h - l - 8) / BRED));
+        // Er der ikke plads mellem navnet og knapperne (de fleste telefoner, efter søgeknappen kom til), står de helt henne
+        // ved knapperne og rækker ind under slutningen af navnet, hvor der er luft ned til linjen
+        el.style.left = Math.min((l + h - BRED * k) / 2, h - 10 - BRED * k) + 'px';
         el.style.width = BRED * k + 'px';
         par.style.transform = `scale(${k})`;
         kort.style.left = '';
