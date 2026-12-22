@@ -2136,3 +2136,16 @@ html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:
   /* Luften ned til næste afsnit: toppen har ikke længere sine 56 px forneden, så de lægges på afsnittet under (96 px i alt, som resten af forsiden) */
   .h-forside+.s6-ankomst{padding-top:96px}
 }
+
+/* Historie: historier fra Landsbyhistorier.dk */
+.fh-lede a{color:inherit;text-decoration:underline;text-decoration-color:rgba(120,90,50,.45);text-underline-offset:3px}
+.fh-lede a:hover{color:var(--aeble);text-decoration-color:currentColor}
+.fh-liste{list-style:none;margin:0;padding:0;border-top:1px solid rgba(120,90,50,.22);max-width:860px}
+.fh-liste li{border-bottom:1px solid rgba(120,90,50,.22)}
+.fh-liste a{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:baseline;padding:16px 0;color:inherit;text-decoration:none}
+.fh-aar{font-size:16px;color:#6B5E48}
+.fh-t{display:flex;flex-direction:column;gap:3px;font-size:16.5px;line-height:1.5;color:#3A4A4E}
+.fh-t strong{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:20px;line-height:1.3;color:var(--blaek);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .15s}
+.fh-liste a:hover strong{text-decoration-color:var(--aeble)}
+@media(max-width:620px){.fh-liste a{grid-template-columns:1fr;gap:2px;padding:14px 0}.fh-aar{font-size:15px}}
+section:has(>.wrap>.fh-liste) .gren{display:none}
