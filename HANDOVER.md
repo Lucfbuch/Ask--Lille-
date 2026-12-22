@@ -260,10 +260,17 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 ## Æblespillet "Grib æblerne" (dec 2026)
 - `aeblespil.html` (også `en/` og `de/`): grib æblerne med kurven på ét minut. Rød og grøn giver 1 point, guld 5, rådden -3. Man vælger Askør eller Lilleør, og den anden hænger i træet. To kan spille sammen (A/D og piletaster, eller en finger hver). Bedste resultat huskes kun, mens siden er åben; intet gemmes på enheden, så `privatliv.html` passer stadig.
-- Link: "Spil spillet" på kortet "Hvem er vi?" (Lucas' ønske, `maskot.js`) og en linje under "Askø for børn" på Turist.
+- Link: spillet ligger nu på oversigten `spil.html` (se næste afsnit).
 - Siderne bygges af `python3 spil/byg.py` (menu og footer kommer fra `billedarkiv.html`, så byg igen, når de ændres). Tekster står i `spil/byg.py` og øverst i `aeblespil.js`. Tæl `V_JS`/`V_CSS` op i `spil/byg.py` ved ændringer.
 - Figurerne er de samme billeder, klippet i led (`images/spil/askoer.webp`, `lilleoer.webp`; mål i `RIG` i `aeblespil.js`). Skal de have nyt tøj, skal de klippes igen med `rig.py`. Den og `ting.py` (æbler, kurv, løv, græs) ligger i project-files `aeblespil/kilde/`. Baggrunden er Belindas foto af plantagen (`foraar-10`) uden fasanen.
 - `maskot.js` hentes ikke på spillets side.
+
+## Askør og Lilleørs spil, tre i alt (dec 2026)
+- `spil.html` er oversigten: et billede af de to øer, hvor man vælger spil. Den findes via "Spil et spil" og teksten på kortet "Hvem er vi?" (`maskot.js`) og en linje under "Askø for børn" på Turist. Den er med vilje ikke i menuen.
+- `faergespil.html` "Sejl til Bandholm": man styrer færgen op og ned, samler æblekasser og sejler uden om bøjer og både. Kragenæs er fælden (Lucas): omkørselsskiltet får færgen til at snurre rundt og koster 5 minutter, og så siger de "Uhh, jeg bliver helt ør!" (Lucas' ordspil). Til sidst kommer Lolland Kommune som final boss (Lucas' ønske): et ringbind, der kaster med sager. Man skal være ud for den, så kastes æblerne af sig selv. Resultatet er minutter, sammenlignet med de 45 til Kragenæs. Hold det til kommunen som ringbind, aldrig rigtige personer eller kommunens våben. Forhåndsvis bossen med `faergespil.html?boss`.
+- `vaettelysspil.html` "Find vættelys": stranden set oppefra. Vættelys 1 point, forstenet søpindsvin 3. Et tryk på en sten skubber den væk, og når alt er fundet, skyller en bølge nye sten op. Fakta er fra GEUS ("Danske forsteninger") og lex.dk (belemnitter, tordensten). Skriv ikke, at der er fundet vættelys netop på Askø, for det har vi ingen kilde på.
+- Koden: `spil-faelles.js` (figurer, lyd, paneler, ur) bruges af de to nye spil, `spil.css` af alle. Siderne bygges af `python3 spil/byg.py`. Tæl `V_FAELLES`/`V_NYE`/`V_SPILCSS` op dér ved ændringer. Intet gemmes på enheden.
+- Billederne i `images/spil/hav`, `images/spil/strand` og `univers*.webp` er lavet i Blender til os, så ingen fotorettigheder. Kilderne ligger i project-files `spilunivers/kilde/`.
 
 ## Leje af den gamle skole (PDF)
 

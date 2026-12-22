@@ -1,0 +1,125 @@
+// Fælles for "Sejl til Bandholm" (faergespil.js) og "Find vættelys" (vaettelysspil.js): figurerne, lyden, panelerne og uret.
+// Æblespillet har sin egen kode i aeblespil.js. Beskrivelse i HANDOVER.md. Intet bliver gemt på enheden.
+const SpilFaelles = (() => {
+  const RIG = {"a":{"lag":{"hoved":[0,0,322,269,72,40],"benV":[324,0,115,233,166,860],"benH":[441,0,117,233,388,860],"arm":[560,0,84,232,540,526],"krop":[0,271,205,211,184,500],"vink":[207,271,129,158,-2,456],"blad":[338,271,130,63,102,-2]},"h":1318,"akse":393,"skulder":[592,600],"haand":[640,925],"vinkled":[222,640],"hofte":885,"knae":1085,"saal":1312,"hals":[395,560],"blad":[352,56],"ojne":[[[285.1,392.1],[286.5,379.1],[293.2,364.3],[304.0,356.2],[316.2,354.8],[328.3,359.7],[336.4,371.0],[340.2,385.0],[331.0,388.8],[309.4,389.9]],[[430.4,366.7],[431.4,353.5],[437.7,338.6],[445.8,329.2],[456.6,325.1],[468.7,329.2],[476.8,340.0],[481.1,350.5],[466.0,353.5],[449.8,360.7],[439.0,367.8]]],"iris":[[321.6,374.2,17.5],[456.6,343.5,19]],"mund":[[313.5,438.0],[331.0,448.0],[358.0,456.9],[385.0,457.9],[412.0,453.4],[439.0,445.3],[466.0,429.1],[487.6,406.6]],"hud":"#dc9a78"},"l":{"lag":{"hoved":[0,0,302,249,-2,18],"benV":[304,0,110,220,98,804],"benH":[416,0,109,220,312,804],"arm":[527,0,93,206,438,510],"krop":[0,251,192,190,132,464],"vink":[194,251,108,157,460,392],"fletH":[304,251,50,132,428,386],"fletV":[356,251,63,127,68,392],"blad":[421,251,134,80,8,-2]},"h":1239,"akse":318.2,"skulder":[490.2,575.6],"haand":[552.2,859.9],"vinkled":[485.5,585],"hofte":819,"knae":1024.9,"saal":1230.8,"hals":[318.2,505.4],"blad":[264.4,49.1],"ojne":[[[215.0,348.0],[216.6,335.1],[224.5,324.0],[235.5,315.5],[248.2,314.6],[259.2,320.9],[267.1,333.5],[270.0,345.5],[251.3,347.1],[232.4,346.8]],[[354.0,330.0],[354.9,316.1],[358.7,301.9],[368.2,293.4],[384.0,291.8],[396.6,298.8],[405.5,309.8],[407.4,316.4],[390.3,318.3],[371.4,324.0]]],"iris":[[254.5,332.6,14.5],[390.3,306.0,14.5]],"mund":[[247.5,399.8],[267.1,407.7],[289.2,412.8],[311.3,413.4],[333.5,410.9],[355.6,403.0],[377.7,388.8],[395.1,373.6]],"hud":"#e0a07c","fletV":[146.2,403.6],"fletH":[479.7,397.8]}};
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k, glid = x => x * x * (3 - 2 * x), r = (a, b) => a + Math.random() * (b - a), valg = l => l[Math.floor(Math.random() * l.length)];
+  const rolig = matchMedia('(prefers-reduced-motion:reduce)').matches, sprog = document.documentElement.lang, rod = document.currentScript.src.replace(/spil-faelles\.js.*/, 'images/spil/');
+  const B = {};
+  const hent = navne => Promise.all(navne.map(n => new Promise((ok, nej) => { const i = B[n.split('/').pop()] = new Image(); i.onload = ok; i.onerror = nej; i.src = rod + n + '.webp?v=1'; })));
+
+  // ---------- Askør og Lilleør fra livet og op
+  const fjeder = (o, n, maal, stiv, daemp, dt) => { const v = n + 'v'; o[v] = (o[v] || 0) + ((maal - o[n]) * stiv - (o[v] || 0) * daemp) * dt; o[n] += o[v] * dt; };
+  const formOeje = p => { const q = new Path2D(), n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; q.moveTo(...m(p[n - 1], p[0])); for (let i = 0; i < n; i++) q.quadraticCurveTo(...p[i], ...m(p[i], p[(i + 1) % n])); return q; };
+  for (const R of Object.values(RIG)) { R.form = R.ojne.map(formOeje); R.ramme = R.ojne.map(p => { const x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }); }
+  function figur(navn) {
+    const R = RIG[navn], ark = navn === 'a' ? 'askoer' : 'lilleoer';
+    const g = { navn, tid: r(0, 9), hoved: 0, blad: 0, flet: 0, hop: 0, hopv: 0, ix: 0, iy: 0, luk: 0, mund: 0, blink: r(1, 4), lukker: 0, glad: 0, stor: false, oer: 0, kast: 0, kig: [0, 0], vink: 0 };
+    let c;
+    const lag = n => { const [x, y, w, h, X, Y] = R.lag[n]; c.drawImage(B[ark], x, y, w, h, X, Y, w * 2, h * 2); };
+    const om = (x, y, rot, f) => { c.save(); c.translate(x, y); c.rotate(rot); c.translate(-x, -y); f(); c.restore(); };
+    function arm(mx, my, spejl) {
+      const [sx, sy] = R.skulder, [hx, hy] = R.haand, k0 = Math.atan2(hy - sy, hx - sx), l0 = Math.hypot(hx - sx, hy - sy), sp = 2 * R.akse + (navn === 'a' ? 20 : 4);
+      const x = spejl ? sp - mx : mx, k1 = Math.atan2(my - sy, x - sx), l1 = Math.hypot(x - sx, my - sy);
+      c.save(); if (spejl) { c.translate(sp, 0); c.scale(-1, 1); }
+      c.translate(sx, sy); c.rotate(k1); c.scale(clamp(l1 / l0, .72, 1.08), 1); c.rotate(-k0); c.translate(-sx, -sy); lag('arm'); c.restore();
+    }
+    function ansigt() {
+      R.ojne.forEach((p, i) => {
+        const [x0, y0, x1, y1] = R.ramme[i], ir = R.iris[i][2], cx = (x0 + x1) / 2 + g.ix * (x1 - x0) * .20, cy = (y0 + y1) / 2 + 1 + g.iy * (y1 - y0) * .17;
+        c.save(); c.clip(R.form[i]);
+        if (g.oer > 0) { // helt ør: øjnene kører rundt
+          c.strokeStyle = '#3a1d10'; c.lineWidth = 5; c.beginPath(); const mx = (x0 + x1) / 2, my = (y0 + y1) / 2; for (let k = 0; k < 34; k++) { const v = k * .42 + g.tid * 9 * (i ? 1 : -1), l = k * .72; c.lineTo(mx + Math.cos(v) * l, my + Math.sin(v) * l); } c.stroke(); c.restore(); return;
+        }
+        const q = c.createRadialGradient(cx, cy + ir * .3, ir * .2, cx, cy, ir); q.addColorStop(0, '#24110a'); q.addColorStop(.5, '#3a1d10'); q.addColorStop(.85, '#5b3018'); q.addColorStop(1, '#1d0d07');
+        c.fillStyle = q; c.beginPath(); c.arc(cx, cy, ir, 0, 7); c.fill(); c.fillStyle = '#0a0504'; c.beginPath(); c.arc(cx, cy, ir * .5, 0, 7); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.arc(cx - ir * .34, cy - ir * .36, ir * .25, 0, 7); c.fill();
+        const lu = Math.max(g.luk, g.glad > .55 && g.stor ? 1 : 0);
+        if (lu > .03) { c.fillStyle = R.hud; c.fillRect(x0 - 4, y0 - 4, x1 - x0 + 8, (y1 - y0 + 8) * lu); }
+        c.restore();
+        if (lu > .6) { c.strokeStyle = 'rgba(60,26,16,.9)'; c.lineWidth = 4.5; c.lineCap = 'round'; const a = p[0], b = p.reduce((m, q) => q[0] > m[0] ? q : m), op = g.stor && g.glad > 0 ? -24 : 9; c.beginPath(); c.moveTo(a[0] + 2, a[1] - 5); c.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + op, b[0] - 3, b[1] - 5); c.stroke(); }
+      });
+      if (g.mund > .04) {
+        const p = R.mund, n = p.length - 1, ned = g.mund * 44, a = p[1], b = p[n - 1], m = p[Math.round(n / 2)];
+        const top = () => { c.moveTo(...a); for (let i = 1; i < n - 1; i++) c.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); c.lineTo(...b); };
+        c.save(); c.beginPath(); top(); c.bezierCurveTo(b[0] - 12, b[1] + ned, m[0] + 34, m[1] + ned * 1.25, m[0] - 4, m[1] + ned * 1.2); c.bezierCurveTo(m[0] - 40, m[1] + ned * 1.15, a[0] + 6, a[1] + ned * .75, a[0], a[1]); c.closePath();
+        c.fillStyle = '#5a1518'; c.fill(); c.save(); c.clip(); c.fillStyle = '#d9716a'; c.beginPath(); c.ellipse(m[0] - 2, m[1] + ned * 1.25, 38, ned * .55, -.08, 0, 7); c.fill();
+        c.strokeStyle = '#fbf3e6'; c.lineWidth = 9 * Math.min(1, g.mund * 1.6); c.beginPath(); top(); c.stroke(); c.restore(); c.strokeStyle = 'rgba(110,36,28,.85)'; c.lineWidth = 3; c.stroke(); c.restore();
+      }
+    }
+    g.jubel = (stor = false, t = .7) => { g.glad = t; g.stor = stor; if (!rolig && !g.hop) g.hopv = stor ? 900 : 560; };
+    g.trin = dt => {
+      g.tid += dt; g.oer = Math.max(0, g.oer - dt); g.glad = Math.max(0, g.glad - dt); g.kast = Math.max(0, g.kast - dt / .34); g.vink = Math.max(0, g.vink - dt); g.lukker = Math.max(0, g.lukker - dt);
+      if ((g.blink -= dt) < 0) { g.blink = Math.random() < .2 ? .22 : r(1.8, 5); g.lukker = .15; }
+      if (g.hop > 0 || g.hopv > 0) { g.hop += g.hopv * dt; g.hopv -= 4200 * dt; if (g.hop <= 0) g.hop = g.hopv = 0; }
+      const rok = g.oer > 0 ? Math.sin(g.tid * 5) * .22 : g.kig[0] * .06;
+      fjeder(g, 'hoved', rok, 120, 11, dt); fjeder(g, 'blad', Math.sin(g.tid * 1.9) * .06 - g.hopv * .0003, 150, 7, dt); fjeder(g, 'flet', -g.hoved * .8 - g.hopv * .0002, 90, 6.5, dt);
+      g.luk = lerp(g.luk, g.lukker > 0 ? 1 : 0, Math.min(1, dt * 38)); g.mund = lerp(g.mund, g.glad > 0 ? Math.min(1, g.glad * 3) : g.oer > 0 ? .5 : 0, Math.min(1, dt * 15));
+      const k = Math.min(1, dt * 10); g.ix = lerp(g.ix, g.kig[0], k); g.iy = lerp(g.iy, g.kig[1], k);
+    };
+    // x, y er livet; s er skalaen fra tegningens mål
+    g.tegn = (cc, x, y, s) => {
+      c = cc; c.save(); c.translate(x, y - g.hop * s); c.scale(s, s); c.translate(-R.akse, -R.hofte);
+      const aand = Math.sin(g.tid * 2.1) * 2.2, [hx, hy] = R.haand, side = 2 * R.akse - hx;
+      const vinker = g.vink > 0; if (vinker) om(...R.vinkled, (navn === 'a' ? 1 : -1) * (Math.sin(g.tid * 9) * .12 + .02), () => lag('vink'));
+      c.save(); c.translate(0, -aand);
+      om(...R.hals, g.hoved + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); });
+      c.restore(); lag('krop');
+      if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n));
+      const op = g.kast > 0 ? Math.sin(Math.min(1, (1 - g.kast) * 1.5) * Math.PI) : g.glad > 0 && g.stor ? 1 : 0;
+      if (!(vinker && navn === 'l')) arm(lerp(hx, hx + 150, op), lerp(hy, 380, op), false);
+      if (!(vinker && navn === 'a')) arm(g.glad > 0 && g.stor ? side - 150 : side, g.glad > 0 && g.stor ? 380 : hy, true);
+      c.restore();
+    };
+    return g;
+  }
+
+  // ---------- Lyd: små toner, lavet på stedet
+  let ac = null, stille = false;
+  function tone(f, t0, l, v, type = 'sine', f2 = f) { if (stille || !ac || ac.state !== 'running') return; const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t0; o.type = type; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(f2, n + l); g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v, n + .006); g.gain.exponentialRampToValueAtTime(.0004, n + l); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + l + .03); }
+  const lyde = {
+    find: () => { tone(659, 0, .12, .06); tone(988, .07, .22, .06); }, stor: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .07, .26, .06)), bump: () => { tone(180, 0, .16, .12, 'triangle', 90); tone(120, .1, .2, .09, 'triangle', 60); },
+    oer: () => { for (let i = 0; i < 5; i++) tone(520 - i * 50, i * .16, .2, .05, 'sine', 330 - i * 20); }, kast: () => tone(420, 0, .09, .04, 'triangle', 640), ram: () => { tone(260, 0, .1, .1, 'triangle', 150); tone(720, .01, .06, .03); }, sten: () => tone(240, 0, .05, .07, 'triangle', 170), tik: () => tone(880, 0, .05, .035),
+    boss: () => [196, 185, 175, 131].forEach((f, i) => tone(f, i * .2, i === 3 ? .7 : .2, .10, 'triangle')), horn: () => { tone(147, 0, .9, .09, 'triangle'); tone(185, 0, .9, .06, 'triangle'); }, slut: () => [659, 784, 1047].forEach((f, i) => tone(f, i * .14, .4, .06)), boelge: () => { for (let i = 0; i < 7; i++) tone(r(140, 260), i * .13, .3, .02, 'sine', 90); }
+  };
+
+  // ---------- Rammen om et spil: paneler, pause, mål og uret
+  function lav(sp) {
+    const boks = document.querySelector('.spil'), $ = q => boks.querySelector(q), [bag, ler] = boks.querySelectorAll('canvas');
+    const S = { boks, $, bag, ler, W: 0, H: 0, dpr: 1, ur: 0, tilstand: 'start', pause: false, hvem: 'a', fig: { a: figur('a'), l: figur('l') } };
+    const t = { da: ['Slå lyden til', 'Slå lyden fra'], en: ['Turn sound on', 'Turn sound off'], de: ['Ton einschalten', 'Ton ausschalten'] }[sprog] || ['', ''], hud = $('.spil-hud'), startP = $('.spil-start'), slutP = $('.spil-slut'), pauseP = $('.spil-pause'), lydK = $('.spil-lyd');
+    const fokus = el => el.focus({ preventScroll: true, focusVisible: false });
+    S.lyd = n => lyde[n]();
+    S.saetPause = p => { if (p && S.tilstand !== 'spil') return; S.pause = p; pauseP.hidden = !p; if (p) fokus($('.spil-videre')); };
+    S.start = hvem => {
+      if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume();
+      S.hvem = hvem; S.tilstand = 'spil'; startP.hidden = slutP.hidden = true; hud.hidden = false; boks.classList.add('koerer'); S.saetPause(false); boks.scrollIntoView({ block: 'end', behavior: 'instant' }); ler.focus({ preventScroll: true }); sp.start();
+    };
+    S.slut = (h, p, fakta) => { S.tilstand = 'slut'; hud.hidden = true; S.boble(null); $('.spil-slut h2').textContent = h; $('.spil-slut p').textContent = p; const f = $('.spil-fakta'); if (f) f.textContent = fakta || ''; slutP.hidden = false; boks.classList.remove('koerer'); fokus($('.spil-igen')); };
+    S.tilStart = () => { S.tilstand = 'start'; S.boble(null); hud.hidden = slutP.hidden = true; startP.hidden = false; boks.classList.remove('koerer'); sp.forfra(); fokus($('.spil-valg button')); };
+    // taleboble: sted() giver spidsen i billedet
+    const bob = $('.spil-boble'); let bobTid = 0, bobSted = null;
+    S.boble = (tekst, sted, tid = 2.2) => { bob.hidden = !tekst; if (!tekst) { bobTid = 0; return; } bob.textContent = tekst; bobSted = sted; bobTid = tid; bob.classList.remove('ny'); void bob.offsetWidth; bob.classList.add('ny'); bobFlyt(); };
+    const bobFlyt = () => { const [x, y] = bobSted(), b = bob.offsetWidth, bx = clamp(x - b * .3, 10, S.W - b - 10), by = Math.max(boks.querySelector('.hav-boss:not([hidden])') && bx + b > S.W * .4 ? (S.W < 700 ? 156 : 142) : 64, y - bob.offsetHeight - 14); bob.style.transform = `translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`; bob.style.setProperty('--spids', clamp(x - bx, 18, b - 18).toFixed(1) + 'px'); };
+    S.taler = () => bobTid > 0;
+    boks.querySelectorAll('.spil-valg button').forEach(k => { k.onclick = () => S.start(k.dataset.hvem); });
+    $('.spil-igen').onclick = () => S.start(S.hvem); $('.spil-videre').onclick = () => { S.saetPause(false); ler.focus({ preventScroll: true }); }; $('.spil-stop').onclick = () => { S.saetPause(false); S.tilStart(); };
+    $('.spil-pauseknap').onclick = () => S.saetPause(true); lydK.onclick = () => { stille = !stille; lydK.setAttribute('aria-pressed', stille); lydK.setAttribute('aria-label', t[stille ? 0 : 1]); };
+    ler.addEventListener('contextmenu', e => e.preventDefault());
+    addEventListener('keydown', e => { if (S.tilstand === 'spil' && !e.metaKey && !e.ctrlKey && (e.key === 'Escape' || e.key === 'p')) { S.saetPause(!S.pause); e.preventDefault(); } });
+    addEventListener('blur', () => S.saetPause(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) S.saetPause(true); });
+    S.punkt = e => { const b = boks.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    const maal = () => { const b = boks.getBoundingClientRect(), gW = S.W, gH = S.H; S.W = Math.round(b.width); S.H = Math.round(b.height); S.dpr = Math.min(2, devicePixelRatio || 1); ler.width = S.W * S.dpr; ler.height = S.H * S.dpr; sp.maal(gW, gH); };
+    let sidst = 0, ses = true;
+    const loekke = n => {
+      requestAnimationFrame(loekke); const dt = Math.min(.05, (n - sidst) / 1000); sidst = n; if (!ses || S.pause || document.hidden) return;
+      S.ur += dt; if (bobTid > 0) { bobTid -= dt; if (bobTid <= 0) bob.hidden = true; else bobFlyt(); }
+      S.fig.a.trin(dt); S.fig.l.trin(dt); sp.trin(dt); const c = ler.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.W, S.H); c.imageSmoothingQuality = 'medium'; sp.tegn(c);
+    };
+    S.koer = navne => hent(['askoer', 'lilleoer', ...navne]).then(() => {
+      maal(); sp.forfra(); new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== S.W || Math.round(b.height) !== S.H) maal(); }).observe(boks);
+      new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) S.saetPause(true); }).observe(boks); boks.classList.add('klar'); sidst = performance.now(); requestAnimationFrame(loekke);
+    }).catch(e => { console.error(e); boks.classList.add('fejl'); });
+    return S;
+  }
+  return { lav, B, clamp, lerp, glid, r, valg, rolig, sprog };
+})();

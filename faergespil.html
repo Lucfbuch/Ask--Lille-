@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="chrome" content="nointentdetection">
+<title>Sejl til Bandholm · Askø & Lilleø</title>
+<link rel="alternate" hreflang="da" href="https://askoe-lilleoe.dk/faergespil.html">
+<link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/faergespil.html">
+<link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/faergespil.html">
+<link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/faergespil.html">
+<meta name="description" content="Et lille spil med Askør og Lilleør. Sejl færgen fra Askø til Bandholm, og pas på omkørslen til Kragenæs.">
+<link rel="icon" href="images/favicon-96.png?v=2" sizes="96x96" type="image/png">
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Askø & Lilleø">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Sejl til Bandholm · Askø & Lilleø">
+<meta property="og:description" content="Et lille spil med Askør og Lilleør. Sejl færgen fra Askø til Bandholm, og pas på omkørslen til Kragenæs.">
+<meta property="og:url" content="https://askoe-lilleoe.dk/faergespil.html">
+<meta property="og:image" content="https://askoe-lilleoe.dk/images/del/faergespil.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Askø & Lilleø">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="styles.css?v=132">
+<link rel="stylesheet" href="aeblespil.css?v=1">
+<link rel="stylesheet" href="spil.css?v=1">
+</head>
+<body class="mag">
+
+<nav class="top">
+  <div class="overfart" aria-hidden="true"><svg class="k-faerge" viewBox="0 0 80 30" width="80" height="30" aria-hidden="true"><line x1="42" y1="0.5" x2="42" y2="4" stroke="#1D3B64" stroke-width="1"/><rect x="29" y="3.5" width="26" height="2.2" rx=".8" fill="#E8892B"/><rect x="30.5" y="5.4" width="23" height="6" fill="#fff" stroke="#1D3B64" stroke-width=".7"/><rect x="33" y="6.8" width="18" height="1.9" fill="#1D3B64"/><rect x="6" y="11" width="68" height="5.2" fill="#fff" stroke="#1D3B64" stroke-width=".7"/><path d="M1.5 16 H78.5 L74.5 24.5 H5.5 Z" fill="#2C6FA8" stroke="#1D3B64" stroke-width=".7"/><path d="M3.6 20.5 H76.4 L74.5 24.5 H5.5 Z" fill="#1D3B64"/><line x1="5.5" y1="24.6" x2="74.5" y2="24.6" stroke="#C13B2A" stroke-width="1.4"/><path d="M6 11 L2 15.5 M74 11 L78 15.5" stroke="#1D3B64" stroke-width=".8"/></svg></div>
+  <div class="wrap nav-inner nav-delt">
+    <ul class="nav-links nav-venstre">
+      <li><a href="turist.html">Turist</a></li>
+      <li><a href="sejlere.html">Sejlere</a></li>
+      <li><a href="oebo.html">Øbo</a></li>
+    </ul>
+    <a class="brand" href="index.html">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" role="img" aria-label="o" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
+    <div class="nav-hoejre">
+      <ul class="nav-links nav-hoejre-links">
+        <li><a href="historie.html">Historie</a></li>
+        <li><a href="kalender.html">Kalender</a></li>
+      </ul>
+      <div class="sprog" aria-label="Sprog"><a href="faergespil.html" lang="da" aria-current="page">DA</a><a href="en/faergespil.html" hreflang="en" lang="en">EN</a><a href="de/faergespil.html" hreflang="de" lang="de">DE</a></div>
+      <a class="nav-cta" href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">Book færgen</a>
+      <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="spil spil-hav" role="region" aria-label="Sejl til Bandholm">
+  <canvas aria-hidden="true"></canvas>
+  <canvas tabindex="-1" aria-label="Sejl til Bandholm"></canvas>
+
+  <div class="spil-hud" hidden>
+    <div class="spil-point" role="img" aria-label="Æbler"><img src="images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>5</b></div>
+    <div class="spil-tid hav-min" role="img" aria-label="Minutter undervejs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><span><b>0</b> min.</span></div>
+    <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+  <div class="hav-vej" aria-hidden="true" hidden><span>Askø</span><div><i></i></div><span>Bandholm</span></div>
+  <div class="hav-boss" aria-hidden="true" hidden><span>Lolland Kommune</span><div><i></i></div></div>
+  <div class="hav-banner" aria-hidden="true" hidden><small>Final boss</small>Lolland Kommune</div>
+  <div class="spil-boble" aria-hidden="true" hidden></div>
+
+  <div class="spil-panel spil-start">
+    <h1>Sejl til Bandholm</h1>
+    <p>Styr færgen fra Askø til Bandholm så hurtigt, du kan. Lige før havnen venter Lolland Kommune.</p>
+    <ul class="spil-regler">
+      <li><img src="images/spil/hav/kasse.webp?v=1" alt="">Saml æbler</li>
+      <li><img src="images/spil/hav/omkoersel.webp?v=1" alt="">Ikke den vej</li>
+      <li><img src="images/spil/hav/sejlbaad.webp?v=1" alt="">Sejl udenom</li>
+    </ul>
+    <p class="spil-hvem">Hvem skal være kaptajn?</p>
+    <div class="spil-valg">
+      <button type="button" class="spil-knap" data-hvem="a">Askør</button>
+      <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
+    </div>
+    <p class="spil-smaa"><span class="spil-pc">Styr med musen eller med pil op og ned.</span><span class="spil-mobil">Træk færgen op og ned med fingeren.</span></p>
+    <a class="spil-alle" href="spil.html">Alle spil</a>
+  </div>
+
+  <div class="spil-panel spil-slut" role="status" hidden>
+    <h2></h2>
+    <p></p>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">Spil igen</button><a class="spil-knap lys" href="spil.html">Alle spil</a></div>
+  </div>
+
+  <div class="spil-panel spil-pause" hidden>
+    <h2>Pause</h2>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-videre">Spil videre</button><button type="button" class="spil-knap lys spil-stop">Stop spillet</button></div>
+  </div>
+  <p class="spil-panel spil-fejl">Spillet kunne ikke hentes. Prøv at åbne siden igen.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html">Askø <span class="og"><svg class="aeble-o" width="12" height="14" viewBox="0 0 20 22" preserveAspectRatio="none" role="img" aria-label="o" focusable="false"><path class="blad" fill="#5E9E46" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" fill="#C13B2A" fill-rule="evenodd" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2ZM10 9.3a3.5 4.5 0 1 0 0 9 3.5 4.5 0 1 0 0-9Z"/></svg>g</span> Lilleø</a>
+        <p>I samarbejde med Askø/Lilleø Beboerforening.<br>Smålandshavets perler, og vi elsker turister.</p>
+      </div>
+      <div>
+        <h3 class="foot-h">Sider</h3>
+        <ul>
+          <li><a href="turist.html">Turist</a></li>
+          <li><a href="sejlere.html">Sejlere</a></li>
+          <li><a href="oebo.html">Øbo & sommerhusbeboer</a></li>
+          <li><a href="historie.html">Historie</a></li>
+          <li><a href="kalender.html">Kalender</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Følg med</h3>
+        <ul>
+          <li><a href="kalender.html#grupper">Facebook-grupper</a></li>
+          <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
+          <li><a href="https://www.visitlolland-falster.dk/oe-ferie-i-smaalandsfarvandet">Æbleøerne</a></li>
+        </ul>
+        <h3 class="foot-h foot-kontakt">Kontakt</h3>
+        <ul>
+          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bund">
+      <div class="foot-om">
+        <h3 class="foot-h">Visionen med siden</h3>
+        <p>Alle skal nemt kunne finde det praktiske om Askø og Lilleø, læse om livet på øerne før og nu og se, hvad der sker for tiden. Det gælder både øboer, sommerhusbeboere, sejlere og turister.</p>
+        <p>Hjemmesiden er lavet i øernes ånd, frivilligt og uden fortjeneste, af Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
+      </div>
+      <a class="foot-privat" href="privatliv.html">Privatliv og cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=77"></script>
+<script src="spil-faelles.js?v=1"></script>
+<script src="faergespil.js?v=1"></script>
+</body>
+</html>

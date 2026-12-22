@@ -25,7 +25,7 @@
   if (!bund && !forside) return;
 
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', hjaelp: ['Du kan også hjælpe os med at ', 'gribe æblerne i spillet', '.'], mere: 'Fortæl mig noget', spil: 'Spil spillet', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
+    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', hjaelp: ['Vi har også ', 'tre små spil om øerne', ', som du kan prøve.'], mere: 'Fortæl mig noget', spil: 'Spil et spil', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
       'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
       'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
       'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
@@ -36,7 +36,7 @@
       'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
       'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
       'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', hjaelp: ['You can also help us ', 'catch the apples in the game', '.'], mere: 'Tell me something', spil: 'Play the game', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
+    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', hjaelp: ['We also have ', 'three little games about the islands', ' for you to try.'], mere: 'Tell me something', spil: 'Play a game', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
       'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
       'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
       'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
@@ -47,7 +47,7 @@
       'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
       'In the old days, cows were sailed over to Lilleø to graze.',
       'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', hjaelp: ['Du kannst uns auch helfen, ', 'im Spiel die Äpfel zu fangen', '.'], mere: 'Erzähl mir etwas', spil: 'Zum Spiel', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
+    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', hjaelp: ['Wir haben auch ', 'drei kleine Spiele über die Inseln', ', die du ausprobieren kannst.'], mere: 'Erzähl mir etwas', spil: 'Spiel etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
       '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
       'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
       'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
@@ -273,7 +273,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     const kort = document.createElement('section');
     kort.className = 'askoer'; kort.hidden = true;
     kort.setAttribute('aria-label', 'Askør og Lilleør');
-    kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><a href="aeblespil.html">${t.spil}</a><button type="button">${t.luk}</button></div>`;
+    kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><a href="spil.html">${t.spil}</a><button type="button">${t.luk}</button></div>`;
     const navn = kort.querySelector('h2'), tekst = kort.querySelector('p'), [mere, luk] = kort.querySelectorAll('button');
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
@@ -348,7 +348,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     };
     const lukKort = () => { if (!kort.hidden) { kort.hidden = true; if (scrollY < 8) op(); } };
     const visKort = () => {
-      navn.textContent = t.navn; tekst.innerHTML = `${t.om} ${t.hjaelp[0]}<a href="aeblespil.html">${t.hjaelp[1]}</a>${t.hjaelp[2]}`; mere.textContent = t.mere;
+      navn.textContent = t.navn; tekst.innerHTML = `${t.om} ${t.hjaelp[0]}<a href="spil.html">${t.hjaelp[1]}</a>${t.hjaelp[2]}`; mere.textContent = t.mere;
       kort.hidden = false; ned();
       mere.focus({ preventScroll: true, focusVisible: false });
     };

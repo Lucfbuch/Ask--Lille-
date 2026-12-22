@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bygger aeblespil.html på da, en og de.
+"""Bygger spillene på da, en og de: spil.html (oversigten), aeblespil.html, faergespil.html og vaettelysspil.html.
 
 Menu, footer og versionsnumre tages fra billedarkiv.html, så byg igen, hvis de ændres:
     python3 spil/byg.py
@@ -8,23 +8,24 @@ import re
 from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
-V_JS, V_CSS = 1, 1
+V_JS, V_CSS = 1, 1  # aeblespil.js og aeblespil.css
+V_FAELLES, V_NYE, V_SPILCSS = 1, 1, 1  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
                ind='Askør og Lilleør plukker æbler på Lilleø. Grib så mange, du kan, på ét minut.', hvem='Hvem vil du være?', begge='Begge to (to spillere)',
                pc='Styr med musen eller piletasterne. Er I to, bruger Askør A og D, og Lilleør bruger pilene.', mobil='Træk med fingeren. Er I to, bruger I en finger hver.',
                regler='Point', igen='Spil igen', skift='Vælg en anden', pause='Pause', videre='Spil videre', stop='Stop spillet', lyd='Slå lyden fra', tid='Tid tilbage', point='Point',
-               fejl='Spillet kunne ikke hentes. Prøv at åbne siden igen.', bane='Æblespillet', ens='Røde og grønne æbler', guld='Guldæbler', raad='Rådne æbler'),
+               fejl='Spillet kunne ikke hentes. Prøv at åbne siden igen.', bane='Æblespillet', alle='Alle spil', ens='Røde og grønne æbler', guld='Guldæbler', raad='Rådne æbler'),
     'en': dict(titel='Catch the apples', beskr='A little game with Askør and Lilleør. Catch the apples from the trees on Lilleø before they hit the grass.',
                ind='Askør and Lilleør are picking apples on Lilleø. Catch as many as you can in one minute.', hvem='Who do you want to be?', begge='Both (two players)',
                pc='Use the mouse or the arrow keys. With two players, Askør uses A and D, and Lilleør uses the arrows.', mobil='Drag with your finger. With two players, use one finger each.',
                regler='Points', igen='Play again', skift='Choose another', pause='Paused', videre='Carry on', stop='Stop the game', lyd='Turn sound off', tid='Time left', point='Points',
-               fejl='The game could not be loaded. Try opening the page again.', bane='The apple game', ens='Red and green apples', guld='Golden apples', raad='Rotten apples'),
+               fejl='The game could not be loaded. Try opening the page again.', bane='The apple game', alle='All games', ens='Red and green apples', guld='Golden apples', raad='Rotten apples'),
     'de': dict(titel='Fang die Äpfel', beskr='Ein kleines Spiel mit Askør und Lilleør. Fang die Äpfel von den Bäumen auf Lilleø, bevor sie ins Gras fallen.',
                ind='Askør und Lilleør pflücken Äpfel auf Lilleø. Fang in einer Minute so viele, wie du kannst.', hvem='Wer möchtest du sein?', begge='Beide (zwei Spieler)',
                pc='Steuere mit der Maus oder den Pfeiltasten. Zu zweit nimmt Askør A und D, und Lilleør nimmt die Pfeile.', mobil='Zieh mit dem Finger. Zu zweit nimmt jeder einen Finger.',
                regler='Punkte', igen='Noch einmal', skift='Andere Figur', pause='Pause', videre='Weiterspielen', stop='Spiel beenden', lyd='Ton ausschalten', tid='Verbleibende Zeit', point='Punkte',
-               fejl='Das Spiel konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', bane='Das Apfelspiel', ens='Rote und grüne Äpfel', guld='Goldene Äpfel', raad='Faule Äpfel'),
+               fejl='Das Spiel konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', bane='Das Apfelspiel', alle='Alle Spiele', ens='Rote und grüne Äpfel', guld='Goldene Äpfel', raad='Faule Äpfel'),
 }
 
 
@@ -34,18 +35,32 @@ def en(s, *a, **k):
     return ny
 
 
+def hoved(sprog, fil, titel, beskr, css, js):
+    """Menu, hoved og footer fra billedarkiv.html, klar til et nyt <main>."""
+    mappe, p = (ROD, '') if sprog == 'da' else (ROD / sprog, '../')
+    s = (mappe / 'billedarkiv.html').read_text()
+    s = en(s, r'<title>.*?</title>', f'<title>{titel} · Askø & Lilleø</title>')
+    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel} · Askø & Lilleø')
+    s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
+    s = en(s, r'images/del/[a-z-]+\.jpg', f'images/del/{fil}.jpg')
+    s = s.replace('billedarkiv.html', fil + '.html')
+    s = en(s, r'<a class="aktiv" href=', '<a href=')
+    s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', r'\g<1>' + ''.join(f'\n<link rel="stylesheet" href="{p}{c}">' for c in css))
+    s = en(s, r'<script src="[^"]*billedarkiv\.js\?v=\d+"></script>\n?', ''.join(f'<script src="{p}{q}"></script>\n' for q in js))
+    return mappe / (fil + '.html'), p, s
+
+
+def ind(s, main):
+    a, z = s.index('<main>'), s.index('</main>') + 7
+    return s[:a] + main + s[z:]
+
+
+CSS = [f'aeblespil.css?v={V_CSS}', f'spil.css?v={V_SPILCSS}']
+
+
 def byg(sprog):
     t = SPROG[sprog]
-    mappe = ROD if sprog == 'da' else ROD / sprog
-    p = '' if sprog == 'da' else '../'
-    s = (mappe / 'billedarkiv.html').read_text()
-    s = en(s, r'<title>.*?</title>', f'<title>{t["titel"]} · Askø & Lilleø</title>')
-    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{t["titel"]} · Askø & Lilleø')
-    s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{t["beskr"]}')
-    s = en(s, r'images/del/[a-z-]+\.jpg', 'images/del/aeblespil.jpg')
-    s = s.replace('billedarkiv.html', 'aeblespil.html')
-    s = en(s, r'<a class="aktiv" href=', '<a href=')
-    s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', rf'\g<1>\n<link rel="stylesheet" href="{p}aeblespil.css?v={V_CSS}">')
+    fil, p, s = hoved(sprog, 'aeblespil', t['titel'], t['beskr'], CSS, [f'aeblespil.js?v={V_JS}'])
     img = lambda n: f'<img src="{p}images/spil/{n}.webp?v=1" alt="" width="160" height="160">'
     main = f'''<main>
 <div class="spil" role="region" aria-label="{t['bane']}">
@@ -74,12 +89,14 @@ def byg(sprog):
       <button type="button" class="spil-knap lys" data-hvem="begge">{t['begge']}</button>
     </div>
     <p class="spil-smaa"><span class="spil-pc">{t['pc']}</span><span class="spil-mobil">{t['mobil']}</span></p>
+    <a class="spil-alle" href="spil.html">{t['alle']}</a>
   </div>
 
   <div class="spil-panel spil-slut" role="status" hidden>
     <h2></h2>
     <p></p>
     <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{t['igen']}</button><button type="button" class="spil-knap lys spil-skift">{t['skift']}</button></div>
+    <a class="spil-alle" href="spil.html">{t['alle']}</a>
   </div>
 
   <div class="spil-panel spil-pause" hidden>
@@ -89,12 +106,138 @@ def byg(sprog):
   <p class="spil-panel spil-fejl">{t['fejl']}</p>
 </div>
 </main>'''.replace('.500', '.5').replace('.200', '.2').replace('.600', '.6').replace('.800', '.8')
-    a, z = s.index('<main>'), s.index('</main>') + 7
-    s = s[:a] + main + s[z:]
-    s = en(s, r'billedarkiv\.js\?v=\d+', f'aeblespil.js?v={V_JS}')
-    (mappe / 'aeblespil.html').write_text(s)
+    fil.write_text(ind(s, main))
+
+
+# ---------- Sejl til Bandholm og Find vættelys
+NYE = {
+    'faergespil': {
+        'da': dict(titel='Sejl til Bandholm', beskr='Et lille spil med Askør og Lilleør. Sejl færgen fra Askø til Bandholm, og pas på omkørslen til Kragenæs.',
+                   ind='Styr færgen fra Askø til Bandholm så hurtigt, du kan. Lige før havnen venter Lolland Kommune.',
+                   regler=[('hav/kasse', 'Saml æbler'), ('hav/omkoersel', 'Ikke den vej'), ('hav/sejlbaad', 'Sejl udenom')], hvem='Hvem skal være kaptajn?',
+                   pc='Styr med musen eller med pil op og ned.', mobil='Træk færgen op og ned med fingeren.', point='Æbler', min='Minutter undervejs', enhed='min.', boss='Lolland Kommune', final='Final boss'),
+        'en': dict(titel='Sail to Bandholm', beskr='A little game with Askør and Lilleør. Sail the ferry from Askø to Bandholm and watch out for the detour to Kragenæs.',
+                   ind='Steer the ferry from Askø to Bandholm as fast as you can. Lolland Municipality is waiting just before the harbour.',
+                   regler=[('hav/kasse', 'Collect apples'), ('hav/omkoersel', 'Not that way'), ('hav/sejlbaad', 'Steer clear')], hvem='Who should be captain?',
+                   pc='Steer with the mouse or the up and down arrows.', mobil='Drag the ferry up and down with your finger.', point='Apples', min='Minutes on the way', enhed='min', boss='Lolland Municipality', final='Final boss'),
+        'de': dict(titel='Auf nach Bandholm', beskr='Ein kleines Spiel mit Askør und Lilleør. Fahr mit der Fähre von Askø nach Bandholm und meide die Umleitung nach Kragenæs.',
+                   ind='Steuere die Fähre so schnell du kannst von Askø nach Bandholm. Kurz vor dem Hafen wartet die Kommune Lolland.',
+                   regler=[('hav/kasse', 'Äpfel sammeln'), ('hav/omkoersel', 'Nicht da lang'), ('hav/sejlbaad', 'Ausweichen')], hvem='Wer soll Kapitän sein?',
+                   pc='Steuere mit der Maus oder den Pfeilen nach oben und unten.', mobil='Zieh die Fähre mit dem Finger nach oben und unten.', point='Äpfel', min='Minuten unterwegs', enhed='Min.', boss='Kommune Lolland', final='Endgegner'),
+    },
+    'vaettelysspil': {
+        'da': dict(titel='Find vættelys', beskr='Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.',
+                   ind='Et vættelys er den forstenede spids af en blæksprutte, der levede i havet for over 66 millioner år siden.', tegning='Den brune spids er det, der blev til vættelyset.',
+                   regler=[('v', 'Vættelys', '1'), ('s', 'Forstenet søpindsvin', '3')], hvem='Hvem skal med på stranden?',
+                   pc='Klik på dem, du finder. Du kan skubbe stenene væk med et klik.', mobil='Tryk på dem, du finder. Du kan skubbe stenene væk med et tryk.', point='Point', tid='Tid tilbage'),
+        'en': dict(titel='Find the belemnites', beskr='A little game with Askør and Lilleør. Find belemnites and fossil sea urchins among the stones on the beach.',
+                   ind='A belemnite is the fossil tip of a squid-like animal that lived in the sea more than 66 million years ago.', tegning='The brown tip is the part that turned into the fossil.',
+                   regler=[('v', 'Belemnite', '1'), ('s', 'Fossil sea urchin', '3')], hvem='Who is coming to the beach?',
+                   pc='Click the ones you find. A click also pushes stones aside.', mobil='Tap the ones you find. A tap also pushes stones aside.', point='Points', tid='Time left'),
+        'de': dict(titel='Finde Donnerkeile', beskr='Ein kleines Spiel mit Askør und Lilleør. Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen am Strand.',
+                   ind='Ein Donnerkeil ist die versteinerte Spitze eines Tintenfischs, der vor über 66 Millionen Jahren im Meer lebte.', tegning='Aus der braunen Spitze wurde der Donnerkeil.',
+                   regler=[('v', 'Donnerkeil', '1'), ('s', 'Versteinerter Seeigel', '3')], hvem='Wer kommt mit an den Strand?',
+                   pc='Klick an, was du findest. Mit einem Klick schiebst du auch Steine weg.', mobil='Tipp an, was du findest. So schiebst du auch Steine weg.', point='Punkte', tid='Verbleibende Zeit'),
+    },
+}
+LYD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
+UR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg>'
+
+
+def byg_ny(sprog, navn):
+    f, t = SPROG[sprog], NYE[navn][sprog]
+    fil, p, s = hoved(sprog, navn, t['titel'], t['beskr'], CSS, [f'spil-faelles.js?v={V_FAELLES}', f'{navn}.js?v={V_NYE}'])
+    hav = navn == 'faergespil'
+    if hav:
+        regler = ''.join(f'\n      <li><img src="{p}images/spil/{i}.webp?v=1" alt="">{x}</li>' for i, x in t['regler'])
+        tegning = fakta = ''
+        hud = f'''<div class="spil-point" role="img" aria-label="{t['point']}"><img src="{p}images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>5</b></div>
+    <div class="spil-tid hav-min" role="img" aria-label="{t['min']}">{UR}<span><b>0</b> {t['enhed']}</span></div>'''
+        ekstra = f'''
+  <div class="hav-vej" aria-hidden="true" hidden><span>Askø</span><div><i></i></div><span>Bandholm</span></div>
+  <div class="hav-boss" aria-hidden="true" hidden><span>{t['boss']}</span><div><i></i></div></div>
+  <div class="hav-banner" aria-hidden="true" hidden><small>{t['final']}</small>{t['boss']}</div>'''
+    else:
+        regler = ''.join(f'\n      <li><span class="vaet-ikon {i}" aria-hidden="true"></span>{x}: {n}</li>' for i, x, n in t['regler'])
+        tegning = f'\n    <figure class="vaet-tegning"><img src="{p}images/spil/strand/blaeksprutte.webp?v=1" alt="" width="640" height="162"><figcaption>{t["tegning"]}</figcaption></figure>'
+        fakta = '\n    <p class="spil-fakta"></p>'
+        hud = f'''<div class="spil-point" role="img" aria-label="{t['point']}"><span class="vaet-ikon v"></span><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="{t['tid']}">{UR}<b>60</b></div>'''
+        ekstra = ''
+    main = f'''<main>
+<div class="spil {'spil-hav' if hav else 'spil-strand'}" role="region" aria-label="{t['titel']}">
+  <canvas aria-hidden="true"></canvas>
+  <canvas tabindex="-1" aria-label="{t['titel']}"></canvas>
+
+  <div class="spil-hud" hidden>
+    {hud}
+    <button type="button" class="spil-lyd" aria-pressed="false" aria-label="{f['lyd']}">{LYD}</button>
+    <button type="button" class="spil-pauseknap" aria-label="{f['pause']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>{ekstra}
+  <div class="spil-boble" aria-hidden="true" hidden></div>
+
+  <div class="spil-panel spil-start">
+    <h1>{t['titel']}</h1>
+    <p>{t['ind']}</p>{tegning}
+    <ul class="spil-regler">{regler}
+    </ul>
+    <p class="spil-hvem">{t['hvem']}</p>
+    <div class="spil-valg">
+      <button type="button" class="spil-knap" data-hvem="a">Askør</button>
+      <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
+    </div>
+    <p class="spil-smaa"><span class="spil-pc">{t['pc']}</span><span class="spil-mobil">{t['mobil']}</span></p>
+    <a class="spil-alle" href="spil.html">{f['alle']}</a>
+  </div>
+
+  <div class="spil-panel spil-slut" role="status" hidden>
+    <h2></h2>
+    <p></p>{fakta}
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{f['igen']}</button><a class="spil-knap lys" href="spil.html">{f['alle']}</a></div>
+  </div>
+
+  <div class="spil-panel spil-pause" hidden>
+    <h2>{f['pause']}</h2>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-videre">{f['videre']}</button><button type="button" class="spil-knap lys spil-stop">{f['stop']}</button></div>
+  </div>
+  <p class="spil-panel spil-fejl">{f['fejl']}</p>
+</div>
+</main>'''
+    fil.write_text(ind(s, main))
+
+
+# ---------- Oversigten med de to øer
+UNI = {
+    'da': dict(titel='Askør og Lilleørs spil', beskr='Tre små spil om Askø og Lilleø: grib æblerne, sejl færgen til Bandholm og find vættelys på stranden.', ind='Tre små spil om øerne. Vælg et sted på kortet.',
+               a=('Grib æblerne', 'I plantagen på Lilleø'), f=('Sejl til Bandholm', 'Uden om Kragenæs'), v=('Find vættelys', 'Mellem stenene på stranden')),
+    'en': dict(titel='Games with Askør and Lilleør', beskr='Three little games about Askø and Lilleø: catch the apples, sail the ferry to Bandholm and find belemnites on the beach.', ind='Three little island games. Pick a place on the map.',
+               a=('Catch the apples', 'In the orchard on Lilleø'), f=('Sail to Bandholm', 'Steer clear of Kragenæs'), v=('Find the belemnites', 'Among the stones on the beach')),
+    'de': dict(titel='Spiele mit Askør und Lilleør', beskr='Drei kleine Spiele über Askø und Lilleø: Äpfel fangen, mit der Fähre nach Bandholm fahren und Donnerkeile am Strand finden.', ind='Drei kleine Spiele über die Inseln. Wähl einen Ort auf der Karte.',
+               a=('Fang die Äpfel', 'In der Plantage auf Lilleø'), f=('Auf nach Bandholm', 'Vorbei an Kragenæs'), v=('Finde Donnerkeile', 'Zwischen den Steinen am Strand')),
+}
+
+
+def byg_uni(sprog):
+    t = UNI[sprog]
+    fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [])
+    link = lambda k, h: f'<a class="uni-spil uni-{k}" href="{h}.html"><span><b>{t[k][0]}</b>{t[k][1]}</span></a>'
+    u = f'{p}images/spil/univers'
+    fil.write_text(ind(s, f'''<main>
+<div class="uni">
+  <div class="uni-tekst"><h1>{t['titel']}</h1><p>{t['ind']}</p></div>
+  <div class="uni-kort">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="{u}-hoej.webp?v=1" width="1100" height="1760"><img src="{u}.webp?v=1" srcset="{u}-m.webp?v=1 1200w, {u}.webp?v=1 2200w" sizes="100vw" alt="" width="2200" height="1240" fetchpriority="high"></picture>
+    {link('a', 'aeblespil')}
+    {link('f', 'faergespil')}
+    {link('v', 'vaettelysspil')}
+  </div>
+</div>
+</main>'''))
 
 
 for sprog in SPROG:
     byg(sprog)
-print('Byggede 3 sider')
+    byg_uni(sprog)
+    for navn in NYE:
+        byg_ny(sprog, navn)
+print('Byggede 12 sider')
