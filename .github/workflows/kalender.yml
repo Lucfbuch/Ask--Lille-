@@ -37,4 +37,9 @@ jobs:
           git add data/kalender.json
           if git diff --cached --quiet; then echo "Ingen ændringer"; exit 0; fi
           git commit -m "Kalender: opdateret fra Facebook-grupperne"
-          git push
+          # Andre kan have lagt noget ind imens, så hent det nyeste først.
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep 5
+          done
+          exit 1

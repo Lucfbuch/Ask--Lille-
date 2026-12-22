@@ -183,7 +183,7 @@ Svar KUN med JSON i denne form:
 }}]}}
 
 Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Gløgg og æbleskiver på Krukken" eller
-"Julebanko i forsamlingshuset". Undgå tomme titler som "Åbent hus", "Åbent på øen" eller "Arrangement", og skriv ingen datoer i titlen.
+"Julebanko i forsamlingshuset". Skriv "Åbent på Askø-Krukken" om caféens åbningsdage (det hedder "på Krukken", ikke "i"). Undgå tomme titler som "Åbent hus", "Åbent på øen" eller "Arrangement", og skriv ingen datoer i titlen.
 Find stedet i opslaget, kommentarerne, "ekstra", gruppens navn (Askø Købmandshandel = købmanden) eller i "slaaet_op_af",
 når det er en forretning eller forening (fx Askø-Krukken = caféen Krukken). Skriv aldrig privatpersoners navne.
 "sted" er et konkret sted (fx "Askø-Krukken", "Købmanden", "Forsamlingshuset"), ikke bare "Askø og Lilleø"; ellers null. "kort" er én almindelig sætning på højst 110 tegn.
