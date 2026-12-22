@@ -28,7 +28,8 @@ jobs:
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN mangler under Settings → Secrets → Actions"; exit 1; fi
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY mangler under Settings → Secrets → Actions"; exit 1; fi
-          python3 kalender-robot/hent.py
+          # Startet i hånden læser den fem uger tilbage, ellers kun de nyeste opslag (fem uger om mandagen).
+          python3 kalender-robot/hent.py ${{ github.event_name == 'workflow_dispatch' && '--bred' || '' }}
       - name: Gem kalenderen
         run: |
           git config user.name "kalender-robot"
