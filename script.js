@@ -353,7 +353,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (!document.querySelector('.spil') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
     // Askør og Lilleør, øernes æblegnomer. På computer og telefon, ikke på tablet og ikke i æblespillet, hvor de selv er med.
     const m = document.createElement('script');
-    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=11');
+    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=12');
     document.body.appendChild(m);
   }
 
