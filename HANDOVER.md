@@ -282,3 +282,16 @@ Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem 
 
 - "Askø på film" (`#film` på Turist, da/en/de) er kun links til TV Midtvest og YouTube. Indlejr ikke afspillerne, for de sætter cookies.
 - "Affald" under "Det praktiske" på Øbo linker til REFA's side om Askø Containerplads. Skriv ikke åbningstider eller regler; den frie adgang er en forsøgsordning hos REFA.
+
+## Forsidens top på pc: luftfotoet (22. dec 2026)
+
+- På pc (fra 901 px) er de fem billeder i toppen skiftet ud med luftfotoet af begge øer. Teksten står i havet til venstre, øerne til højre, menuen er den samme lyse bjælke. Lucas valgte det blandt mange skitser (project-files `pc-top-luftfoto/`, nr. 6). Telefon og tablet (til og med 900 px) er uændret. CSS-blokken "Forsidens top på pc" står sidst i styles.css.
+- Billedet (`images/front-oer-pc.webp/.jpg`) laves af `forside-top/luftfoto_pc.py` ud fra `images/hero-luftfoto-oer.jpg`. Scriptet toner havet ud mod venstre i billedets egne kantfarver, men holder Askø og havnen skarpe. Farvelisten `KV` i scriptet og `--kv` i styles.css SKAL være ens, ellers ses en kant.
+- Havet tegnes videre til venstre (og til højre på meget brede skærme) med gradienter. Fotoet vises højst 2200 px bredt. Tjek altid 1280x650, 1385x740 (Lucas' MacBook), 1920x1000 og 3440 px.
+- Det blå lag bag teksten er havblå med `mix-blend-mode:multiply` i 48 %. Lucas ville se mest muligt af det oprindelige billede, så gør det ikke mørkere. Kontrasten er målt lige omkring bogstaverne (mindst 4,5:1, overskriften mindst 3:1) på dansk, engelsk og tysk. Flyttes teksten eller fotoet, skal den måles igen.
+- Den lille etiket ("Smålandshavet") må ikke stå i den lyse himmel. De to tomme felter i `.h-mag-grid` holder den nede i det mørke vand, også når teksten er længere på engelsk og tysk.
+- Overskriften har ingen synlige kommaer og punktum (heller ikke på telefon). De står stadig i teksten i `<span class="tegn">`, så Google og skærmlæsere får "2 øer, 1 dæmning, 0 stress."
+- De fem collagebilleder hentes ikke på pc, og pc-fotoet hentes ikke på telefon (`<source media>` med et tomt billede).
+- Julegranen og påskeharen (som sidder på collagen) vises ikke i pc-toppen. Sneen falder ikke lige oven på teksten, fordi de hvide fnug lignede tegn ved siden af den hvide overskrift.
+- Luften ned til "Med færgen" (96 px) ligger nu på `.h-forside+.s6-ankomst`, fordi toppen ikke har luft forneden.
+- Luftfotoet er Anders Knudsens (Folketidende). Lov er der spurgt om, se billedrettigheder i projektets noter.
