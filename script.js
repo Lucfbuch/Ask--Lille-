@@ -667,11 +667,11 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   var sprog = (document.documentElement.lang || 'da').slice(0, 2);
   if (['da', 'en', 'de'].indexOf(sprog) < 0) sprog = 'da';
   var T = {
-    da: {md: ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'], mdl: ['Januar','Februar','Marts','April','Maj','Juni','Juli','August','September','Oktober','November','December'], ug: ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'], forrige: 'Forrige måned', naeste: 'Næste måned', kl: 'kl. ', til: ' til ', se: 'Se opslaget på Facebook', aflyst: 'Aflyst', mere: 'Vis alle #'},
-    en: {md: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mdl: ['January','February','March','April','May','June','July','August','September','October','November','December'], ug: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], forrige: 'Previous month', naeste: 'Next month', kl: '', til: ' to ', se: 'See the post on Facebook', aflyst: 'Cancelled', mere: 'Show all #'},
-    de: {md: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], mdl: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'], ug: ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], forrige: 'Voriger Monat', naeste: 'Nächster Monat', kl: '', til: ' bis ', se: 'Zum Beitrag auf Facebook', aflyst: 'Abgesagt', mere: 'Alle # zeigen'}
+    da: {md: ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'], mdl: ['Januar','Februar','Marts','April','Maj','Juni','Juli','August','September','Oktober','November','December'], ug: ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'], forrige: 'Forrige måned', naeste: 'Næste måned', kl: 'kl. ', til: ' til ', se: 'Se opslaget', fb: 'Se opslaget på Facebook', aflyst: 'Aflyst', mere: 'Vis alle #'},
+    en: {md: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mdl: ['January','February','March','April','May','June','July','August','September','October','November','December'], ug: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], forrige: 'Previous month', naeste: 'Next month', kl: '', til: ' to ', se: 'See the post', fb: 'See the post on Facebook', aflyst: 'Cancelled', mere: 'Show all #'},
+    de: {md: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], mdl: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'], ug: ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], forrige: 'Voriger Monat', naeste: 'Nächster Monat', kl: '', til: ' bis ', se: 'Zum Beitrag', fb: 'Zum Beitrag auf Facebook', aflyst: 'Abgesagt', mere: 'Alle # zeigen'}
   }[sprog];
-  var VIS = 6;
+  var VIS = 8;
   function d(s){ var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   function kl(t){ return sprog === 'da' ? t.replace(':', '.') : t; }
@@ -769,10 +769,12 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       if (a.sted) meta.push(a.sted[sprog] || a.sted.da);
       tekst.appendChild(h);
       tekst.appendChild(el('p', 'kal-meta', meta.join(' · ')));
-      if (a.kort) tekst.appendChild(el('p', 'kal-kort', a.kort[sprog] || a.kort.da));
-      var link = el('a', '', T.se);
-      link.href = a.link; link.rel = 'noopener';
-      tekst.appendChild(link);
+      // Teksten og linket til opslaget deler linje for at spare plads.
+      var kort = el('p', 'kal-kort'), link = el('a', '', T.se);
+      if (a.kort) { kort.appendChild(el('span', '', a.kort[sprog] || a.kort.da)); kort.appendChild(document.createTextNode(' ')); }
+      link.href = a.link; link.rel = 'noopener'; link.setAttribute('aria-label', T.fb + ': ' + (a.titel[sprog] || a.titel.da));
+      kort.appendChild(link);
+      tekst.appendChild(kort);
       li.appendChild(blad); li.appendChild(tekst);
       liste.appendChild(li);
       punkter.push({fra: start, til: d(a.slut || a.dato), titel: a.titel[sprog] || a.titel.da, aflyst: a.aflyst, li: li});

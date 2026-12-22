@@ -29,7 +29,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `oe-liv.html` | **Kun en viderestilling** til `oebo.html` (slået sammen dec 2026). Også på en/ og de/ |
 | `historie.html` | Øernes historie |
 | `billedarkiv.html` | Gamle billeder efter årti og emne (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
-| `kalender.html` | **"Kalender"** (dec 2026; før "Følg med" og "Aktiviteter"): automatisk kalender fra de åbne Facebook-grupper plus links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
+| `kalender.html` | **"Kalender"** (dec 2026; før "Følg med" og "Aktiviteter"): automatisk kalender fra de åbne Facebook-grupper og Askø-Krukkens side (Krukkens åbningsdage skal med, andre steders almindelige åbningstider ikke) plus links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
 | `foreninger.html` | **Kun en viderestilling** til `oebo.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
 Navigationen har 5 punkter: Turist · Sejlere · Øbo · Historie · Kalender.

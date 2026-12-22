@@ -1,4 +1,4 @@
-"""Henter nye opslag fra øernes åbne Facebook-grupper (via Apify), lader en
+"""Henter nye opslag fra øernes åbne Facebook-grupper og Askø-Krukkens side (via Apify), lader en
 sprogmodel (Google Gemini, gratis-niveauet) finde arrangementerne og skriver data/kalender.json.
 
 Mange arrangementer står kun på en plakat, så opslagenes billeder sendes med til modellen.
@@ -19,16 +19,18 @@ GRUPPER = [
     "https://www.facebook.com/groups/2340616252724182",   # Askø Købmandshandel
     "https://www.facebook.com/groups/581956602891388",    # Nyheder fra Askø og Lilleø
 ]
-# Holder forbruget under Apifys gratis 5 dollar om måneden (ca. 500 opslag):
-# hver nat læses kun de nyeste opslag, og om mandagen læses fem uger tilbage, så arrangementer,
+KRUKKENS_SIDE = "https://www.facebook.com/Askoe.Krukken/"
+# Holder forbruget under Apifys gratis 5 dollar om måneden. Regnet med 1 cent pr. opslag i grupperne og 0,7 cent
+# på Krukkens side bliver det højst ca. 4,9 dollar i en måned med fem mandage: hver nat læses kun de nyeste opslag, og om mandagen læses fem uger tilbage, så arrangementer,
 # der er slået op i god tid, også kommer med, og aflysninger i ældre opslag bliver set.
-NAT = {"dage": 5, "pr_gruppe": 10, "i_alt": 10}
-BRED = {"dage": 35, "pr_gruppe": 25, "i_alt": 45}
+NAT = {"dage": 5, "pr_gruppe": 8, "i_alt": 8, "side_dage": 2, "side": 2}
+BRED = {"dage": 35, "pr_gruppe": 25, "i_alt": 45, "side_dage": 35, "side": 6}
 # Billeder sendes direkte med i spørgsmålet; Gemini tager højst 20 MB i alt.
 BILLEDER_PR_OPSLAG = 3
 MAX_BILLEDE = 3_000_000
 MAX_BILLEDER_I_ALT = 12_000_000
-AKTOR = "apify~facebook-groups-scraper"
+AKTOR_GRUPPER = "apify~facebook-groups-scraper"
+AKTOR_SIDER = "apify~facebook-posts-scraper"  # gruppe-aktøren kan ikke læse sider
 # Gemini-navne skifter; prøv i rækkefølge, til én svarer.
 # Lite-modellerne først: de er hurtige og rigeligt gode til at læse opslag.
 MODELLER = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"]
@@ -45,22 +47,36 @@ def http(url, data=None, headers=None, timeout=120):
 
 
 def hent_opslag(omfang):
-    token = os.environ["APIFY_TOKEN"]
-    auth = {"Authorization": f"Bearer {token}"}
-    indhold = {
+    opslag = koer_apify(AKTOR_GRUPPER, {
         "startUrls": [{"url": u} for u in GRUPPER],
         "resultsLimit": omfang["pr_gruppe"],
         "viewOption": "CHRONOLOGICAL",
         "onlyPostsNewerThan": f"{omfang['dage']} days",
-    }
-    run = http(f"https://api.apify.com/v2/acts/{AKTOR}/runs?maxItems={omfang['i_alt']}", indhold, auth)["data"]
+    }, omfang["i_alt"])
+    try:
+        side = koer_apify(AKTOR_SIDER, {
+            "startUrls": [{"url": KRUKKENS_SIDE}],
+            "resultsLimit": omfang["side"],
+            "onlyPostsNewerThan": f"{omfang['side_dage']} days",
+        }, omfang["side"])
+        print(f"{len(side)} opslag fra Askø-Krukkens side")
+        opslag += side
+    except (RuntimeError, OSError, ValueError, KeyError) as e:  # grupperne skal med, selv om siden driller
+        print(f"::warning::Askø-Krukkens side kunne ikke læses: {e}")
+    return opslag
+
+
+def koer_apify(aktoer, indhold, maks):
+    token = os.environ["APIFY_TOKEN"]
+    auth = {"Authorization": f"Bearer {token}"}
+    run = http(f"https://api.apify.com/v2/acts/{aktoer}/runs?maxItems={maks}", indhold, auth)["data"]
     for _ in range(40):  # højst ca. 20 minutter
         if run["status"] in ("SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT"):
             break
         run = http(f"https://api.apify.com/v2/actor-runs/{run['id']}?waitForFinish=30", headers=auth, timeout=60)["data"]
         time.sleep(1)
     if run["status"] != "SUCCEEDED":
-        sys.exit(f"Apify-kørslen endte som {run['status']}")
+        raise RuntimeError(f"Apify-kørslen {aktoer} endte som {run['status']}")
     return http(f"https://api.apify.com/v2/datasets/{run['defaultDatasetId']}/items?clean=true&format=json",
                 headers=auth)
 
@@ -69,6 +85,9 @@ def forenkl(opslag):
     ud = []
     for o in opslag:
         url = o.get("url") or o.get("postUrl") or ""
+        # Opslag på en side: linket med tal er det samme hver gang, "pfbid"-linket kan skifte.
+        if "/groups/" not in url and str(o.get("topLevelUrl") or "").startswith("https://www.facebook.com/"):
+            url = o["topLevelUrl"]
         tekst = (o.get("text") or "").strip()
         billeder = billed_links(o)
         if not url.startswith("https://www.facebook.com/") or not (tekst or billeder):
@@ -76,7 +95,7 @@ def forenkl(opslag):
         kommentarer = [k.get("text", "").strip() for k in (o.get("topComments") or []) if k.get("text")]
         ud.append({
             "id": url,
-            "gruppe": o.get("groupTitle") or "",
+            "gruppe": o.get("groupTitle") or o.get("pageName") or "",
             # Hvem der slog op (fx en café eller købmanden) og evt. delt opslag/sted giver modellen konteksten.
             "slaaet_op_af": ((o.get("user") or {}).get("name") or "")[:80],
             "ekstra": ekstra_tekst(o),
@@ -157,18 +176,23 @@ def ekstra_tekst(o):
 
 
 PROMPT = """Du hjælper hjemmesiden for øerne Askø og Lilleø med en lille kalender.
-I dag er det {idag} (dansk tid). Nedenfor står nye opslag fra øernes Facebook-grupper som JSON.
+I dag er det {idag} (dansk tid). Nedenfor står nye opslag fra øernes Facebook-grupper og fra caféen Askø-Krukkens egen side som JSON.
 
 Find de opslag, der annoncerer et arrangement med en bestemt dato, som folk på eller omkring øerne kan komme til:
 fx fællesspisning, koncert, foredrag, loppemarked, generalforsamling, gudstjeneste, café-dag, banko, arbejdsdag, udflugt.
-Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, almindelige åbningstider,
+Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, almindelige åbningstider (undtagen Askø-Krukkens, se nedenfor),
 og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på lørdag") ud fra hvornår opslaget blev slået op.
 Mange opslag har en plakat som billede: læs den, for datoer og klokkeslæt står ofte kun dér. Billederne følger efter opslagene,
 hver med id'et på det opslag, det hører til. Brug kun tekst på billedet, og gæt aldrig ud fra selve motivet.
-Kalenderen er kun for særlige ting. Almindelige åbningstider hører ikke til i den, og det gør en liste over caféens (Askø-Krukken)
-eller købmandens åbningsdage i en periode heller ikke. Eneste undtagelse: holder et sted ekstraordinært åbent på en særlig dag,
-hvor der normalt er lukket (fx en time juleaftensdag, nytårsaften eller en helligdag), så tag det med og sæt "saerligt_aabent": true.
-Er du i tvivl, så spring det over. Sker der noget særligt (fx gløgg og æbleskiver, smagning, musik), er det et almindeligt arrangement.
+Åbningstider: Caféen Askø-Krukkens åbningsdage SKAL med. Lav ét arrangement for hver dag, caféen skriver, den har åbent (også "i dag"
+og "i morgen"), med titlen "Åbent på Askø-Krukken", "sted" "Askø-Krukken" og åbningstiden i "tid" og "sluttid". Er der ingen klokkeslæt, så skriv null.
+Serverer de noget bestemt den dag (fx gløgg og æbleskiver eller tapas), så skriv det i "kort", men lad titlen være den samme.
+Er der åbent hver dag med samme tid i mere end en uge, så lav ét arrangement med "slut" i stedet. Skriver de kun faste ugedage uden
+bestemte datoer eller slutdato, så spring det over. Lukker de på en dag, hvor de ellers havde skrevet åbent, så sæt "aflyst": true for den dato.
+Har Krukken et særligt arrangement med sit eget tidspunkt (fx koncert), er det et arrangement for sig med sin egen titel.
+Alle andre steders almindelige åbningstider (fx købmandens) hører ikke til i kalenderen. Eneste undtagelse: holder et sted ekstraordinært
+åbent på en særlig dag, hvor der normalt er lukket (fx en time juleaftensdag, nytårsaften eller en helligdag), så tag det med og sæt
+"saerligt_aabent": true. Er du i tvivl, så spring det over.
 Nævner et opslag flere datoer, så lav et arrangement for hver eneste dato med samme id, også datoerne på plakaten.
 Kig også i kommentarerne: er det aflyst, så sæt "aflyst": true.
 Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dato som et arrangement for sig.
@@ -187,11 +211,12 @@ Svar KUN med JSON i denne form:
   "saerligt_aabent": false
 }}]}}
 
-Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Gløgg og æbleskiver på Krukken" eller
+Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Koncert på Askø-Krukken" eller
 "Julebanko i forsamlingshuset". Det hedder "på Krukken", ikke "i Krukken", og hele navnet skrives altid "Askø-Krukken" med bindestreg. Undgå tomme titler som "Åbent hus", "Åbent på øen" eller "Arrangement", og skriv ingen datoer i titlen.
 Find stedet i opslaget, kommentarerne, "ekstra", gruppens navn (Askø Købmandshandel = købmanden) eller i "slaaet_op_af",
 når det er en forretning eller forening (fx Askø-Krukken = caféen Krukken). Skriv aldrig privatpersoners navne.
-"sted" er et konkret sted (fx "Askø-Krukken", "Købmanden", "Forsamlingshuset"), ikke bare "Askø og Lilleø"; ellers null. "kort" er én almindelig sætning på højst 110 tegn.
+"sted" er et konkret sted (fx "Askø-Krukken", "Købmanden", "Forsamlingshuset"), ikke bare "Askø og Lilleø"; ellers null. "kort" er én almindelig sætning på højst 110 tegn og
+gentager ikke klokkeslættet, for det står allerede ved siden af (fx bare "Caféen har åbent.").
 På engelsk skrives klokkeslæt som "1 to 5 pm", på dansk og tysk som "13 til 17" / "13 bis 17 Uhr". Skriv naturligt og nøgternt,
 som en nabo ville sige det. Ingen reklamesprog, ingen udråbstegn, ingen tankestreger, ingen emojis, ingen personnavne.
 Opfind intet, der ikke står i opslaget. Tyske tekster bruger "du".
@@ -267,22 +292,27 @@ def er_aabningstid(a):
     return bool(AABNINGSTID.match(titel) or re.search(r"\b(har|holder)( \w+)? åbent\b(?! hus)", titel, re.I))
 
 
+def paa_krukken(a):
+    return "krukken" in (a["sted"] or a["titel"])["da"].lower()
+
+
 def uden_aabningstider(nye):
-    """Behold kun en åbningstid, når modellen kalder den ekstraordinær, og opslaget ikke er en liste med flere åbningsdage."""
+    """Askø-Krukkens åbningstider skal med (Lucas, 22. dec 2026). Andre steder: behold kun en åbningstid, når modellen kalder den ekstraordinær, og opslaget ikke er en liste med flere åbningsdage."""
     dage = {}
     for a in nye:
         if er_aabningstid(a):
             dage.setdefault(a["link"], set()).add(a["dato"])
-    ud = [a for a in nye if not er_aabningstid(a) or (a["saerligt_aabent"] and len(dage[a["link"]]) == 1)]
+    ud = [a for a in nye if not er_aabningstid(a) or paa_krukken(a) or (a["saerligt_aabent"] and len(dage[a["link"]]) == 1)]
     return [{k: v for k, v in a.items() if k != "saerligt_aabent"} for a in ud]
 
 
-def rens(fundne, kendte_id):
+def rens(fundne, opslag):
+    slaaet_op = {o["id"]: o["slaaet_op"] for o in opslag}
     ud = []
     for a in fundne:
         d = dato(a.get("dato"))
         titel = tekst3(a.get("titel"), 70)
-        if a.get("id") not in kendte_id or not d or not titel:
+        if a.get("id") not in slaaet_op or not d or not titel:
             continue
         slut = dato(a.get("slut"))
         tid = klokke(a.get("tid"))
@@ -298,23 +328,48 @@ def rens(fundne, kendte_id):
             "aflyst": bool(a.get("aflyst")),
             "saerligt_aabent": a.get("saerligt_aabent") is True,
             "link": a["id"],
+            "slaaet_op": slaaet_op[a["id"]],
         })
     return uden_aabningstider(ud)
 
 
 def opslags_nr(link):
-    # Samme opslag kan hedde både /permalink/123/ og /posts/123.
-    tal = re.findall(r"\d+", urllib.parse.urlparse(link).path)
+    # Samme opslag kan hedde både /permalink/123/ og /posts/123. Tal inde i et "pfbid"-link tæller ikke.
+    tal = re.findall(r"(?<=/)\d+(?=/|$)", urllib.parse.urlparse(link).path)
     return tal[-1] if tal else link
 
 
+def saml_krukken(alle):
+    """Krukken skriver ofte de samme åbningsdage flere steder. Vis hver dag én gang: det nyeste opslag gælder,
+    og mangler det klokkeslættet, tages det fra det ældre."""
+    ud, dage = [], {}
+    for a in sorted(alle, key=lambda a: a.get("slaaet_op") or "", reverse=True):
+        if not (paa_krukken(a) and er_aabningstid(a)):
+            ud.append(a)
+        elif a["dato"] not in dage:
+            dage[a["dato"]] = a = dict(a)
+            ud.append(a)
+        else:
+            nyest = dage[a["dato"]]
+            if not nyest["tid"]:
+                nyest["tid"], nyest["sluttid"] = a["tid"], a["sluttid"]
+            nyest["kort"] = nyest["kort"] or a["kort"]
+    return ud
+
+
 def flet(gamle, nye, idag):
+    nye = [dict(a) for a in nye]
+    for a in nye:  # et klokkeslæt, der er hentet fra et andet opslag, må ikke gå tabt, når det nyeste læses igen
+        if paa_krukken(a) and er_aabningstid(a) and not a["tid"]:
+            for g in gamle:
+                if g["dato"] == a["dato"] and paa_krukken(g) and er_aabningstid(g) and g["tid"]:
+                    a["tid"], a["sluttid"] = g["tid"], g["sluttid"]
     # Et arrangement, der først er fundet, forsvinder aldrig, bare fordi modellen overser det en dag: det rettes kun,
     # når modellen melder samme opslag og dato igen (fx aflyst eller nyt klokkeslæt), og ryger ud, når dagen er gået.
     fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
     alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet] + nye
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
-    unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in alle}
+    unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in saml_krukken(alle)}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
 
 
@@ -336,8 +391,7 @@ def main():
             billeder = hent_billeder(opslag)
             print(f"{len(billeder)} billeder læst")
             fundne = spoerg_model(opslag, billeder, idag.isoformat())
-    sete = {o["id"] for o in opslag}
-    nye = rens(fundne.get("arrangementer") or [], sete)
+    nye = rens(fundne.get("arrangementer") or [], opslag)
     for a in nye:
         print(" ", a["dato"], a["tid"] or "", a["titel"]["da"], "(AFLYST)" if a["aflyst"] else "")
 
