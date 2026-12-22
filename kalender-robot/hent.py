@@ -1,14 +1,17 @@
 """Henter nye opslag fra øernes åbne Facebook-grupper (via Apify), lader en
 sprogmodel (Google Gemini, gratis-niveauet) finde arrangementerne og skriver data/kalender.json.
 
+Mange arrangementer står kun på en plakat, så opslagenes billeder sendes med til modellen.
+
 Køres hver nat af .github/workflows/kalender.yml. Kræver:
   APIFY_TOKEN   (repo-hemmelighed fra Lucas' gratis Apify-konto)
   GEMINI_API_KEY (repo-hemmelighed, gratis nøgle fra aistudio.google.com)
 
 Lokalt kan man prøve uden netværk:
   python3 kalender-robot/hent.py --opslag fil.json --svar fil.json
+--bred læser fem uger tilbage i stedet for fem dage (sker selv hver mandag).
 """
-import argparse, datetime as dt, json, os, pathlib, sys, time, urllib.error, urllib.request
+import argparse, base64, datetime as dt, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 GRUPPER = [
@@ -16,11 +19,15 @@ GRUPPER = [
     "https://www.facebook.com/groups/2340616252724182",   # Askø Købmandshandel
     "https://www.facebook.com/groups/581956602891388",    # Nyheder fra Askø og Lilleø
 ]
-# Holder forbruget langt under Apifys gratis 5 dollar om måneden:
-# kun opslag fra de sidste 10 dage, højst 15 pr. gruppe og 40 i alt pr. kørsel.
-DAGE_TILBAGE = 10
-PR_GRUPPE = 15
-MAX_I_ALT = 40
+# Holder forbruget under Apifys gratis 5 dollar om måneden (ca. 500 opslag):
+# hver nat læses kun de nyeste opslag, og om mandagen læses fem uger tilbage, så arrangementer,
+# der er slået op i god tid, også kommer med, og aflysninger i ældre opslag bliver set.
+NAT = {"dage": 5, "pr_gruppe": 10, "i_alt": 10}
+BRED = {"dage": 35, "pr_gruppe": 25, "i_alt": 45}
+# Billeder sendes direkte med i spørgsmålet; Gemini tager højst 20 MB i alt.
+BILLEDER_PR_OPSLAG = 3
+MAX_BILLEDE = 3_000_000
+MAX_BILLEDER_I_ALT = 12_000_000
 AKTOR = "apify~facebook-groups-scraper"
 # Gemini-navne skifter; prøv i rækkefølge, til én svarer.
 # Lite-modellerne først: de er hurtige og rigeligt gode til at læse opslag.
@@ -37,16 +44,16 @@ def http(url, data=None, headers=None, timeout=120):
         return json.loads(r.read().decode())
 
 
-def hent_opslag():
+def hent_opslag(omfang):
     token = os.environ["APIFY_TOKEN"]
     auth = {"Authorization": f"Bearer {token}"}
     indhold = {
         "startUrls": [{"url": u} for u in GRUPPER],
-        "resultsLimit": PR_GRUPPE,
+        "resultsLimit": omfang["pr_gruppe"],
         "viewOption": "CHRONOLOGICAL",
-        "onlyPostsNewerThan": f"{DAGE_TILBAGE} days",
+        "onlyPostsNewerThan": f"{omfang['dage']} days",
     }
-    run = http(f"https://api.apify.com/v2/acts/{AKTOR}/runs?maxItems={MAX_I_ALT}", indhold, auth)["data"]
+    run = http(f"https://api.apify.com/v2/acts/{AKTOR}/runs?maxItems={omfang['i_alt']}", indhold, auth)["data"]
     for _ in range(40):  # højst ca. 20 minutter
         if run["status"] in ("SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT"):
             break
@@ -63,7 +70,8 @@ def forenkl(opslag):
     for o in opslag:
         url = o.get("url") or o.get("postUrl") or ""
         tekst = (o.get("text") or "").strip()
-        if not url.startswith("https://www.facebook.com/") or not tekst:
+        billeder = billed_links(o)
+        if not url.startswith("https://www.facebook.com/") or not (tekst or billeder):
             continue
         kommentarer = [k.get("text", "").strip() for k in (o.get("topComments") or []) if k.get("text")]
         ud.append({
@@ -75,7 +83,55 @@ def forenkl(opslag):
             "slaaet_op": o.get("time") or "",
             "tekst": tekst[:2500],
             "kommentarer": [k[:300] for k in kommentarer[:8]],
+            "billeder": billeder,
         })
+    return ud
+
+
+def billed_links(o):
+    """Find opslagets billeder (også i delte opslag). Kun Facebooks egne billedservere."""
+    fundet, smaa = [], []
+    def gaa(v, dybde=0):
+        if dybde > 6:
+            return
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k in ("photo_image", "image", "full_image") and isinstance(x, dict):
+                    x = x.get("uri")
+                if k in ("photo_image", "image", "full_image", "thumbnail") and isinstance(x, str):
+                    (smaa if k == "thumbnail" else fundet).append(x)
+                elif k not in ("user", "topComments") and isinstance(x, (dict, list)):
+                    gaa(x, dybde + 1)
+        elif isinstance(v, list):
+            for x in v[:10]:
+                gaa(x, dybde + 1)
+    gaa(o)
+    ud = {}
+    for u in fundet + smaa:  # den store udgave først, så plakaten kan læses
+        d = urllib.parse.urlparse(u)
+        if d.scheme == "https" and (d.hostname or "").endswith(".fbcdn.net"):
+            ud.setdefault(d.path.rsplit("/", 1)[-1], u)  # samme billede i flere størrelser tæller én gang
+    return list(ud.values())[:BILLEDER_PR_OPSLAG]
+
+
+def hent_billeder(opslag):
+    """[(opslagets id, billedtype, base64)]. Et billede, der ikke kan hentes, springes over."""
+    ud, i_alt = [], 0
+    for o in opslag:
+        for u in o["billeder"]:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                    art = r.headers.get_content_type()
+                    data = r.read(MAX_BILLEDE + 1)
+            except (OSError, ValueError) as e:
+                print(f"billede sprunget over ({type(e).__name__})")
+                continue
+            if art not in ("image/jpeg", "image/png", "image/webp") or len(data) > MAX_BILLEDE:
+                continue
+            if i_alt + len(data) > MAX_BILLEDER_I_ALT:
+                return ud
+            i_alt += len(data)
+            ud.append((o["id"], art, base64.b64encode(data).decode()))
     return ud
 
 
@@ -107,6 +163,10 @@ Find de opslag, der annoncerer et arrangement med en bestemt dato, som folk på 
 fx fællesspisning, koncert, foredrag, loppemarked, generalforsamling, gudstjeneste, café-dag, banko, arbejdsdag, udflugt.
 Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, faste åbningstider uden særlig anledning,
 og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på lørdag") ud fra hvornår opslaget blev slået op.
+Mange opslag har en plakat som billede: læs den, for datoer og klokkeslæt står ofte kun dér. Billederne følger efter opslagene,
+hver med id'et på det opslag, det hører til. Brug kun tekst på billedet, og gæt aldrig ud fra selve motivet.
+Har caféen eller købmanden særlige åbningsdage på bestemte datoer (fx i julen eller vinteren), så tag dem med.
+Nævner et opslag flere datoer, så lav et arrangement for hver dato med samme id.
 Kig også i kommentarerne: står der, at det er aflyst eller flyttet, så sæt "aflyst": true, eller brug den nye dato.
 
 Svar KUN med JSON i denne form:
@@ -135,9 +195,12 @@ Opslag:
 {opslag}"""
 
 
-def spoerg_model(opslag, idag):
-    tekst = PROMPT.format(idag=idag, opslag=json.dumps(opslag, ensure_ascii=False))
-    krop = {"contents": [{"parts": [{"text": tekst}]}],
+def spoerg_model(opslag, billeder, idag):
+    rene = [{k: v for k, v in o.items() if k != "billeder"} for o in opslag]
+    dele = [{"text": PROMPT.format(idag=idag, opslag=json.dumps(rene, ensure_ascii=False))}]
+    for opslag_id, art, data in billeder:
+        dele += [{"text": f"Billede fra opslaget {opslag_id}:"}, {"inline_data": {"mime_type": art, "data": data}}]
+    krop = {"contents": [{"parts": dele}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
     sidste_fejl = None
     for model in MODELLER:
@@ -156,6 +219,9 @@ def spoerg_model(opslag, idag):
         except (KeyError, IndexError, ValueError) as e:
             sidste_fejl = f"{model}: uventet svar ({e})"
             print(sidste_fejl)
+    if billeder:
+        print("prøver igen uden billeder")
+        return spoerg_model(opslag, [], idag)
     sys.exit(f"Ingen Gemini-model svarede. Sidste fejl: {sidste_fejl}")
 
 
@@ -207,11 +273,19 @@ def rens(fundne, kendte_id):
     return ud
 
 
-def flet(gamle, nye, sete_id, idag):
-    # Opslag, vi har læst igen i dag, erstatter deres gamle arrangementer (så aflysninger slår igennem).
-    alle = [a for a in gamle if a["link"] not in sete_id] + nye
+def opslags_nr(link):
+    # Samme opslag kan hedde både /permalink/123/ og /posts/123.
+    tal = re.findall(r"\d+", urllib.parse.urlparse(link).path)
+    return tal[-1] if tal else link
+
+
+def flet(gamle, nye, idag):
+    # Finder modellen noget i et opslag, erstatter det opslagets gamle arrangementer (så aflysninger og nye
+    # datoer slår igennem). Finder den intet, beholdes de gamle: plakaten kan have været umulig at hente i dag.
+    fundet = {opslags_nr(a["link"]) for a in nye}
+    alle = [a for a in gamle if opslags_nr(a["link"]) not in fundet] + nye
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
-    unikke = {(a["link"], a["dato"]): a for a in alle}
+    unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in alle}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
 
 
@@ -219,22 +293,27 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--opslag", help="brug gemte Apify-data i stedet for at hente")
     p.add_argument("--svar", help="brug gemt modelsvar i stedet for at spørge")
+    p.add_argument("--bred", action="store_true", help="læs fem uger tilbage")
     args = p.parse_args()
     idag = dt.datetime.now(TZ).date()
 
-    raa = json.loads(pathlib.Path(args.opslag).read_text()) if args.opslag else hent_opslag()
+    raa = json.loads(pathlib.Path(args.opslag).read_text()) if args.opslag else hent_opslag(BRED if args.bred or idag.weekday() == 0 else NAT)
     opslag = forenkl(raa)
-    print(f"{len(raa)} opslag hentet, {len(opslag)} med tekst")
+    print(f"{len(raa)} opslag hentet, {len(opslag)} med tekst eller billede")
     fundne = {"arrangementer": []}
     if opslag:
-        fundne = json.loads(pathlib.Path(args.svar).read_text()) if args.svar else spoerg_model(opslag, idag.isoformat())
+        fundne = json.loads(pathlib.Path(args.svar).read_text()) if args.svar else None
+        if fundne is None:
+            billeder = hent_billeder(opslag)
+            print(f"{len(billeder)} billeder læst")
+            fundne = spoerg_model(opslag, billeder, idag.isoformat())
     sete = {o["id"] for o in opslag}
     nye = rens(fundne.get("arrangementer") or [], sete)
     for a in nye:
         print(" ", a["dato"], a["tid"] or "", a["titel"]["da"], "(AFLYST)" if a["aflyst"] else "")
 
     gamle = json.loads(FIL.read_text())["arrangementer"] if FIL.exists() else []
-    resultat = {"arrangementer": flet(gamle, nye, sete, idag)}
+    resultat = {"arrangementer": flet(gamle, nye, idag)}
     ny_tekst = json.dumps(resultat, ensure_ascii=False, indent=1) + "\n"
     if not FIL.exists() or FIL.read_text() != ny_tekst:
         FIL.write_text(ny_tekst)
