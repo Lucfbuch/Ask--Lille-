@@ -237,6 +237,10 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 ---
 
+## Julepynten i december
+
+`julepynt.js` tegner lidt gran, bær og en rød sløjfe i øverste højre hjørne af billederne på forsiden og undersiderne. `script.js` henter den kun i december, så den kommer og går af sig selv hvert år. Forhåndsvis med `?aarstid=jul`. Lucas valgte den rolige version; en hel krans rundt om billederne var alt for meget.
+
 ## Julegaven til lanceringen (24.-26. december 2026)
 
 `gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
