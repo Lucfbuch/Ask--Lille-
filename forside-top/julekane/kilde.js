@@ -1,4 +1,4 @@
-// Julekanen inde i forsidens luftfoto på pc, juleaften og de to juledage. Hentes af script.js i stedet for julemand.js.
+// Julekanen inde i forsidens luftfoto på pc og telefon, juleaften og de to juledage. Hentes af script.js i stedet for julemand.js.
 // Kilden til julekane.js i roden. Byg med:  cd forside-top/julekane && npm install && npm run byg
 //
 // Turen: ind fra øst over sommerhusene og Askø by, en runde over Lilleø, lavt hen over det mørke hav med en julehilsen, og væk i horisonten.
@@ -9,13 +9,15 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 (function () {
-  const luft = document.querySelector('.h-forside .h-luft'), foto = luft && luft.querySelector('picture');
+  // Pc (fra 901 px): fotoet i .h-luft. Telefon (til 620 px): fotoet i .h-top. Det er samme foto og samme udsnit, så ruten og målene passer begge steder.
+  const SMAL = matchMedia('(max-width:620px)'), BRED = matchMedia('(min-width:901px)'), lille = SMAL.matches;
+  const luft = document.querySelector(lille ? '.h-forside .h-top' : '.h-forside .h-luft'), foto = luft && luft.querySelector('picture');
   if (!foto || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // ---- fotoets kamera. Enheden er kameraets højde over havet (1). X er mod højre, D er afstanden ind i billedet.
   const VH = .16;            // horisonten i fotoet (andel af højden fra toppen)
   const F = 1.1;             // brændvidde i forhold til fotoets bredde
-  const KM = .052;           // så stor er en meter af modellen (kanen er meget større end en rigtig, ellers kunne man ikke se den)
+  const KM = lille ? .066 : .052;   // så stor er en meter af modellen (kanen er meget større end en rigtig, ellers kunne man ikke se den; på telefon lidt større endnu)
   // Ruten: [sekund, X, D, højde]. Ind fra øst, lavt hen over sommerhusene og Askø by, en runde over Lilleø, tilbage øst om Askø,
   // lavt og langsomt hen over det mørke hav foran øen (her kommer hilsenen), og så væk mod horisonten mellem Femø og Fejø.
   // Lavet med farter pr. punkt, så svingene er bløde (højst ca. 45 grader i sekundet). Ret ikke et enkelt punkt uden at se hele turen.
@@ -23,6 +25,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     [11.04, -1.05, 7.7, .24], [12.21, -.15, 8.3, .24], [13.39, .9, 8.15, .24], [14.69, 1.8, 7.3, .27], [16.08, 2.3, 6, .3], [17.46, 1.95, 4.7, .28], [18.76, 1.55, 3.6, .22],
     [19.92, 1.15, 2.8, .15], [21.05, .65, 2.34, .11], [22.58, -.05, 2.28, .105], [23.96, -.6, 2.6, .13], [25.24, -.92, 3.3, .18], [26.46, -.98, 4.3, .24], [27.86, -.85, 5.8, .3],
     [29.81, -.55, 9, .44], [31.92, -.15, 15, .6], [34, .3, 25, .8], [36, .8, 40, 1], [37.91, 1.4, 60, 1.3]];
+  // På telefon ses kun fotoets midte (ca. 5-94 % af bredden), så runden øst om Askø trækkes lidt ind, ellers flyver kanen ud af skærmen
+  if (lille) [[9, .95], [10, .86], [11, .78], [12, .78], [13, .78], [14, .84], [15, .95]].forEach(([i, f]) => { VEJ[i][1] *= f; });
   const SLUT = 35;
   // Hvor gaverne lander: [u, v i fotoet, og mellem hvilke sekunder kanen er der]. Sommerhusområdet, Askø by, Lilleø
   // og til sidst rækken af huse fra færgehavnen og op langs vestkysten (Lucas bad selv om dem).
@@ -31,7 +35,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     [.34, .366, 9.5, 15], [.385, .362, 9.5, 15], [.43, .36, 9.5, 15], [.49, .356, 9.5, 15], [.55, .357, 9.5, 15],
     [.088, .646, 23.5, 28], [.126, .613, 23.5, 28], [.157, .568, 23.5, 28], [.186, .513, 23.5, 28], [.207, .489, 23.5, 28], [.245, .467, 23.5, 28]];
   // Hilsenen over det mørke hav
-  const HILS_T = 21.7, HILS_TEKST = { da: 'God jul til alle på Askø og Lilleø', en: 'Merry Christmas to everyone on Askø and Lilleø', de: 'Frohe Weihnachten an alle auf Askø und Lilleø' };
+  const HILS_T = lille ? 23.3 : 21.7, HILS_TEKST = { da: 'God jul til alle på Askø og Lilleø', en: 'Merry Christmas to everyone on Askø and Lilleø', de: 'Frohe Weihnachten an alle auf Askø und Lilleø' };
 
   function sted(t) {
     t = Math.max(0, Math.min(VEJ[VEJ.length - 1][0], t));
@@ -211,10 +215,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
   const sprog = (document.documentElement.lang || 'da').slice(0, 2), hils = document.createElement('div');
   hils.setAttribute('aria-hidden', 'true');
-  hils.style.cssText = "position:absolute;left:0;top:0;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;color:#FFF3D6;text-shadow:0 0 14px rgba(255,200,90,.55),0 2px 10px rgba(0,10,25,.85)";
+  hils.style.cssText = "position:absolute;left:0;top:0;text-align:center;white-space:nowrap;pointer-events:none;" + (lille ? 'white-space:normal;text-wrap:balance;box-sizing:border-box;padding:0 20px;' : '') + "opacity:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;color:#FFF3D6;text-shadow:0 0 14px rgba(255,200,90,.55),0 2px 10px rgba(0,10,25,.85)" + (lille ? ',0 0 16px rgba(0,10,25,.8),0 0 5px rgba(0,10,25,.7)' : '');
   const l1 = document.createElement('div'), l2 = document.createElement('div'); l1.textContent = HILS_TEKST[sprog] || HILS_TEKST.da; l2.textContent = 'Ho ho ho!';
   l2.style.cssText = 'font-size:1.45em;color:#FFD98A;margin-top:.1em'; hils.append(l1, l2);
-  let x0 = 0, y0 = 0, w = 1, h = 1, dpr = 1, CW = 1, CH = 1;
+  let x0 = 0, y0 = 0, w = 1, h = 1, dpr = 1, CW = 1, CH = 1, knap = 0;
   function maal() {
     const a = luft.getBoundingClientRect(), b = foto.getBoundingClientRect();
     CW = a.width; CH = a.height; x0 = b.left - a.left; y0 = b.top - a.top; w = b.width; h = b.height;
@@ -225,7 +229,15 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     const f = F * w, n = .05, fa = 300;
     cam.projectionMatrix.set(2 * f / CW, 0, -(2 * (x0 + .5 * w) / CW - 1), 0, 0, 2 * f / CH, -(1 - 2 * (y0 + VH * h) / CH), 0, 0, 0, -(fa + n) / (fa - n), -2 * fa * n / (fa - n), 0, 0, -1, 0);
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    hils.style.fontSize = Math.max(16, Math.min(36, w * .028)) + 'px';
+    skrift();
+  }
+  function skrift() {
+    hils.style.fontSize = (lille ? Math.max(15, Math.min(19, CW * .043)) : Math.max(16, Math.min(36, w * .028))) + 'px';
+    if (lille) {                                             // på telefon: helst på én linje (lidt mindre skrift til engelsk og tysk), ellers brydes linjen
+      hils.style.width = 'auto'; hils.style.whiteSpace = 'nowrap'; const fuld = l1.getBoundingClientRect().width, nu = parseFloat(hils.style.fontSize);
+      hils.style.fontSize = Math.max(13.5, Math.min(nu, nu * (CW - 52) / fuld)) + 'px'; hils.style.whiteSpace = 'normal'; hils.style.width = CW + 'px';
+      const k = document.querySelector('.h-forside .hero-actions'); knap = k ? k.getBoundingClientRect().top - luft.getBoundingClientRect().top : CH;
+    }
   }
   // et punkt i verden (three.js-koordinater) -> sted i fotoet (u, v)
   const iFoto = (p) => ({ u: .5 + F * p.x / -p.z, v: VH + F * (w / h) * (1 - p.y) / -p.z });
@@ -286,11 +298,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     kast.forEach((a, i) => {
       const f = (t - a.t0) / a.fald, pk = pakker[i]; if (f < 0) return;
       if (!a.fra) { a.fra = enheder[0].indre.localToWorld(new T.Vector3(-1, 2.2, 0)); pk.visible = true; }
-      const f1 = Math.min(1, f), st = KM * (.9 - .45 * f1) * a.stor;        // gaverne på Lilleø er længere væk og gøres lidt større, så de kan ses
+      const f1 = Math.min(1, f), st = KM * (.9 - .45 * f1) * a.stor * (lille ? 1.35 : 1);        // gaverne på Lilleø er længere væk og gøres lidt større, så de kan ses
       pk.scale.setScalar(st * Math.min(1, ude * 1.2));
       pk.position.set(a.fra.x + (a.maalet.x - a.fra.x) * f1, a.fra.y * (1 - f1 * f1) + st * .4 * f1, a.fra.z + (a.maalet.z - a.fra.z) * f1);
       if (f < 1) pk.quaternion.setFromAxisAngle(a.akse, a.snur * (t - a.t0)); else pk.rotation.set(0, a.hvil, 0);
-      const s2 = iFoto(pk.position), x = px(s2.u), y = py(s2.v), bred = w * .0075 * a.stor * 4.2 / -a.maalet.z;
+      const s2 = iFoto(pk.position), x = px(s2.u), y = py(s2.v), bred = w * .0075 * a.stor * 4.2 / -a.maalet.z * (lille ? 1.7 : 1);
       g.save(); g.globalAlpha = .36 * ude * f1 * f1; g.drawImage(SKYGGE, px(a.u) - bred * .6, py(a.v) - bred * .18, bred * 1.5, bred * .5); g.restore();
       if (f < 1 && Math.random() < .5) stoev.push({ u: s2.u, v: s2.v, vu: tilf(-.004, .004), vv: tilf(-.01, .002), liv: 0, max: tilf(.4, .9), st: tilf(.0016, .0032), nr: 1, tv: tilf(0, 6) });
       if (f >= 1 && !a.landet) { a.landet = true; a.tl = t;
@@ -315,7 +327,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     for (const lys of [0, 1]) {
       g.globalCompositeOperation = lys ? 'lighter' : 'source-over';
       for (const s of stoev) {
-        const rr = s.liv / s.max, blink = .6 + .4 * Math.sin(s.tv + s.liv * 13), st = s.st * w * (s.nr === 3 ? 2.6 : 1) * (1 - .4 * rr);
+        const rr = s.liv / s.max, blink = .6 + .4 * Math.sin(s.tv + s.liv * 13), st = s.st * w * (s.nr === 3 ? 2.6 : 1) * (1 - .4 * rr) * (lille ? 1.6 : 1);
         g.globalAlpha = (s.skaer ? s.skaer * (1 - rr) * (1 - rr) : Math.min(1, rr * 5) * Math.pow(1 - rr, 1.2) * blink * .85) * (lys ? 1 : .6);
         g.drawImage(PLET[s.nr], px(s.u) - st, py(s.v) - st, st * 2, st * 2);
       }
@@ -326,9 +338,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     // "God jul ..." står i det mørke hav bag kanen, mens den flyver lavt forbi
     const ht = t - HILS_T, hsyn = Math.max(0, Math.min(1, ht / .9, (7.8 - ht) / 1.2));
     if (hsyn > 0) {
-      const hh = hils.offsetHeight, top = Math.min(y0 + .868 * h, CH - 84 - hh), hb = hils.offsetWidth / w;
-      hils.style.transform = 'translate(' + (px(.62) - hils.offsetWidth / 2).toFixed(1) + 'px,' + (top + (1 - Math.min(1, ht / .9)) * 10).toFixed(1) + 'px)';
-      if (ht < 2.2) for (let n = 0; n < 3; n++) stoev.push({ u: .62 + tilf(-.5, .5) * hb, v: (top - y0 + tilf(0, hh)) / h, vu: tilf(-.004, .004), vv: tilf(-.012, .004), liv: 0, max: tilf(.5, 1.3), st: tilf(.0016, .004), nr: Math.random() < .2 ? 3 : 1, tv: tilf(0, 6) });
+      // Pc: i det mørke hav til højre, over vejrlinjen. Telefon: midt på skærmen mellem øen og knapperne, når kanen er fløjet forbi.
+      const hh = hils.offsetHeight, top = lille ? Math.min(y0 + .775 * h, knap - 10 - hh) : Math.min(y0 + .868 * h, CH - 84 - hh);
+      const hu = lille ? (CW / 2 - x0) / w : .62, hb = (lille ? Math.min(CW - 40, l1.scrollWidth) : hils.offsetWidth) / w;
+      hils.style.transform = 'translate(' + (lille ? 0 : px(hu) - hils.offsetWidth / 2).toFixed(1) + 'px,' + (top + (1 - Math.min(1, ht / .9)) * 10).toFixed(1) + 'px)';
+      if (ht < 2.2) for (let n = 0; n < 3; n++) stoev.push({ u: hu + tilf(-.5, .5) * hb, v: (top - y0 + tilf(0, hh)) / h, vu: tilf(-.004, .004), vv: tilf(-.012, .004), liv: 0, max: tilf(.5, 1.3), st: tilf(.0016, .004), nr: Math.random() < .2 ? 3 : 1, tv: tilf(0, 6) });
     }
     hils.style.opacity = hsyn.toFixed(3);
 
@@ -341,7 +355,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   }
 
   function flyv() {
-    if (document.hidden || !matchMedia('(min-width:901px)').matches || luft.getBoundingClientRect().bottom < 120) { setTimeout(flyv, 5000); return; }
+    if (document.hidden || !(lille ? SMAL : BRED).matches || luft.getBoundingClientRect().bottom < 120) { setTimeout(flyv, 5000); return; }
     maal(); igang = true; nyTur(performance.now()); requestAnimationFrame(tegn);
   }
   addEventListener('resize', () => { if (igang) maal(); });
@@ -351,6 +365,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
       const j = document.createElement('script'); j.src = document.querySelector('script[src*="julekane.js"]').src.replace(/julekane\.js.*/, 'julemand.js?v=1'); document.body.appendChild(j); return;
     }
     luft.appendChild(lag); luft.appendChild(lag3); luft.appendChild(hils); flyv();
+    if (document.fonts && document.fonts.load) document.fonts.load("600 16px 'Source Serif 4'").then(() => { if (igang) skrift(); }, () => {});   // skriften hentes først nu; mål hilsenen igen, når den er der
   }
   if (document.querySelector('.gave')) document.addEventListener('gave-aabnet', () => setTimeout(begynd, 700), { once: true });
   else setTimeout(begynd, 1500);
