@@ -1968,6 +1968,14 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
    Det slås fra med <meta name="chrome" content="nointentdetection"> på alle sider; reglen her er en ekstra sikring. */
 chrome_annotation{border:0!important;text-decoration:none!important;background:none!important;color:inherit!important}
 
+/* Undersidernes toppe: ens opstilling på pc. Teksten starter altid samme sted, og
+   billedernes overkant flugter altid med den lille grønne linje over overskriften,
+   uanset hvor lang teksten er (48px = brødkrummen og luften under den). */
+@media(min-width:901px){
+  .h-sub .h-mag-grid{align-items:start}
+  .h-sub .h-mag-grid>:not(.h-sub-tekst){margin-top:48px}
+}
+
 /* ===== Forsidens top på telefon: luftfotoet af øerne lige under menuen (dec 2026) =====
    Fotoet ligger i .h-top og vises kun her. På telefon viser collagen længere nede derfor ikke luftfotoet en gang til. */
 .h-top{display:none}
