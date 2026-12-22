@@ -2204,3 +2204,13 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 /* Rammen, der viser, hvor man er landet */
 .soeg-ramt{border-radius:8px;animation:soeg-ramt 4.2s ease-out both!important}
 @keyframes soeg-ramt{0%,70%{box-shadow:0 0 0 6px #F5EFE4,0 0 0 9px #3F6A4C}100%{box-shadow:0 0 0 6px rgba(245,239,228,0),0 0 0 9px rgba(63,106,76,0)}}
+
+/* De mindste telefoner (under 360 px): navn, sprog, søg og menu skal alle kunne være der, uden at menuknappen skæres af */
+@media(max-width:359px){
+  .nav-delt{gap:6px}
+  .nav-hoejre:has(.soeg-knap){gap:0}
+  .nav-delt .brand{font-size:20px}
+  .nav-hoejre .sprog.knap>a[aria-current]{padding:9px 7px}
+  .nav-hoejre .soeg-knap{width:40px}
+  .nav-delt .burger{min-width:40px}
+}
