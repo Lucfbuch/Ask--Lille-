@@ -256,3 +256,7 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 - `images/maskot/` er ansigterne klippet i lag (hoved, øjne, pupiller, øjenlåg, blad og to hænder), så de kan kigge rundt, blinke og følge musen. Lilleørs filer begynder med `li-`.
 - Forhåndsvis bunden med `?maskot`, `?maskot=askoer` eller `?maskot=lilleoer`.
 - Fakta står i `maskot.js` på da/en/de. Tilføj kun fakta med en kilde. "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).
+
+## Leje af den gamle skole (PDF)
+
+Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem i `oversaettelse/skole_pdf.py`, og kør `python3 oversaettelse/skole_pdf.py`, så bygges dansk, engelsk og tysk på én gang.
