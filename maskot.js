@@ -24,40 +24,90 @@
   })();
   if (!bund && !forside) return;
 
+  // Hver "Vidste du?" har altid en kilde med link (Lucas' ønske). Fakta er skrevet som [tekst, kildens navn, evt. en kilde mere],
+  // og linkene står her i samme rækkefølge som fakta på alle tre sprog
+  const KILDER = [
+    ['https://lex.dk/Ask%C3%B8'],
+    ['https://trap.lex.dk/Klima_i_Lolland_Kommune'],
+    ['https://www.dettabteland.dk/lollandfalstermoen/kirkevig.pdf'],
+    ['https://lex.dk/Lille%C3%B8'],
+    ['https://www.dettabteland.dk/lollandfalstermoen/kirkevig.pdf'],
+    ['https://lex.dk/Ask%C3%B8'],
+    ['https://www.vikingeskibsmuseet.dk/om-museet/nyheder-og-presse/pressemeddelelser/vikingeskibsmuseet-pressemeddelelser/pressemeddelelse-vikingeskibsmuseet-og-seas-nve-finder-6500-aar-gammel-baad', 'https://lex.dk/Ask%C3%B8-stammeb%C3%A5den'],
+    ['https://bookenshelter.dk/naturlandet/shelterplads/askoe/'],
+    ['https://www.dedanskesland.dk/askoe-137.html'],
+    ['https://lex.dk/Lille%C3%B8'],
+    ['https://fejoe.info/wp-content/steenfeldt/Tr%C3%A6k%20af%20livet%20p%C3%A5%20Ask%C3%B8%20i%20svundne%20tider.pdf'],
+    ['https://lex.dk/Ask%C3%B8_Kirke'],
+    ['https://lex.dk/Ask%C3%B8'],
+    ['https://fejoe.info/wp-content/steenfeldt/Tr%C3%A6k%20af%20livet%20p%C3%A5%20Ask%C3%B8%20i%20svundne%20tider.pdf'],
+    ['https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/Ask%C3%B8Nyt/Ask%C3%B8Nyt%20juni%202013.pdf#page=6'],
+    ['https://timatkin.com/northern-whites-wine-in-a-cold-climate/'],
+    ['https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/Ask%C3%B8Nyt/Ask%C3%B8Nyt%20marts%202013.pdf#page=1'],
+    ['https://kongehuset.dk/foto-video/sommertogt-i-smaalandsfarvandet-ud-for-lolland-kommune'],
+    ['https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=28']
+  ];
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', hjaelp: ['Vi har også ', 'tre små spil om øerne', ', som du kan prøve.'], mere: 'Fortæl mig noget', spil: 'Spil et spil', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
-      'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
-      'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
-      'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
-      'Den første dæmning til Lilleø var lavet af så ujævne kampesten, at vognhjulene gik i stykker på den.',
-      'Under stormfloden i 1872 søgte folk på Askø tilflugt på lofterne og oppe i kirketårnet.',
-      'Askøs højeste punkt ligger kun 4 til 5 meter over havet.',
-      'På havbunden ud for Askø har man fundet en båd fra stenalderen. Den var blevet repareret i den ene ende.',
-      'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
-      'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
-      'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', hjaelp: ['We also have ', 'three little games about the islands', ' for you to try.'], mere: 'Tell me something', spil: 'Play a game', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
-      'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
-      'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
-      'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
-      'The first causeway to Lilleø was built of boulders so uneven that they broke the cart wheels.',
-      'During the storm surge of 1872, people on Askø took refuge in their lofts and up in the church tower.',
-      'The highest point on Askø is only 4 to 5 metres above the sea.',
-      'A Stone Age boat was found on the seabed off Askø. It had been repaired at one end.',
-      'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
-      'In the old days, cows were sailed over to Lilleø to graze.',
-      'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', hjaelp: ['Wir haben auch ', 'drei kleine Spiele über die Inseln', ', die du ausprobieren kannst.'], mere: 'Erzähl mir etwas', spil: 'Spiel etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
-      '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
-      'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
-      'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
-      'Der erste Damm nach Lilleø bestand aus so unebenen Feldsteinen, dass die Wagenräder daran zerbrachen.',
-      'Bei der Sturmflut von 1872 flüchteten die Leute auf Askø auf die Dachböden und in den Kirchturm.',
-      'Der höchste Punkt von Askø liegt nur 4 bis 5 Meter über dem Meer.',
-      'Auf dem Meeresgrund vor Askø wurde ein Boot aus der Steinzeit gefunden. Es war an einem Ende repariert worden.',
-      'Die beiden Shelter an der alten Schule heißen Askepot (Aschenputtel) und Lillepot.',
-      'Früher wurden die Kühe mit dem Boot zum Grasen nach Lilleø gebracht.',
-      'Auf Lilleø stehen noch Bäume mit alten dänischen Apfelsorten wie Guldborg und Rød Ananas, die man kaum noch kaufen kann.' ] }
+    da: { sig: 'Vidste du?', kilde: 'Kilde', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', hjaelp: ['Vi har også ', 'tre små spil om øerne', ', som du kan prøve.'], mere: 'Fortæl mig noget', spil: 'Spil et spil', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
+      ['I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.', 'Lex, Askø'],
+      ['Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.', 'Trap Danmark'],
+      ['Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.', 'Det tabte land'],
+      ['Den første dæmning til Lilleø var lavet af så ujævne kampesten, at vognhjulene gik i stykker på den.', 'Lex, Lilleø'],
+      ['Under stormfloden i 1872 søgte folk på Askø tilflugt på lofterne og oppe i kirketårnet.', 'Det tabte land'],
+      ['Askøs højeste punkt ligger kun 4 til 5 meter over havet.', 'Lex, Askø'],
+      ['En af Danmarks ældste både blev fundet ved Askø i 2014. Den er omkring 6.500 år gammel.', 'Vikingeskibsmuseet', 'Lex'],
+      ['De to sheltere ved den gamle skole hedder Askepot og Lillepot.', 'Book en shelter'],
+      ['I gamle dage blev køerne sejlet over til Lilleø for at græsse.', 'Achton Friis'],
+      ['På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.', 'Lex, Lilleø'],
+      ['I 1784 ventede folk i Askø Kirke forgæves på præstens afskedsprædiken. Han var allerede sejlet væk.', 'Niels Stenfeldt, 1931'],
+      ['Inde i Askø Kirke er der malet et skib direkte på væggen. Det er fra engang mellem 1620 og 1750.', 'Lex, Askø Kirke'],
+      ['Askø betyder formentlig “øen med asketræer”.', 'Lex, Askø'],
+      ['I 1231 havde kongen et hus på Askø. Det var sandsynligvis en jagthytte.', 'Niels Stenfeldt, 1931'],
+      ['Askø fik sin første helt egen færge i 1963. Den var købt brugt i Norge og havde plads til 10 biler.', 'Askø Nyt, juni 2013'],
+      ['Det lave vand omkring Lilleø beskytter vindruerne mod frost om foråret.', 'Tim Atkin'],
+      ['Der er set mindst tre slags ugler på Askø: natugle, skovhornugle og mosehornugle.', 'Askø Nyt, marts 2013'],
+      ['Dronning Margrethe besøgte Askø og Lilleø den 31. august 2022.', 'Kongehuset, med billeder'],
+      ['I 1950’erne gik børnene på Askø kun i skole hver anden dag, fordi de store og de små skiftedes.', 'Mie Lobedanz'] ] },
+    en: { sig: 'Did you know?', kilde: 'Source', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', hjaelp: ['We also have ', 'three little games about the islands', ' for you to try.'], mere: 'Tell me something', spil: 'Play a game', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
+      ['In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.', 'Lex, Askø'],
+      ['Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.', 'Trap Danmark'],
+      ['Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.', 'Det tabte land'],
+      ['The first causeway to Lilleø was built of boulders so uneven that they broke the cart wheels.', 'Lex, Lilleø'],
+      ['During the storm surge of 1872, people on Askø took refuge in their lofts and up in the church tower.', 'Det tabte land'],
+      ['The highest point on Askø is only 4 to 5 metres above the sea.', 'Lex, Askø'],
+      ['One of the oldest boats in Denmark was found off Askø in 2014. It is about 6,500 years old.', 'Vikingeskibsmuseet', 'Lex'],
+      ['The two shelters by the old school are called Askepot (Cinderella) and Lillepot.', 'Book en shelter'],
+      ['In the old days, cows were sailed over to Lilleø to graze.', 'Achton Friis'],
+      ['Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.', 'Lex, Lilleø'],
+      ['In 1784 people in Askø Church waited in vain for the priest’s farewell sermon. He had already sailed away.', 'Niels Stenfeldt, 1931'],
+      ['Inside Askø Church, a ship is painted directly on the wall. It dates from some time between 1620 and 1750.', 'Lex, Askø Kirke'],
+      ['Askø probably means “the island with ash trees”.', 'Lex, Askø'],
+      ['In 1231 the king had a house on Askø. It was probably a hunting lodge.', 'Niels Stenfeldt, 1931'],
+      ['Askø got its very own ferry for the first time in 1963. It was bought second-hand in Norway and had room for 10 cars.', 'Askø Nyt, June 2013'],
+      ['The shallow water around Lilleø protects the grapevines from frost in spring.', 'Tim Atkin'],
+      ['At least three kinds of owl have been seen on Askø: tawny owl, long-eared owl and short-eared owl.', 'Askø Nyt, March 2013'],
+      ['Queen Margrethe visited Askø and Lilleø on 31 August 2022.', 'The Danish Royal House, with photos'],
+      ['In the 1950s the children on Askø only went to school every other day, because the older and younger ones took turns.', 'Mie Lobedanz'] ] },
+    de: { sig: 'Schon gewusst?', kilde: 'Quelle', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', hjaelp: ['Wir haben auch ', 'drei kleine Spiele über die Inseln', ', die du ausprobieren kannst.'], mere: 'Erzähl mir etwas', spil: 'Spiel etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
+      ['1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.', 'Lex, Askø'],
+      ['Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.', 'Trap Danmark'],
+      ['Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.', 'Det tabte land'],
+      ['Der erste Damm nach Lilleø bestand aus so unebenen Feldsteinen, dass die Wagenräder daran zerbrachen.', 'Lex, Lilleø'],
+      ['Bei der Sturmflut von 1872 flüchteten die Leute auf Askø auf die Dachböden und in den Kirchturm.', 'Det tabte land'],
+      ['Der höchste Punkt von Askø liegt nur 4 bis 5 Meter über dem Meer.', 'Lex, Askø'],
+      ['Eines der ältesten Boote Dänemarks wurde 2014 bei Askø gefunden. Es ist etwa 6.500 Jahre alt.', 'Vikingeskibsmuseet', 'Lex'],
+      ['Die beiden Shelter an der alten Schule heißen Askepot (Aschenputtel) und Lillepot.', 'Book en shelter'],
+      ['Früher wurden die Kühe mit dem Boot zum Grasen nach Lilleø gebracht.', 'Achton Friis'],
+      ['Auf Lilleø stehen noch Bäume mit alten dänischen Apfelsorten wie Guldborg und Rød Ananas, die man kaum noch kaufen kann.', 'Lex, Lilleø'],
+      ['1784 warteten die Leute in der Kirche von Askø vergeblich auf die Abschiedspredigt des Pfarrers. Er war schon weggesegelt.', 'Niels Stenfeldt, 1931'],
+      ['In der Kirche von Askø ist ein Schiff direkt auf die Wand gemalt. Es stammt aus der Zeit zwischen 1620 und 1750.', 'Lex, Askø Kirke'],
+      ['Askø bedeutet vermutlich „die Insel mit den Eschen“.', 'Lex, Askø'],
+      ['1231 hatte der König ein Haus auf Askø. Es war wahrscheinlich eine Jagdhütte.', 'Niels Stenfeldt, 1931'],
+      ['1963 bekam Askø seine erste eigene Fähre. Sie war gebraucht in Norwegen gekauft und hatte Platz für 10 Autos.', 'Askø Nyt, Juni 2013'],
+      ['Das flache Wasser um Lilleø schützt die Weinreben im Frühling vor Frost.', 'Tim Atkin'],
+      ['Auf Askø wurden mindestens drei Eulenarten gesehen: Waldkauz, Waldohreule und Sumpfohreule.', 'Askø Nyt, März 2013'],
+      ['Königin Margrethe besuchte Askø und Lilleø am 31. August 2022.', 'Dänisches Königshaus, mit Fotos'],
+      ['In den 1950er-Jahren gingen die Kinder auf Askø nur jeden zweiten Tag zur Schule, weil die Großen und die Kleinen sich abwechselten.', 'Mie Lobedanz'] ] }
   };
   const t = T[(document.documentElement.lang || 'da').slice(0, 2)] || T.da;
 
@@ -150,6 +200,11 @@
 .askoer :is(button,a):focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
 @keyframes ak-ind{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes ak-hop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+/* Kilden under hver "Vidste du?" */
+.maskot-kilde{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:#4A5A5E}
+:is(.maskot-kort,.askoer) .maskot-kilde a{display:inline-block;padding:4px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+:is(.maskot-kort,.askoer) .maskot-kilde a:hover{color:#B23425}
+.maskot-kort a:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
 .maskot-farvel{display:block;margin-top:6px;color:#4A5A5E}
 @media(prefers-reduced-motion:reduce){.askoer,.askoer img{animation:none}}
 @media print{.askoer{display:none}}
@@ -182,10 +237,20 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
   const billede = (navn, klasse = '') => `<img class="${klasse}" src="${sti}${navn}.webp?v=2" alt="" decoding="async">`;
 
-  const f = t.fakta.slice();
+  const f = t.fakta.map(([tekst, ...navne], i) => ({ tekst, navne, links: KILDER[i] }));
   for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
   let nr = 0;
-  const fakta = () => f[nr++ % f.length];
+  const fortael = p => {
+    const { tekst, navne, links } = f[nr++ % f.length], k = document.createElement('span');
+    k.className = 'maskot-kilde'; k.append(t.kilde + ': ');
+    navne.forEach((navn, i) => {
+      const a = document.createElement('a');
+      a.href = links[i]; a.textContent = navn;
+      if (i) k.append(', ');
+      k.append(a);
+    });
+    p.replaceChildren(tekst, k);
+  };
   // Højst to "Vidste du?" ad gangen (Lucas' ønske). Efter den anden siger de farvel og går selv efter 12 sekunder,
   // lidt senere, hvis musen stadig er på kortet
   const MEST = 2;
@@ -354,7 +419,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     };
     sig.onclick = fig.onclick = fig2.onclick = visKort;
     mere.onclick = () => {
-      navn.textContent = t.sig; tekst.textContent = fakta(); mere.textContent = t.til;
+      navn.textContent = t.sig; fortael(tekst); mere.textContent = t.til;
       if (++fortalt >= MEST) farvel(kort, tekst, mere, luk, true, lukKort);
     };
     luk.onclick = lukKort;
@@ -401,7 +466,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   let rullet = 0, fremme = 0, ur;
   let fortalt = 0;
   const vis = fokus => {
-    tekst.textContent = fakta();
+    fortael(tekst);
     kort.hidden = false; el.classList.add('aaben');
     if (fokus) til.focus({ preventScroll: true });
     if (++fortalt >= MEST) farvel(kort, tekst, til, vaek, false, slut);
@@ -521,7 +586,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       const kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p'), [til, vaek] = kort.querySelectorAll('button');
       let fortalt = 0;
       const vis = () => {
-        tekst.textContent = fakta(); kort.hidden = false; el.classList.add('aaben');
+        fortael(tekst); kort.hidden = false; el.classList.add('aaben');
         if (++fortalt >= MEST) farvel(kort, tekst, til, vaek, false, () => vaekIgen());
         // Kortet lægger sig ved siden af hovedet og holder sig inde på skærmen
         const p = ved(), b = kort.offsetWidth, h = kort.offsetHeight, B = document.documentElement.clientWidth;

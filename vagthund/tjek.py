@@ -135,6 +135,10 @@ def find_links(filer):
     for link in re.findall(r'href="(https?://[^"\s]+)"', tekst("script.js")):
         if not urllib.parse.urlsplit(link).netloc.endswith(SPRING_OVER):
             ude.setdefault(unescape(link).split("#")[0], []).append("script.js")
+    # Kilderne til Askørs og Lilleørs "Vidste du?".
+    for link in re.findall(r"'(https?://[^'\s]+)'", tekst("maskot.js")):
+        if not urllib.parse.urlsplit(link).netloc.endswith(SPRING_OVER):
+            ude.setdefault(link.split("#")[0], []).append("maskot.js")
     return fejl, ude
 
 
