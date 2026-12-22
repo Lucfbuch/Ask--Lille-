@@ -77,10 +77,10 @@ FORENINGER = [
                  en='<p>Minutes of the annual general meetings, the chair’s reports and the latest accounts. All in Danish.</p>{DOKUMENTER}',
                  de='<p>Protokolle der Jahresversammlungen, die Berichte der Vorsitzenden und der letzte Jahresabschluss. Alles auf Dänisch.</p>{DOKUMENTER}'),
             dict(id='kontakt',
-                 h=dict(da='Kontakt', en='Contact', de='Kontakt'),
-                 da='<p>Askø/Lilleø Beboerforening<br>Askø Skolevej 8<br>4942 Askø</p><p>Foreningen slår arrangementer og beskeder op i <a href="' + FB + '">øernes Facebook-gruppe</a>. Er der kommet nyt referat eller ny bestyrelse, som mangler her på siden, så send det til ' + MAIL + ', så bliver siden rettet.</p>',
-                 en='<p>Askø/Lilleø Beboerforening<br>Askø Skolevej 8<br>4942 Askø, Denmark</p><p>The association posts events and messages in <a href="' + FB + '">the islands’ Facebook group</a>. If new minutes or a new board are missing from this page, send them to ' + MAIL + ' and the page will be updated.</p>',
-                 de='<p>Askø/Lilleø Beboerforening<br>Askø Skolevej 8<br>4942 Askø, Dänemark</p><p>Veranstaltungen und Nachrichten veröffentlicht der Verein in <a href="' + FB + '">der Facebook-Gruppe der Inseln</a>. Fehlt hier ein neues Protokoll oder ein neuer Vorstand, dann schick es an ' + MAIL + ', und die Seite wird aktualisiert.</p>'),
+                 h=dict(da='Kontakt og opdatering', en='Contact and updates', de='Kontakt und Aktualisierung'),
+                 da='<p>Askø/Lilleø Beboerforening<br>Askø Skolevej 8<br>4942 Askø</p><p>Foreningen slår arrangementer og beskeder op i <a href="' + FB + '">øernes Facebook-gruppe</a>.</p><p>Det er beboerforeningens ansvar at sende nye dokumenter og ændrede oplysninger til webmasteren på ' + MAIL + '. Siden bliver rettet, når de er modtaget, så det, der står her, kan være ældre end det, der gælder i foreningen.</p>',
+                 en='<p>Askø/Lilleø Beboerforening<br>Askø Skolevej 8<br>4942 Askø, Denmark</p><p>The association posts events and messages in <a href="' + FB + '">the islands’ Facebook group</a>.</p><p>It is the association’s responsibility to send new documents and changed details to the webmaster at ' + MAIL + '. The page is updated when they arrive, so what you read here may be older than what currently applies in the association.</p>',
+                 de='<p>Askø/Lilleø Beboerforening<br>Askø Skolevej 8<br>4942 Askø, Dänemark</p><p>Veranstaltungen und Nachrichten veröffentlicht der Verein in <a href="' + FB + '">der Facebook-Gruppe der Inseln</a>.</p><p>Der Verein ist selbst dafür verantwortlich, neue Dokumente und geänderte Angaben an den Webmaster unter ' + MAIL + ' zu schicken. Die Seite wird aktualisiert, sobald sie da sind. Was hier steht, kann also älter sein als das, was im Verein gerade gilt.</p>'),
         ]),
     # ------------------------------------------------------------------ ASG
     dict(
