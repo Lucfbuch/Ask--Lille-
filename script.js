@@ -5,6 +5,13 @@ const UI = ({
   de: { billede: 'Bild', forrige: 'Vorheriges Bild', naeste: 'Nächstes Bild', fotoMangler: 'Foto fehlt', kopieret: 'Kopiert' }
 })[(document.documentElement.lang || 'da').slice(0, 2)] || {};
 
+// Havnetaksterne: Lolland Havne laver en ny side hvert år (takster-2027-for-lystsejlere osv.).
+// Knappen på Sejlere går direkte til årets side. Uden script går den til oversigten, hvor siden kan vælges.
+// Vagthunden tjekker hver dag, at årets side findes.
+document.querySelectorAll('a[data-takster]').forEach(a => {
+  a.href = 'https://lollandhavne.lolland.dk/lystbaadehavne/takster-' + new Date().getFullYear() + '-for-lystsejlere';
+});
+
 // Links til andre hjemmesider åbner i en ny fane, så vores side bliver stående. Links mellem
 // vores egne sider, mailto: og tel: bliver i samme fane. Det afgøres ved klikket, så det også
 // gælder links, der bygges eller skifter adresse undervejs.
