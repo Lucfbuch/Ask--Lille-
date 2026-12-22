@@ -1117,23 +1117,11 @@ header.h-mag:has(>.gren)>.wrap,body>footer:has(>.gren)>.wrap{position:relative;z
 header.h-mag.har-aarstid{position:relative}
 .aarstid-lag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .kvist-holder{position:relative;min-width:0}
-.jul-kvist{position:absolute;right:-40px;top:-58px;width:240px;pointer-events:none;z-index:3;transform:rotate(-4deg);filter:drop-shadow(0 6px 8px rgba(30,40,20,.22))}
-.jul-kvist svg{display:block;width:100%;height:auto;overflow:visible}
-.jul-kvist .kvist{stroke:#5B3A22;stroke-width:2.4;stroke-linecap:round;fill:none}
-.jul-kvist .naal{stroke:#24492F;stroke-width:1.6;stroke-linecap:round}
-.jul-kvist .naal.lys{stroke:#3F6E45;stroke-width:1.4}
-.jul-kvist .snor{stroke:#8C6A3A;stroke-width:.8}
-.jul-kvist .kugle{fill:#C13B2A;stroke:#7E2118;stroke-width:1}
-.jul-kvist .kugle.guld{fill:#C9A04A;stroke:#8A6A25}
-.jul-kvist .hat{fill:#B8A27A}
-.jul-kvist .glans{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.6;stroke-linecap:round}
 /* Æblegrenene følger årstiden: blomster om foråret, modne æbler om efteråret, bare grene om vinteren. */
 :is(html[data-aarstid=vinter],html[data-aarstid=jul]) .gren :is(.kronblad,.midte){display:none}
 html[data-aarstid=foraar] .gren .kronblad{fill-opacity:.4}
 html[data-aarstid=efteraar] .gren .kronblad,html[data-aarstid=efteraar] .gren .midte{display:none}
 html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
-@media(max-width:900px){.jul-kvist{width:180px;right:-14px;top:-44px}}
-@media(max-width:620px){.jul-kvist{width:150px;right:-10px;top:-40px}}
 
 /* Hilsen på helligdage (script.js) */
 .hilsen{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 16px 7px 10px;border:1px solid rgba(154,59,38,.22);border-radius:999px;background:rgba(255,252,246,.7);font-family:'Source Serif 4',Georgia,serif;font-style:normal;font-size:19px;line-height:1.2;color:#9A3B26;animation:hilsen-ind .9s cubic-bezier(.22,.61,.36,1) both}
@@ -1468,8 +1456,6 @@ footer .foot-om .foot-h{margin-bottom:6px}
 .h-sub-arkiv img{object-position:left bottom}
 .h-sub-kilde{margin:12px 2px 0;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;letter-spacing:0;line-height:1.5;color:#7A6E5E}
 .h-sub-arkiv .hm-stor figcaption{left:auto;right:12px}
-/* Julekuglerne ville hænge foran ansigterne på isbilledet; kun grenen bliver. */
-.h-sub-kol .jul-kvist :is(.kugle,.snor,.hat,.glans){display:none}
 footer .foot-kontakt{margin-top:28px}
 
 /* ===== Billedarkiv (dec 2026) ===== */
@@ -1739,10 +1725,6 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .vejr:not([hidden]){display:flex;align-items:center;gap:18px}
 @media(min-width:901px){.vejr:not([hidden]){position:absolute;left:0;bottom:calc(100% + 9px)}}
 @media(max-width:900px){.vejr:not([hidden]){margin-bottom:12px}}
-/* Julens grankvist må ikke ligge oven i tallene */
-@media(min-width:901px) and (max-width:1200px){.vejr:not([hidden]){gap:12px}.vejr :is(b,small){font-size:16px}.vejr:not([hidden])+.kvist-holder .jul-kvist{width:150px;right:-14px;top:-12px}}
-@media(min-width:1201px){.vejr:not([hidden])+.kvist-holder .jul-kvist{top:-18px}}
-@media(max-width:620px){.vejr:not([hidden]){margin-top:-8px}.vejr:not([hidden]):has(+.kvist-holder .jul-kvist){margin-bottom:36px}}
 .v-felt{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .v-felt>span{display:flex;align-items:baseline;gap:5px}
 .v-felt b{font-weight:600;font-size:17px;line-height:1.3;color:var(--blaek)}
@@ -1976,6 +1958,53 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .fac p{margin-top:2px;font-size:15px}
 }
 
+/* December: gran og sløjfe i hjørnet af billederne i toppen (julepynt.js) */
+.jul-kvist{position:absolute;inset:0;pointer-events:none;z-index:3}
+.jul-kvist canvas{position:absolute;left:-60px;top:-60px;max-width:none}
+@media(min-width:901px){html[data-aarstid=jul] .vejr:not([hidden]){bottom:calc(100% + 18px)}}
+@media(max-width:900px){html[data-aarstid=jul] .vejr:not([hidden]){margin-bottom:22px}}
+
 /* Chrome på iPhone sætter prikkede streger under tal og stednavne, den tror er adresser og mål (fx "2 øer" og "Smålandshavet").
    Det slås fra med <meta name="chrome" content="nointentdetection"> på alle sider; reglen her er en ekstra sikring. */
 chrome_annotation{border:0!important;text-decoration:none!important;background:none!important;color:inherit!important}
+
+/* ===== Forsidens top på telefon: luftfotoet af øerne lige under menuen (dec 2026) =====
+   Fotoet ligger i .h-top og vises kun her. På telefon viser collagen længere nede derfor ikke luftfotoet en gang til. */
+.h-top{display:none}
+@media(max-width:620px){
+  .h-mag:has(.h-top){padding-top:0}
+  /* Sneen og de andre årstider ligger over fotoet, men bag teksten */
+  .h-mag:has(.h-top)>.wrap{z-index:auto!important}
+  .h-mag:has(.h-top) .h-mag-foto{z-index:1}
+  .h-mag-tekst{display:grid;grid-template-columns:minmax(0,1fr)}
+  .h-mag-tekst>*{grid-column:1;position:relative;z-index:1;justify-self:start}
+  .h-mag-tekst>.h-top{display:block;z-index:0;justify-self:stretch;margin:0 -24px;overflow:hidden;background:#041119}
+  .h-top img{position:absolute;display:block;max-width:none;height:auto}
+  .h-mag-tekst>.hilsen{grid-row:1;margin:22px 0 0;background:#FFFCF6}
+  .h-mag-tekst>h1{margin-bottom:0}
+  .h-mag-tekst>.hero-lede{margin:22px 0 0}
+  .h-mag-tekst .btn-ghost{background:#F5EFE4}
+  .h-mag-collage:not(.h-sub-collage) .hm-stor{display:none}
+  .h-mag-tekst>.sek-label{grid-row:2;margin-top:24px}
+  .h-mag-tekst>.hilsen+.sek-label{margin-top:14px}
+  .h-mag-tekst>h1{grid-row:3}
+  .h-mag-tekst>.h-top{grid-row:4/6;margin-top:-26px;height:calc(77vw + 124px);background:linear-gradient(transparent 40%,#041119 60%)}
+  .h-top picture{position:absolute;left:-5vw;top:0;width:112vw;height:77.4vw;-webkit-mask-image:linear-gradient(transparent 0,#000 24%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 24%,#000 86%,transparent 100%)}
+  .h-top img{width:100%;height:100%}
+  .h-mag-tekst>.hero-actions{grid-row:5;align-self:end;justify-self:stretch;margin:0 0 22px}
+  .h-mag-tekst .btn-ghost{border-color:#F5EFE4}
+  .h-mag-tekst>.hero-lede{grid-row:6}
+}
+
+/* ===== Telefon: menuen og færgen skal altid kunne ses (dec 2026) =====
+   Chrome på iPhone lægger sommetider sin adresselinje oven på sidens top, fx når siden genindlæses.
+   script.js opdager det og sætter --daekket, så menuen og færgen rykker ned under linjen.
+   Ingen flytning eller sløring af menuen ved scroll på telefon: fastlåste elementer med transform og backdrop-filter er ustabile i iOS. */
+body>.overfart{margin-top:var(--daekket,0px)}
+nav.top{top:var(--daekket,0px)}
+html.daekket body{padding-top:var(--daekket,0px)}
+html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--daekket,0px);background:#F5EFE4}
+@media(max-width:620px){
+  .mag nav.top:not(.ved-top){background:rgba(245,239,228,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav.top.kompakt,nav.top.kompakt .nav-inner,body>.overfart.op{transform:none}
+}
