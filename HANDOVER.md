@@ -114,7 +114,7 @@ sips -s format jpeg -Z 1600 -s formatOptions 80 "/Users/lucasbuch/Desktop/Foto.H
 
 ## 6. Det vi lige har lavet (seneste tre commits)
 
-1. **Café Askø Krukken + Askøs gårdbutik** tilføjet under seværdigheder med rigtige fotos (`images/krukken.jpg`, `images/gaardbutik.jpg`).
+1. **Café Askø-Krukken + Askøs gårdbutik** tilføjet under seværdigheder med rigtige fotos (`images/krukken.jpg`, `images/gaardbutik.jpg`).
 2. **Seværdigheder flyttet op over dagsprogrammet** — først *hvad* man skal opleve, så *hvordan* dagen skrues sammen.
 3. **"Læs mere"-modal** (nyeste). Alle 8 seværdighedskort er nu `<button data-emne="...">` og åbner et vindue med stort billede, 2 afsnit uddybende tekst og en handlingsknap. Inspireret af Ærøs kort. Lukkes med kryds, **Esc** eller klik udenfor. Data ligger i objektet `emner` i et inline `<script>` nederst i `turist.html`. Kort uden foto viser placeholderen inde i modalen.
 
