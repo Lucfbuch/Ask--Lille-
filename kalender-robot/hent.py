@@ -192,7 +192,8 @@ bestemte datoer eller slutdato, så spring det over. Lukker de på en dag, hvor 
 Har Krukken et særligt arrangement med sit eget tidspunkt (fx koncert), er det et arrangement for sig med sin egen titel.
 Alle andre steders almindelige åbningstider (fx købmandens) hører ikke til i kalenderen. Eneste undtagelse: holder et sted ekstraordinært
 åbent på en særlig dag, hvor der normalt er lukket (fx en time juleaftensdag, nytårsaften eller en helligdag), så tag det med og sæt
-"saerligt_aabent": true. Er du i tvivl, så spring det over.
+"saerligt_aabent": true og en titel som "Købmanden har åbent juleaftensdag" / "The grocery store is open on Christmas Eve" /
+"Der Kaufmann hat an Heiligabend geöffnet". Er du i tvivl, så spring det over.
 Nævner et opslag flere datoer, så lav et arrangement for hver eneste dato med samme id, også datoerne på plakaten.
 Kig også i kommentarerne: er det aflyst, så sæt "aflyst": true.
 Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dato som et arrangement for sig.
@@ -296,6 +297,10 @@ def paa_krukken(a):
     return "krukken" in (a["sted"] or a["titel"])["da"].lower()
 
 
+# Fast titel, så den er ens hver dag og god på alle tre sprog.
+KRUKKEN_AABEN = {"da": "Åbent på Askø-Krukken", "en": "Askø-Krukken is open", "de": "Askø-Krukken hat geöffnet"}
+
+
 def uden_aabningstider(nye):
     """Askø-Krukkens åbningstider skal med (Lucas, 22. dec 2026). Andre steder: behold kun en åbningstid, når modellen kalder den ekstraordinær, og opslaget ikke er en liste med flere åbningsdage."""
     dage = {}
@@ -303,6 +308,9 @@ def uden_aabningstider(nye):
         if er_aabningstid(a):
             dage.setdefault(a["link"], set()).add(a["dato"])
     ud = [a for a in nye if not er_aabningstid(a) or paa_krukken(a) or (a["saerligt_aabent"] and len(dage[a["link"]]) == 1)]
+    for a in ud:
+        if er_aabningstid(a) and paa_krukken(a):
+            a["titel"] = dict(KRUKKEN_AABEN)
     return [{k: v for k, v in a.items() if k != "saerligt_aabent"} for a in ud]
 
 

@@ -7,8 +7,8 @@
    "sluttid": "17:00",
    "titel": {
     "da": "Åbent på Askø-Krukken",
-    "en": "Open at Askø-Krukken",
-    "de": "Geöffnet in Askø-Krukken"
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
    },
    "sted": {
     "da": "Askø-Krukken",
@@ -54,19 +54,19 @@
    "tid": "12:00",
    "sluttid": "13:00",
    "titel": {
-    "da": "Ekstra åbent hos købmanden",
-    "en": "Extra open at the grocery store",
-    "de": "Extra geöffnet im Dorfladen"
+    "da": "Købmanden har åbent juleaftensdag",
+    "en": "The grocery store is open on Christmas Eve",
+    "de": "Der Kaufmann hat an Heiligabend geöffnet"
    },
    "sted": {
     "da": "Købmanden",
     "en": "The grocery store",
-    "de": "Der Dorfladen"
+    "de": "Der Kaufmann"
    },
    "kort": {
-    "da": "Købmanden holder ekstra åbent juleaftensdag.",
-    "en": "The grocery store is open for an extra hour on Christmas Eve.",
-    "de": "Der Dorfladen hat am Heiligabend extra geöffnet."
+    "da": "Købmanden holder ekstra åbent i en time.",
+    "en": "The grocery store opens for an extra hour.",
+    "de": "Der Kaufmann hat eine Stunde extra geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/",
@@ -79,8 +79,8 @@
    "sluttid": "17:00",
    "titel": {
     "da": "Åbent på Askø-Krukken",
-    "en": "Open at Askø-Krukken",
-    "de": "Geöffnet in Askø-Krukken"
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
    },
    "sted": {
     "da": "Askø-Krukken",
@@ -103,8 +103,8 @@
    "sluttid": "17:00",
    "titel": {
     "da": "Åbent på Askø-Krukken",
-    "en": "Open at Askø-Krukken",
-    "de": "Geöffnet in Askø-Krukken"
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
    },
    "sted": {
     "da": "Askø-Krukken",
@@ -127,8 +127,8 @@
    "sluttid": "17:00",
    "titel": {
     "da": "Åbent på Askø-Krukken",
-    "en": "Open at Askø-Krukken",
-    "de": "Geöffnet in Askø-Krukken"
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
    },
    "sted": {
     "da": "Askø-Krukken",
@@ -151,8 +151,8 @@
    "sluttid": "16:00",
    "titel": {
     "da": "Åbent på Askø-Krukken",
-    "en": "Open at Askø-Krukken",
-    "de": "Geöffnet in Askø-Krukken"
+    "en": "Askø-Krukken is open",
+    "de": "Askø-Krukken hat geöffnet"
    },
    "sted": {
     "da": "Askø-Krukken",
