@@ -305,3 +305,13 @@ Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem 
 - Uden 3D i browseren hentes den tegnede julemand i stedet. Ved `prefers-reduced-motion` vises ingen af dem.
 - Flyttes fotoet eller skiftes det ud, skal `VH`, `MAAL` (hvor gaverne lander) og `VEJ` passes til.
 - Telefon (Lucas bad om samme animation dér): fotoet i `.h-top` er samme udsnit som på pc, så ruten og gavernes mål genbruges. Forskelle, alle bag `lille` i kilden: kanen og gaverne er lidt større, runden øst om Askø er trukket ind (kun midten af fotoet ses), og hilsenen står midt på skærmen mellem øen og knapperne og kommer først, når kanen er fløjet forbi. Hilsenen holdes på én linje, hvis den kan (mindre skrift på engelsk og tysk). Tjek 320, 360, 390 og 430 px og engelsk/tysk, hvis toppen på telefon ændres.
+
+## Søgningen i toppen (dec 2026)
+
+Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen). Knappen laves i `script.js`, resten ligger i `soeg.js`, og udseendet står sidst i `styles.css`.
+
+- **Der er ingen søgeliste at vedligeholde.** Når søgningen åbnes, henter den siderne fra `sitemap.xml` på gæstens sprog og finder selv overskrifter, foldere og kort med teksten under, også "Læs mere"-teksterne og de kommende arrangementer i `data/kalender.json`. En ny side skal bare stå i `sitemap.xml`.
+- Kun forslagene (`proev`, pr. side) og ord, der betyder det samme (`ens`), er skrevet i hånden, øverst i `soeg.js` på da/en/de. Skift kun et forslag til et ord, der giver gode resultater.
+- Resultaterne hopper til det præcise sted med `side.html?afsnit=<overskrift>`. Folderen eller fanen åbnes, og der er en grøn ramme om stedet i fire sekunder.
+- Alt sker i browseren. Intet af det, folk skriver, gemmes eller sendes, så der er stadig ikke brug for cookiebanner.
+- Ret `?v=` på `soeg.js` inde i `script.js`, når filen ændres.
