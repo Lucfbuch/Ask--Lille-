@@ -25,7 +25,7 @@
   if (!bund && !forside) return;
 
   const T = {
-    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
+    da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', spil: 'Spil spillet', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
       'I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.',
       'Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.',
       'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.',
@@ -36,7 +36,7 @@
       'De to sheltere ved den gamle skole hedder Askepot og Lillepot.',
       'I gamle dage blev køerne sejlet over til Lilleø for at græsse.',
       'På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.' ] },
-    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
+    en: { sig: 'Did you know?', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', mere: 'Tell me something', spil: 'Play the game', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
       'In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.',
       'Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.',
       'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.',
@@ -47,7 +47,7 @@
       'The two shelters by the old school are called Askepot (Cinderella) and Lillepot.',
       'In the old days, cows were sailed over to Lilleø to graze.',
       'Lilleø still has trees with old Danish apple varieties such as Guldborg and Rød Ananas, which you can hardly find in shops.' ] },
-    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
+    de: { sig: 'Schon gewusst?', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', mere: 'Erzähl mir etwas', spil: 'Zum Spiel', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
       '1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.',
       'Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.',
       'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.',
@@ -135,17 +135,18 @@
 .maskot-top.ser .pupil{animation:none!important;transform:translate(-9%,1.500%);transition:transform .2s}
 .maskot.maskot-top.ser .maskot-sig{opacity:0;transition:none;pointer-events:none}
 @keyframes mk-op{from{transform:translateY(105%)}to{transform:none}}
-.askoer{position:absolute;top:calc(100% + 14px);box-sizing:border-box;width:530px;min-height:252px;padding:26px 24px 12px 262px;background:#FBF8F1;border-radius:12px;box-shadow:0 10px 34px rgba(20,41,60,.2);font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;display:flex;flex-direction:column;animation:ak-ind .3s ease-out}
+.askoer{position:absolute;top:calc(100% + 14px);box-sizing:border-box;width:572px;min-height:252px;padding:26px 24px 12px 262px;background:#FBF8F1;border-radius:12px;box-shadow:0 10px 34px rgba(20,41,60,.2);font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;display:flex;flex-direction:column;animation:ak-ind .3s ease-out}
 .askoer[hidden]{display:none}
 .askoer img{position:absolute;left:18px;bottom:16px;width:120px;height:auto;transform-origin:50% 100%;animation:ak-hop .55s .08s cubic-bezier(.3,1.3,.5,1) both}
 .askoer img+img{left:134px;width:113px;animation-delay:.2s}
 .askoer h2{margin:0 0 8px;font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
 .askoer p{margin:0 0 6px;text-wrap:balance;font-size:16px;line-height:1.45;color:inherit;max-width:none}
-.askoer div{display:flex;gap:20px;margin-top:auto}
-.askoer button{font:inherit;min-height:40px;padding:0;border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;color:#4A5A5E;white-space:nowrap}
-.askoer button:first-child{color:#B23425}
-.askoer button:hover{text-decoration:underline;text-underline-offset:3px}
-.askoer button:focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
+.askoer div{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:auto}
+.askoer :is(button,a){display:inline-flex;align-items:center;text-decoration:none;font:inherit;min-height:40px;padding:0;border:0;background:none;cursor:pointer;font-size:15px;font-weight:600;color:#4A5A5E;white-space:nowrap}
+.askoer button[hidden]{display:none}
+.askoer :is(button:first-child,a){color:#B23425}
+.askoer :is(button,a):hover{text-decoration:underline;text-underline-offset:3px}
+.askoer :is(button,a):focus-visible{outline:2px solid #3F6A4C;outline-offset:2px;border-radius:4px}
 @keyframes ak-ind{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes ak-hop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
 .maskot-farvel{display:block;margin-top:6px;color:#4A5A5E}
@@ -174,7 +175,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
 .maskot.maskot-top .maskot-sig{font-size:13px;left:-20px;right:-20px;width:auto;bottom:-24px}
 .maskot-top .maskot-sig::after{inset:-30px 2px -6px}
 .askoer{left:12px;right:12px;width:auto;min-height:0;padding:20px 20px 8px 168px}
-.askoer img{width:72px;left:14px;bottom:20px}.askoer img+img{width:68px;left:86px}.askoer h2{font-size:19px}}
+.askoer img{width:72px;left:14px;bottom:64px}.askoer img+img{width:68px;left:86px}.askoer div{margin:6px 0 0 -148px;padding-top:4px;gap:0 24px}.askoer h2{font-size:19px}}
 @media print{.maskot{display:none}}`;
 
   const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
@@ -271,7 +272,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     const kort = document.createElement('section');
     kort.className = 'askoer'; kort.hidden = true;
     kort.setAttribute('aria-label', 'Askør og Lilleør');
-    kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><button type="button">${t.luk}</button></div>`;
+    kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><a href="aeblespil.html">${t.spil}</a><button type="button">${t.luk}</button></div>`;
     const navn = kort.querySelector('h2'), tekst = kort.querySelector('p'), [mere, luk] = kort.querySelectorAll('button');
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');

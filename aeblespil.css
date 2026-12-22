@@ -1,0 +1,57 @@
+/* Æblespillet (aeblespil.html, en/ og de/) */
+.spil{position:relative;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:520px;max-height:1100px;overflow:hidden;background:#cfe0d2;font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.spil canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0;opacity:0;transition:opacity .5s}
+.spil.klar canvas{opacity:1}
+.spil.koerer canvas{touch-action:none}
+.spil [hidden]{display:none!important}
+.spil-panel{position:absolute;left:50%;top:clamp(76px,17%,150px);transform:translateX(-50%);box-sizing:border-box;width:min(420px,calc(100% - 32px));padding:24px 28px 22px;background:#FBF8F1;border-radius:14px;box-shadow:0 10px 34px rgba(20,41,20,.28);text-align:center;animation:spil-ind .35s ease-out}
+.spil-panel :is(h1,h2){margin:0;font:600 34px/1.12 'Source Serif 4',Georgia,serif;letter-spacing:-.01em;color:#21352B}
+.spil-panel p{margin:8px 0 0;max-width:none;font-size:17px;line-height:1.42;text-wrap:balance;color:#1B2A2E}
+.spil-panel p.spil-smaa{font-size:15px;color:#4A5A5E;margin-top:12px}
+.spil-hvem{font-weight:600}
+.spil-panel p.spil-hvem{margin-top:16px}
+.spil-valg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.spil-knap{font:600 17px/1.2 'Source Sans 3',system-ui,sans-serif;min-height:48px;padding:10px 20px;border:0;border-radius:999px;background:#B23425;color:#fff;cursor:pointer;transition:background-color .15s}
+.spil-knap:hover{background:#962A1D}
+.spil-knap.groen{background:#3F6A2C}.spil-knap.groen:hover{background:#325622}
+.spil-knap.lys{background:none;color:#21352B;box-shadow:inset 0 0 0 1.5px #21352B}.spil-knap.lys:hover{background:#EFE6D3}
+.spil-valg .lys{grid-column:1/-1}
+.spil button:focus-visible{outline:3px solid #21352B;outline-offset:3px}
+.spil-regler{display:flex;justify-content:center;gap:18px;list-style:none;margin:16px 0 0;padding:0;font-size:16px;font-weight:600}
+.spil-regler li{display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap}
+.spil-regler img{width:30px;height:30px;display:block}
+.spil-regler img+img{margin-left:-10px}
+.spil-raekke{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.spil-hud{position:absolute;inset:14px 16px auto;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.spil-hud>*{box-sizing:border-box;height:48px;border-radius:999px;background:#FBF8F1;box-shadow:0 3px 14px rgba(20,41,20,.25);display:flex;align-items:center}
+.spil-point{gap:6px;padding:0 20px 0 10px}
+.spil-point img{width:32px;height:32px}
+.spil-hud b{font:600 26px/1 'Source Sans 3',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.spil-point b{min-width:1.1em;text-align:left}
+.spil-tid{margin-left:auto;padding:0 18px 0 14px;gap:8px}
+.spil-tid b{min-width:1.2em;text-align:right}
+.spil-hud svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.spil-tid.knap{color:#B23425}
+.spil-tid.knap b{animation:spil-puls 1s infinite}
+.spil-hud button{width:48px;justify-content:center;border:0;padding:0;color:#1B2A2E;cursor:pointer;pointer-events:auto}
+.spil-hud button:hover{background:#EFE6D3}
+.spil-lyd .fra,.spil-lyd[aria-pressed=true] .til{display:none}
+.spil-lyd[aria-pressed=true] .fra{display:inline}
+.spil-point.plus b{animation:spil-hop .28s ease-out}
+.spil-mobil{display:none}
+.spil-fejl{display:none}
+.spil.fejl .spil-panel{display:none}.spil.fejl .spil-fejl{display:block}
+@keyframes spil-hop{40%{transform:scale(1.28)}}
+@keyframes spil-puls{0%{transform:scale(1.14)}40%,100%{transform:none}}
+@keyframes spil-ind{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(hover:none){.spil-mobil{display:inline}.spil-pc{display:none}}
+@media(max-width:620px){
+.spil-panel{top:clamp(18px,9%,84px);padding:18px 18px 18px}
+.spil-panel :is(h1,h2){font-size:29px}.spil-panel p{font-size:16px;margin-top:6px}
+.spil-panel p.spil-hvem{margin-top:12px}.spil-regler{gap:14px;margin-top:12px}.spil-panel p.spil-smaa{margin-top:10px}
+.spil-hud{inset:12px 12px auto}}
+@media(max-height:640px){.spil-panel{top:14px;padding:14px 20px}.spil-panel :is(h1,h2){font-size:27px}.spil-panel p{margin-top:4px}.spil-panel p.spil-hvem{margin-top:8px}.spil-regler{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.spil-panel,.spil-hud b{animation:none!important}}
+@media print{.spil{display:none}}
+.spil .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:560px){.spil.koerer{min-height:240px}.spil.koerer .spil-pause{top:50%;margin-top:-70px}}

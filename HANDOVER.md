@@ -258,6 +258,13 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 - Forhåndsvis bunden med `?maskot`, `?maskot=askoer` eller `?maskot=lilleoer`.
 - Fakta står i `maskot.js` på da/en/de. Tilføj kun fakta med en kilde. "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).
 
+## Æblespillet "Grib æblerne" (dec 2026)
+- `aeblespil.html` (også `en/` og `de/`): grib æblerne med kurven på ét minut. Rød og grøn giver 1 point, guld 5, rådden -3. Man vælger Askør eller Lilleør, og den anden hænger i træet. To kan spille sammen (A/D og piletaster, eller en finger hver). Bedste resultat huskes kun, mens siden er åben; intet gemmes på enheden, så `privatliv.html` passer stadig.
+- Link: "Spil spillet" på kortet "Hvem er vi?" (Lucas' ønske, `maskot.js`) og en linje under "Askø for børn" på Turist.
+- Siderne bygges af `python3 spil/byg.py` (menu og footer kommer fra `billedarkiv.html`, så byg igen, når de ændres). Tekster står i `spil/byg.py` og øverst i `aeblespil.js`. Tæl `V_JS`/`V_CSS` op i `spil/byg.py` ved ændringer.
+- Figurerne er de samme billeder, klippet i led (`images/spil/askoer.webp`, `lilleoer.webp`; mål i `RIG` i `aeblespil.js`). Skal de have nyt tøj, skal de klippes igen med `rig.py`. Den og `ting.py` (æbler, kurv, løv, græs) ligger i project-files `aeblespil/kilde/`. Baggrunden er Belindas foto af plantagen (`foraar-10`) uden fasanen.
+- `maskot.js` hentes ikke på spillets side.
+
 ## Leje af den gamle skole (PDF)
 
 Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem i `oversaettelse/skole_pdf.py`, og kør `python3 oversaettelse/skole_pdf.py`, så bygges dansk, engelsk og tysk på én gang.
