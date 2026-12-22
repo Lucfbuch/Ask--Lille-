@@ -1,0 +1,35 @@
+{
+  "_laes": "Bestyrelse og dokumenter for Askø/Lilleø Beboerforening. Ret her, og kør python3 foreninger/byg.py. Læg nye pdf'er i dokumenter/alb/ med navnet under 'fil'; findes filen ikke dér, linker siden til 'gammel'.",
+  "valgt": {"da": "2. april 2026", "en": "2 April 2026", "de": "2. April 2026"},
+  "bestyrelse": [
+    {"rolle": "formand", "navn": "Jeanette Lejbølle", "valg": 2028},
+    {"rolle": "kasserer", "navn": "Ulla Sørensen", "valg": 2027},
+    {"rolle": "medlem", "navn": "Torben Madsen", "valg": 2027},
+    {"rolle": "medlem", "navn": "Lars Madsen", "valg": 2028},
+    {"rolle": "medlem", "navn": "Ejlif", "valg": 2027},
+    {"rolle": "medlem", "navn": "Bo Cervin", "valg": 2028},
+    {"rolle": "oekontakt", "navn": "Marianne Pilhøj Thomsen"},
+    {"rolle": "suppleant", "navn": "Janet Jensen", "valg": 2027},
+    {"rolle": "suppleant", "navn": "Dorte Vejlebo", "valg": 2028},
+    {"rolle": "revisor", "navn": "Jørgen Gosmer", "valg": 2028},
+    {"rolle": "revisor", "navn": "Kurt Lejbølle", "valg": 2027}
+  ],
+  "vedtaegter": {"fil": "vedtaegter-2021.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/11/2021-Vedtaegter-Askoe-Lilleoe-Beboerforening-2021.pdf"},
+  "dokumenter": [
+    {"aar": 2026, "type": "referat", "fil": "2026-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2026/04/Referat-Beboerforening-020426.pdf"},
+    {"aar": 2026, "type": "beretning", "fil": "2026-beretning.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2026/04/Aarsberetning-2025-2026-endelig-til-oplaesning-2.pdf"},
+    {"aar": 2026, "type": "regnskab", "fil": "2025-regnskab.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2026/04/Underskrevet-regnskab-2025.pdf"},
+    {"aar": 2025, "type": "referat", "fil": "2025-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2025/05/Referat-af-Beboerforeningens-generalforsamling-250417-1.pdf"},
+    {"aar": 2024, "type": "referat", "fil": "2024-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2024/04/Referat-underskrevet-GF-2024-1.pdf"},
+    {"aar": 2023, "type": "referat", "fil": "2023-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2023/04/2023-Referat-generalforsamling-2023.pdf"},
+    {"aar": 2023, "type": "beretning", "fil": "2023-beretning.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2023/04/2023-Formandens-beretning-2023.pdf"},
+    {"aar": 2022, "type": "referat", "fil": "2022-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2022/04/2022-Generalforsamling-referat.pdf"},
+    {"aar": 2022, "type": "beretning", "fil": "2022-beretning.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2022/04/2022-Beretning.pdf"},
+    {"aar": 2021, "type": "referat", "fil": "2021-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/10/2021-Generalforsamling-referat-1.pdf"},
+    {"aar": 2020, "type": "referat", "fil": "2020-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/10/2020-Generalforsamling-1.pdf"},
+    {"aar": 2019, "type": "referat", "fil": "2019-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/10/2019-Generalforsamling-1.pdf"},
+    {"aar": 2018, "type": "referat", "fil": "2018-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/10/2018-Generalforsamling-1.pdf"},
+    {"aar": 2017, "type": "referat", "fil": "2017-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/10/2017-Beboerforeningens-generalforsamling-1.pdf"},
+    {"aar": 2016, "type": "referat", "fil": "2016-referat.pdf", "gammel": "https://www.visitaskoe.dk/wp-content/uploads/2021/10/2016-Generalforsamling-1.pdf"}
+  ]
+}

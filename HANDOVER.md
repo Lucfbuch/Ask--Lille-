@@ -315,3 +315,11 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Resultaterne hopper til det præcise sted med `side.html?afsnit=<overskrift>`. Folderen eller fanen åbnes, og der er en grøn ramme om stedet i fire sekunder.
 - Alt sker i browseren. Intet af det, folk skriver, gemmes eller sendes, så der er stadig ikke brug for cookiebanner.
 - Ret `?v=` på `soeg.js` inde i `script.js`, når filen ændres.
+
+## Foreningernes egne sider (dec 2026)
+
+- Hver forening på Øbo har sin egen underside: `beboerforeningen`, `grundejerforeningen`, `koebmandens-foreninger`, `sognet`, `sejlklubben`, `jagtforeningen`, `digelaget` og `pumpelaget` (`.html`, også i `en/` og `de/`). Listen under `#foreninger` på `oebo.html` er links (`.fold-a`), ikke foldere.
+- Siderne bygges af `python3 foreninger/byg.py`. Teksterne på tre sprog står i `foreninger/indhold.py`. Menu, footer og versionsnumre kommer fra `privatliv.html`, så byg igen, når de ændres. **Ret aldrig direkte i de 24 filer.**
+- **Beboerforeningen er den ene undtagelse fra reglen om, at siden ikke skal vedligeholdes** (Lucas, 22. dec 2026): den har ingen anden hjemmeside, så bestyrelse, vedtægter, referater og kontingent står her. Folk mailer nyt til Lucas, han sender det til en tråd, og tråden retter `foreninger/beboerforeningen.json` og bygger igen. Nye pdf'er lægges i `dokumenter/alb/` med filnavnet fra json-filen.
+- For alle andre foreninger gælder reglen stadig: ingen bestyrelsesnavne, priser eller datoer, men link til deres egen side.
+- Pdf'erne ligger stadig på den gamle side (`visitaskoe.dk/wp-content/uploads/`), fordi containeren ikke kan nå den. **De skal kopieres til `dokumenter/alb/`, før visitaskoe.dk bliver viderestillet**, ellers dør alle 16 links. `byg.py` skifter selv til den lokale fil, når den findes.
