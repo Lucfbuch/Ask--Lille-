@@ -256,9 +256,9 @@ FOER["oebo.html"] = [
 ]
 # Forsidens overskrift (nedtællingen). Tallene står i egne kolonner, så kun ordene oversættes.
 FOER["index.html"] = [
- ('<span class="n">2 </span><span>øer,</span> <span class="n">1 </span><span>dæmning,</span> <em class="n">0 </em><em>stress.</em>',
-  '<span class="n">2 </span><span>islands,</span> <span class="n">1 </span><span>causeway,</span> <em class="n">0 </em><em>stress.</em>',
-  '<span class="n">2 </span><span>Inseln,</span> <span class="n">1 </span><span>Damm,</span> <em class="n">0 </em><em>Stress.</em>'),
+ ('<span class="n">2 </span><span>øer<span class="tegn">,</span></span> <span class="n">1 </span><span>dæmning<span class="tegn">,</span></span> <em class="n">0 </em><em>stress<span class="tegn">.</span></em>',
+  '<span class="n">2 </span><span>islands<span class="tegn">,</span></span> <span class="n">1 </span><span>causeway<span class="tegn">,</span></span> <em class="n">0 </em><em>stress<span class="tegn">.</span></em>',
+  '<span class="n">2 </span><span>Inseln<span class="tegn">,</span></span> <span class="n">1 </span><span>Damm<span class="tegn">,</span></span> <em class="n">0 </em><em>Stress<span class="tegn">.</span></em>'),
 ]
 
 # Turist: årstidsbåndet

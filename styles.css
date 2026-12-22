@@ -2075,3 +2075,63 @@ html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:
 .film-raekke a:focus-visible{outline:2px solid var(--hav);outline-offset:4px;border-radius:4px}
 @media(max-width:900px){.film-grid{grid-template-columns:1fr}#film .gren{display:none}}
 @media(max-width:620px){.fr-se{display:none}.film-raekke a{gap:16px;padding:16px 0}.fr-t strong{font-size:19px}}
+
+/* ===== Forsidens top på pc: luftfotoet af øerne i fuld bredde, teksten i havet til venstre (dec 2026) =====
+   Lucas valgte den blandt mange skitser: den lyse menu bliver øverst, øerne står til højre, og havet toner blødt ud bag teksten.
+   Fotoet (images/front-oer-pc, lavet af forside-top/luftfoto_pc.py) slutter lige vest for Askø. Havet tegnes derfor videre
+   til venstre med fotoets egne kantfarver (--kv) og til højre på meget brede skærme (--kh). Teksten følger sidens faste bredde
+   (--m), fotoet fylder resten (--x, --w), så øen aldrig går ind under overskriften. Tjek altid 1280, 1385, 1920 og 3440 px. */
+.tegn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.h-forside .hero-lede{max-width:46ch;color:var(--graa)}
+.h-luft{display:none}
+@media(min-width:901px){
+  .h-forside{
+    --kv:linear-gradient(#b4e6f9 0,#bde5f9 3.6%,#cceaf8 7.1%,#d3e8f6 10.7%,#cfe7f4 14.3%,#a2d7f2 17.9%,#7bc3e9 21.4%,#6aa6cf 25%,#65a6ca 28.6%,#5ea8da 32.1%,#55a2d5 35.7%,#4390c6 39.3%,#2b6eb0 42.9%,#21609c 46.4%,#1e588b 50%,#1d567b 53.6%,#2a566c 57.1%,#3c636c 60.7%,#385c60 64.3%,#25464b 67.9%,#0c2938 71.4%,#071b2f 75%,#061828 78.6%,#041425 82.1%,#03121e 85.7%,#04101c 89.3%,#030e1a 92.9%,#020c17 100%);
+    --kh:linear-gradient(#b4e6f9 0,#c5eefc 3.6%,#d2f0fa 7.1%,#d9f0fa 10.7%,#d3ebf7 14.3%,#c1e6f8 17.9%,#8dd2f3 21.4%,#81c8ef 25%,#8fcef0 28.6%,#7cc3ec 32.1%,#52a3de 35.7%,#4d9dda 39.3%,#4394d1 42.9%,#317ec5 46.4%,#236bb2 50%,#1d58a2 53.6%,#1b4d8d 57.1%,#1f487e 60.7%,#1c4470 64.3%,#183b60 67.9%,#143352 71.4%,#102c46 75%,#0e283e 78.6%,#0d2739 82.1%,#0a1e2f 85.7%,#071826 89.3%,#05121e 92.9%,#020c17 100%);
+    --khr:linear-gradient(#b4e6f9 0,#c5eefc 3.6%,#d2f0fa 7.1%,#d9f0fa 10.7%,#d3ebf7 14.3%,#c1e6f8 17.9%,#8dd2f3 21.4%,#81c8ef 25%,#8fcef0 28.6%,#7cc3ec 32.1%,#52a3de 35.7%,#4d9dda 39.3%,#4394d1 42.9%,#317ec5 46.4%,#236bb2 50%,#1d58a2 53.6%,#1b4d8d 57.1%,#1f487e 60.7%,#39647b 64.3%,#324f68 67.9%,#5d6c7a 71.4%,#4e6f6c 75%,#4a6f6b 78.6%,#0d2739 82.1%,#0a1e2f 85.7%,#071826 89.3%,#05121e 92.9%,#020c17 100%);
+    --m:max(24px,calc((100vw - 1140px)/2 + 24px));
+    --h1:clamp(54px,5.4vw,82px);
+    --x:calc(var(--m) + max(4.5*var(--h1),300px));
+    --w:min(calc(100vw - var(--x)),2200px);
+    --y:calc(50% - .42*var(--w));
+    position:relative;overflow:hidden;padding:0;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:540px;max-height:max(560px,66vw);background:#F5EFE4}
+  /* Fotoet og havet omkring det */
+  .h-luft{display:block;position:absolute;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(#b4e6f9 50%,#020c17 50%)}
+  .h-luft-hav{position:absolute;left:0;right:0;top:var(--y);height:calc(var(--w)*.69136);background:var(--kv)}
+  .h-luft-hav::before,.h-luft-hav::after{content:"";position:absolute;inset:0}
+  .h-luft-hav::before{left:50%;background:var(--khr);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+  .h-luft-hav::after{background:var(--kh);-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) + var(--w)),#000 calc(var(--x) + var(--w) + 5vw));mask-image:linear-gradient(90deg,transparent calc(var(--x) + var(--w)),#000 calc(var(--x) + var(--w) + 5vw))}
+  .h-luft picture{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:2200/1521;-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.2%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1.2%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .h-luft img{display:block;width:100%;height:100%}
+  /* Havblåt slør bag teksten. Det ganges på (multiply), så vandet bliver dybere blåt i stedet for gråt, og det følger en blød kurve,
+     så man ikke ser, hvor det begynder og slutter. Himlen øverst er fri. */
+  .h-luft::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(90deg,rgba(34,92,165,0.480) calc(var(--m) + -0.53*var(--h1)),rgba(34,92,165,0.467) calc(var(--m) + 0.35*var(--h1)),rgba(34,92,165,0.430) calc(var(--m) + 1.23*var(--h1)),rgba(34,92,165,0.376) calc(var(--m) + 2.11*var(--h1)),rgba(34,92,165,0.311) calc(var(--m) + 2.99*var(--h1)),rgba(34,92,165,0.240) calc(var(--m) + 3.88*var(--h1)),rgba(34,92,165,0.169) calc(var(--m) + 4.76*var(--h1)),rgba(34,92,165,0.104) calc(var(--m) + 5.64*var(--h1)),rgba(34,92,165,0.050) calc(var(--m) + 6.52*var(--h1)),rgba(34,92,165,0.013) calc(var(--m) + 7.41*var(--h1)),rgba(34,92,165,0.000) calc(var(--m) + 8.29*var(--h1)));-webkit-mask-image:linear-gradient(transparent calc(var(--y) + 0.080*var(--w)),rgba(0,0,0,0.043) calc(var(--y) + 0.089*var(--w)),rgba(0,0,0,0.156) calc(var(--y) + 0.098*var(--w)),rgba(0,0,0,0.316) calc(var(--y) + 0.107*var(--w)),rgba(0,0,0,0.500) calc(var(--y) + 0.116*var(--w)),rgba(0,0,0,0.684) calc(var(--y) + 0.125*var(--w)),rgba(0,0,0,0.844) calc(var(--y) + 0.134*var(--w)),rgba(0,0,0,0.957) calc(var(--y) + 0.143*var(--w)),rgba(0,0,0,1.000) calc(var(--y) + 0.152*var(--w)));mask-image:linear-gradient(transparent calc(var(--y) + 0.080*var(--w)),rgba(0,0,0,0.043) calc(var(--y) + 0.089*var(--w)),rgba(0,0,0,0.156) calc(var(--y) + 0.098*var(--w)),rgba(0,0,0,0.316) calc(var(--y) + 0.107*var(--w)),rgba(0,0,0,0.500) calc(var(--y) + 0.116*var(--w)),rgba(0,0,0,0.684) calc(var(--y) + 0.125*var(--w)),rgba(0,0,0,0.844) calc(var(--y) + 0.134*var(--w)),rgba(0,0,0,0.957) calc(var(--y) + 0.143*var(--w)),rgba(0,0,0,1.000) calc(var(--y) + 0.152*var(--w)))}
+  /* Lidt korn i den tegnede del af havet, så de mørke flader ikke får striber */
+  .h-luft::before{content:"";position:absolute;z-index:1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23k)'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--x) + .05*var(--w)),transparent calc(var(--x) + .3*var(--w)));mask-image:linear-gradient(90deg,#000 calc(var(--x) + .05*var(--w)),transparent calc(var(--x) + .3*var(--w)))}
+  /* Teksten */
+  .h-forside>.wrap{position:relative;z-index:1;height:100%}
+  /* Teksten står midt i højden. De to tomme felter holder den lille etiket nede i det mørke vand lige under horisonten,
+     også når teksten er længere (engelsk, tysk) eller vinduet er smalt: så vokser teksten nedad i stedet for op i den lyse himmel. */
+  .h-forside .h-mag-grid{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;height:100%}
+  .h-forside .h-mag-grid::before,.h-forside .h-mag-grid::after{content:"";flex:0 0 calc(var(--y) + .158*var(--w))}
+  .h-forside .h-mag-grid::after{flex-shrink:1}
+  .h-forside .h-mag-foto{position:static}
+  .h-forside .h-mag-collage,.h-forside .kvist-holder{display:none}
+  .h-forside .sek-label{color:#E6F5DC;text-shadow:0 0 3px rgba(6,40,86,.7),0 0 9px rgba(6,40,86,.65),0 0 22px rgba(6,40,86,.5)}
+  .h-forside h1{font-size:var(--h1);margin-bottom:20px;color:#fff}
+  .h-forside h1 em{color:#B5E29A}
+  .h-forside .hero-lede{max-width:30ch;margin-bottom:26px;color:#fff}
+  .h-forside .hero-actions{margin-bottom:0}
+  .h-forside .btn-ghost{background:#F5EFE4;border-color:#F5EFE4}
+  .h-forside .hilsen{background:#FFFCF6}
+  /* Sneen (og de andre årstider) falder over havet og øerne, men ikke lige oven i teksten: hvide fnug ved hvide bogstaver ligner tegn */
+  .h-forside .aarstid-lag{-webkit-mask-image:radial-gradient(ellipse calc(5.2*var(--h1)) calc(4.6*var(--h1)) at calc(var(--m) + 2.2*var(--h1)) 50%,transparent 62%,#000);mask-image:radial-gradient(ellipse calc(5.2*var(--h1)) calc(4.6*var(--h1)) at calc(var(--m) + 2.2*var(--h1)) 50%,transparent 62%,#000)}
+  /* Vejret står nederst til højre i det mørke hav */
+  .h-forside .vejr:not([hidden]){left:auto;right:24px;bottom:26px}
+  html[data-aarstid=jul] .h-forside .vejr:not([hidden]){bottom:26px}
+  .h-forside .v-felt b,.h-forside .v-felt small,.h-forside .v-radar{color:#fff}
+  .h-forside .v-radar{text-decoration-color:rgba(255,255,255,.5)}
+  .h-forside .v-ikon,.h-forside .v-pil{filter:brightness(0) invert(1)}
+  /* Luften ned til næste afsnit: toppen har ikke længere sine 56 px forneden, så de lægges på afsnittet under (96 px i alt, som resten af forsiden) */
+  .h-forside+.s6-ankomst{padding-top:96px}
+}
