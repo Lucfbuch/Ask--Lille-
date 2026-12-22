@@ -4,19 +4,22 @@
 // Bunden: når man ruller ned til den grønne bund, kommer én af dem (tilfældigt, aldrig begge) op over kanten og siger "Vidste du?".
 // Det sker altid på den første side, man lander på, og på cirka hver anden af de næste. Intet bliver gemt på enheden.
 // På telefon fylder bunden hele skærmen, så dér kommer de op over den tynde streg inde i bunden.
-// Forhåndsvis bunden med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
+// Undervejs: når man står stille et sted på siden, kan én af dem kigge frem ved kanten af et billede eller et felt:
+// op over kanten, ud fra siden eller hængende med hovedet nedad. Stedet er tilfældigt, men altid hvor der er tomt.
+// Forhåndsvis bunden og undervejs med ?maskot, ?maskot=askoer eller ?maskot=lilleoer
 (function(){
   const bund = document.querySelector('body>footer'), menu = document.querySelector('nav.top');
   const forside = menu && document.querySelector('h1.nedtael');
+  const proeve = new URLSearchParams(location.search).has('maskot');
   const besoeg = (() => {
     if (!bund) return false;
-    if (new URLSearchParams(location.search).has('maskot')) return true;
+    if (proeve) return true;
     const nav = performance.getEntriesByType('navigation')[0];
     let ny = true;
     try { ny = (!nav || nav.type === 'navigate') && (!document.referrer || new URL(document.referrer).host !== location.host); } catch (e) {}
     return ny || Math.random() < .5;
   })();
-  if (!forside && !besoeg) return;
+  if (!bund && !forside) return;
 
   const T = {
     da: { sig: 'Vidste du?', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', mere: 'Fortæl mig noget', luk: 'Luk', til: 'En til', vaek: 'Gå væk', fakta: [
@@ -144,12 +147,21 @@
 @keyframes ak-hop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.askoer,.askoer img{animation:none}}
 @media print{.askoer{display:none}}
+.maskot.moerk .maskot-sig{color:#F3EDE0}
+.maskot.maskot-fri{position:absolute;width:0;height:0}
+.maskot-fri .maskot-plads{left:-34px;transform-origin:50% 100%!important;rotate:var(--drej,0deg)}
+.maskot-fri .maskot-plads.li{left:-31px}
+.maskot.maskot-fri .maskot-sig{right:42px;font-size:14px;line-height:20px}
+.maskot-fri.haeng .maskot-sig{right:auto;left:42px;bottom:auto;top:4px}
+.maskot-fri.ud-h .maskot-sig{right:auto;left:52px;bottom:-10px}
+.maskot-fri.ud-v .maskot-sig{right:52px;bottom:-10px}
+.maskot-fri .maskot-kort{right:auto;bottom:auto;transform:none!important;z-index:1}
 @media(prefers-reduced-motion:reduce){.maskot *{animation:none!important}.maskot.op :is(.maskot-fig,.maskot-haand){transform:none;clip-path:none}}
 @media(max-width:699px){
+.maskot.maskot-fri .maskot-sig{right:34px}.maskot-fri.haeng .maskot-sig{right:auto;left:34px}
 /* Mindre på telefon; replik og kort beholder læsbar størrelse */
 .maskot:not(.maskot-top) .maskot-plads{transform:scale(.78);transform-origin:100% 100%}
 .maskot:not(.maskot-top) .maskot-sig{font-size:17px;line-height:24px}
-.maskot.moerk .maskot-sig{color:#F3EDE0}
 .maskot-kort{transform:scale(1.282);transform-origin:100% 100%}
 body.menu-aaben :is(.maskot-top,.askoer){display:none}
 .maskot.maskot-top .maskot-sig{font-size:13px;left:-20px;right:-20px;width:auto;bottom:-24px}
@@ -185,9 +197,9 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     const mus = e => {
       if (e.pointerType !== 'mouse' || !el.classList.contains('klar')) return;
       for (const en of el.querySelectorAll('.maskot-plads')) {
-        const r = en.getBoundingClientRect(), x = e.clientX - r.left - r.width * .5, y = e.clientY - r.top - r.height * .8, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 90);
-        en.style.setProperty('--x', -4.200 + 4.300 * k * x / d + '%');
-        en.style.setProperty('--y', 3.500 * k * y / d + '%');
+        const r = en.getBoundingClientRect(), x = e.clientX - r.left - r.width * .5, y = e.clientY - r.top - r.height * .8, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 90), v = -(el.drej || 0) * Math.PI / 180, lx = x * Math.cos(v) - y * Math.sin(v), ly = x * Math.sin(v) + y * Math.cos(v);
+        en.style.setProperty('--x', -4.200 + 4.300 * k * lx / d + '%');
+        en.style.setProperty('--y', 3.500 * k * ly / d + '%');
       }
       el.classList.add('foelg');
       clearTimeout(hvil); hvil = setTimeout(() => el.classList.remove('foelg'), 2500);
@@ -200,10 +212,31 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   const start = () => {
     if (forside) toppen();
     if (besoeg) bunden();
+    if (bund && (besoeg || Math.random() < .3)) undervejs();
   };
   // Ligger julegaven (gave.js) over siden, venter de, til den er pakket op
   if (document.querySelector('.gave')) document.addEventListener('gave-aabnet', start, { once: true });
   else start();
+
+  // Er der tekst, billeder eller knapper i feltet?
+  function tomt(a, el){
+    const rammer = q => q.width && q.left < a.r && q.right > a.l && q.top < a.b && q.bottom > a.o;
+    const set = new Set();
+    for (let x = a.l; x < a.r; x += 12) for (let y = a.o; y <= a.b; y += 9)
+      for (const e of document.elementsFromPoint(x, y)) if (!el || !el.contains(e)) set.add(e);
+    for (const e of set) {
+      if (e !== document.body && e !== document.documentElement && getComputedStyle(e).backgroundImage.includes('url(')) return false;
+      if (e.matches('input,select,textarea,img,video,picture,iframe,.info-modal,.lightbox,.mobilmenu')) return false;
+      // Knapper med bund eller kant må ikke dækkes; ved rene tekstlinks er det teksten, der tæller
+      if (e.matches('a,button,summary,label')) { const c = getComputedStyle(e); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderTopWidth)) return false; }
+      if (e.closest('svg') && !e.closest('.gren')) return false;
+      for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) {
+        const o = document.createRange(); o.selectNodeContents(n);
+        if ([...o.getClientRects()].some(rammer)) return false;
+      }
+    }
+    return true;
+  }
 
   // Forsiden: Askør og Lilleør kigger over færgens linje øverst til venstre, så længe siden er rullet helt op
   function toppen(){
@@ -320,24 +353,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   // Er der tekst, billeder eller knapper lige over kanten, hvor den vil op?
   function frit(){
     const r = staa.getBoundingClientRect();
-    return [{ l: r.left - 4, r: r.right + 2, o: r.top + 3, b: r.bottom - 1 }, { l: r.right - 178, r: r.left - 4, o: r.bottom - 28, b: r.bottom - 1 }].every(tomt);
-  }
-  function tomt(a){
-    const rammer = q => q.width && q.left < a.r && q.right > a.l && q.top < a.b && q.bottom > a.o;
-    const set = new Set();
-    for (let x = a.l; x < a.r; x += 12) for (let y = a.o; y <= a.b; y += 9)
-      for (const e of document.elementsFromPoint(x, y)) if (!el.contains(e)) set.add(e);
-    for (const e of set) {
-      if (e.matches('input,select,textarea,img,video,picture,iframe,.info-modal,.lightbox,.mobilmenu')) return false;
-      // Knapper med bund eller kant må ikke dækkes; ved rene tekstlinks er det teksten, der tæller
-      if (e.matches('a,button,summary,label')) { const c = getComputedStyle(e); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderTopWidth)) return false; }
-      if (e.closest('svg') && !e.closest('.gren')) return false;
-      for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) {
-        const o = document.createRange(); o.selectNodeContents(n);
-        if ([...o.getClientRects()].some(rammer)) return false;
-      }
-    }
-    return true;
+    return [{ l: r.left - 4, r: r.right + 2, o: r.top + 3, b: r.bottom - 1 }, { l: r.right - 178, r: r.left - 4, o: r.bottom - 28, b: r.bottom - 1 }].every(a => tomt(a, el));
   }
   // Helst til højre i sidens bredde, ellers længere mod venstre
   function findPlads(){
@@ -392,5 +408,125 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
   addEventListener('scroll', rul, { passive: true }); addEventListener('keydown', esc);
   const slipMus = foelgMus(el);
   ur = setInterval(kig, TRIN);
+  }
+
+  // Undervejs på siden: et tilfældigt sted, hvor der er en kant at holde fast i og tomt ved siden af
+  function undervejs(){
+    const lille = innerWidth < 700, S = lille ? .78 : 1, HALV = 34 * S, HOEJ = 46 * S, SIG = 96;
+    const vist = new Set();
+    let el, spor, drift, naeste = Date.now() + (proeve ? 500 : 4000 + Math.random() * 5000), rullet = 0, fremme = 0, antal = 0, slipMus;
+
+    const fast = e => { for (; e && e !== document.body; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) return true; return false; };
+    const kanter = () => [...document.querySelectorAll('body img, body section, body article, body div, body figure, body aside')].filter(e => {
+      const q = e.getBoundingClientRect();
+      if (q.width < 200 || q.height < 110 || q.bottom < 130 || q.top > innerHeight - 60 || vist.has(e)) return false;
+      if (e.closest('nav,footer,.maskot,.askoer,.gave,.julemand,[role=dialog],[aria-hidden=true]')) return false;
+      if (!e.matches('img')) {
+        const c = getComputedStyle(e);
+        if (c.backgroundColor === 'rgba(0, 0, 0, 0)' && !c.backgroundImage.includes('url(')) return false;
+      }
+      return !fast(e);
+    });
+    // Er kanten synlig netop her? Lige indenfor skal man ramme elementet, lige udenfor noget andet
+    const kant = (e, ix, iy, ux, uy) => {
+      const inde = document.elementFromPoint(ix, iy), ude = document.elementFromPoint(ux, uy);
+      return inde && ude && (inde === e || e.contains(inde) || (e.matches('img') && inde.contains(e) && !inde.matches('section,body,main'))) && ude !== e && !e.contains(ude);
+    };
+    // Det felt, man ser bagved (hele figuren skal være på samme bund)
+    const bag = (x, y) => document.elementsFromPoint(x, y).find(e => { const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return m && (m.length < 4 || +m[3] > .03); });
+    const lys = (x, y) => {
+      for (const e of document.elementsFromPoint(x, y)) {
+        const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || +m[3] > .5)) return (+m[0] * 3 + +m[1] * 6 + +m[2]) / 10;
+      }
+      return 255;
+    };
+    const ens = f => { const alle = f.flatMap(a => [bag(a.l, a.o), bag(a.r, a.o), bag(a.l, a.b), bag(a.r, a.b)]); return alle.every(e => e === alle[0]); };
+    function find(){
+      const mulige = [], B = document.documentElement.clientWidth, H = innerHeight;
+      for (const e of kanter()) {
+        const q = e.getBoundingClientRect(), l = Math.max(q.left, 0) + 18 + HALV, h = Math.min(q.right, B) - 18 - HALV;
+        for (let n = 0; n < 3 && h > l; n++) {
+          const x = l + Math.random() * (h - l);
+          if (q.bottom > 150 && q.bottom < H - 190 && x + HALV + SIG < B - 6) mulige.push({ e, slags: 'haeng', drej: 180, x, y: q.bottom, felt: [{ l: x - HALV - 4, r: x + HALV + 4, o: q.bottom + 2, b: q.bottom + HOEJ + 4 }, { l: x + HALV, r: x + HALV + SIG, o: q.bottom + 3, b: q.bottom + 27 }], prik: [x, q.bottom - 4, x, q.bottom + 4] });
+          if (q.top > 300 && q.top < H - 40 && x - HALV - SIG > 6) mulige.push({ e, slags: 'op-over', drej: 0, x, y: q.top, felt: [{ l: x - HALV - 4, r: x + HALV + 4, o: q.top - HOEJ - 4, b: q.top - 2 }, { l: x - HALV - SIG, r: x - HALV, o: q.top - 27, b: q.top - 3 }], prik: [x, q.top + 4, x, q.top - 4] });
+        }
+        const o = Math.max(q.top, 150) + 18 + HALV, u = Math.min(q.bottom, H - 170) - 18 - HALV;
+        if (!lille && u > o) {
+          const y = o + Math.random() * (u - o);
+          if (q.right + HOEJ + SIG < B - 6) mulige.push({ e, slags: 'ud-h', drej: 90, x: q.right, y, felt: [{ l: q.right + 2, r: q.right + HOEJ + 4, o: y - HALV - 4, b: y + HALV + 4 }, { l: q.right + HOEJ, r: q.right + HOEJ + SIG, o: y - 12, b: y + 12 }], prik: [q.right - 4, y, q.right + 4, y] });
+          if (q.left - HOEJ - SIG > 6) mulige.push({ e, slags: 'ud-v', drej: -90, x: q.left, y, felt: [{ l: q.left - HOEJ - 4, r: q.left - 2, o: y - HALV - 4, b: y + HALV + 4 }, { l: q.left - HOEJ - SIG, r: q.left - HOEJ, o: y - 12, b: y + 12 }], prik: [q.left + 4, y, q.left - 4, y] });
+        }
+      }
+      for (let i = mulige.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mulige[i], mulige[j]] = [mulige[j], mulige[i]]; }
+      // Med hovedet nedad er sjovest, så det bliver prøvet først
+      mulige.sort((a, b) => (b.slags === 'haeng') - (a.slags === 'haeng'));
+      if (Math.random() < .4) mulige.reverse();
+      return mulige.slice(0, 40).find(m => kant(m.e, ...m.prik) && ens(m.felt) && m.felt.every(a => tomt(a)));
+    }
+    const ved = () => { const q = spor.e.getBoundingClientRect(); return { x: spor.slags === 'ud-h' ? q.right : spor.slags === 'ud-v' ? q.left : q.left + spor.dx, y: spor.slags === 'haeng' ? q.bottom : spor.slags === 'op-over' ? q.top : q.top + spor.dy }; };
+    const saet = () => { const p = ved(), o = drift.getBoundingClientRect(); el.style.left = p.x - o.left + 'px'; el.style.top = p.y - o.top + 'px'; };
+
+    function frem(m){
+      const q = m.e.getBoundingClientRect(), li = Math.random() < .5;
+      spor = m; m.dx = m.x - q.left; m.dy = m.y - q.top; vist.add(m.e);
+      el = figur(li ? 'Lilleør' : 'Askør', plads(li, t.sig) + replikKnap(t.sig) + `<div class="maskot-kort" hidden><p aria-live="polite"></p><div><button type="button">${t.til}</button><button type="button">${t.vaek}</button></div></div>`);
+      el.classList.add('maskot-fri', m.slags);
+      if (lys(m.prik[2], m.prik[3]) < 120) el.classList.add('moerk');
+      el.drej = m.drej; el.style.setProperty('--drej', m.drej + 'deg');
+      const kort = el.querySelector('.maskot-kort'), tekst = kort.querySelector('p'), [til, vaek] = kort.querySelectorAll('button');
+      const vis = () => {
+        tekst.textContent = fakta(); kort.hidden = false; el.classList.add('aaben');
+        // Kortet lægger sig ved siden af hovedet og holder sig inde på skærmen
+        const p = ved(), b = kort.offsetWidth, h = kort.offsetHeight, B = document.documentElement.clientWidth;
+        const x = m.slags === 'ud-h' ? HOEJ + 10 : m.slags === 'ud-v' ? -HOEJ - 10 - b : -b / 2, y = m.slags === 'haeng' ? HOEJ + 10 : m.slags === 'op-over' ? -HOEJ - 10 - h : -h / 2;
+        kort.style.left = Math.min(B - 10 - b, Math.max(10, p.x + x)) - p.x + 'px';
+        kort.style.top = y + 'px';
+      };
+      el.querySelector('.maskot-sig').onclick = el.querySelector('.maskot-fig').onclick = e => { if (kort.hidden) { vis(); if (!e.detail) til.focus({ preventScroll: true }); } };
+      til.onclick = vis;
+      vaek.onclick = () => { antal = 9; vaekIgen(); };
+      drift.append(el); saet();
+      slipMus = foelgMus(el);
+      fremme = 1; antal++;
+    }
+    function vaekIgen(){
+      if (!el) return;
+      const g = el; el = null; fremme = 0; slipMus();
+      g.querySelector('.maskot-kort').hidden = true;
+      g.classList.remove('op', 'klar'); g.classList.add('ned');
+      setTimeout(() => g.remove(), 1500);
+      naeste = Date.now() + (proeve ? 2500 : 25000 + Math.random() * 25000);
+      if (antal > 2) { clearInterval(ur); removeEventListener('scroll', rul); removeEventListener('keydown', esc); }
+    }
+    const rul = () => { rullet = Date.now(); };
+    const esc = e => { if (e.key === 'Escape') vaekIgen(); };
+    const TRIN = 250;
+    function kig(){
+      if (document.hidden) return;
+      const andre = document.querySelector('.maskot-top.op,.maskot.op:not(.maskot-fri):not(.maskot-top),.askoer:not([hidden])');
+      if (!el) {
+        const y = bund.getBoundingClientRect().top;
+        if (andre || y < innerHeight || Date.now() < naeste || Date.now() - rullet < 700 || scrollY < 120 || document.body.classList.contains('menu-aaben')) return;
+        const m = find();
+        if (m) frem(m); else naeste = Date.now() + 1000;
+        return;
+      }
+      if (!el.classList.contains('op')) {
+        if (indlaest(el)) { const g = el; g.classList.add('op'); setTimeout(() => { if (g.classList.contains('op')) g.classList.add('klar'); }, 4700); }
+        return;
+      }
+      const p = ved();
+      if (andre || !spor.e.isConnected || p.y < 90 || p.y > innerHeight + 20) return vaekIgen();
+      saet();
+      if (el.classList.contains('aaben') || el.matches(':hover,:focus-within')) return;
+      fremme += TRIN;
+      if (fremme > 15000) vaekIgen();
+    }
+    drift = document.createElement('div');
+    drift.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:3';
+    document.body.append(drift);
+    addEventListener('scroll', rul, { passive: true }); addEventListener('keydown', esc);
+    const ur = setInterval(kig, TRIN);
   }
 })();
