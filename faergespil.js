@@ -22,8 +22,8 @@
   }, t = T[sprog] || T.da;
 
   // Spillets minutter pr. sekund (langsommere hos kommunen), minutter for hvert sammenstød, grænsen, sekunder til kommunen og dens liv.
-  // En ren tur tager cirka 26 minutter, så man kan nå det med to sammenstød. Tre giver over 45, og så har man tabt.
-  const MIN = .44, MIN_BOSS = .15, STRAF = 8, MAKS = 45, VEJ = 46, HP = 12;
+  // En ren tur tager cirka 24 minutter, så man kan nå det med tre sammenstød. Fire giver over 45, og så har man tabt.
+  const MIN = .44, MIN_BOSS = .15, STRAF = 6, MAKS = 45, VEJ = 46, HP = 10;
   let W, H, HY, yMin, yMax, FW, fx, V, off = 0;
   const sk = y => .12 + .98 * Math.pow(clamp((y - HY) / (H - HY), 0, 1.2), .55);
   const f = { y: 0, til: 0, v: 0, vip: 0, ryst: 0, saar: 0, drej: 0, frem: 0, vaek: 0 };
@@ -55,7 +55,7 @@
   function spawn(dt) {
     naeste -= dt; kasseVent -= dt; omkVent -= dt;
     if (naeste > 0) return;
-    const g = clamp(faseT / VEJ, 0, 1); naeste = lerp(1.08, .62, g) * r(.85, 1.15);
+    const g = clamp(faseT / VEJ, 0, 1); naeste = lerp(1.2, .72, g) * r(.85, 1.15);
     if (fase === 'boss') { naeste = 1; if (kasseVent < 0 && !ting.some(q => q.slags === 'kasse')) { nyTing('kasse', lane()); kasseVent = kasser < 5 ? 1.2 : 4; } return; }
     if (kasseVent < 0) { nyTing('kasse', lane()); kasseVent = r(4.2, 6); }
     else if (omkVent < 0 && faseT > 6) { nyTing('omkoersel', Math.random() < .6 ? clamp(f.y + r(-1, 1) * H * .06, yMin, yMax) : lane()); omkVent = lerp(8.5, 6, g); }
@@ -114,7 +114,7 @@
     b.y += clamp((b.maal - b.y) * 1.6, -H * .20, H * .20) * dt;
     b.kast -= dt;
     if (b.kast < 0) {
-      b.kast = lerp(1.75, 1.05, vred) * r(.9, 1.1); b.arm = 1; b.nr++; const n = vred > .5 && b.nr % 3 === 0 ? 2 : 1;
+      b.kast = lerp(1.85, 1.2, vred) * r(.9, 1.1); b.arm = 1; b.nr++; const n = vred > .5 && b.nr % 3 === 0 ? 2 : 1;
       for (let i = 0; i < n; i++) ting.push({ slags: 'sag', x: b.x - bw * .42, y: clamp(b.y + (n > 1 ? (i ? 1 : -1) * H * .12 : r(-1, 1) * H * .02), yMin, yMax), h: bw * .62, vh: 0, f: r(0, 6), vx: lerp(.55, .8, vred), t: 0 });
       if (b.nr % 2 === 1 && !S.taler()) S.boble(t.kast[b.ord++ % t.kast.length], () => [b.x - bw * .12, b.y - bw * .98 * sk(b.y)], 1.9);
     }
@@ -124,7 +124,7 @@
     const b = boss; b.hp--; b.ramt = 1; S.lyd('ram'); sagspapir(a.x, a.y, 4); elLiv.style.width = b.hp / HP * 100 + '%';
     for (let i = 0; i < 7; i++) skum.push({ x: a.x, y: a.y, vx: r(-120, 120), vy: r(-190, 30), t: 0, s: r(2, 4.5), farve: a.slags === 'groen' ? '#8dbb3c' : '#d23a2c', g: 600 });
     if (b.hp <= 0) { b.doed = .01; elBoss.hidden = true; ting = ting.filter(q => q.slags !== 'sag'); aebler = []; S.lyd('stor'); S.boble(t.bossDoed, () => [b.x - FW * .1, b.y - FW * 1.05 * sk(b.y)], 2.6); }
-    else if (b.hp % 4 === 0) S.boble(valg(t.ramt), () => [b.x - FW * .1, b.y - FW * 1.05 * sk(b.y)], 1.5);
+    else if (b.hp % 3 === 0) S.boble(valg(t.ramt), () => [b.x - FW * .1, b.y - FW * 1.05 * sk(b.y)], 1.5);
   }
   let kastUr = 0;
   function kastTrin(dt) {
