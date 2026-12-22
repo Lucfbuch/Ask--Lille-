@@ -16,9 +16,9 @@
     "de": "Kirche von Askø"
    },
    "kort": {
-    "da": "Der er julegudstjeneste i kirken juleaftensdag kl. 11.",
-    "en": "There is a Christmas service in the church on Christmas Eve at 11 am.",
-    "de": "An Heiligabend ist um 11 Uhr Weihnachtsgottesdienst in der Kirche."
+    "da": "Der holdes julegudstjeneste i Askø Kirke juleaftensdag.",
+    "en": "A Christmas service is held in Askø Church on Christmas Eve.",
+    "de": "In der Kirche von Askø findet am Heiligabend ein Weihnachtsgottesdienst statt."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/41350540776/permalink/10163800616250777/"
@@ -29,114 +29,22 @@
    "tid": "12:00",
    "sluttid": "13:00",
    "titel": {
-    "da": "Ekstra åbningstid hos købmanden",
-    "en": "Extra opening hours at the grocery store",
-    "de": "Extra Öffnungszeiten beim Kaufmann"
+    "da": "Åbent hos købmanden juleaftensdag",
+    "en": "Open at the grocery store on Christmas Eve",
+    "de": "Geöffnet im Laden am Heiligabend"
    },
    "sted": {
     "da": "Købmanden",
     "en": "The grocery store",
-    "de": "Der Kaufmann"
+    "de": "Der Laden"
    },
    "kort": {
-    "da": "Købmanden holder åbent en time d. 24. december fra kl. 12 til 13.",
-    "en": "The grocery store is open for one hour on December 24 from 12 to 1 pm.",
-    "de": "Der Kaufmann hat am 24. Dezember für eine Stunde von 12 bis 13 Uhr geöffnet."
+    "da": "Købmanden holder åbent en time d. 24. december.",
+    "en": "The grocery store is open for one hour on December 24.",
+    "de": "Der Laden hat am 24. Dezember für eine Stunde geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
-  },
-  {
-   "dato": "2026-12-29",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
-   "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
-   },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
-   "kort": {
-    "da": "Caféen har åbent fra kl. 13 til 17.",
-    "en": "The café is open from 1 to 5 pm.",
-    "de": "Das Café hat von 13 bis 17 Uhr geöffnet."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163839403340777/"
-  },
-  {
-   "dato": "2026-12-30",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
-   "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
-   },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
-   "kort": {
-    "da": "Caféen har åbent fra kl. 13 til 17.",
-    "en": "The café is open from 1 to 5 pm.",
-    "de": "Das Café hat von 13 bis 17 Uhr geöffnet."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163839403340777/"
-  },
-  {
-   "dato": "2027-01-02",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
-   "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
-   },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
-   "kort": {
-    "da": "Caféen har åbent fra kl. 13 til 17.",
-    "en": "The café is open from 1 to 5 pm.",
-    "de": "Das Café hat von 13 bis 17 Uhr geöffnet."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163839403340777/"
-  },
-  {
-   "dato": "2027-01-03",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "16:00",
-   "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
-   },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
-   "kort": {
-    "da": "Caféen har åbent fra kl. 13 til 16.",
-    "en": "The café is open from 1 to 4 pm.",
-    "de": "Das Café hat von 13 bis 16 Uhr geöffnet."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163839403340777/"
   }
  ]
 }
