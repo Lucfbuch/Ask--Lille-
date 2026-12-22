@@ -81,7 +81,7 @@
   function gnomTrin(g, dt) {
     g.tid += dt;
     // bevægelse: accelererer, bremser blødt og rammer præcist
-    const top = 2350 * U * g.fart, oensk = clamp((g.til - g.x) * 13, -top, top), acc = (oensk - g.v) * 16, amax = top * 11;
+    const top = 2350 * U * g.fart, oensk = g.baer < .92 && Math.abs(g.til - g.x) > 30 * U ? 0 : clamp((g.til - g.x) * 13, -top, top), acc = (oensk - g.v) * 16, amax = top * 11;
     const a = clamp(acc, -amax, amax); g.v += a * dt; g.x += g.v * dt;
     const vu = g.v / U, f = Math.abs(vu);
     g.A += (clamp(f * .062, 0, 92) - g.A) * Math.min(1, dt * 14);
@@ -94,7 +94,8 @@
     fjeder(g, 'kx', clamp(-vu * .012, -26, 26), 210, 17, dt);
     fjeder(g, 'ky', 0, 330, 17, dt); fjeder(g, 'kr', clamp(vu * .00004, -.1, .1), 170, 12, dt);
     if (g.hop > 0 || g.hopv > 0) { g.hop += g.hopv * dt; g.hopv -= 5200 * dt; if (g.hop <= 0) { g.hop = 0; g.hopv = 0; g.dykv += 520; g.kyv += 420; } }
-    g.baer = clamp(g.baer + dt / .55 * (g.vink ? -1 : 1), 0, 1);
+    // kurven løftes, før de går, og sættes først ned, når de står stille
+    g.baer = clamp(g.baer + dt / .5 * (g.vink && Math.abs(g.til - g.x) < 30 * U && Math.abs(g.v) < 60 * U ? -1 : 1), 0, 1);
     g.blink -= dt; if (g.blink < 0) { g.blink = Math.random() < .2 ? .22 : r(1.8, 5); g.lukker = .15; }
     g.lukker = Math.max(0, (g.lukker || 0) - dt); g.glad = Math.max(0, g.glad - dt); g.foej = Math.max(0, g.foej - dt);
     g.luk = lerp(g.luk, g.foej > 0 || g.lukker > 0 ? 1 : 0, Math.min(1, dt * 38));
@@ -309,7 +310,7 @@
     const to = hvem === 'begge'; valgt = hvem;
     spillere = to ? [askoer, lilleoer] : [hvem === 'l' ? lilleoer : askoer]; hjaelper = to ? null : hvem === 'l' ? askoer : lilleoer;
     for (const g of gnomer) { g.fyld = []; g.greb = 0; g.vink = 0; g.fart = 1; g.oppe = false; g.vises = true; g.stor = false; }
-    if (hjaelper) { hjaelper.vink = 1; hjaelper.til = hjaelper.x < W / 2 ? -420 * U : W + 420 * U; top.ned = 0; top.vis = 0; top.ur = 1.6; hjaelper.gaar = 1; }
+    if (hjaelper) { hjaelper.til = hjaelper.x < W / 2 ? -420 * U : W + 420 * U; hjaelper.v = 0; top.ned = 0; top.vis = 0; top.ur = 1.6; hjaelper.gaar = 1; }
     if (to) { askoer.til = lerp(...bane, .3); lilleoer.til = lerp(...bane, .7); }
     aebler = []; tilstand = 'spil'; tid = TID; point = misset = stime = 0; naeste = -1.15; sidsteX = W / 2; sidsteTal = 0; fingre.clear(); ptr = null; taster.clear();
     guld = [r(43, 47), r(24, 28), r(8, 11)];
@@ -321,7 +322,7 @@
   function slut() {
     tilstand = 'slutter'; efter = 1.5; lyd('slut');
     for (const g of gnomer) g.vises = true;
-    if (hjaelper) { const g = hjaelper; top.vis = 0; top.ur = 99; g.oppe = false; g.gaar = 0; g.x = spillere[0].x > W / 2 ? -300 * U : W + 300 * U; g.v = 0; }
+    if (hjaelper) { const g = hjaelper; top.vis = 0; top.ur = 99; g.oppe = false; g.gaar = 0; g.vink = 1; g.baer = 1; g.x = spillere[0].x > W / 2 ? -300 * U : W + 300 * U; g.v = 0; }
   }
   function resultat() {
     tilstand = 'slut'; const rek = point > bedst && bedst > 0; 
