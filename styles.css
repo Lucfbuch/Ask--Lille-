@@ -172,8 +172,8 @@ header.hero.sub{padding-top:64px}
 header.hero.sub h1{font-size:clamp(40px,5.8vw,72px)}
 header.hero.sub .hero-lede{margin-bottom:44px}
 .brod{font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;color:var(--tang);margin-bottom:22px}
-.brod a{text-decoration:none;opacity:.7}
-.brod a:hover{opacity:1;text-decoration:underline}
+.brod a{text-decoration:underline;text-decoration-color:rgba(78,110,93,.45);text-underline-offset:3px}
+.brod a:hover{text-decoration-color:currentColor}
 
 /* ---------- SEKTIONER ---------- */
 section{padding:88px 0}
@@ -531,7 +531,7 @@ footer{background:var(--hav-dyb);color:rgba(232,240,236,.7);padding:64px 0 40px;
 footer .brand{color:#fff;font-size:20px;display:block;margin-bottom:8px}
 footer .aeble-o .blad{fill:#AED98C}
 footer .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:48px}
-footer h3.foot-h{line-height:1.3;color:#fff;font-size:15px;letter-spacing:0;text-transform:none;font-family:'Source Sans 3',system-ui,sans-serif;font-weight:500;margin-bottom:14px}
+footer h2.foot-h{max-width:none;text-wrap:wrap;line-height:1.3;color:#fff;font-size:15px;letter-spacing:0;text-transform:none;font-family:'Source Sans 3',system-ui,sans-serif;font-weight:500;margin-bottom:14px}
 footer ul{list-style:none}
 footer li{margin-bottom:8px}
 footer a{text-decoration:none;transition:color .15s}
@@ -1087,6 +1087,7 @@ a[href*="facebook.com"]:not(.kort):not(.s6-p)::before,.s6-p[href*="facebook.com"
 .on-knap{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;font:inherit;color:inherit}
 .on-knap::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--aeble);border-bottom:1.5px solid var(--aeble);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s ease;margin-right:6px}
 .on-knap:hover{color:var(--aeble)}
+.on-knap{padding:10px 0;margin:-10px 0;box-sizing:border-box}
 .on-knap:focus-visible{outline:2px solid var(--aeble);outline-offset:4px;border-radius:2px}
 .on-js li{padding-top:18px;padding-bottom:18px}
 .on-js li h3{margin-bottom:0}
@@ -1347,8 +1348,8 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 .kal-net th{font:500 14px 'Source Sans 3',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--graa);padding:6px 0 10px}
 .kal-net td{padding:3px 0}
 .kal-d{display:grid;place-items:center;width:44px;aspect-ratio:1;max-width:calc(100% - 2px);margin:0 auto;padding:0;border:0;border-radius:50%;background:none;font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-weight:600;font-variant-numeric:lining-nums;color:var(--blaek)}
-.kal-d.foer{color:#77776E}
-.kal-d.ude{color:#B9B4A6}
+.kal-d.foer{color:#6B6B62}
+.kal-d.ude{color:#767164;font-weight:400}
 .kal-d.idag{box-shadow:inset 0 0 0 1.5px #3F6A4C}
 button.kal-d,button.kal-d.ude{background:#3F6A4C;color:#fff;cursor:pointer}
 button.kal-d:hover,button.kal-d[aria-pressed=true]{background:#21352B}
@@ -1366,7 +1367,7 @@ button.kal-d.aflyst,button.kal-d.aflyst.ude{background:none;color:var(--graa);te
 .kal-punkt.valgt .kal-titel{background-size:100% 42%}
 .kal-meta{font-size:15px;line-height:1.4;color:#3F6A4C;font-weight:500;margin:0 0 1px}
 .kal-kort{font-size:15px;color:var(--graa);margin:0;line-height:1.45}
-.kal-kort a{white-space:nowrap}.kal-kort span{margin-right:6px}
+.kal-kort a{white-space:nowrap;display:inline-block;padding:6px 0}.kal-kort span{margin-right:6px}
 .kal-tekst a{font-size:15px;color:#3F6A4C;font-weight:500;text-decoration:underline;text-decoration-color:rgba(63,106,76,.4);text-underline-offset:3px}
 .kal-tekst a:hover{text-decoration-color:currentColor}
 .kal-aflyst-tag{display:inline-block;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;letter-spacing:0;text-transform:none;color:var(--blaek);border:1px solid currentColor;border-radius:3px;padding:2px 6px 1px;margin-right:8px;vertical-align:3px}
@@ -1426,10 +1427,10 @@ button.kal-d.aflyst,button.kal-d.aflyst.ude{background:none;color:var(--graa);te
 .privat-afsnit a{white-space:nowrap;color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
 .privat-afsnit a:hover{text-decoration-color:var(--hav)}
 .foot-om{max-width:64ch}
-footer .foot-om .foot-h{margin-bottom:6px}
+footer .foot-om h2.foot-h{margin-bottom:6px}
 .foot-om p{text-wrap:pretty}
 .foot-om p+p{margin-top:8px}
-.foot-privat{text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
+.foot-privat{display:inline-block;padding:8px 0;text-decoration:underline!important;text-decoration-color:rgba(232,240,236,.35)!important;text-underline-offset:3px}
 @media(max-width:760px){.privat-afsnit{grid-template-columns:1fr;gap:10px;padding:26px 0 28px}.mag .privat-afsnit h2{font-size:23px}.privat-afsnit p{font-size:17.5px}}
 
 /* ===== Topmenu på pc: alt på én linje med logoet i midten (Lucas, 21. dec 2026) =====

@@ -98,7 +98,7 @@ RETTELSER['sejlere.html'] = [
  ('<h3>Købmanden</h3>',
   '<h3>The grocery shop</h3>',
   '<h3>Der Kaufmannsladen</h3>'),
- ('<p>Ja, du kan handle på øen. Askø Købmand har dagligvarer, morgenbrød, lokale produkter og æblemost, og varer kan forudbestilles på telefon eller mail. Frokost, kaffe og kage får du på Café Askø-Krukken. Cirka 2 km fra havnen: ca. 25 min at gå, eller få minutter på cykel.</p>',
+ ('<p>Du kan handle på øen. Askø Købmand har dagligvarer, morgenbrød, lokale produkter og æblemost, og varer kan forudbestilles på telefon eller mail. Frokost, kaffe og kage får du på Café Askø-Krukken. Cirka 2 km fra havnen: ca. 25 min at gå, eller få minutter på cykel.</p>',
   '<p>Yes, you can shop on the island. Askø Købmand has groceries, fresh bread, local produce and apple juice, and you can order ahead by phone or email. For lunch, coffee and cake, go to Café Askø-Krukken. About 2 km from the harbour: around 25 minutes on foot, or a few minutes by bike.</p>',
   '<p>Ja, man kann auf der Insel einkaufen. Askø Købmand hat Lebensmittel, frisches Brot, regionale Produkte und Apfelsaft, und Waren lassen sich telefonisch oder per E-Mail vorbestellen. Mittagessen, Kaffee und Kuchen gibt es im Café Askø-Krukken. Etwa 2 km vom Hafen: rund 25 Minuten zu Fuß oder wenige Minuten mit dem Rad.</p>'),
  ('<p class="sek-label reveal">Beredskab</p>',

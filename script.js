@@ -843,13 +843,13 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (!vejr) return;
   var sprog = (document.documentElement.lang || 'da').slice(0, 2);
   var T = {
-    da: {sted: 'på Askø', radar: 'Vejrradaren for Askø hos DMI', i: 'fra ', hav: 'i havet',
+    da: {sted: 'på Askø', radar: 'Radar: vejrradaren for Askø hos DMI', i: 'fra ', hav: 'i havet',
       himmel: {klart: 'Klart', letskyet: 'Let skyet', skyet: 'Skyet', regn: 'Regn', slud: 'Slud', sne: 'Sne', taage: 'Tåge'},
       hjoerner: ['nord', 'nordøst', 'øst', 'sydøst', 'syd', 'sydvest', 'vest', 'nordvest']},
-    en: {sted: 'on Askø', radar: 'Weather radar for Askø at DMI (in Danish)', i: 'from the ', hav: 'in the sea',
+    en: {sted: 'on Askø', radar: 'Radar: weather radar for Askø at DMI (in Danish)', i: 'from the ', hav: 'in the sea',
       himmel: {klart: 'Clear', letskyet: 'Partly cloudy', skyet: 'Cloudy', regn: 'Rain', slud: 'Sleet', sne: 'Snow', taage: 'Fog'},
       hjoerner: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest']},
-    de: {sted: 'auf Askø', radar: 'Wetterradar für Askø beim DMI (auf Dänisch)', i: 'aus ', hav: 'im Meer',
+    de: {sted: 'auf Askø', radar: 'Radar: Wetterradar für Askø beim DMI (auf Dänisch)', i: 'aus ', hav: 'im Meer',
       himmel: {klart: 'Klar', letskyet: 'Leicht bewölkt', skyet: 'Bewölkt', regn: 'Regen', slud: 'Schneeregen', sne: 'Schnee', taage: 'Nebel'},
       hjoerner: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest']}
   }[sprog];

@@ -52,7 +52,7 @@ FOOT["en"] = f'''<footer>
         <p>In collaboration with Askø/Lilleø Beboerforening, the islands' residents' association.<br>Two small islands in Smålandsfarvandet, and we love visitors.</p>
       </div>
       <div>
-        <h3 class="foot-h">Pages</h3>
+        <h2 class="foot-h">Pages</h2>
         <ul>
           <li><a href="turist.html">Visitors</a></li>
           <li><a href="sejlere.html">Sailors</a></li>
@@ -62,13 +62,13 @@ FOOT["en"] = f'''<footer>
         </ul>
       </div>
       <div>
-        <h3 class="foot-h">Stay in touch</h3>
+        <h2 class="foot-h">Stay in touch</h2>
         <ul>
           <li><a href="kalender.html#grupper">Facebook groups</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
           <li><a href="https://www.visitlolland-falster.com/island-holidays">Æbleøerne, the Apple Islands</a></li>
         </ul>
-        <h3 class="foot-h foot-kontakt">Contact</h3>
+        <h2 class="foot-h foot-kontakt">Contact</h2>
         <ul>
           <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
         </ul>
@@ -76,7 +76,7 @@ FOOT["en"] = f'''<footer>
     </div>
     <div class="foot-bund">
       <div class="foot-om">
-        <h3 class="foot-h">The vision for this site</h3>
+        <h2 class="foot-h">The vision for this site</h2>
         <p>Everyone should be able to find practical information about Askø and Lilleø, read about island life past and present, and see what is happening at the moment. That goes for residents, holiday home owners, sailors and visitors alike.</p>
         <p>This website is made in the spirit of the islands, voluntarily and not for profit, by Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
       </div>
@@ -92,7 +92,7 @@ FOOT["de"] = f'''<footer>
         <p>In Zusammenarbeit mit Askø/Lilleø Beboerforening, dem Bewohnerverein der Inseln.<br>Zwei kleine Inseln im Smålandsfahrwasser, und wir lieben Besucher.</p>
       </div>
       <div>
-        <h3 class="foot-h">Seiten</h3>
+        <h2 class="foot-h">Seiten</h2>
         <ul>
           <li><a href="turist.html">Besucher</a></li>
           <li><a href="sejlere.html">Segler</a></li>
@@ -102,13 +102,13 @@ FOOT["de"] = f'''<footer>
         </ul>
       </div>
       <div>
-        <h3 class="foot-h">Auf dem Laufenden</h3>
+        <h2 class="foot-h">Auf dem Laufenden</h2>
         <ul>
           <li><a href="kalender.html#grupper">Facebook-Gruppen</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
           <li><a href="https://www.visitlolland-falster.de/inselleben">Æbleøerne, die Apfelinseln</a></li>
         </ul>
-        <h3 class="foot-h foot-kontakt">Kontakt</h3>
+        <h2 class="foot-h foot-kontakt">Kontakt</h2>
         <ul>
           <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
         </ul>
@@ -116,7 +116,7 @@ FOOT["de"] = f'''<footer>
     </div>
     <div class="foot-bund">
       <div class="foot-om">
-        <h3 class="foot-h">Die Vision dieser Seite</h3>
+        <h2 class="foot-h">Die Vision dieser Seite</h2>
         <p>Alle sollen leicht praktische Informationen zu Askø und Lilleø finden, über das Inselleben früher und heute lesen und sehen, was gerade los ist. Das gilt für Bewohner, Ferienhausbesitzer, Segler und Besucher.</p>
         <p>Diese Website wurde im Geist der Inseln, ehrenamtlich und ohne Gewinnabsicht, von Lucas&nbsp;Fugleholm&nbsp;Buch erstellt.</p>
       </div>
@@ -239,9 +239,9 @@ SIDE["turist.html"] = [
  ('        <nav class="hop" aria-label="På denne side">\n          <p class="hop-t">På denne side</p>\n          <div class="hop-r">\n            <a href="#sevaerdigheder"><strong>Seværdigheder</strong><span>Kirke, natur og kaffe</span></a>\n            <a href="#overnatning"><strong>Overnatning</strong><span>Telt, shelter eller hus</span></a>\n            <a href="#dagsprogram"><strong>Dagsprogram</strong><span>På cykel, til fods, i båd</span></a>\n            <a href="#kort"><strong>Kortet</strong><span>Find vej på øerne</span></a>\n            <a href="#praktisk"><strong>Godt at vide</strong><span>Færge, mad og bil</span></a>\n            <a href="#beredskab"><strong>Beredskab</strong><span>112 og hjertestartere</span></a>\n          </div>\n        </nav>\n',
   '        <nav class="hop" aria-label="On this page">\n          <p class="hop-t">On this page</p>\n          <div class="hop-r">\n            <a href="#sevaerdigheder"><strong>Sights</strong><span>Church, nature, coffee</span></a>\n            <a href="#overnatning"><strong>Where to stay</strong><span>Tent, shelter or house</span></a>\n            <a href="#dagsprogram"><strong>Day plan</strong><span>Bike, foot or boat</span></a>\n            <a href="#kort"><strong>The map</strong><span>Find your way around</span></a>\n            <a href="#praktisk"><strong>Good to know</strong><span>Ferry, food and cars</span></a>\n            <a href="#beredskab"><strong>Emergencies</strong><span>112 and defibrillators</span></a>\n          </div>\n        </nav>\n',
   '        <nav class="hop" aria-label="Auf dieser Seite">\n          <p class="hop-t">Auf dieser Seite</p>\n          <div class="hop-r">\n            <a href="#sevaerdigheder"><strong>Sehenswertes</strong><span>Kirche, Natur, Kaffee</span></a>\n            <a href="#overnatning"><strong>Übernachten</strong><span>Zelt, Shelter, Haus</span></a>\n            <a href="#dagsprogram"><strong>Tagesplan</strong><span>Rad, zu Fuß, Boot</span></a>\n            <a href="#kort"><strong>Die Karte</strong><span>Wege auf den Inseln</span></a>\n            <a href="#praktisk"><strong>Gut zu wissen</strong><span>Fähre, Essen und Auto</span></a>\n            <a href="#beredskab"><strong>Notfall</strong><span>112, Defibrillator</span></a>\n          </div>\n        </nav>\n'),
- ('<nav class="ubar" aria-label="På denne side">\n  <div class="ubar-r"><a href="#sevaerdigheder">Seværdigheder</a><a href="#overnatning">Overnatning</a><a href="#dagsprogram">Dagsprogram</a><a href="#kort">Kortet</a><a href="#praktisk">Godt at vide</a><a href="#beredskab">Beredskab</a></div>\n</nav>\n\n',
-  '<nav class="ubar" aria-label="On this page">\n  <div class="ubar-r"><a href="#sevaerdigheder">Sights</a><a href="#overnatning">Where to stay</a><a href="#dagsprogram">Day plan</a><a href="#kort">The map</a><a href="#praktisk">Good to know</a><a href="#beredskab">Emergencies</a></div>\n</nav>\n\n',
-  '<nav class="ubar" aria-label="Auf dieser Seite">\n  <div class="ubar-r"><a href="#sevaerdigheder">Sehenswertes</a><a href="#overnatning">Übernachten</a><a href="#dagsprogram">Tagesplan</a><a href="#kort">Die Karte</a><a href="#praktisk">Gut zu wissen</a><a href="#beredskab">Notfall</a></div>\n</nav>\n\n'),
+ ('<nav class="ubar" aria-label="Hop til afsnit">\n  <div class="ubar-r"><a href="#sevaerdigheder">Seværdigheder</a><a href="#overnatning">Overnatning</a><a href="#dagsprogram">Dagsprogram</a><a href="#kort">Kortet</a><a href="#praktisk">Godt at vide</a><a href="#beredskab">Beredskab</a></div>\n</nav>\n\n',
+  '<nav class="ubar" aria-label="Jump to section">\n  <div class="ubar-r"><a href="#sevaerdigheder">Sights</a><a href="#overnatning">Where to stay</a><a href="#dagsprogram">Day plan</a><a href="#kort">The map</a><a href="#praktisk">Good to know</a><a href="#beredskab">Emergencies</a></div>\n</nav>\n\n',
+  '<nav class="ubar" aria-label="Zum Abschnitt springen">\n  <div class="ubar-r"><a href="#sevaerdigheder">Sehenswertes</a><a href="#overnatning">Übernachten</a><a href="#dagsprogram">Tagesplan</a><a href="#kort">Die Karte</a><a href="#praktisk">Gut zu wissen</a><a href="#beredskab">Notfall</a></div>\n</nav>\n\n'),
  ('<span class="pil">Læs mere →</span>', '<span class="pil">Read more →</span>', '<span class="pil">Mehr lesen →</span>'),
  ('<p class="sek-label reveal">Seværdigheder</p>', '<p class="sek-label reveal">Sights</p>', '<p class="sek-label reveal">Sehenswertes</p>'),
  ('<h2 class="reveal">Det kan du se og opleve</h2>', '<h2 class="reveal">What to see and do</h2>', '<h2 class="reveal">Was es zu sehen und zu erleben gibt</h2>'),
@@ -507,7 +507,7 @@ SIDE["turist.html"] = [
  ('alt: "Loppemarked foran et hvidt hus og kasser med æbler ved vejen"',
   'alt: "A flea market in front of a white house and crates of apples by the road"',
   'alt: "Flohmarkt vor einem weißen Haus und Apfelkisten am Straßenrand"'),
- ('"Om sommeren sætter flere øboere og sommerhusbeboere ofte et bord ud ved vejen. Nogle sælger lopper, gammelt porcelæn og tøj, andre sælger kartofler, grøntsager og frugt fra deres egen have. Sidst på sommeren og i efteråret er der også selvpluk af æbler og pærer i plantagerne på Lilleø.",\n        "Det er sæsonbetonet, og hvad der står ude, skifter fra uge til uge. Så cykl stille og roligt og hold øje med borde og skilte ved vejkanten. Tag MobilePay eller kontanter med. Loppemarkeder og selvpluk bliver som regel slået op i øens Facebook-gruppe."',
+ ('"Om sommeren sætter flere øboer og sommerhusbeboere ofte et bord ud ved vejen. Nogle sælger lopper, gammelt porcelæn og tøj, andre sælger kartofler, grøntsager og frugt fra deres egen have. Sidst på sommeren og i efteråret er der også selvpluk af æbler og pærer i plantagerne på Lilleø.",\n        "Det er sæsonbetonet, og hvad der står ude, skifter fra uge til uge. Så cykl stille og roligt og hold øje med borde og skilte ved vejkanten. Tag MobilePay eller kontanter med. Loppemarkeder og selvpluk bliver som regel slået op i øens Facebook-gruppe."',
   '"In summer, several islanders and holiday-home owners often put a table out by the road. Some sell bric-a-brac, old china and clothes, others sell potatoes, vegetables and fruit from their own gardens. In late summer and autumn there is also pick-your-own apples and pears in the orchards on Lilleø.",\n        "It is seasonal, and what is out changes from week to week. So cycle slowly and look out for tables and signs at the roadside. Bring MobilePay or cash. Flea markets and pick-your-own are usually announced in the island\'s Facebook group (in Danish)."',
   '"Im Sommer stellen mehrere Inselbewohner und Ferienhausbesitzer oft einen Tisch an die Straße. Manche verkaufen Trödel, altes Porzellan und Kleidung, andere Kartoffeln, Gemüse und Obst aus dem eigenen Garten. Im Spätsommer und Herbst kann man in den Plantagen auf Lilleø außerdem Äpfel und Birnen selbst pflücken.",\n        "Das ist saisonabhängig, und was draußen steht, wechselt von Woche zu Woche. Fahren Sie also gemütlich Rad und achten Sie auf Tische und Schilder am Straßenrand. Nehmen Sie Bargeld oder MobilePay mit. Flohmärkte und Selbstpflücken werden meist in der Facebook-Gruppe der Insel angekündigt (auf Dänisch)."'),
  ('txt: "Se opslag i Facebook-gruppen →"',
@@ -550,15 +550,15 @@ SIDE["sejlere.html"] = [
  ('<small>Jolle- & bådpladser</small>', '<small>Dinghy & small-boat berths</small>', '<small>Jollen & kleine Boote</small>'),
  ('<small>Havnefoged: Askø Sejlklub</small><a class="fakta-link" href="#kontakt">Kontakt havnefogeden</a>', '<small>Harbour master: Askø Sejlklub</small><a class="fakta-link" href="#kontakt">Get in touch</a>', '<small>Hafenmeister: Askø Sejlklub</small><a class="fakta-link" href="#kontakt">Kontakt aufnehmen</a>'),
  ('<h1>Sejl i havn.<br><em>Mærk roen.</em></h1>', '<h1>Sail in.<br><em>Feel the calm.</em></h1>', '<h1>Einlaufen.<br><em>Ruhe spüren.</em></h1>'),
- ('En lille, rolig havn i Smålandsfarvandet. Lej en cykel på havnen og udforsk øerne, hop i vandet fra molen eller nyd solnedgangen fra stranden.',
+ ('En lille, rolig havn i Smålandshavet. Lej en cykel på havnen og udforsk øerne, hop i vandet fra molen eller nyd solnedgangen fra stranden.',
   'A small, quiet harbour in Smålandsfarvandet. Rent a bike at the harbour and explore the islands, jump in from the pier or enjoy the sunset from the beach.',
   'Ein kleiner, ruhiger Hafen im Smålandsfahrwasser. Leihen Sie am Hafen ein Fahrrad und erkunden Sie die Inseln, springen Sie von der Mole ins Wasser oder genießen Sie den Sonnenuntergang am Strand.'),
  ('        <nav class="hop" aria-label="På denne side">\n          <p class="hop-t">På denne side</p>\n          <div class="hop-r">\n            <a href="#havnekort"><strong>Havnekort</strong><span>Se havnen på forhånd</span></a>\n            <a href="#vejviser"><strong>Find vej</strong><span>Fra havnen til øen</span></a>\n            <a href="#faciliteter"><strong>Faciliteter</strong><span>Bad, køkken og wifi</span></a>\n            <a href="#priser"><strong>Priser</strong><span>Sådan betaler du</span></a>\n            <a href="#kom-i-land"><strong>Kom i land</strong><span>Cykler og indkøb</span></a>\n            <a href="#kontakt"><strong>Kontakt</strong><span>Til havnefogeden</span></a>\n          </div>\n        </nav>\n',
   '        <nav class="hop" aria-label="On this page">\n          <p class="hop-t">On this page</p>\n          <div class="hop-r">\n            <a href="#havnekort"><strong>Harbour map</strong><span>See it before you arrive</span></a>\n            <a href="#vejviser"><strong>Find your way</strong><span>From the harbour</span></a>\n            <a href="#faciliteter"><strong>Facilities</strong><span>Showers, kitchen, Wi-Fi</span></a>\n            <a href="#priser"><strong>Prices</strong><span>How to pay</span></a>\n            <a href="#kom-i-land"><strong>Going ashore</strong><span>Bikes and shopping</span></a>\n            <a href="#kontakt"><strong>Contact</strong><span>The harbour master</span></a>\n          </div>\n        </nav>\n',
   '        <nav class="hop" aria-label="Auf dieser Seite">\n          <p class="hop-t">Auf dieser Seite</p>\n          <div class="hop-r">\n            <a href="#havnekort"><strong>Hafenkarte</strong><span>Den Hafen vorab sehen</span></a>\n            <a href="#vejviser"><strong>Wege</strong><span>Vom Hafen aus</span></a>\n            <a href="#faciliteter"><strong>Ausstattung</strong><span>Dusche, Küche, WLAN</span></a>\n            <a href="#priser"><strong>Preise</strong><span>So bezahlen Sie</span></a>\n            <a href="#kom-i-land"><strong>An Land</strong><span>Rad und Einkauf</span></a>\n            <a href="#kontakt"><strong>Kontakt</strong><span>Der Hafenmeister</span></a>\n          </div>\n        </nav>\n'),
- ('<nav class="ubar" aria-label="På denne side">\n  <div class="ubar-r"><a href="#havnekort">Havnekort</a><a href="#vejviser">Find vej</a><a href="#faciliteter">Faciliteter</a><a href="#priser">Priser</a><a href="#kom-i-land">Kom i land</a><a href="#beredskab">Beredskab</a><a href="#kontakt">Kontakt</a></div>\n</nav>\n\n',
-  '<nav class="ubar" aria-label="On this page">\n  <div class="ubar-r"><a href="#havnekort">Harbour map</a><a href="#vejviser">Find your way</a><a href="#faciliteter">Facilities</a><a href="#priser">Prices</a><a href="#kom-i-land">Going ashore</a><a href="#beredskab">Emergencies</a><a href="#kontakt">Contact</a></div>\n</nav>\n\n',
-  '<nav class="ubar" aria-label="Auf dieser Seite">\n  <div class="ubar-r"><a href="#havnekort">Hafenkarte</a><a href="#vejviser">Wege</a><a href="#faciliteter">Ausstattung</a><a href="#priser">Preise</a><a href="#kom-i-land">An Land</a><a href="#beredskab">Notfall</a><a href="#kontakt">Kontakt</a></div>\n</nav>\n\n'),
+ ('<nav class="ubar" aria-label="Hop til afsnit">\n  <div class="ubar-r"><a href="#havnekort">Havnekort</a><a href="#vejviser">Find vej</a><a href="#faciliteter">Faciliteter</a><a href="#priser">Priser</a><a href="#kom-i-land">Kom i land</a><a href="#beredskab">Beredskab</a><a href="#kontakt">Kontakt</a></div>\n</nav>\n\n',
+  '<nav class="ubar" aria-label="Jump to section">\n  <div class="ubar-r"><a href="#havnekort">Harbour map</a><a href="#vejviser">Find your way</a><a href="#faciliteter">Facilities</a><a href="#priser">Prices</a><a href="#kom-i-land">Going ashore</a><a href="#beredskab">Emergencies</a><a href="#kontakt">Contact</a></div>\n</nav>\n\n',
+  '<nav class="ubar" aria-label="Zum Abschnitt springen">\n  <div class="ubar-r"><a href="#havnekort">Hafenkarte</a><a href="#vejviser">Wege</a><a href="#faciliteter">Ausstattung</a><a href="#priser">Preise</a><a href="#kom-i-land">An Land</a><a href="#beredskab">Notfall</a><a href="#kontakt">Kontakt</a></div>\n</nav>\n\n'),
  ('<p class="sek-label reveal">Havnen på kort</p>', '<p class="sek-label reveal">Harbour map</p>', '<p class="sek-label reveal">Hafenkarte</p>'),
  ('<h2 class="reveal">Se havnen, før du kommer</h2>', '<h2 class="reveal">See the harbour before you arrive</h2>', '<h2 class="reveal">Sehen Sie den Hafen vor der Ankunft</h2>'),
  ('Luftfoto af Askø Havn med de vigtigste faciliteter markeret. Ikke et søkort. Brug altid et opdateret søkort og havnelods til selve indsejlingen og dybgangsforhold.',
@@ -567,7 +567,7 @@ SIDE["sejlere.html"] = [
  ('<span><strong>Interaktivt kort</strong> · tryk på et punkt og se billeder fra havnen</span>', '<span><strong>Interactive map</strong> · tap a point to see photos from the harbour</span>', '<span><strong>Interaktive Karte</strong> · tippen Sie auf einen Punkt und sehen Sie Bilder vom Hafen</span>'),
  ('alt="Luftfoto af Askø Havn med bådpladser, havnehus og mole"', 'alt="Aerial photo of Askø harbour with berths, harbour house and pier"', 'alt="Luftbild des Hafens von Askø mit Liegeplätzen, Hafenhaus und Mole"'),
  ('aria-label="Se billeder af stranden">Strand<svg', 'aria-label="See photos of the beach">Beach<svg', 'aria-label="Bilder vom Strand ansehen">Strand<svg'),
- ('aria-label="Se billeder af campingområdet">Campingområde<svg', 'aria-label="See photos of the camping area">Camping area<svg', 'aria-label="Bilder vom Zeltplatz ansehen">Zeltplatz<svg'),
+ ('aria-label="Se billeder af campingområdet">Teltplads<svg', 'aria-label="See photos of the camping area">Camping area<svg', 'aria-label="Bilder vom Zeltplatz ansehen">Zeltplatz<svg'),
  ('<span class="foto-tag" style="top:17%;left:41%">Cykeludlejning</span>', '<span class="foto-tag" style="top:17%;left:41%">Bike rental</span>', '<span class="foto-tag" style="top:17%;left:41%">Fahrradverleih</span>'),
  ('aria-label="Se billeder af havnehuset">Havnehuset<svg', 'aria-label="See photos of the harbour house">Harbour house<svg', 'aria-label="Bilder vom Hafenhaus ansehen">Hafenhaus<svg'),
  ('aria-label="Se billeder af jolle- og bådpladserne">Jolle- &amp; bådpladser<svg', 'aria-label="See photos of the dinghy and small-boat berths">Dinghy &amp; small-boat berths<svg', 'aria-label="Bilder der Jollen- und Bootsplätze ansehen">Jollen- &amp; Bootsplätze<svg'),
