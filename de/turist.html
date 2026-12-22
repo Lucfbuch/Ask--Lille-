@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
-<link rel="stylesheet" href="../styles.css?v=128">
+<link rel="stylesheet" href="../styles.css?v=129">
 </head>
 <body class="mag">
 
@@ -197,23 +197,40 @@
     <div class="bo-tekst">
       <ul class="bo-liste">
         <li class="reveal">
-          <h3>Spielplatz und Fitnessplatz</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Spielplatz und Fitnessplatz</h3><i aria-hidden="true"></i></summary>
           <p>Hier gibt es eine Rutsche, Schaukeln, Kletternetze und einen Balancierpfad. Gleich daneben steht ein Fitnessplatz mit Sprossenwand und Stangen für größere Kinder und Erwachsene. An den Tischen und Bänken können Sie Ihr Picknick essen.</p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Fußball und Volleyball</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Fußball und Volleyball</h3><i aria-hidden="true"></i></summary>
           <p>Es gibt einen Fußballplatz mit Toren und Netzen und ein Volleyballfeld. Bringen Sie einen eigenen Ball mit.</p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Badesteg und flaches Wasser</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Badesteg und flaches Wasser</h3><i aria-hidden="true"></i></summary>
           <p>Das Wasser bleibt weit hinaus flach, sodass kleine Kinder in Ufernähe planschen können. Vom Ende des Badestegs aus können die Größeren schwimmen. Auch am Hafen gibt es einen kleinen Sandstrand mit flachem Wasser.</p>
           <p class="bo-vand">Das Badewasser am Hafen wird jeden Sommer geprüft und hat Jahr für Jahr die beste Note „ausgezeichnet“ bekommen. <a href="https://www.lolland.dk/fritid/naturoplevelser/strande" target="_blank" rel="noopener">Zu den Messungen der Kommune Lolland (auf Dänisch) →</a></p>
+          </details>
         </li>
         <li class="reveal">
-          <h3>Krebse und kleine Tiere</h3>
+          <details class="bo-fold" open>
+            <summary><h3>Krebse und kleine Tiere</h3><i aria-hidden="true"></i></summary>
           <p>Nehmen Sie einen Kescher und einen Eimer mit, und suchen Sie zwischen den Steinen am Ufer nach Krebsen.</p>
+          </details>
         </li>
       </ul>
+      <script>
+      /* Telefon: teksterne foldes sammen under overskrifterne. Større skærme: alt står åbent. */
+      (function(){
+        var mq=matchMedia('(max-width:620px)'),fold=document.querySelectorAll('.bo-fold');
+        function stil(){fold.forEach(function(d){d.open=!mq.matches;d.firstElementChild.tabIndex=mq.matches?0:-1;});}
+        fold.forEach(function(d){d.firstElementChild.addEventListener('click',function(e){if(!mq.matches)e.preventDefault();});});
+        stil();mq.addEventListener('change',stil);
+      })();
+      </script>
       <p class="bo-note reveal">Lassen Sie Kinder am Wasser nie aus den Augen. An der Treppe zum Badesteg hängt ein Rettungsring.</p>
       <a class="bo-kort reveal" href="#kort" data-vis-maal="legeplads">Den Weg auf der Karte ansehen →</a>
     </div>

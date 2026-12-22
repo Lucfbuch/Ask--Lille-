@@ -1934,7 +1934,23 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .bo-billeder .bo-stor img{aspect-ratio:16/11;object-position:50% 58%}
   .bo-liste h3{font-size:20px}
 }
-@media(max-width:620px){.bo-billeder figcaption{font-size:14px}}
+.bo-fold summary{list-style:none;cursor:default}
+.bo-fold summary::-webkit-details-marker{display:none}
+.bo-fold i{display:none}
+@media(max-width:620px){
+  .bo-billeder figcaption{font-size:14px}
+  /* Teksterne foldes ud, når man trykker på overskriften (se scriptet i turist.html) */
+  .bo-liste li{padding:0}
+  .bo-fold summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:16px;align-items:center;padding:15px 0;cursor:pointer}
+  .bo-fold summary:focus-visible{outline:2px solid #21352B;outline-offset:2px;border-radius:4px}
+  .bo-fold h3{margin:0;line-height:1.25}
+  .bo-fold i{display:block;position:relative;width:16px;height:16px}
+  .bo-fold i::before,.bo-fold i::after{content:"";position:absolute;background:#9A3B26;left:0;top:7px;width:16px;height:2px;transition:transform .2s}
+  .bo-fold i::after{transform:rotate(90deg)}
+  .bo-fold[open] i::after{transform:none}
+  .bo-fold[open]{padding-bottom:18px}
+  .bo-fold[open] summary{padding-bottom:8px}
+}
 
 /* Sejlere, faciliteter: samme farvelagte tegninger som "Det praktiske" på Øbo, med lys kant, så de står klart på mørkegrøn */
 /* Hele afsnittet skal kunne ses på én gang på en MacBook (1385x740), også på tysk */
