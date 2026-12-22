@@ -511,7 +511,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
         const y = bund.getBoundingClientRect().top;
         if (andre || y < innerHeight || Date.now() - rullet < 700 || (tid < naeste && !(antal === 0 && tid >= proevet && Date.now() - rullet >= 20000)) || document.body.classList.contains('menu-aaben')) return;
         const m = find();
-        if (m) frem(m); else { proevet = tid + 1000; if (tid >= naeste) naeste = tid + 1000; }
+        if (m) frem(m); else { proevet = tid + 2000; if (tid >= naeste) naeste = tid + 2000; }
         return;
       }
       if (!el.classList.contains('op')) {
