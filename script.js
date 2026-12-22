@@ -232,6 +232,24 @@ document.querySelectorAll('[data-karrusel]').forEach((k, nr) => {
   opdater();
 })();
 
+// Chrome på iPhone kan lægge sin adresselinje oven på sidens top (fx efter genindlæsning), så menuen og færgen er skjult.
+// Det kendes på, at siden melder sig lige så høj som hele skærmen, også under uret. Så rykkes menuen ned, til Chrome selv retter det.
+(function () {
+  if (!/CriOS/.test(navigator.userAgent)) return;
+  const rod = document.documentElement;
+  function maal() {
+    const under = innerWidth < innerHeight && innerHeight >= screen.height - 10;
+    if (under && scrollY > 10 && !rod.classList.contains('daekket')) return;
+    rod.classList.toggle('daekket', under);
+    if (under) rod.style.setProperty('--daekket', '80px');
+    else rod.style.removeProperty('--daekket');
+  }
+  addEventListener('resize', maal);
+  addEventListener('pageshow', maal);
+  addEventListener('scroll', maal, { passive: true });
+  [0, 300, 1000, 2500].forEach(ms => setTimeout(maal, ms));
+})();
+
 // Sprogvælger: det aktuelle sprog er en knap ("DA ▾"), de andre ligger i en lille menu.
 (function () {
   const s = document.querySelector('nav.top .sprog');

@@ -1985,14 +1985,26 @@ chrome_annotation{border:0!important;text-decoration:none!important;background:n
   .h-mag-tekst>.hero-lede{margin:22px 0 0}
   .h-mag-tekst .btn-ghost{background:#F5EFE4}
   .h-mag-collage:not(.h-sub-collage) .hm-stor{display:none}
-  .h-mag-tekst{grid-template-rows:auto minmax(0,1fr) auto auto auto auto}
-  .h-mag-tekst>.h-top{grid-row:1/5;--h:clamp(390px,74vh,560px);height:var(--h)}
-  .h-top img{height:calc(var(--h) - 4px);width:auto;left:calc(var(--h) * -.09);top:-48px}
-  .h-top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,17,25,0) 48%,rgba(4,17,25,.78) 68%,#041119 90%)}
-  .h-mag-tekst>.sek-label{grid-row:3;color:#fff}
-  .h-mag-tekst>h1{grid-row:4;color:#fff;padding-bottom:26px}
-  .h-mag-tekst>h1 em{color:#A9D68C}
-  .h-mag-tekst>.hero-actions{grid-row:5;justify-self:stretch;margin:20px 0 0;display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
-  .h-mag-tekst>.hero-actions .btn{padding-left:6px;padding-right:6px}
+  .h-mag-tekst>.sek-label{grid-row:2;margin-top:24px}
+  .h-mag-tekst>.hilsen+.sek-label{margin-top:14px}
+  .h-mag-tekst>h1{grid-row:3}
+  .h-mag-tekst>.h-top{grid-row:4/6;margin-top:-26px;height:calc(77vw + 124px);background:linear-gradient(transparent 40%,#041119 60%)}
+  .h-top picture{position:absolute;left:-5vw;top:0;width:112vw;height:77.4vw;-webkit-mask-image:linear-gradient(transparent 0,#000 24%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 24%,#000 86%,transparent 100%)}
+  .h-top img{width:100%;height:100%}
+  .h-mag-tekst>.hero-actions{grid-row:5;align-self:end;justify-self:stretch;margin:0 0 22px}
+  .h-mag-tekst .btn-ghost{border-color:#F5EFE4}
   .h-mag-tekst>.hero-lede{grid-row:6}
+}
+
+/* ===== Telefon: menuen og færgen skal altid kunne ses (dec 2026) =====
+   Chrome på iPhone lægger sommetider sin adresselinje oven på sidens top, fx når siden genindlæses.
+   script.js opdager det og sætter --daekket, så menuen og færgen rykker ned under linjen.
+   Ingen flytning eller sløring af menuen ved scroll på telefon: fastlåste elementer med transform og backdrop-filter er ustabile i iOS. */
+body>.overfart{margin-top:var(--daekket,0px)}
+nav.top{top:var(--daekket,0px)}
+html.daekket body{padding-top:var(--daekket,0px)}
+html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--daekket,0px);background:#F5EFE4}
+@media(max-width:620px){
+  .mag nav.top:not(.ved-top){background:rgba(245,239,228,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav.top.kompakt,nav.top.kompakt .nav-inner,body>.overfart.op{transform:none}
 }
