@@ -88,7 +88,14 @@ def byg(sprog, f):
             krop = krop.replace('{LINKS}', links(a['links'], sprog))
         krop = krop.replace('{BETAL}', betal(t))
         assert '{' not in krop, krop
-        afsnit += f'''      <div class="privat-afsnit reveal" id="{a['id']}">
+        if a.get('fold'):
+            afsnit += f'''      <details class="privat-afsnit fo-fold reveal" id="{a['id']}">
+        <summary><h2>{a['h'][sprog]}</h2><i aria-hidden="true"></i></summary>
+        <div>{krop}</div>
+      </details>
+'''
+        else:
+            afsnit += f'''      <div class="privat-afsnit reveal" id="{a['id']}">
         <h2>{a['h'][sprog]}</h2>
         <div>{krop}</div>
       </div>
