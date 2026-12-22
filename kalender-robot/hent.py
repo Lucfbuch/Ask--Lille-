@@ -161,13 +161,14 @@ I dag er det {idag} (dansk tid). Nedenfor står nye opslag fra øernes Facebook-
 
 Find de opslag, der annoncerer et arrangement med en bestemt dato, som folk på eller omkring øerne kan komme til:
 fx fællesspisning, koncert, foredrag, loppemarked, generalforsamling, gudstjeneste, café-dag, banko, arbejdsdag, udflugt.
-Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, åbningstider,
+Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, almindelige åbningstider,
 og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på lørdag") ud fra hvornår opslaget blev slået op.
 Mange opslag har en plakat som billede: læs den, for datoer og klokkeslæt står ofte kun dér. Billederne følger efter opslagene,
 hver med id'et på det opslag, det hører til. Brug kun tekst på billedet, og gæt aldrig ud fra selve motivet.
-Kalenderen er kun for særlige ting, der sker. Åbningstider hører aldrig til i den, heller ikke ekstra åbningstid eller særlige
-åbningsdage hos caféen (Askø-Krukken) eller købmanden i julen, vinteren eller ferien. Sker der noget særligt samme dag
-(fx gløgg og æbleskiver, smagning, musik), er det et arrangement, men de dage, hvor der bare er åbent, springes over.
+Kalenderen er kun for særlige ting. Almindelige åbningstider hører ikke til i den, og det gør en liste over caféens (Askø-Krukken)
+eller købmandens åbningsdage i en periode heller ikke. Eneste undtagelse: holder et sted ekstraordinært åbent på en særlig dag,
+hvor der normalt er lukket (fx en time juleaftensdag, nytårsaften eller en helligdag), så tag det med og sæt "saerligt_aabent": true.
+Er du i tvivl, så spring det over. Sker der noget særligt (fx gløgg og æbleskiver, smagning, musik), er det et almindeligt arrangement.
 Nævner et opslag flere datoer, så lav et arrangement for hver eneste dato med samme id, også datoerne på plakaten.
 Kig også i kommentarerne: er det aflyst, så sæt "aflyst": true.
 Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dato som et arrangement for sig.
@@ -182,7 +183,8 @@ Svar KUN med JSON i denne form:
   "titel": {{"da": "...", "en": "...", "de": "..."}},
   "sted": {{"da": "...", "en": "...", "de": "..."}} eller null,
   "kort": {{"da": "...", "en": "...", "de": "..."}},
-  "aflyst": false
+  "aflyst": false,
+  "saerligt_aabent": false
 }}]}}
 
 Titlen er højst 6 ord og siger konkret, hvad der sker og gerne hvor, fx "Gløgg og æbleskiver på Krukken" eller
@@ -252,12 +254,23 @@ def tekst3(v, maks):
     return ud
 
 
-# Sikkerhedsnet, hvis modellen alligevel tager en åbningstid med. "Åbent hus" er et rigtigt arrangement.
+# Sikkerhedsnet mod åbningstider. "Åbent hus" er et rigtigt arrangement.
 AABNINGSTID = re.compile(r"^((ekstra|særlige?|vinter|jule|ferie)[ -]?)?(åben(?!t? (hus|værksted|atelier|have))|åbningstid|åbningsdag)", re.I)
 
 
 def er_aabningstid(a):
-    return bool(AABNINGSTID.match(a["titel"]["da"]))
+    titel = a["titel"]["da"]
+    return bool(AABNINGSTID.match(titel) or re.search(r"\b(har|holder)( \w+)? åbent\b(?! hus)", titel, re.I))
+
+
+def uden_aabningstider(nye):
+    """Behold kun en åbningstid, når modellen kalder den ekstraordinær, og opslaget ikke er en liste med flere åbningsdage."""
+    dage = {}
+    for a in nye:
+        if er_aabningstid(a):
+            dage.setdefault(a["link"], set()).add(a["dato"])
+    ud = [a for a in nye if not er_aabningstid(a) or (a["saerligt_aabent"] and len(dage[a["link"]]) == 1)]
+    return [{k: v for k, v in a.items() if k != "saerligt_aabent"} for a in ud]
 
 
 def rens(fundne, kendte_id):
@@ -279,9 +292,10 @@ def rens(fundne, kendte_id):
             "sted": tekst3(a.get("sted"), 60),
             "kort": tekst3(a.get("kort"), 140),
             "aflyst": bool(a.get("aflyst")),
+            "saerligt_aabent": a.get("saerligt_aabent") is True,
             "link": a["id"],
         })
-    return ud
+    return uden_aabningstider(ud)
 
 
 def opslags_nr(link):
@@ -295,7 +309,6 @@ def flet(gamle, nye, idag):
     # når modellen melder samme opslag og dato igen (fx aflyst eller nyt klokkeslæt), og ryger ud, når dagen er gået.
     fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
     alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet] + nye
-    alle = [a for a in alle if not er_aabningstid(a)]
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
     unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in alle}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
