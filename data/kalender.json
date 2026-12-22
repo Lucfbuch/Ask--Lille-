@@ -6,15 +6,19 @@
    "tid": "12:00",
    "sluttid": "13:00",
    "titel": {
-    "da": "Købmanden åbner juleaftensdag",
-    "en": "Grocery store open on Christmas Eve",
-    "de": "Laden öffnet am Heiligabend"
+    "da": "Ekstra åbningstid hos købmanden",
+    "en": "Extra opening hours at the grocery store",
+    "de": "Extra Öffnungszeiten beim Kaufmann"
    },
-   "sted": null,
+   "sted": {
+    "da": "Købmanden",
+    "en": "The grocery store",
+    "de": "Der Kaufmann"
+   },
    "kort": {
     "da": "Købmanden holder åbent en time d. 24. december fra kl. 12 til 13.",
     "en": "The grocery store is open for one hour on December 24 from 12 to 1 pm.",
-    "de": "Der Laden hat am 24. Dezember von 12 bis 13 Uhr für eine Stunde geöffnet."
+    "de": "Der Kaufmann hat am 24. Dezember für eine Stunde von 12 bis 13 Uhr geöffnet."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/"
