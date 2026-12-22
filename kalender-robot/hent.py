@@ -166,8 +166,9 @@ og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på l�
 Mange opslag har en plakat som billede: læs den, for datoer og klokkeslæt står ofte kun dér. Billederne følger efter opslagene,
 hver med id'et på det opslag, det hører til. Brug kun tekst på billedet, og gæt aldrig ud fra selve motivet.
 Har caféen eller købmanden særlige åbningsdage på bestemte datoer (fx i julen eller vinteren), så tag dem med.
-Nævner et opslag flere datoer, så lav et arrangement for hver dato med samme id.
-Kig også i kommentarerne: står der, at det er aflyst eller flyttet, så sæt "aflyst": true, eller brug den nye dato.
+Nævner et opslag flere datoer, så lav et arrangement for hver eneste dato med samme id, også datoerne på plakaten.
+Kig også i kommentarerne: er det aflyst, så sæt "aflyst": true.
+Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dato som et arrangement for sig.
 
 Svar KUN med JSON i denne form:
 {{"arrangementer": [{{
@@ -280,10 +281,10 @@ def opslags_nr(link):
 
 
 def flet(gamle, nye, idag):
-    # Finder modellen noget i et opslag, erstatter det opslagets gamle arrangementer (så aflysninger og nye
-    # datoer slår igennem). Finder den intet, beholdes de gamle: plakaten kan have været umulig at hente i dag.
-    fundet = {opslags_nr(a["link"]) for a in nye}
-    alle = [a for a in gamle if opslags_nr(a["link"]) not in fundet] + nye
+    # Et arrangement, der først er fundet, forsvinder aldrig, bare fordi modellen overser det en dag: det rettes kun,
+    # når modellen melder samme opslag og dato igen (fx aflyst eller nyt klokkeslæt), og ryger ud, når dagen er gået.
+    fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
+    alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet] + nye
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
     unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in alle}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
