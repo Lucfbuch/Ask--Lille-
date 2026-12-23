@@ -1,5 +1,5 @@
 /* Æblespillet (aeblespil.html, en/ og de/) */
-.spil{position:relative;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:520px;max-height:1100px;overflow:hidden;background:#cfe0d2;font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.spil{position:relative;height:calc(100vh - var(--nh,76px));height:calc(100svh - var(--nh,76px));min-height:520px;max-height:1100px;overflow:hidden;background:#cfe0d2;font-family:'Source Sans 3',system-ui,sans-serif;color:#1B2A2E;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .spil canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0;opacity:0;transition:opacity .5s}
 .spil.klar canvas{opacity:1}
 .spil.koerer canvas{touch-action:none}
