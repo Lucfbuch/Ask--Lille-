@@ -757,11 +757,11 @@ header.hero.hero--oeliv::before{background:
 
 /* ---------- Færgen langs menuen: sejler fra venstre mod højre, mens man scroller ned ---------- */
 .overfart{position:absolute;left:0;right:0;bottom:-1px;height:22px;pointer-events:none}
-.overfart::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0) * (100% - 54px) + 6px);background:var(--aeble)}
+.overfart::before{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0) * (100% - 54px) + 2px);background:var(--aeble)}
 .overfart .k-faerge{position:absolute;bottom:1px;left:calc(var(--p,0) * (100% - 54px));width:54px;height:21.5px}
 @media(max-width:620px){
   .overfart .k-faerge{width:43px;height:17.15px;left:calc(var(--p,0) * (100% - 43px))}
-  .overfart::before{width:calc(var(--p,0) * (100% - 43px) + 5px)}
+  .overfart::before{width:calc(var(--p,0) * (100% - 43px) + 2px)}
 }
 
 
