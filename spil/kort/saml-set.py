@@ -30,7 +30,7 @@ def hus(x):
         u['r'] = R1(r)
     return u
 
-ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'ting': []}; hvor = {}
+ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'vand_vaek': [], 'moler': [], 'kyst': [], 'ting': []}; hvor = {}
 for fil in sorted(glob.glob(K + '/omraade-?.json')):
     alle = json.load(open(fil)); ret = fil.replace('.json', '-rettelser.json')
     if os.path.exists(ret):
@@ -43,17 +43,32 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
             if 'nr' in x: ud['vaek'].append(x['nr'])
         elif 'nr' in x and not x.get('ny'): ud['huse'][str(x['nr'])] = hus(x)
         elif x.get('r'): h = hus(x); h.update({'del': x['del_af']} if x.get('del_af') is not None else {}); ud['nye'].append(h)
-for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + glob.glob(K + '/hele-oeen-land.json'):
+for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')) + glob.glob(K + '/hele-oeen-land.json'):
     L = json.load(open(fil))
     for m in L.get('marker', []): ud['marker'].append({k: v for k, v in {'p': m.get('p'), 'slags': m.get('slags'), 'retning': m.get('retning'), 'r': R1(m['r']) if m.get('r') else None}.items() if v is not None})
     for v in L.get('veje', []): ud['veje'].append({k: w for k, w in {'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'vaek': v.get('vaek')}.items() if w})
     for v in L.get('veje_ret', []): ud['veje_ret'].append({'p': v['p'], 'ny': R1(v['ny_p'])})
     for v in L.get('veje_ny', []): ud['veje_ny'].append({'c': v.get('c', 'service'), 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'p': R1(v['p'])})
     for v in L.get('strand', []): ud['strand'].append({'slags': v.get('slags', 'sand'), 'r': R1(v['r'])})
-    for v in L.get('vand_ny', []): ud['vand'].append(R1(v['r']))
-    for t in L.get('ting', []): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h')}.items() if v is not None})
+    for v in L.get('vand_ny', []):
+        if 'under vand' not in v.get('note', ''): ud['vand'].append(R1(v['r']))  # en mark, der kun er oversvømmet om vinteren, tæller ikke
+    for v in L.get('vand_vaek', []): ud['vand_vaek'].append(v['p'])
+    for v in L.get('moler_ny', []): ud['moler'].append({'c': v.get('c', 'pier'), 'p': R1(v['p']), 'bredde': v.get('bredde')})
+    for v in L.get('kyst', []): ud['kyst'].append(R1(v['r']))
+    for t in L.get('ting', []):
+        if t.get('vaek'): ud['ting'] = [q for q in ud['ting'] if math.hypot(q['p'][0] - t['p'][0], q['p'][1] - t['p'][1]) > 4]; continue
+        if t.get('slags') != 'badebro' or L.get('moler_ny'): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h')}.items() if v is not None})
 # grus- og gårdspladser
-for fil in sorted(glob.glob(K + '/omraade-?-land.json')):
+for fil in sorted(glob.glob(K + '/omraade-?-land*.json')):
     for t in json.load(open(fil)).get('pladser', []): ud['ting'].append({'slags': 'grusplads', 'p': [round(v, 1) for v in t['r'][0]], 'r': R1(t['r'])})
+def midt(r): return [sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r)]
+# samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
+flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
+for t in ud['ting']:
+    if t['slags'] == 'flagstang':
+        if any(math.hypot(t['p'][0] - q[0], t['p'][1] - q[1]) < 14 for q in flag): continue
+        flag.append(t['p'])
+    nyt.append(t)
+ud['ting'] = nyt
 json.dump(ud, open(HER + '/set.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print({k: len(v) for k, v in ud.items()}, os.path.getsize(HER + '/set.json') // 1024, 'KB'); import collections; print(collections.Counter(t['slags'] for t in ud['ting'])); print(collections.Counter(m['slags'] for m in ud['marker'])); print(collections.Counter(s['slags'] for s in ud['strand']))

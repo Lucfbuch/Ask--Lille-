@@ -107,7 +107,7 @@ export function malLand(o) {
       if (farve === undefined) return;
       g.save(); flade(g, a.r); g.clip(); g.fillStyle = hex(farve, 0.96 + t() * 0.08); g.fillRect(0, 0, px, px);
       if (a.c === 'farmland' || a.c === 'orchard' || a.c === 'meadow') { // plovspor og rækker langs markens længste side
-        const trin = (a.c === 'orchard' ? 13 : a.c === 'meadow' ? 9 : 4.5) * k, v = a.v ?? Math.atan2(r.uz, r.ux), L = (r.a + r.b) * 1.5 * k;
+        const trin = (a.c === 'orchard' ? 8.4 : a.c === 'meadow' ? 9 : 4.5) * k, v = a.v ?? Math.atan2(r.uz, r.ux), L = (r.a + r.b) * 1.5 * k;
         g.translate(X(r.cx), Z(r.cz)); g.rotate(v); g.lineWidth = Math.max(1, trin * 0.42);
         for (let y = -L, n = 0; y < L; y += trin, n++) { g.strokeStyle = n % 2 ? `rgba(40,30,10,${a.c === 'meadow' ? 0.035 : 0.075})` : `rgba(255,250,220,${a.c === 'meadow' ? 0.03 : 0.05})`; g.beginPath(); g.moveTo(-L, y + (rnd() - 0.5)); g.lineTo(L, y + (rnd() - 0.5)); g.stroke(); }
         if (a.c === 'farmland' && t() < 0.6) { g.strokeStyle = 'rgba(60,45,20,0.16)'; g.lineWidth = 1.6 * k; for (let y = -L; y < L; y += 24 * k) { g.beginPath(); g.moveTo(-L, y); g.lineTo(L, y); g.moveTo(-L, y + 2.2 * k); g.lineTo(L, y + 2.2 * k); g.stroke(); } } // sprøjtespor

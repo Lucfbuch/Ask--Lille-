@@ -58,7 +58,11 @@ const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !==
   for (const [v, q] of ret) if (q) { // skift stykket mellem de to punkter, der ligger nærmest den nye linjes ender
     const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0); let a = naer(v.ny[0]), b = naer(v.ny.at(-1)), l = v.ny; if (a > b) { [a, b] = [b, a]; l = l.slice().reverse(); } q.p = [...q.p.slice(0, a), ...l, ...q.p.slice(b + 1)]; } }
 for (const v of set.veje_ny) data.veje.push({ ...v, s: 'road' });
-data.soer.push(...set.vand);
+{ // vandhuller, der er set bedre på fotos, erstatter kortdatas; og kysten får nye punkter dér, hvor den har flyttet sig
+  const midt = r => r.reduce((m, p) => [m[0] + p[0] / r.length, m[1] + p[1] / r.length], [0, 0]), nye = set.vand.map(midt).concat(set.vand_vaek);
+  data.soer = data.soer.filter(r => { const m = midt(r); return !nye.some(n => Math.hypot(n[0] - m[0], n[1] - m[1]) < 14 || iPolygon(n[0], n[1], r)); }).concat(set.vand); data.mole.push(...set.moler);
+  for (const ny of set.kyst) { let bedst = null; for (const l of data.land) { const r = l[0], naer = e => r.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(r[b][0] - e[0], r[b][1] - e[1]) ? i : b, 0), a = naer(ny[0]), b = naer(ny.at(-1)), d = Math.hypot(r[a][0] - ny[0][0], r[a][1] - ny[0][1]) + Math.hypot(r[b][0] - ny.at(-1)[0], r[b][1] - ny.at(-1)[1]); if (!bedst || d < bedst.d) bedst = { l, a, b, d }; }
+    let { l, a, b } = bedst, r = l[0], n = ny; if (a > b) { [a, b] = [b, a]; n = ny.slice().reverse(); } const gennem = b - a <= r.length / 2; l[0] = gennem ? [...r.slice(0, a), ...n, ...r.slice(b + 1)] : [...n.slice().reverse(), ...r.slice(a + 1, b)]; } }
 const LAND = data.land.map(l => l[0]), I_HAVN = p => !p || iHavn(p[0], p[1]), VEJE = data.veje.map(v => v.s !== 'road' ? v : { ...v, p: v.p.filter((p, i, l) => !I_HAVN(p) || !I_HAVN(l[i - 1]) || !I_HAVN(l[i + 1])) }).filter(v => v.p.length > 1); // havnens egne veje og broer står i havn.js
 const paaLand = (x, z) => LAND.some(r => iPolygon(x, z, r));
 
@@ -84,14 +88,19 @@ const TRAEER = (() => {
   const rnd = tilfaeldig(7), PL = data.arealer.filter(a => a.c === 'orchard').map(a => ({ r: a.r, k: kasse(a.r) }));
   const iHus = (x, z) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + 2 && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + 2);
   const iPlantage = (x, z) => PL.some(({ r, k }) => x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, r)); // her står æbletræerne i rækker (længere nede)
-  const popP = (data.steder.find(s => s.id === 'vejen-med-poplerne') || {}).p, hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
+  const hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
   const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.25, t[1] - hulP[1] - 6) < 36));
+  // poplerne på Lilleø står tæt på begge sider af vejen fra dæmningen op til krydset
+  { const v = vejVed([-608, -1250]); if (v) for (const t of ud) if (t[3] > 6 && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((t[0] - a[0]) * dx + (t[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - t[0], a[1] + dz * k - t[1]) < 9; })) { t[4] = 2; t[2] = Math.min(t[2], 4); } }
+  const paaVej = (x, z) => data.veje.some(v => v.s === 'road' && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b || Math.min(a[0], b[0]) - 5 > x || Math.max(a[0], b[0]) + 5 < x || Math.min(a[1], b[1]) - 5 > z || Math.max(a[1], b[1]) + 5 < z) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z) < 4.5; }));
   // æbletræer i rækker i plantagerne (med en lysning omkring hulen)
   const hulen = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
   for (const a of data.arealer) {
-    if (a.c !== 'orchard') continue; const o = rektangel(a.r), trin = 11, raekke = 13;
+    if (a.c !== 'orchard') continue; const o = rektangel(a.r), trin = 6.6, raekke = 8.4;
     if (a.figen) { for (let u = -o.a; u <= o.a; u += 8.5) for (let v = -o.b + 4; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !iHus(x, z)) { ud.push([x, z, 5.6 + rnd(), 3 + rnd() * 0.8, 0]); } } continue; } // figenplantagen bag Askø-Krukken: lave, brede træer i rækker
-    for (let u = -o.a; u <= o.a; u += trin) for (let v = -o.b; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !(hulen && Math.hypot((x - hulen[0]) / 1.25, z - hulen[1] - 6) < 36)) { ud.push([x, z, 5.8 + rnd() * 1.4, 4.2 + rnd() * 1.1, 3]); } }
+    // rækkerne går den vej, de gør på luftfotoet (a.v); ellers langs markens længste side
+    const ux = a.v == null ? o.ux : Math.cos(a.v), uz = a.v == null ? o.uz : Math.sin(a.v), R = Math.hypot(o.a, o.b);
+    for (let v = -R; v <= R; v += raekke) for (let u = -R; u <= R; u += trin) { const x = o.cx + u * ux - v * uz + rnd() * 0.6, z = o.cz + u * uz + v * ux + rnd() * 0.6; if (iPolygon(x, z, a.r) && !iHus(x, z) && !paaVej(x, z) && !(hulen && Math.hypot((x - hulen[0]) / 1.25, z - hulen[1] - 6) < 36)) ud.push([x, z, 4.4 + rnd() * 1.1, 3.4 + rnd() * 0.9, 3]); }
   }
   return ud;
 })();
@@ -309,7 +318,7 @@ function byg(stil) {
     { const st = data.steder.find(q => q.id === 'risbaekstenen'); if (st) pl.push([st.p[0], st.p[1], 5]); }
     for (const [x, y, z, str] of havneSten) pl.push([x, z, str, y]);
     const hk = T.stenBillede(), sm = new THREE.MeshStandardMaterial({ color: new THREE.Color(F.sand).lerp(new THREE.Color(0xb9bab8), 0.65).multiplyScalar(S.aften ? 0.72 : 0.6), roughness: 0.95, displacementMap: hk, displacementScale: 0.55, displacementBias: -0.3, bumpMap: hk, bumpScale: 2 });
-    const sten = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, lille ? 1 : 2), sm, pl.length), d2 = new THREE.Object3D();
+    const sten = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), sm, pl.length), d2 = new THREE.Object3D();
     pl.forEach((q, i) => { d2.position.set(q[0], q[3] ?? q[2] * 0.12, q[1]); d2.rotation.set(r3() * 6.283, r3() * 6.283, r3() * 6.283); d2.scale.set(q[2] * (0.8 + r3() * 0.5), q[2] * (0.55 + r3() * 0.3), q[2] * (0.8 + r3() * 0.5)); d2.updateMatrix(); sten.setMatrixAt(i, d2.matrix); });
     sten.castShadow = sten.receiveShadow = true; sten.layers.set(1); scene.add(sten);
     // Sælstenen: en stor sten ude i vandet vest for havnen (Lucas viste stedet 23. dec 2026), med to små ved siden af og en sæl, der ligger og tørrer
