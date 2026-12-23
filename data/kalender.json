@@ -1,52 +1,28 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-22",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
-   "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
-   },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
-   "kort": {
-    "da": "Caféen serverer gløgg og æbleskiver.",
-    "en": "The café serves mulled wine and æbleskiver.",
-    "de": "Das Café serviert Glühwein und Äbleskiver."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163902064500777/",
-   "slaaet_op": "2026-12-19T10:56:43.000Z"
-  },
-  {
    "dato": "2026-12-24",
    "slut": null,
    "tid": "11:00",
    "sluttid": null,
    "titel": {
-    "da": "Julegudstjeneste i Askø Kirke",
-    "en": "Christmas service in Askø Church",
-    "de": "Weihnachtsgottesdienst in der Kirche von Askø"
+    "da": "Julegudstjeneste på Askø",
+    "en": "Christmas service on Askø",
+    "de": "Weihnachtsgottesdienst auf Askø"
    },
    "sted": {
     "da": "Askø Kirke",
     "en": "Askø Church",
-    "de": "Kirche von Askø"
+    "de": "Kirche Askø"
    },
    "kort": {
-    "da": "Der holdes julegudstjeneste i kirken.",
-    "en": "A Christmas service is held in the church.",
-    "de": "In der Kirche findet ein Weihnachtsgottesdienst statt."
+    "da": "Kom til julegudstjeneste og nyd en stund sammen.",
+    "en": "Come to the Christmas service and enjoy a moment together.",
+    "de": "Komm zum Weihnachtsgottesdienst und genieße einen schönen Moment."
    },
    "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163800616250777/",
-   "slaaet_op": "2026-12-03T15:47:07.000Z"
+   "link": "https://www.facebook.com/groups/41350540776/permalink/10163920442205777/",
+   "slaaet_op": "2026-12-22T19:13:09.000Z"
   },
   {
    "dato": "2026-12-24",
@@ -64,9 +40,9 @@
     "de": "Der Kaufmann"
    },
    "kort": {
-    "da": "Købmanden holder ekstra åbent i en time.",
-    "en": "The grocery store opens for an extra hour.",
-    "de": "Der Kaufmann hat eine Stunde extra geöffnet."
+    "da": "Ekstra åbent, hvis du mangler noget.",
+    "en": "Extra open if you need anything.",
+    "de": "Extra geöffnet, falls du etwas brauchst."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/2340616252724182/permalink/29618444791181293/",
@@ -88,9 +64,9 @@
     "de": "Askø-Krukken"
    },
    "kort": {
-    "da": "Caféen serverer gløgg, æbleskiver og menuer.",
-    "en": "The café serves mulled wine, æbleskiver and dishes.",
-    "de": "Das Café serviert Glühwein, Äbleskiver und Gerichte."
+    "da": "Gløgg, æbleskiver og et udvalg af menuer.",
+    "en": "Mulled wine, apple slices and a selection of menus.",
+    "de": "Glühwein, Äpfelscheiben und eine Auswahl an Menüs."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
@@ -112,9 +88,9 @@
     "de": "Askø-Krukken"
    },
    "kort": {
-    "da": "Caféen serverer gløgg, æbleskiver og menuer.",
-    "en": "The café serves mulled wine, æbleskiver and dishes.",
-    "de": "Das Café serviert Glühwein, Äbleskiver und Gerichte."
+    "da": "Gløgg, æbleskiver og et udvalg af menuer.",
+    "en": "Mulled wine, apple slices and a selection of menus.",
+    "de": "Glühwein, Äpfelscheiben und eine Auswahl an Menüs."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",

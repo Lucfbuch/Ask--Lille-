@@ -20,6 +20,97 @@
   "h": 708
  },
  {
+  "n": 2,
+  "aar": "1885-1895",
+  "fra": 1885,
+  "tema": [
+   "folk",
+   "land"
+  ],
+  "titel": {
+   "da": "Gert Jørgensen og familien foran gården",
+   "en": "Gert Jørgensen and his family outside the farm",
+   "de": "Gert Jørgensen und Familie vor dem Hof"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B393)",
+  "link": "https://arkiv.dk/vis/685389",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 619
+ },
+ {
+  "n": 3,
+  "aar": "1900",
+  "fra": 1900,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Vaskedag hos Gerhard Rasmussen",
+   "en": "Washing day at Gerhard Rasmussen's",
+   "de": "Waschtag bei Gerhard Rasmussen"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B1033)",
+  "link": "https://arkiv.dk/vis/596302",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Gerhard Rasmussen, Askø damen til højre er Christiane Rasmussen billedet viser en vaskedag"
+  },
+  "w": 550,
+  "h": 900
+ },
+ {
+  "n": 5,
+  "aar": "1905-1912",
+  "fra": 1905,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Dampbåden Polyxene i Bandholm Havn",
+   "en": "The steamer Polyxene in Bandholm harbour",
+   "de": "Der Dampfer Polyxene im Hafen von Bandholm"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3447)",
+  "link": "https://arkiv.dk/vis/698987",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Dampbåden Polyxene Bandholm havn Bandholm År 1905: betjente ruten til Askø, Fejø og Femø indtil 1912 hvor ruten blev overtaget af Sydfynske Dampskibsselskab"
+  },
+  "w": 900,
+  "h": 592
+ },
+ {
+  "n": 6,
+  "aar": "1905-1915",
+  "fra": 1905,
+  "tema": [
+   "folk",
+   "land"
+  ],
+  "titel": {
+   "da": "Gert Jørgensen med hest og plov",
+   "en": "Gert Jørgensen with horse and plough",
+   "de": "Gert Jørgensen mit Pferd und Pflug"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B380)",
+  "link": "https://arkiv.dk/vis/685336",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Gert Jørgensen, Askø Født: 1. november 1834 Død: 4. april 1920"
+  },
+  "w": 900,
+  "h": 632
+ },
+ {
   "n": 7,
   "aar": "1913",
   "fra": 1913,
@@ -58,6 +149,30 @@
   "tilladelse": "Frit: gammelt foto, fotograf ukendt",
   "w": 600,
   "h": 399
+ },
+ {
+  "n": 10,
+  "aar": "1915-1920",
+  "fra": 1915,
+  "tema": [
+   "land",
+   "folk"
+  ],
+  "titel": {
+   "da": "Børn sopper i gadekæret",
+   "en": "Children paddling in the village pond",
+   "de": "Kinder waten im Dorfteich"
+  },
+  "art": "postkort",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B18357)",
+  "link": "https://arkiv.dk/vis/6765376",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Nogle børn får en soppetur i gadekæret på Askø. Postkort datoen fjernet."
+  },
+  "w": 900,
+  "h": 573
  },
  {
   "n": 13,
@@ -178,5 +293,1481 @@
   "tilladelse": "Frit: ophavsmanden døde for over 70 år siden",
   "w": 900,
   "h": 659
+ },
+ {
+  "n": 20,
+  "aar": "1930-1940",
+  "fra": 1930,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Thorvald Olsen, født på Askø i 1891",
+   "en": "Thorvald Olsen, born on Askø in 1891",
+   "de": "Thorvald Olsen, 1891 auf Askø geboren"
+  },
+  "art": "foto",
+  "foto": "Christensen",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B474)",
+  "link": "https://arkiv.dk/vis/685755",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Thorvald Christian Valdemar Olsen, født på Askø 10. november 1891. Uddannet bager; hans stilling da billedet blev taget var arbejdsmand. Viet til Helga Vilhelmine Andersen 3. december 1916 i Stadager kirke. Helga Vilhelmine Andersen født 30. januar 1894 i Bandholm. Ægteparret fik 2 børn: Solvejg Olsen, født 25. februar 1917 i Bandholm Vagn Olsen, født 24. november 1919 i bandholm"
+  },
+  "w": 639,
+  "h": 743
+ },
+ {
+  "n": 21,
+  "aar": "1935-1940",
+  "fra": 1935,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Gårdejer Sofus Petersens bil og mandskab",
+   "en": "Farmer Sofus Petersen's car and crew",
+   "de": "Das Auto von Hofbesitzer Sofus Petersen"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B16695)",
+  "link": "https://arkiv.dk/vis/5794400",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Sofus Petersen, gårdejer Askø Bilen til venstre L 7437 tilhørte i årene 1939-1949 og 1952 gårdejer Sofus Petersen, Askø L 7323 tilhørte i 1938-1939 J. Jørgensen fra Gloslunde. Hvad den store bemanding er i gang med vides ikke."
+  },
+  "w": 900,
+  "h": 565
+ },
+ {
+  "n": 22,
+  "aar": "1940-1950",
+  "fra": 1940,
+  "tema": [
+   "butik",
+   "folk"
+  ],
+  "titel": {
+   "da": "Gregers Rasmussen, bestyrer af Qvades afdeling på Askø",
+   "en": "Gregers Rasmussen, manager of Qvade's branch on Askø",
+   "de": "Gregers Rasmussen, Leiter der Qvade-Filiale auf Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15286)",
+  "link": "https://arkiv.dk/vis/4985025",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Aktieselskabet C.A. Qvade & Co Maribo Billede af bestyrer Gregers Rasmussen, Askø afdelingen, som blev oprettet i 1931 med Gregers Rasmussen som bestyrer."
+  },
+  "w": 661,
+  "h": 900
+ },
+ {
+  "n": 23,
+  "aar": "1941",
+  "fra": 1941,
+  "tema": [
+   "vinter",
+   "faerge",
+   "butik"
+  ],
+  "titel": {
+   "da": "Qvades magasin på havnen i isvinteren 1941",
+   "en": "Qvade's warehouse at the harbour in the ice winter of 1941",
+   "de": "Qvades Speicher am Hafen im Eiswinter 1941"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15280)",
+  "link": "https://arkiv.dk/vis/4983368",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Aktieselskabet C.A.Qvade & Co Maribo Billede af magasinet på Askø i vinteren 1941"
+  },
+  "w": 900,
+  "h": 595
+ },
+ {
+  "n": 24,
+  "aar": "1942",
+  "fra": 1942,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Askø Brugsforening",
+   "en": "Askø co-operative shop",
+   "de": "Der Konsumverein von Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B11766)",
+  "link": "https://arkiv.dk/vis/3726586",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 608
+ },
+ {
+  "n": 25,
+  "aar": "1942",
+  "fra": 1942,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Gadekæret og forsamlingshuset",
+   "en": "The village pond and the village hall",
+   "de": "Der Dorfteich und das Versammlungshaus"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B11764)",
+  "link": "https://arkiv.dk/vis/3726582",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 595
+ },
+ {
+  "n": 26,
+  "aar": "1942",
+  "fra": 1942,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Huse ved gadekæret",
+   "en": "Houses by the village pond",
+   "de": "Häuser am Dorfteich"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B11765)",
+  "link": "https://arkiv.dk/vis/3726585",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 592
+ },
+ {
+  "n": 27,
+  "aar": "1946",
+  "fra": 1946,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Askø Forsamlingshus",
+   "en": "Askø village hall",
+   "de": "Das Versammlungshaus von Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3285)",
+  "link": "https://arkiv.dk/vis/697928",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 574
+ },
+ {
+  "n": 29,
+  "aar": "1950",
+  "fra": 1950,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Dæmningen mellem Askø og Lilleø",
+   "en": "The causeway between Askø and Lilleø",
+   "de": "Der Damm zwischen Askø und Lilleø"
+  },
+  "art": "postkort",
+  "foto": "",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2585)",
+  "link": "https://arkiv.dk/vis/608520",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 613
+ },
+ {
+  "n": 30,
+  "aar": "1955-1960",
+  "fra": 1955,
+  "tema": [
+   "skole",
+   "land"
+  ],
+  "titel": {
+   "da": "Gadekæret og skolen",
+   "en": "The village pond and the school",
+   "de": "Der Dorfteich und die Schule"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7442)",
+  "link": "https://arkiv.dk/vis/814692",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 547
+ },
+ {
+  "n": 31,
+  "aar": "1955-1965",
+  "fra": 1955,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Askø Brugsforening",
+   "en": "Askø co-operative shop",
+   "de": "Der Konsumverein von Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3287)",
+  "link": "https://arkiv.dk/vis/697941",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 526
+ },
+ {
+  "n": 32,
+  "aar": "1955",
+  "fra": 1955,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Askø Kirke",
+   "en": "Askø Church",
+   "de": "Die Kirche von Askø"
+  },
+  "art": "postkort",
+  "foto": "",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2583)",
+  "link": "https://arkiv.dk/vis/608477",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 591
+ },
+ {
+  "n": 33,
+  "aar": "1955",
+  "fra": 1955,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Askø Kirke set fra kirkegården",
+   "en": "Askø Church seen from the churchyard",
+   "de": "Die Kirche von Askø vom Friedhof aus"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3286)",
+  "link": "https://arkiv.dk/vis/697935",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 550
+ },
+ {
+  "n": 34,
+  "aar": "1955",
+  "fra": 1955,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Askø Mejeri",
+   "en": "Askø Dairy",
+   "de": "Die Molkerei von Askø"
+  },
+  "art": "postkort",
+  "foto": "",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2586)",
+  "link": "https://arkiv.dk/vis/608540",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 487
+ },
+ {
+  "n": 35,
+  "aar": "1955-1960",
+  "fra": 1955,
+  "tema": [
+   "skole",
+   "folk"
+  ],
+  "titel": {
+   "da": "Skolebørn foran skolen",
+   "en": "Schoolchildren outside the school",
+   "de": "Schulkinder vor der Schule"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7441)",
+  "link": "https://arkiv.dk/vis/814688",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 614
+ },
+ {
+  "n": 36,
+  "aar": "1955-1965",
+  "fra": 1955,
+  "tema": [
+   "skole",
+   "folk"
+  ],
+  "titel": {
+   "da": "Lærer og elev i klassen",
+   "en": "Teacher and pupil in the classroom",
+   "de": "Lehrer und Schüler im Klassenzimmer"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7439)",
+  "link": "https://arkiv.dk/vis/814676",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 748,
+  "h": 900
+ },
+ {
+  "n": 37,
+  "aar": "1955-1965",
+  "fra": 1955,
+  "tema": [
+   "skole",
+   "folk"
+  ],
+  "titel": {
+   "da": "Lærer og elever i klassen",
+   "en": "Teacher and pupils in the classroom",
+   "de": "Lehrer und Schüler im Klassenzimmer"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7438)",
+  "link": "https://arkiv.dk/vis/814673",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Lærer og elever i klasseværelset."
+  },
+  "w": 900,
+  "h": 590
+ },
+ {
+  "n": 38,
+  "aar": "1955",
+  "fra": 1955,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Askø Kirke indvendig",
+   "en": "Inside Askø Church",
+   "de": "Das Innere der Kirche von Askø"
+  },
+  "art": "postkort",
+  "foto": "",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2584)",
+  "link": "https://arkiv.dk/vis/608488",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 569
+ },
+ {
+  "n": 39,
+  "aar": "1956",
+  "fra": 1956,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færgen Femøsund ved kajen",
+   "en": "The ferry Femøsund at the quay",
+   "de": "Die Fähre Femøsund am Kai"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B760)",
+  "link": "https://arkiv.dk/vis/592706",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Færgen \"Femøsund\" som sejlede på ruten Bandholm-Askø-Fejø og Femø"
+  },
+  "w": 900,
+  "h": 484
+ },
+ {
+  "n": 40,
+  "aar": "1956",
+  "fra": 1956,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færgen Femøsund",
+   "en": "The ferry Femøsund",
+   "de": "Die Fähre Femøsund"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B761)",
+  "link": "https://arkiv.dk/vis/592723",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Færgen \"Femøsund\" som sejlede på ruten Bandholm-Askø-Fejø og Femø"
+  },
+  "w": 900,
+  "h": 544
+ },
+ {
+  "n": 41,
+  "aar": "1959",
+  "fra": 1959,
+  "tema": [
+   "kirke",
+   "folk"
+  ],
+  "titel": {
+   "da": "Konfirmation i Askø Kirke",
+   "en": "Confirmation in Askø Church",
+   "de": "Konfirmation in der Kirche von Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7415)",
+  "link": "https://arkiv.dk/vis/814601",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Kirke Konfirmation i Askø kirke i 1959 Alle navne ukendte"
+  },
+  "w": 900,
+  "h": 710
+ },
+ {
+  "n": 42,
+  "aar": "1959",
+  "fra": 1959,
+  "tema": [
+   "kirke",
+   "folk"
+  ],
+  "titel": {
+   "da": "Tre konfirmander og præsten",
+   "en": "Three confirmands and the vicar",
+   "de": "Drei Konfirmanden und der Pfarrer"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7414)",
+  "link": "https://arkiv.dk/vis/814594",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Kirke 3 konfirmander fotograferet udenfor kirken. Præsten er Carl Johannes Wiliam Hansen Jacobsen (1913 - 1995) Konfirmanderne er tvillingerne Birthe og Inge Nielsen samt Jens Peder Brusen Pedersen."
+  },
+  "w": 900,
+  "h": 713
+ },
+ {
+  "n": 43,
+  "aar": "1959",
+  "fra": 1959,
+  "tema": [
+   "skole",
+   "folk"
+  ],
+  "titel": {
+   "da": "Skolens elever og lærer Hansen Jacobsen",
+   "en": "The school's pupils and their teacher Hansen Jacobsen",
+   "de": "Die Schüler und Lehrer Hansen Jacobsen"
+  },
+  "art": "foto",
+  "foto": "Ib John, Maribo",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B679)",
+  "link": "https://arkiv.dk/vis/686577",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Skole Billede af elever på skolen i forbindelse med ukendt arrangement. Lærer C. J. W. Hansen Jacobsen forrest til højre."
+  },
+  "w": 900,
+  "h": 668
+ },
+ {
+  "n": 44,
+  "aar": "1960-1969",
+  "fra": 1960,
+  "tema": [
+   "faerge",
+   "butik"
+  ],
+  "titel": {
+   "da": "Qvades folk læsser sække på havnen",
+   "en": "Qvade's men loading sacks at the harbour",
+   "de": "Qvades Leute verladen Säcke am Hafen"
+  },
+  "art": "foto",
+  "foto": "F.Klüver Jepsen, Maribo",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15240)",
+  "link": "https://arkiv.dk/vis/4957538",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Aktieselskabet C.A.Qvade & Co. Maribo Billede af firmaets afdeling på Askø, hvor omlæsningen foregik på havnen"
+  },
+  "w": 900,
+  "h": 598
+ },
+ {
+  "n": 45,
+  "aar": "1960-1965",
+  "fra": 1960,
+  "tema": [
+   "butik",
+   "folk"
+  ],
+  "titel": {
+   "da": "Verner Rasmussen, bestyrer af Qvades afdeling på Askø",
+   "en": "Verner Rasmussen, manager of Qvade's branch on Askø",
+   "de": "Verner Rasmussen, Leiter der Qvade-Filiale auf Askø"
+  },
+  "art": "foto",
+  "foto": "F.Klüver Jepsen, Maribo",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15403)",
+  "link": "https://arkiv.dk/vis/5007884",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Aktieselskabet C.A.Qvade & Co Maribo Billede af bestyrer Verner Rasmussen fra Askø afdelingen."
+  },
+  "w": 664,
+  "h": 900
+ },
+ {
+  "n": 49,
+  "aar": "1963",
+  "fra": 1963,
+  "tema": [
+   "vinter",
+   "brand"
+  ],
+  "titel": {
+   "da": "Falck bjærger en flyttevogn, der gik gennem isen",
+   "en": "Falck recovering a removal van that went through the ice",
+   "de": "Falck birgt einen Möbelwagen, der im Eis einbrach"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B6557)",
+  "link": "https://arkiv.dk/vis/815103",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Falcks Redningskorps Bjergning af flyttevogn, der var gået gennem isen ved Askø, dette sker ved hjælp af treben og talje. Til venstre bag benet redder Frank Christensen, derefter stationsleder Hans Lohse Hansen. Nr.2 fra højre er redder Kurt August Jørgensen"
+  },
+  "w": 900,
+  "h": 664
+ },
+ {
+  "n": 51,
+  "aar": "1964",
+  "fra": 1964,
+  "tema": [
+   "skole"
+  ],
+  "titel": {
+   "da": "Skolen med lærerens bil",
+   "en": "The school with the teacher's car",
+   "de": "Die Schule mit dem Auto des Lehrers"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2384)",
+  "link": "https://arkiv.dk/vis/686896",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 752
+ },
+ {
+  "n": 52,
+  "aar": "1965-1975",
+  "fra": 1965,
+  "tema": [
+   "faerge",
+   "folk"
+  ],
+  "titel": {
+   "da": "Aage Skov Jørgensen, kaptajn på færgen",
+   "en": "Aage Skov Jørgensen, captain of the ferry",
+   "de": "Aage Skov Jørgensen, Kapitän der Fähre"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B11940)",
+  "link": "https://arkiv.dk/vis/3777301",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Kaptajn på færgeruten Bandholm-Askø."
+  },
+  "w": 457,
+  "h": 900
+ },
+ {
+  "n": 53,
+  "aar": "1967",
+  "fra": 1967,
+  "tema": [
+   "kirke",
+   "folk"
+  ],
+  "titel": {
+   "da": "Søren Steen ordineres som præst til Askø",
+   "en": "Søren Steen is ordained as vicar of Askø",
+   "de": "Søren Steen wird zum Pfarrer von Askø ordiniert"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7299)",
+  "link": "https://arkiv.dk/vis/814373",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Maribo Domkirke Til venstre biskop Haldor Hald (1964-1969) og til højre domprovst Im.Felter. Præsten i midten er Søren Steen, der er fotograferet ved ordinationen i Maribo Domkirke. Han var i embedet fra 1967 til 1970. Søren Steen var uddannet lærer og virkede som sådan sideløbende med præstegerningen"
+  },
+  "w": 900,
+  "h": 523
+ },
+ {
+  "n": 54,
+  "aar": "1968-1972",
+  "fra": 1968,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Askø Brandstation",
+   "en": "Askø fire station",
+   "de": "Die Feuerwache von Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2193)",
+  "link": "https://arkiv.dk/vis/657656",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 669
+ },
+ {
+  "n": 55,
+  "aar": "1969-1970",
+  "fra": 1969,
+  "tema": [
+   "vinter"
+  ],
+  "titel": {
+   "da": "Et flyttelæs er gået gennem isen",
+   "en": "A removal load has gone through the ice",
+   "de": "Eine Umzugsfuhre ist im Eis eingebrochen"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B690)",
+  "link": "https://arkiv.dk/vis/590759",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 540
+ },
+ {
+  "n": 63,
+  "aar": "1970-1980",
+  "fra": 1970,
+  "tema": [
+   "skole"
+  ],
+  "titel": {
+   "da": "Den gamle skole",
+   "en": "The old school",
+   "de": "Die alte Schule"
+  },
+  "art": "foto",
+  "foto": "Ib John, Maribo",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B677)",
+  "link": "https://arkiv.dk/vis/686558",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 675
+ },
+ {
+  "n": 64,
+  "aar": "1971",
+  "fra": 1971,
+  "tema": [
+   "kirke",
+   "folk"
+  ],
+  "titel": {
+   "da": "Ny præst: Tage Elkjær Petersen",
+   "en": "New vicar: Tage Elkjær Petersen",
+   "de": "Neuer Pfarrer: Tage Elkjær Petersen"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B9978)",
+  "link": "https://arkiv.dk/vis/821673",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Kirke Domprovst Im.Felter (t.v.) fotograferet ved indsættelse af den nye præst Tage Elkjær Petersen i embedet på Askø. Tage Elkjær Petersen var sognepræst på stedet fra 1971 til 1974."
+  },
+  "w": 573,
+  "h": 900
+ },
+ {
+  "n": 65,
+  "aar": "1972",
+  "fra": 1972,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Telefoncentralen lukker, Ellen Pedersen ved omstillingsbordet",
+   "en": "The telephone exchange closes, Ellen Pedersen at the switchboard",
+   "de": "Die Telefonzentrale schließt, Ellen Pedersen am Vermittlungsschrank"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B9997)",
+  "link": "https://arkiv.dk/vis/821700",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Central Centralbestyrer Ellen Pedersen ved omstillingsbordet, der har plads til 100 abonnenter. Det lukkes tirsdag den 2.maj 1972 kl.8 morgen. Ellen Pedersen kom som 15 årig til Femø, hvor hun var medhjælper på centralen i et par år. Fra 11.februar 1934 passede hun telefonerne på Askø indtil 1945, hvor en anden overtog centralen. Den 15.marts 1961 fik hun igen centralen. KTAS mente, at centralen kun skulle være manuel i 2 år, men det blev til 11 år."
+  },
+  "w": 900,
+  "h": 879
+ },
+ {
+  "n": 66,
+  "aar": "1972",
+  "fra": 1972,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Missionær Ethel Petersen",
+   "en": "The missionary Ethel Petersen",
+   "de": "Die Missionarin Ethel Petersen"
+  },
+  "art": "foto",
+  "foto": "Steen Thornit",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3994)",
+  "link": "https://arkiv.dk/vis/626585",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Ethel Petersen, missionær, Askø Uddannet sygeplejerske og i 1954 udsendt af Dansk Ethioper mission. Har været i Ethiopien som missionør lige siden. Var sidst i Danmark i 1967."
+  },
+  "w": 538,
+  "h": 900
+ },
+ {
+  "n": 67,
+  "aar": "1972",
+  "fra": 1972,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Folketingsmedlem Niels Mathiesen lander på Askø",
+   "en": "Member of parliament Niels Mathiesen lands on Askø",
+   "de": "Der Abgeordnete Niels Mathiesen landet auf Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3397)",
+  "link": "https://arkiv.dk/vis/687468",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "folketingsmedlem Niels Mathiesen på besøg på Askø år 1972"
+  },
+  "w": 767,
+  "h": 900
+ },
+ {
+  "n": 68,
+  "aar": "1974",
+  "fra": 1974,
+  "tema": [
+   "land",
+   "folk"
+  ],
+  "titel": {
+   "da": "Besigtigelse ved diget og pumpehuset",
+   "en": "Inspection by the dyke and the pump house",
+   "de": "Besichtigung am Deich und Pumpenhaus"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B10060)",
+  "link": "https://arkiv.dk/vis/3400900",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Grundejerforening Fredningsnævnet, fredningsplanudvalget, amtsråd, Askø grundejerforening m.fl. kiggede på placeringer af rensningsanlægget på Askø. Askø er den første mindre ø, hvor et rensningsanlæg er planlagt, Grundejerforeningen ønsker det placeret lidt bag pumpehuset (på billedet), men det kommer i konflikt med strandbyggelinien."
+  },
+  "w": 900,
+  "h": 361
+ },
+ {
+  "n": 69,
+  "aar": "1974",
+  "fra": 1974,
+  "tema": [
+   "land",
+   "folk"
+  ],
+  "titel": {
+   "da": "Hvor skal rensningsanlægget ligge?",
+   "en": "Where should the treatment plant go?",
+   "de": "Wohin mit der Kläranlage?"
+  },
+  "art": "foto",
+  "foto": "Bent Hansen, Folketidende",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B10061)",
+  "link": "https://arkiv.dk/vis/3401026",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Grundejerforening Den store delegation på stedet, hvor grundejerforeningen vil bygge rensningsanlægget, hvis den ikke for lov til at bygge nede ved diget. Afvandingskanalen fører ned til det pumpehus, der er bygget inden reglen om de 100 meter fra kysten blev skærpet"
+  },
+  "w": 900,
+  "h": 513
+ },
+ {
+  "n": 70,
+  "aar": "1974",
+  "fra": 1974,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Mejeriet er sat til salg",
+   "en": "The dairy is up for sale",
+   "de": "Die Molkerei steht zum Verkauf"
+  },
+  "art": "foto",
+  "foto": "Bent Hansen, Folketidende",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B5600)",
+  "link": "https://arkiv.dk/vis/653550",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Mejeriet var sat til salg i 1974."
+  },
+  "w": 900,
+  "h": 619
+ },
+ {
+  "n": 71,
+  "aar": "1975",
+  "fra": 1975,
+  "tema": [
+   "kirke",
+   "folk"
+  ],
+  "titel": {
+   "da": "Sognepræst Bodil Margrethe Lang indsættes",
+   "en": "Bodil Margrethe Lang is installed as vicar",
+   "de": "Pfarrerin Bodil Margrethe Lang wird eingeführt"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B9981)",
+  "link": "https://arkiv.dk/vis/821677",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Kirke Sognepræst Bodil Margrethe Lang og biskop Th.Græsholt fotograferet ved hendes indsættelse som præst ved Askø kirke. Bodil Margrethe Lang var sognepræst på Askø fra 1975 til 1980."
+  },
+  "w": 546,
+  "h": 900
+ },
+ {
+  "n": 72,
+  "aar": "1975",
+  "fra": 1975,
+  "tema": [
+   "kirke",
+   "folk"
+  ],
+  "titel": {
+   "da": "Præsteparret Lang flytter ind i præstegården",
+   "en": "The Langs move into the vicarage",
+   "de": "Das Ehepaar Lang zieht ins Pfarrhaus"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B9979)",
+  "link": "https://arkiv.dk/vis/821675",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Kirke Bodil Margrethe Lang, hendes mand Einar Lang samt hunden Paw er flyttet ind i Askø Præstegård. Bodil Margrethe Lang er begyndt at undervise de seks skolepligtige børn fra 1 til 3.klasse, og regner med at blive indsat som præst omkring årsskiftet."
+  },
+  "w": 605,
+  "h": 900
+ },
+ {
+  "n": 73,
+  "aar": "1975",
+  "fra": 1975,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "En lastbil kørte for tidligt af færgen",
+   "en": "A lorry drove off the ferry too soon",
+   "de": "Ein Lastwagen fuhr zu früh von der Fähre"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7736)",
+  "link": "https://arkiv.dk/vis/815861",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Uheld i Bandholm Havn, lastbil forsøgte at komme fra Askø færgen lidt i utide."
+  },
+  "w": 900,
+  "h": 439
+ },
+ {
+  "n": 74,
+  "aar": "1975",
+  "fra": 1975,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Lastbilen hænger i vandet ved færgen",
+   "en": "The lorry hanging in the water by the ferry",
+   "de": "Der Lastwagen hängt neben der Fähre im Wasser"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7737)",
+  "link": "https://arkiv.dk/vis/815863",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Bandholm Havn Lastbil smuttet i vandet fra Askø færgen"
+  },
+  "w": 900,
+  "h": 581
+ },
+ {
+  "n": 75,
+  "aar": "1975",
+  "fra": 1975,
+  "tema": [
+   "faerge",
+   "brand"
+  ],
+  "titel": {
+   "da": "Lastbilen bjærges i Bandholm Havn",
+   "en": "The lorry is recovered in Bandholm harbour",
+   "de": "Der Lastwagen wird im Hafen von Bandholm geborgen"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7739)",
+  "link": "https://arkiv.dk/vis/815978",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Bandholm Havn Bjergningen af den lidt våde lastvogn er startet. Der står en Falck medarbejder ombord på færgen."
+  },
+  "w": 900,
+  "h": 606
+ },
+ {
+  "n": 76,
+  "aar": "1975",
+  "fra": 1975,
+  "tema": [
+   "faerge",
+   "brand"
+  ],
+  "titel": {
+   "da": "Falcks dykkere sætter wire på lastbilen",
+   "en": "Falck's divers attach a wire to the lorry",
+   "de": "Falck-Taucher befestigen ein Seil am Lastwagen"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7738)",
+  "link": "https://arkiv.dk/vis/815976",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Bandholm havn Svømmedykkere fra Falck ved at fastgøre en wire på lastvognen, der delvis var smuttet overbord fra Askø færgen."
+  },
+  "w": 900,
+  "h": 641
+ },
+ {
+  "n": 79,
+  "aar": "1978-1979",
+  "fra": 1978,
+  "tema": [
+   "faerge",
+   "vinter",
+   "luft"
+  ],
+  "titel": {
+   "da": "Askø Havn i isvinteren 1978/79",
+   "en": "Askø harbour in the ice winter of 1978/79",
+   "de": "Der Hafen von Askø im Eiswinter 1978/79"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B675)",
+  "link": "https://arkiv.dk/vis/686550",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 710
+ },
+ {
+  "n": 86,
+  "aar": "1978",
+  "fra": 1978,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Tomt færgeleje i Bandholm under sømændenes konflikt",
+   "en": "Empty ferry berth in Bandholm during the seamen's dispute",
+   "de": "Leerer Fähranleger in Bandholm während des Seeleutestreiks"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B14544)",
+  "link": "https://arkiv.dk/vis/4751650",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Færgelejet til Askø-Bandholm færgen er i øjeblikket tomt på grund af sømændenes konflikt."
+  },
+  "w": 900,
+  "h": 602
+ },
+ {
+  "n": 103,
+  "aar": "1979",
+  "fra": 1979,
+  "tema": [
+   "vinter"
+  ],
+  "titel": {
+   "da": "Varer køres over isen",
+   "en": "Goods hauled across the ice",
+   "de": "Waren werden über das Eis gebracht"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B9169)",
+  "link": "https://arkiv.dk/vis/819490",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Billedet er fra vinteren 1978-1979. Arkivet går ud fra, at det er varer på vej til Askø."
+  },
+  "w": 900,
+  "h": 518
+ },
+ {
+  "n": 104,
+  "aar": "1979",
+  "fra": 1979,
+  "tema": [
+   "vinter",
+   "folk"
+  ],
+  "titel": {
+   "da": "Med slæde over isen fra Bandholm til Askø",
+   "en": "By sledge across the ice from Bandholm to Askø",
+   "de": "Mit dem Schlitten über das Eis von Bandholm nach Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3395)",
+  "link": "https://arkiv.dk/vis/687446",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Isbådtrafik Bandholm - Askø 1979 forrest skibsfører Skov Jørgensen og gårdejer Erling Nielsen med slæden"
+  },
+  "w": 900,
+  "h": 605
+ },
+ {
+  "n": 105,
+  "aar": "1979",
+  "fra": 1979,
+  "tema": [
+   "vinter",
+   "folk"
+  ],
+  "titel": {
+   "da": "Til fods over isen fra Bandholm",
+   "en": "On foot across the ice from Bandholm",
+   "de": "Zu Fuß über das Eis von Bandholm"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3396)",
+  "link": "https://arkiv.dk/vis/687451",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 590
+ },
+ {
+  "n": 109,
+  "aar": "1983",
+  "fra": 1983,
+  "tema": [
+   "butik",
+   "folk"
+  ],
+  "titel": {
+   "da": "Kø ved kassen hos købmanden",
+   "en": "Queue at the till in the shop",
+   "de": "Schlange an der Kasse beim Kaufmann"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B5608)",
+  "link": "https://arkiv.dk/vis/653612",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Kø ved kassen i Askø Købmandshandel, året hvor butikken åbnede i den tidligere brugsforening."
+  },
+  "w": 900,
+  "h": 556
+ },
+ {
+  "n": 110,
+  "aar": "1983",
+  "fra": 1983,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Købmanden åbner i den gamle brugs",
+   "en": "The shop opens in the old co-op",
+   "de": "Der Kaufmann eröffnet im alten Konsum"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B5607)",
+  "link": "https://arkiv.dk/vis/653603",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Købmandshandel Der er åbnet købmandsforretning i den tidligere brugsforening. På billedet ses facaden af forretningen"
+  },
+  "w": 900,
+  "h": 570
+ },
+ {
+  "n": 112,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "faerge",
+   "folk"
+  ],
+  "titel": {
+   "da": "Billettøren på færgen",
+   "en": "The ticket seller on the ferry",
+   "de": "Der Fahrkartenverkäufer auf der Fähre"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B16812)",
+  "link": "https://arkiv.dk/vis/6038805",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 626,
+  "h": 900
+ },
+ {
+  "n": 113,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "faerge",
+   "folk"
+  ],
+  "titel": {
+   "da": "Billetsalg på færgen",
+   "en": "Ticket sales on the ferry",
+   "de": "Fahrkartenverkauf auf der Fähre"
+  },
+  "art": "foto",
+  "foto": "Mogens von Haven",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B14372)",
+  "link": "https://arkiv.dk/vis/4679632",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Der er gang i billetsalget på færgen."
+  },
+  "w": 667,
+  "h": 900
+ },
+ {
+  "n": 114,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færgen på vej over Smålandshavet",
+   "en": "The ferry crossing Smålandshavet",
+   "de": "Die Fähre auf dem Smålandshavet"
+  },
+  "art": "foto",
+  "foto": "Mogens von Haven",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15066)",
+  "link": "https://arkiv.dk/vis/4883960",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Færgen Færgen i fart over Smålandshavets bølger."
+  },
+  "w": 900,
+  "h": 598
+ },
+ {
+  "n": 115,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Askø Kirke",
+   "en": "Askø Church",
+   "de": "Die Kirche von Askø"
+  },
+  "art": "foto",
+  "foto": "Mogens von Haven",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15065)",
+  "link": "https://arkiv.dk/vis/4883918",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 608
+ },
+ {
+  "n": 116,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "faerge",
+   "vinter"
+  ],
+  "titel": {
+   "da": "Færgen i isen",
+   "en": "The ferry in the ice",
+   "de": "Die Fähre im Eis"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B7777)",
+  "link": "https://arkiv.dk/vis/815995",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Færge Selvom beboerne på Askø stadig ikke kan komme til og fra øen på grund af isen, er øen dog ikke helt uden forbindelse med fastlandet. Færgen kan nemlig endnu bane sig vej ud til den sejlrende, som slæbebåden Havkatten holder åben. Ud for Keldernæs må man stoppe ca.1 km. fra land, og posten bliver så hentet på en slæde trukket af en knallert. Rampen til færgen, som ses på dette luftfoto, er bygget netop af hensyn til postknallerten. Passagerer har fortsat ikke adgang til færgen."
+  },
+  "w": 900,
+  "h": 682
+ },
+ {
+  "n": 117,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "land"
+  ],
+  "titel": {
+   "da": "Dæmningen set fra bilen",
+   "en": "The causeway seen from the car",
+   "de": "Der Damm vom Auto aus"
+  },
+  "art": "foto",
+  "foto": "Mogens von Haven",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15067)",
+  "link": "https://arkiv.dk/vis/4883994",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 601,
+  "h": 900
+ },
+ {
+  "n": 119,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "faerge",
+   "folk"
+  ],
+  "titel": {
+   "da": "Ib Fisker ved havnehuset Bøvsen",
+   "en": "Ib the fisherman at the harbour hut Bøvsen",
+   "de": "Fischer Ib an der Hafenhütte Bøvsen"
+  },
+  "art": "foto",
+  "foto": "Mogens von Haven",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B16701)",
+  "link": "https://arkiv.dk/vis/5794869",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Havnehuset Bøvsen lå på havnen på Askø, det blev revet ned til fordel for det nye havnehus som ligger der i dag. Manden på billedet er Ib Gorm Dejn Jensen også kaldet Ib \"Fisker\". Ib var bundgarnsfisker på Askø. Billedet er taget oktober 1984"
+  },
+  "w": 637,
+  "h": 900
+ },
+ {
+  "n": 120,
+  "aar": "1984",
+  "fra": 1984,
+  "tema": [
+   "faerge",
+   "folk"
+  ],
+  "titel": {
+   "da": "Hygge i havnehuset Bøvsen",
+   "en": "A cosy hour in the harbour hut Bøvsen",
+   "de": "Gemütliche Runde in der Hafenhütte Bøvsen"
+  },
+  "art": "foto",
+  "foto": "Mogens von Haven",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B16702)",
+  "link": "https://arkiv.dk/vis/5794948",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Havehuset Bøvsen Hygge i havehuset, der lå på havnen på Askø. Nr.2 fra venstre er fisker Ib Gorm Dejn Jensen. , se også B 16701"
+  },
+  "w": 900,
+  "h": 592
+ },
+ {
+  "n": 124,
+  "aar": "1985",
+  "fra": 1985,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færgen på vej ud af Bandholm Havn",
+   "en": "The ferry leaving Bandholm harbour",
+   "de": "Die Fähre verlässt den Hafen von Bandholm"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B2385)",
+  "link": "https://arkiv.dk/vis/686900",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 461
+ },
+ {
+  "n": 149,
+  "aar": "1990",
+  "fra": 1990,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Askø Kirke",
+   "en": "Askø Church",
+   "de": "Die Kirche von Askø"
+  },
+  "art": "foto",
+  "foto": "ukendt",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B674)",
+  "link": "https://arkiv.dk/vis/686547",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 594
+ },
+ {
+  "n": 160,
+  "aar": "1990",
+  "fra": 1990,
+  "tema": [
+   "folk"
+  ],
+  "titel": {
+   "da": "Arkivets folk på sommerudflugt til Askø",
+   "en": "The archive's volunteers on a summer outing to Askø",
+   "de": "Sommerausflug der Archivmitarbeiter nach Askø"
+  },
+  "art": "foto",
+  "foto": "Ursula Petersen, Stokkemarke",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B109)",
+  "link": "https://arkiv.dk/vis/594756",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Verner Hansens sommerhus på Askø. Sommerudflugt for arkivets medarbejdere og ægtefæller. Fra ventre: Peder Kistrup, Max og Birthe Broms, Lis Larsen, Laurits Lindhardtsen, Eva Kistrup, Kurt Flittner, Elsebet Flittner, Anne Kruse, Gudrun Lindhardtsen, Bodil Mortensen, Ebba Hansen, Tove Jørgensen. I huset: Verner Hansen, Bent Petersen"
+  },
+  "w": 900,
+  "h": 551
+ },
+ {
+  "n": 184,
+  "aar": "1995-2005",
+  "fra": 1995,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færgen til Askø set fra Bandholm",
+   "en": "The ferry to Askø seen from Bandholm",
+   "de": "Die Fähre nach Askø von Bandholm aus"
+  },
+  "art": "foto",
+  "foto": "Otto Hemmingsen",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B3646)",
+  "link": "https://arkiv.dk/vis/688106",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "w": 900,
+  "h": 586
+ },
+ {
+  "n": 188,
+  "aar": "2003-2004",
+  "fra": 2003,
+  "tema": [
+   "faerge",
+   "folk"
+  ],
+  "titel": {
+   "da": "Hunseby Beboerforening på tur med færgen",
+   "en": "Hunseby residents' association on a ferry trip",
+   "de": "Der Bürgerverein Hunseby auf Fährausflug"
+  },
+  "art": "foto",
+  "foto": "Egon Petersen, Hunseby",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B15926)",
+  "link": "https://arkiv.dk/vis/5430280",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Hunseby Beboerforening Medlemmer af foreningen nyder udsigten fra Askø-færgen ved afgangen fra Bandholm havn."
+  },
+  "w": 900,
+  "h": 582
+ },
+ {
+  "n": 191,
+  "aar": "2010",
+  "fra": 2010,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Kirkens to indsamlingskasser",
+   "en": "The church's two collection boxes",
+   "de": "Die zwei Opferkästen der Kirche"
+  },
+  "art": "foto",
+  "foto": "Ove H. Nielsen",
+  "kilde": "Maribo Lokalhistoriske Arkiv, arkiv.dk (B19390)",
+  "link": "https://arkiv.dk/vis/7218033",
+  "tilladelse": "Maribo Lokalhistoriske Arkiv, mail 23/12-2026: de scanner de ønskede numre uden vandmærke. Vises med vandmærke indtil da",
+  "tekst": {
+   "da": "Askø Kirke Foto fra september 2010 af 2 indsamlings-kasser fra kirken. En til Kirken og en til de fattige. Kasserne er åbne så ingen kan snyde med at lægge bukseknapper i stedet for penge."
+  },
+  "w": 900,
+  "h": 588
  }
 ]
