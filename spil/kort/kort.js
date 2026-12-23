@@ -383,13 +383,12 @@ function bygSkylag() { // skylaget ligger over kameraets slutsted, så det passe
 // ---------- kameraet ----------
 function tilpas() {
   const b = innerWidth, h = innerHeight; renderer.setSize(b, h, false); if (film) film.stoerrelse(b, h, renderer.getPixelRatio());
-  // På pc står panelet nederst til højre, så kameraet sigter lidt øst for øernes midte, og øerne står til venstre.
-  // På telefon sigter det lidt syd for midten, så øerne står over panelet.
+  // Øerne ses fra syd. På en stående telefon ses de mere oppefra, så de fylder mere af den høje skærm, og kameraet sigter lidt mod øst, så Østerhoved kommer med.
   const hoej = h > b; kamera.fov = hoej ? 56 : 44; kamera.aspect = b / h; kamera.updateProjectionMatrix();
   const vf = THREE.MathUtils.degToRad(kamera.fov) / 2, hf = Math.atan(Math.tan(vf) * kamera.aspect);
-  slut.el = hoej ? 40 : 18.5; slut.az = 188;
-  slut.afstand = Math.max((hoej ? 1640 : 2000) / Math.tan(hf), 1250 / Math.tan(vf));
-  MIDTE.copy(OEMIDTE).add(hoej ? new THREE.Vector3(0, 0, slut.afstand * 0.03) : new THREE.Vector3(0, 0, slut.afstand * 0.03));
+  slut.el = hoej ? 48 : 18.5; slut.az = 188;
+  slut.afstand = Math.max((hoej ? 1840 : 2000) / Math.tan(hf), 1250 / Math.tan(vf));
+  MIDTE.copy(OEMIDTE).add(new THREE.Vector3(hoej ? 110 : 0, 0, slut.afstand * (hoej ? 0.015 : 0.03)));
   slut.pos.copy(retning(slut.az, slut.el)).multiplyScalar(slut.afstand).add(MIDTE);
   slut.startY = slut.pos.y + slut.afstand * 1.25; slut.lagY = slut.pos.y + slut.afstand * 0.62; slut.lagTyk = slut.afstand * 0.22;
   if (scene) scene.fog.density = Math.max(S.dis.styrke * 0.34 / slut.afstand, 0.000045);
