@@ -2475,10 +2475,10 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .gnom-spil:hover .gnom-boble,.gnom-spil:focus-visible .gnom-boble{transform:scale(1.04)}
 .gnom-spil:focus-visible{outline:none}
 .gnom-spil:focus-visible .gnom-boble{outline:2px solid #1F3A5F;outline-offset:2px}
-/* Sædet ligger 78 % nede i billedet af figurerne (images/maskot/sidder.webp): dér skal kortets overkant gå */
+/* Kortets overkant skal gå 72 % nede i billedet af figurerne (images/maskot/sidder.webp): midt gennem lårene, ellers sidder de i luften */
 .gnom-spil{position:absolute;inset:0;margin:0;pointer-events:none}
 .gnom-spil>*{pointer-events:auto}
-.gnom-spil img{position:absolute;right:10px;top:-106px;width:126px;filter:drop-shadow(0 4px 6px rgba(8,20,25,.3))}
+.gnom-spil img{position:absolute;right:10px;top:-98px;width:126px;filter:drop-shadow(0 4px 6px rgba(8,20,25,.3))}
 .gnom-boble{left:14px;top:44px;bottom:auto;transform-origin:100% 0}
 .gnom-boble::before{left:auto;right:22px;bottom:auto;top:-6px}
 /* Smal pc: kortet er smalt og teksten høj, så boblen viser kun sidste sætning */
@@ -2486,14 +2486,14 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 /* Tablet og telefon: kortet ligger under det store billede, så rækken får luft over sig, og boblen står i luften ved siden af dem */
 @media(max-width:980px){
   .s6-opl-grid>.m6-stor{margin-bottom:84px}
-  .gnom-spil img{right:auto;left:12px;top:-92px;width:110px}
+  .gnom-spil img{right:auto;left:12px;top:-86px;width:110px}
   .gnom-boble{left:132px;top:-70px;transform-origin:0 80%}
   .gnom-boble::before{left:-6px;right:auto;top:auto;bottom:14px}
 }
 @media(max-width:620px){
   .s6-o-hylde>.s6-o-tekst{padding:0 13px 12px}
   .s6-opl-grid>.m6-stor{margin-bottom:74px}
-  .gnom-spil img{left:6px;top:-74px;width:88px}
+  .gnom-spil img{left:6px;top:-68px;width:88px}
   .gnom-boble{left:102px;top:-60px;max-width:150px;padding:7px 11px 8px;font-size:13px;line-height:1.22;border-radius:12px}
   .gnom-boble::before{bottom:12px;width:11px;height:11px;left:-5px}
 }
