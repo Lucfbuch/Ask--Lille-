@@ -45,7 +45,7 @@ document.querySelectorAll('.u-drej button').forEach(k => {
 // ---------- prikkerne på kortet ----------
 // Steder med en mission er et æble. De andre er en lille prik. Ligger to æbler for tæt til en finger, står de som ét med et tal, og et tryk flyver tættere på.
 for (const s of STEDER) {
-  const sted = s.hule ? (q => q && [q[0] + HULE[0], q[1] + HULE[1]])(kortSted('lilleoe-plantagerne')) : (kortSted(s.sted) || s.p); s.p = sted || [0, 0]; s.hoejde = s.hule ? 22 : 16;
+  const sted = s.hule ? (q => q && [q[0] + HULE[0], q[1] + HULE[1]])(kortSted('lilleoe-plantagerne')) : (kortSted(s.sted) || s.p); s.p = sted || [0, 0]; s.hoejde = s.hule ? 17 : 16;
   const k = s.el_ = el('button', 'prik' + (s.hule ? ' hule' : s.fil ? ' mission' : '')); k.type = 'button';
   k.innerHTML = (s.hule ? HUS : s.fil ? AEBLE + '<i class="pips"><b></b><b></b><b></b></i>' : '<i class="rund"></i>') + '<span></span>'; k.lastChild.textContent = s.navn;
   k.addEventListener('click', () => { vaelg(s); if (s.historie && !s.fil && fremme && !ramme) historie(s); }); prikLag.append(k);

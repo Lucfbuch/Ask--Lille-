@@ -10,6 +10,7 @@ import { bygSkov, pakUd } from './skov.js';
 import { bygHuse } from './huse.js';
 import { bygHavn, iHavn } from './havn.js';
 import { bygTing, vejbaand } from './ting.js';
+import { bygHule, huleTraeer, bygFigurer, bygHeste, bygSurfere } from './dyr.js';
 import { Efterbehandling } from './film.js';
 
 import data from './data.json';
@@ -91,7 +92,7 @@ const TRAEER = (() => {
   const iHus = (x, z) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + 2 && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + 2);
   const iPlantage = (x, z) => PL.some(({ r, k }) => x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, r)); // her står æbletræerne i rækker (længere nede)
   const hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
-  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.25, t[1] - hulP[1] - 6) < 36));
+  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
   // poplerne på Lilleø står tæt på begge sider af vejen fra dæmningen op til krydset
   { const v = vejVed([-608, -1250]); if (v) for (const t of ud) if (t[3] > 6 && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((t[0] - a[0]) * dx + (t[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - t[0], a[1] + dz * k - t[1]) < 9; })) { t[4] = 2; t[2] = Math.min(t[2], 4); } }
   const paaVej = (x, z) => data.veje.some(v => v.s === 'road' && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b || Math.min(a[0], b[0]) - 5 > x || Math.max(a[0], b[0]) + 5 < x || Math.min(a[1], b[1]) - 5 > z || Math.max(a[1], b[1]) + 5 < z) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z) < 4.5; }));
@@ -102,11 +103,15 @@ const TRAEER = (() => {
     if (a.figen) { for (let u = -o.a; u <= o.a; u += 8.5) for (let v = -o.b + 4; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !iHus(x, z)) { ud.push([x, z, 5.6 + rnd(), 3 + rnd() * 0.8, 0]); } } continue; } // figenplantagen bag Askø-Krukken: lave, brede træer i rækker
     // rækkerne går den vej, de gør på luftfotoet (a.v); ellers langs markens længste side
     const ux = a.v == null ? o.ux : Math.cos(a.v), uz = a.v == null ? o.uz : Math.sin(a.v), R = Math.hypot(o.a, o.b);
-    for (let v = -R; v <= R; v += raekke) for (let u = -R; u <= R; u += trin) { const x = o.cx + u * ux - v * uz + rnd() * 0.6, z = o.cz + u * uz + v * ux + rnd() * 0.6; if (iPolygon(x, z, a.r) && !iHus(x, z) && !paaVej(x, z) && !(hulen && Math.hypot((x - hulen[0]) / 1.25, z - hulen[1] - 6) < 36)) ud.push([x, z, 4.4 + rnd() * 1.1, 3.4 + rnd() * 0.9, 3]); }
+    for (let v = -R; v <= R; v += raekke) for (let u = -R; u <= R; u += trin) { const x = o.cx + u * ux - v * uz + rnd() * 0.6, z = o.cz + u * uz + v * ux + rnd() * 0.6; if (iPolygon(x, z, a.r) && !iHus(x, z) && !paaVej(x, z) && !(hulen && Math.hypot((x - hulen[0]) / 1.2, z - hulen[1] - 5) < 29)) ud.push([x, z, 4.4 + rnd() * 1.1, 3.4 + rnd() * 0.9, 3]); }
   }
+  if (hulen) ud.push(...huleTraeer(hulen));
   return ud;
 })();
+// Hestene går i folden nord for Gosmers gård (Østerhoved). Faste pladser: [x, z, retning]
+const HESTE = [[1146, 742, 0.6], [1153, 748, 2.4], [1168, 771, -0.5], [1131, 768, 3.6], [1187, 757, 1.2], [1158, 785, 5.2]];
 
+const SURF = [860, 270]; // midten af det vand, surferne krydser på
 const FAERGERUTE = (data.veje.find(v => v.s === 'water') || { p: [[-694, 1501], [-2867, 751]] }).p.slice().reverse(); // fra havnen og ud
 
 // ---------- geometri-byggeklodser ----------
@@ -334,35 +339,21 @@ function byg(stil) {
       sael.position.set(0.2, 3.95, 0.3); sael.rotation.y = 0.9; sael.scale.setScalar(1.6); g.add(sael); levende.sael = hoved; g.position.set(ss.p[0], 0, ss.p[1]); scene.add(g); } }
 
   // Små partikler: røg fra skorstenene i landsbyen og måger over havnen og dæmningen.
-  { const roegKort = T.skyBillede(9), by = data.steder.find(q => q.id === 'askoe-by'), naer = levende.skorstene.filter(q => by && Math.hypot(q[0] - by.p[0], q[2] - by.p[1]) < 260).filter((q, i) => i % 3 === 0).slice(0, 7), plH = data.steder.find(q => q.id === 'lilleoe-plantagerne'); if (plH) naer.push([plH.p[0] + HULE[0] + 9 * hx / 2.2, 0.95 + 17.5 * hx / 2.2, plH.p[1] + HULE[1] - 2 * hx / 2.2]);
+  { const roegKort = T.skyBillede(9), by = data.steder.find(q => q.id === 'askoe-by'), naer = levende.skorstene.filter(q => by && Math.hypot(q[0] - by.p[0], q[2] - by.p[1]) < 260).filter((q, i) => i % 3 === 0).slice(0, 7), plH = data.steder.find(q => q.id === 'lilleoe-plantagerne'); if (plH) naer.push(levende.huleRoeg = [plH.p[0] + HULE[0], 10, plH.p[1] + HULE[1]]);
     levende.roeg = []; if (!S.miniature && S.id !== 5) for (const q of naer) for (let i = 0; i < 5; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: roegKort, color: S.aften ? 0x9a9ac0 : 0xf2ece4, transparent: true, opacity: 0, depthWrite: false })); sp.userData = { fra: q, fase: i / 5 + q[0] * 0.01 }; sp.layers.set(1); scene.add(sp); levende.roeg.push(sp); }
     const maageKort = laerred(64, g => { g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, 40); g.quadraticCurveTo(20, 14, 32, 34); g.quadraticCurveTo(44, 14, 58, 40); g.stroke(); });
     levende.maager = []; const r4 = tilfaeldig(61); for (let i = 0; i < (S.aften ? 0 : 16); i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: maageKort, color: S.billedbog ? 0x6a5a4a : 0xffffff, transparent: true, depthWrite: false, fog: false })); const hjem = i % 2 ? [-720, 1470] : [-200, -700]; sp.userData = { cx: hjem[0] + (r4() - 0.5) * 300, cz: hjem[1] + (r4() - 0.5) * 300, r: 60 + r4() * 160, y: 35 + r4() * 60, fart: (0.12 + r4() * 0.12) * (r4() < 0.5 ? 1 : -1), fase: r4() * 6.283 }; sp.layers.set(1); scene.add(sp); levende.maager.push(sp); } }
 
-  // Liv på kortet: Askør og Lilleør i plantagen på Lilleø, svaner ved dæmningen og heste på engen. Flade billeder, der altid vender mod kameraet.
+  // Liv på kortet: Askør og Lilleør i plantagen på Lilleø, svaner ved dæmningen og heste i folden. De to og svanerne er flade billeder, der altid vender mod kameraet.
   { levende.dyr = []; const r5 = tilfaeldig(77), sted = id => (data.steder.find(q => q.id === id) || {}).p, nat = S.aften ? 0x7f88b4 : 0xffffff;
     const billede = (kortT, x, z, h, forhold, flyt) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: kortT, transparent: true, alphaTest: 0.3, color: nat })); sp.center.set(0.5, 0); sp.scale.set(h * forhold, h, 1); sp.position.set(x, 1, z); sp.layers.set(1); sp.userData = { x, z, flyt: flyt || (() => 0), fase: r5() * 6.283 }; scene.add(sp); levende.dyr.push(sp); return sp; };
     const pl = sted('lilleoe-plantagerne');
-    if (pl) for (const [fil, dx, forhold] of [['askoer', -8, 360 / 668], ['lilleoer', 8, 340 / 628]]) { const t = new THREE.TextureLoader().load(rod + 'images/maskot/' + fil + '.webp?v=2'); t.colorSpace = THREE.SRGBColorSpace; billede(t, pl[0] + HULE[0] + dx * 2.6 * hx / 2.2, pl[1] + HULE[1] + 25 * hx / 2.2, 21 * hx / 2.2, forhold, (sp, tid) => { sp.position.y = 1 + Math.abs(Math.sin(tid * 1.5 + sp.userData.fase)) * 1.1; }); }
-    // Hulen: en græshøj med stenkarm og rund rød dør i en lysning mellem æbletræerne. Askør og Lilleør står på hver sin side af døren.
-    if (pl) { const hxz = [pl[0] + HULE[0], pl[1] + HULE[1]], g = new THREE.Group(), k = hx / 2.2, lys = new THREE.Color(F.plantage).lerp(new THREE.Color(0xe4ea86), 0.38), graes = mat({ color: lys }), stenM = mat({ color: 0xc4bcae });
-      const bund = new THREE.Mesh(new THREE.CircleGeometry(34, 40), mat({ color: new THREE.Color(F.plantage).lerp(new THREE.Color(0xe4ea86), 0.2), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); bund.rotation.x = -Math.PI / 2; bund.scale.set(1.25, 1, 1); bund.position.set(0, 0.12, 6); bund.receiveShadow = true; g.add(bund);
-      const hoej = new THREE.Mesh(new THREE.SphereGeometry(19, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), graes); hoej.scale.set(1.3, 0.72, 1.05); hoej.castShadow = hoej.receiveShadow = true; g.add(hoej);
-      const gang = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.6, 9, 22), stenM); gang.rotation.x = Math.PI / 2; gang.position.set(0, 4.4, 15.5); gang.castShadow = true; g.add(gang);
-      const doer = new THREE.Mesh(new THREE.CircleGeometry(5.5, 28), mat({ color: 0xc13b2a })); doer.position.set(0, 4.4, 20.06); g.add(doer);
-      const rude = new THREE.Mesh(new THREE.CircleGeometry(1.25, 14), new THREE.MeshBasicMaterial({ color: S.aften ? 0xffd27a : 0xfff3cc })); rude.position.set(-1.6, 6.4, 20.12); g.add(rude);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.28, 6, 14), mat({ color: 0xd6a94a })); ring.position.set(-1.6, 6.4, 20.14); g.add(ring);
-      const knop = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), mat({ color: 0xd6a94a })); knop.position.set(3.3, 4.2, 20.2); g.add(knop);
-      for (const [x, z, r] of [[-9.5, 19.5, 2.2], [9.8, 19.2, 2.5], [-13.5, 17.6, 1.6], [13.6, 17.4, 1.5]]) { const st = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), stenM); st.scale.y = 0.7; st.position.set(x, r * 0.3, z); st.castShadow = true; g.add(st); }
-      const pibe = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.9, 7, 8), stenM); pibe.position.set(9, 13.6, -2); pibe.castShadow = true; g.add(pibe);
-      g.position.set(hxz[0], 0.95, hxz[1]); g.scale.setScalar(k); scene.add(g); levende.hule = g; }
+    // Hulen, de to foran den, hestene ved Gosmers gård og surferne på vandet er i dyr.js
+    if (pl) { const pos = [pl[0] + HULE[0], pl[1] + HULE[1]]; const h = bygHule({ scene, mat, S, F, Samler, boks, pos, tilfaeldig }); levende.hule = h.gruppe; levende.huleRoeg.splice(0, 3, ...h.roeg); levende.dyr.push(...bygFigurer({ scene, S, rod, pos })); }
+    bygHeste({ scene, mat, S, Samler, steder: HESTE });
     const svane = laerred(128, g => { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(56, 96, 44, 21, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(22, 90); g.quadraticCurveTo(2, 72, 24, 70); g.lineTo(44, 84); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 13; g.lineCap = 'round'; g.beginPath(); g.moveTo(88, 92); g.bezierCurveTo(114, 74, 78, 54, 96, 34); g.stroke(); g.beginPath(); g.arc(98, 31, 10, 0, 7); g.fill(); g.fillStyle = '#e8842a'; g.beginPath(); g.moveTo(105, 26); g.lineTo(125, 35); g.lineTo(105, 38); g.fill(); g.fillStyle = '#20242a'; g.beginPath(); g.arc(102, 29, 2.2, 0, 7); g.fill(); });
     const dm = sted('daemningen'), vejAfstand = (x, z) => { let m = 1e9; for (const v of data.veje) { if (v.s !== 'road') continue; for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz || 1, k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l)); m = Math.min(m, Math.hypot(x - a[0] - k * dx, z - a[1] - k * dz)); } } return m; };
-    if (dm) for (let i = 0, n = 0; i < 300 && n < 7; i++) { const x = dm[0] + (r5() - 0.5) * 420, z = dm[1] + (r5() - 0.5) * 420, d = vejAfstand(x, z); if (d < 28 || d > 110 || paaLand(x, z) || [[14, 0], [-14, 0], [0, 14], [0, -14]].some(q => paaLand(x + q[0], z + q[1]))) continue; n++; billede(svane, x, z, 7.5, 1, (sp, tid) => { const u = sp.userData, v = tid * 0.05 + u.fase; sp.position.set(u.x + Math.cos(v) * 9, -1.1 + Math.sin(tid * 1.3 + u.fase) * 0.12, u.z + Math.sin(v) * 9); }); }
-    const hest = farve => laerred(128, g => { g.fillStyle = farve; g.beginPath(); g.ellipse(58, 62, 36, 17, 0, 0, 7); g.fill(); for (const x of [30, 40, 76, 86]) g.fillRect(x, 66, 7, 46); g.beginPath(); g.moveTo(80, 52); g.lineTo(104, 22); g.lineTo(116, 28); g.lineTo(96, 66); g.fill(); g.beginPath(); g.ellipse(112, 30, 13, 7, 0.5, 0, 7); g.fill(); g.beginPath(); g.moveTo(100, 20); g.lineTo(104, 10); g.lineTo(108, 21); g.fill(); g.fillStyle = '#2a2018'; g.beginPath(); g.moveTo(24, 52); g.quadraticCurveTo(8, 60, 12, 92); g.quadraticCurveTo(20, 70, 28, 62); g.fill(); g.beginPath(); g.moveTo(82, 50); g.lineTo(102, 22); g.lineTo(96, 20); g.lineTo(76, 46); g.fill(); });
-    const heste = [hest('#7a4a2c'), hest('#3c2a20'), hest('#b08a5c')];
-    const enge = data.arealer.filter(a => a.c === 'meadow' && areal(a.r) > 6000).map(a => { const k = kasse(a.r); return { a, k, d: Math.hypot((k[0] + k[1]) / 2 - 265, (k[2] + k[3]) / 2 + 34) }; }).sort((p, q) => p.d - q.d)[0];
-    if (enge) for (let i = 0, n = 0; i < 200 && n < 6; i++) { const k = enge.k, x = k[0] + r5() * (k[1] - k[0]), z = k[2] + r5() * (k[3] - k[2]); if (!iPolygon(x, z, enge.a.r) || levende.dyr.some(d => Math.hypot(d.userData.x - x, d.userData.z - z) < 16)) continue; billede(heste[n % 3], x, z, 8.5, 1); n++; } }
+    if (dm) for (let i = 0, n = 0; i < 300 && n < 7; i++) { const x = dm[0] + (r5() - 0.5) * 420, z = dm[1] + (r5() - 0.5) * 420, d = vejAfstand(x, z); if (d < 28 || d > 110 || paaLand(x, z) || [[14, 0], [-14, 0], [0, 14], [0, -14]].some(q => paaLand(x + q[0], z + q[1]))) continue; n++; billede(svane, x, z, 7.5, 1, (sp, tid) => { const u = sp.userData, v = tid * 0.05 + u.fase; sp.position.set(u.x + Math.cos(v) * 9, -1.1 + Math.sin(tid * 1.3 + u.fase) * 0.12, u.z + Math.sin(v) * 9); }); } }
 
   // Spor efter missionerne. Gælder kun denne omgang, intet gemmes. Når Høsten er klaret, er marken ved Lindholm-siden stubmark med halmballer.
   { const p = (data.steder.find(q => q.id === 'marken-lindholm-siden') || {}).p, marker = data.arealer.filter(a => a.c === 'farmland');
@@ -418,6 +409,8 @@ function byg(stil) {
     // Liv i Askø by, som altid er der: en traktor med halmvogn kører hovedvejen gennem byen og tilbage, en drage står over skolens plæne,
     // en flok stære kredser over tagene, og en sejlbåd krydser ude på vandet. Hver ting er en funktion i levende.liv, som tegn() kalder med tiden.
     levende.liv = []; const by = sted('askoe-by');
+    levende.liv.push(...bygSurfere({ scene, mat, S, Samler, boks, midte: SURF })); // en windsurfer og en kitesurfer krydser frem og tilbage
+
     if (levende.sael) levende.liv.push(t => { const u = t * 0.25 % 6.283; levende.sael.rotation.z = Math.max(0, Math.sin(u)) ** 3 * 0.5; levende.sael.rotation.y = Math.sin(t * 0.6) * 0.25 * Math.max(0, Math.sin(u)); }); // sælen løfter hovedet og ser sig om en gang imellem
     if (by && !S.miniature) {
       // traktoren: de to lange veje, der mødes i byen, sat sammen til én rute
