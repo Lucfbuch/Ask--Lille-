@@ -1,0 +1,22 @@
+/* Lossepladsen (losseplads.html, en/ og de/): en mission i Askør og Lilleørs univers. Bygger oven på aeblespil.css og spil.css */
+.spil-losseplads{background:#2f7fd6}
+.spil-losseplads .spil-panel{box-shadow:0 10px 34px rgba(60,48,30,.34)}
+.spil-losseplads .spil-regler.spil-tegnet li{max-width:118px}
+/* liggende telefon: start- og slutskærmen skal kunne være der */
+@media(max-height:480px){
+.spil-losseplads .spil-panel{top:8px;padding:10px 20px 12px;width:min(600px,calc(100% - 24px))}
+.spil-losseplads .spil-panel :is(h1,h2){font-size:24px}
+.spil-losseplads .spil-panel p{font-size:15px;margin-top:2px}
+.spil-losseplads .spil-regler.spil-tegnet{margin-top:6px;gap:26px}
+.spil-losseplads .spil-regler.spil-tegnet li{flex-direction:row;max-width:150px;text-align:left;font-size:14px}
+.spil-losseplads .spil-regler.spil-tegnet img{height:34px}
+.spil-losseplads .spil-startknap,.spil-losseplads .spil-valg{margin-top:8px}
+.spil-losseplads .spil-startknap{min-height:46px}
+.spil-losseplads .spil-panel p.spil-smaa{margin-top:6px;font-size:14px}
+.spil-losseplads .spil-alle{margin-top:2px;padding:3px 4px}
+.spil-losseplads .spil-aebler img{width:34px;height:34px}
+.spil-losseplads .spil-panel p.spil-vidste{margin-top:6px;padding-top:6px;font-size:14px}
+.spil-losseplads .spil-vidste b,.spil-losseplads .spil-kilde{display:inline;margin:0}
+.spil-losseplads .spil-raekke{margin-top:8px}
+.spil-losseplads .spil-raekke .spil-knap{min-height:44px;padding:8px 18px}}
+.spil-losseplads .spil-panel :is(h1,h2){max-width:none}

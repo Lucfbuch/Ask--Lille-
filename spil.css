@@ -49,6 +49,11 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-spil:is(:hover,:focus-visible) span{background:#B23425;color:#fff;transform:translateX(-50%) translateY(-4px)}
 .uni-spil:is(:hover,:focus-visible) b{color:#fff}
 .uni-spil:focus-visible{outline:0}.uni-spil:focus-visible span{outline:3px solid #21352B;outline-offset:3px}
+/* vejen ind til det store kort (univers.html): samme slags mærkat som de tre spil, men rød, fordi det er hovedvejen */
+.uni-stor{display:inline-block;margin-top:16px;padding:10px 22px 11px;border-radius:14px;background:#B23425;color:#fff;font:400 16px/1.3 'Source Sans 3',system-ui,sans-serif;text-decoration:none;pointer-events:auto;box-shadow:0 5px 18px rgba(12,42,60,.32);transition:transform .18s,background-color .18s;-webkit-tap-highlight-color:transparent}
+.uni-stor b{display:block;font:600 24px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.01em}
+.uni-stor:is(:hover,:focus-visible){background:#8E281C;transform:translateY(-4px)}
+.uni-stor:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .uni-a{left:4%;top:26%;width:27%;height:41%}.uni-a span{top:88%}
 .uni-f{left:77%;top:26%;width:19%;height:22%}.uni-f span{bottom:103%}
 .uni-v{left:42%;top:68%;width:29%;height:13%}.uni-v span{top:112%}
@@ -61,15 +66,55 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-v{left:14%;top:80%;width:72%;height:16%}.uni-v span{top:-10%}}
 @media(max-width:620px){
 .uni-f{left:52%}
+.uni-stor{margin-top:10px;padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-stor b{font-size:19px}
 .uni-tekst h1{font-size:28px}.uni-tekst p{font-size:16px;margin-top:3px}
 .uni-spil span{padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-spil b{font-size:19px}
 .spil-hav .spil-regler{gap:12px}.spil-strand .spil-regler{gap:14px;font-size:15px}.spil-hav .spil-regler img{height:44px}
 .hav-vej{top:66px;width:calc(100% - 32px);font-size:14px;height:22px}
 .hav-boss{top:96px;right:12px;padding:6px 14px 11px}
-.spil-boble{font-size:16px;padding:7px 12px 8px}
+.spil-boble{font-size:16px;padding:7px 12px 8px;max-width:min(250px,56vw)}
 .spil-alle{margin-top:8px}
 .vaet-tegning{margin-top:10px}.vaet-tegning img{width:min(230px,80%)}
 .spil-hud .hav-min{padding:0 14px 0 11px;gap:6px}}
 @media(max-height:640px){.vaet-tegning{display:none}.spil-hav .spil-regler img{height:34px}.spil-alle{margin-top:4px}}
-@media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span{transition:none}}
+@media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span,.uni-stor{transition:none}}
 @media print{.uni{display:none}}
+/* Universet: en mission åbnet fra kortet (mission.js sætter i-univers på html) fylder hele rammen uden menu og bund */
+html.i-univers,html.i-univers body{height:100%;margin:0;padding:0;overflow:hidden;background:#16303D}
+html.i-univers body>:not(main){display:none!important}
+html.i-univers main{margin:0;padding:0}
+html.i-univers .spil{height:100vh;height:100dvh;min-height:0;max-height:none}
+/* Slutskærmen i en mission: 1 til 3 æbler og "Vidste du?" */
+.spil-aebler{display:flex;justify-content:center;gap:4px;margin:12px 0 4px}
+.spil-aebler img{display:block;width:56px;height:56px;animation:aeble-ind .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.spil-aebler img.tom{filter:grayscale(1);opacity:.26;animation:none}
+@keyframes aeble-ind{from{transform:scale(0) rotate(-50deg);opacity:0}}
+.spil-panel p.spil-vidste{margin-top:14px;padding-top:12px;border-top:1px solid #D9CDB4;font-size:16px;line-height:1.4}
+.spil-vidste b{display:block;margin-bottom:2px;font:700 13px/1.3 'Source Sans 3',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#B23425}
+.spil-kilde{display:block;margin-top:5px;font-size:14px;color:#4A5A5E}
+.spil-kilde a{color:#2F5A3A;text-decoration:underline;text-underline-offset:2px}
+.spil-startknap{margin-top:18px;min-width:180px;font-size:19px;min-height:54px}
+button.spil-alle{border:0;background:none;cursor:pointer}
+.spil-regler.spil-tegnet{gap:20px}.spil-regler.spil-tegnet li{flex-direction:column;gap:6px;font-size:15px;white-space:normal;max-width:110px;line-height:1.25}
+.spil-regler.spil-tegnet img{width:auto;height:56px}
+.spil-hud .spil-skub{margin-left:auto}
+@media(max-width:620px){.spil-aebler img{width:48px;height:48px}.spil-panel p.spil-vidste{font-size:15px;margin-top:10px;padding-top:10px}.spil-regler.spil-tegnet{gap:10px}.spil-regler.spil-tegnet img{height:46px}}
+@media(max-height:640px){.spil-aebler{margin:6px 0 0}.spil-aebler img{width:42px;height:42px}.spil-startknap{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.spil-aebler img{animation:none!important}}
+/* Overskrifter i panelerne må fylde hele bredden. Liggende telefon i universet: start- og slutskærmen skal kunne være der */
+.spil-panel :is(h1,h2){max-width:none}
+@media(max-height:480px){
+html.i-univers .spil-panel{top:8px;padding:10px 20px 12px;width:min(600px,calc(100% - 24px));max-height:calc(100% - 16px);overflow-y:auto}
+html.i-univers .spil-panel :is(h1,h2){font-size:24px}
+html.i-univers .spil-panel p{font-size:15px;margin-top:2px}
+html.i-univers .spil-regler.spil-tegnet{margin-top:6px;gap:26px}
+html.i-univers .spil-regler.spil-tegnet li{flex-direction:row;align-items:center;gap:8px;max-width:170px;text-align:left;font-size:14px}
+html.i-univers .spil-regler.spil-tegnet img{height:34px}
+html.i-univers .spil-startknap{margin-top:8px;min-height:46px}
+html.i-univers .spil-panel p.spil-smaa{margin-top:6px;font-size:14px}
+html.i-univers .spil-alle,html.i-univers .spil-tilkort{margin-top:2px;padding:3px 4px}
+html.i-univers .spil-aebler img{width:34px;height:34px}
+html.i-univers .spil-panel p.spil-vidste{margin-top:6px;padding-top:6px;font-size:14px}
+html.i-univers .spil-vidste b,html.i-univers .spil-kilde{display:inline;margin:0}html.i-univers .spil-kilde{margin-left:.35em}
+html.i-univers .spil-raekke{margin-top:8px}
+html.i-univers .spil-raekke .spil-knap{min-height:44px;padding:8px 18px}}
