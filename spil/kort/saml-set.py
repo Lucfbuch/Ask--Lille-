@@ -21,6 +21,7 @@ def hus(x):
         if x.get(k) not in (None, False, ''): u[k] = x[k]
     if x.get('skorsten') == 0: u['skorsten'] = 0
     if x.get('murfarve'): u['murfarve'] = frisk(x['murfarve'], x.get('mur'))
+    if x.get('gavlfarve'): u['gavlfarve'] = frisk(x['gavlfarve'])
     if x.get('tagfarve'): u['tagfarve'] = frisk(x['tagfarve'], x.get('tag'), True)
     v = x.get('vinduer')
     if isinstance(v, str) and re.match(r'#[0-9a-f]{6}$', v, re.I) and v.lower() < '#c': u['vinduer'] = v  # kun mørke rammer er værd at nævne
@@ -31,7 +32,7 @@ def hus(x):
         u['r'] = R1(r)
     return u
 
-ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'vand_vaek': [], 'moler': [], 'kyst': [], 'ting': [], 'facader': {}, 'traer': {'vaek': [], 'nye': [], 'raekker': [], 'slags': []}}; hvor = {}
+ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'vand_vaek': [], 'moler': [], 'kyst': [], 'ting': [], 'facader': {}, 'saerlige': {}, 'traer': {'vaek': [], 'nye': [], 'raekker': [], 'slags': [], 'enkelt': []}}; hvor = {}
 for fil in sorted(glob.glob(K + '/omraade-?.json')):
     alle = json.load(open(fil)); ret = fil.replace('.json', '-rettelser.json')
     if os.path.exists(ret):
@@ -74,16 +75,64 @@ for fil in sorted(glob.glob(K + '/omraade-?-land*.json')):
 for fil in sorted(glob.glob(K + '/omraade-?-traeer.json')):
     L = json.load(open(fil)); T = ud['traer']
     T['vaek'] += [R1(r['r'] if isinstance(r, dict) else r) for r in L.get('vaek', [])]
+    T['enkelt'] += L.get('vaek_enkelt', [])
+    if L.get('figenlund'): T['figen'] = R1(L['figenlund']['ring'])
     T['nye'] += [[round(q[0], 1), round(q[1], 1), q[2], q[3] if len(q) > 3 else 'loev'] for q in L.get('nye', [])]
     T['raekker'] += [{'linje': R1(q['linje']), 'hoejde': q['hoejde'], 'afstand': max(1.2, q['afstand']), 'slags': q.get('slags', 'loev')} for q in L.get('raekker', [])]
     T['slags'] += [{'slags': q['slags'], 'r': R1(q['r'])} for q in L.get('slags', [])]
 # facader: hvor døre, vinduer, porte og skilte sidder på de huse, der er tegnet efter fotos fra jorden
 def fri(v):  # noter bliver i kilden
     return {k: fri(w) for k, w in v.items() if k not in ('note', 'beklaedning', '_laes')} if isinstance(v, dict) else [fri(w) for w in v] if isinstance(v, list) else v
-for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
-    for nr, v in json.load(open(fil)).items():
-        if isinstance(v, dict): ud['facader'][nr] = {k: w for k, w in fri(v).items() if k in ('nord', 'syd', 'oest', 'vest', 'terrasse') and isinstance(w, dict)}
 def midt(r): return [sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r)]
+# detaljefilen for Askø by har længerne hver for sig: læg dem på den rigtige længe
+def side(v):
+    u = {k: w for k, w in v.items() if k in ('bredde', 'vinduer', 'doere', 'porte', 'aabent', 'glasparti', 'lamper', 'niche', 'hvid_baenk', 'gavltrekant', 'felter', 'kasser', 'skilt')}
+    u['vinduer'] = v.get('vinduer', []) + v.get('oeverst', [])
+    if v.get('port'): u['porte'] = [{**v['port'], 'vandret': 'vandret' in v['port'].get('type', '')}]
+    if v.get('baenk'): u['baenk'] = {**v['baenk'], 'bund': 0.5, 'farve': '#8a6a48'}
+    for q in v.get('andet', []) if isinstance(v.get('andet'), list) else []:
+        if 'dybde' in q: u.setdefault('kasser', []).append({'fra': q['fra'], 'bredde': q['bredde'], 'bund': 0, 'top': q['hoejde'], 'dybde': q['dybde'], 'farve': q['farve']})
+        elif 'farve' in q: u.setdefault('felter', []).append({k: q[k] for k in ('fra', 'bredde', 'bund', 'top', 'farve')})
+    if isinstance(v.get('varmepumpe'), dict): u.setdefault('kasser', []).append({**v['varmepumpe'], 'dybde': 0.4, 'farve': '#d5d8d8'})
+    return u
+def sider(v): return {k: side(fri(w)) for k, w in v.items() if k in ('nord', 'syd', 'oest', 'vest') and isinstance(w, dict)}
+for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
+    D2 = json.load(open(fil))
+    for nr, v in D2.items():
+        if not nr.isdigit() or nr not in ud['huse']: continue
+        h = ud['huse'][nr]
+        for k in ('murfarve', 'tagfarve'):
+            if v.get(k): h[k] = frisk(v[k], h.get('tag') if k == 'tagfarve' else h.get('mur'), k == 'tagfarve')
+        f = sider(v)
+        if isinstance(v.get('terrasse'), dict) and v['terrasse'].get('r'): f['terrasse'] = fri(v['terrasse'])
+        ud['facader'][nr] = f
+    if '444' in D2:
+        def laenge(nr, x, z): return min((q for q in ud['nye'] if q.get('del') == nr), key=lambda q: math.hypot(midt(q['r'])[0] - x, midt(q['r'])[1] - z))
+        K4 = D2['444']; B4 = K4['butiksfront']; ud['facader']['444'] = sider(K4['vestlaenge'])
+        laenge(444, -44, 15)['fac'] = sider(K4['nordlaenge']); laenge(444, -35, 16)['fac'] = {**sider(K4['butikslaenge']), 'syd': {}, 'vest': {}}
+        laenge(444, -33.4, 21.3)['saerlig'] = 'butiksfront'; laenge(444, -28.8, 12.8)['saerlig'] = 'overdaekning'
+        ud['saerlige'] = {'koebmand': fri({'front': B4, 'foran': K4['foran']}), 'grill': D2['457']['grill']['p']}
+        k = ud['facader']['433']; k['nord'] = {}; V = D2['433']['vest']
+        for s in ('vest', 'oest'): k[s]['gavltrekant'] = {'bund': 2.55, 'farve': '#8f8b86'}
+        k['vest']['skilt'] = [{'fra': 0.55, 'bredde': 1.75, 'bund': 0.95, 'top': 1.75, 'tekst': 'Askø\nKRUKKEN', 'tekstfarve': '#2c2420', 'farve': None}, {'fra': 6.75, 'bredde': 0.42, 'bund': 0.6, 'top': 2.3, 'tekst': 'C\nA\nF\nE', 'tekstfarve': '#2c2420', 'farve': None}]
+        k['vest']['kasser'] = [{'fra': u, 'bredde': 0.55, 'bund': 0.2, 'top': 0.95, 'dybde': 0.55, 'ud': 1.7, 'farve': '#6e2f28'} for u in (1.5, 3.4, 6.0, 7.2)] + [{'fra': 1.2, 'bredde': 6.3, 'bund': 0, 'top': 0.2, 'dybde': 2.6, 'farve': '#8d8580'}]
+        laenge(433, 22, -91)['fac'] = {'syd': {'bredde': 8.6, 'vinduer': [{'fra': 0.35 + i * 1.35, 'bredde': 1.15, 'bund': 3.0, 'top': 4.65, 'ramme': '#f2f1ec', 'fag': 1} for i in range(6)]}, 'nord': {}, 'oest': {}, 'vest': {}}
+        laenge(433, 20, -85.8)['fac'] = {**sider(D2['433']['tilbygning_syd']), 'nord': {}, 'oest': {}, 'vest': {}}
+        b = ud['facader']['455']; b['syd']['skilt'] = [{'fra': 0.95, 'bredde': 3.7, 'bund': 2.68, 'top': 3.22, 'tekst': 'BRANDSTATION', 'farve': '#2a2522', 'tekstfarve': '#f7f4ec'}]; b['syd']['porte'][0].update(aaben=1, ramme='#d9dad6'); b['syd']['brandbil'] = {'midt': 2.8}; b['syd']['ringe'] = [{'fra': 5.45, 'y': 1.5, 'r': 0.34, 'farve': '#c4201c'}]; b['syd']['kasser'] = [{'fra': 2.6, 'bredde': 0.4, 'bund': 3.45, 'top': 3.75, 'dybde': 0.3, 'farve': '#2f6fe0'}]; b['syd'].pop('felter', None)
+        ud['ting'] = [t for t in ud['ting'] if not (t['slags'] == 'grusplads' and math.hypot(midt(t['r'])[0] + 121.5, midt(t['r'])[1] + 36.5) < 4)]
+        ud['ting'].append({'slags': 'asfaltplads', 'p': [-124, -36], 'r': [[-125.2, -39.2], [-120.9, -40.8], [-118.2, -34.5], [-124.0, -32.6]]})  # betonpladsen fra porten ned til vejen
+        l = ud['facader']['460']; ud['huse']['460']['slidt'] = 1  # skjolder på murene og lav på taget
+        import random; R0 = random.Random(5)
+        for s in ('nord', 'syd', 'oest', 'vest'): l[s]['felter'] = [{'fra': round(R0.uniform(0.2, l[s]['bredde'] - 2), 1), 'bredde': round(R0.uniform(0.5, 1.7), 1), 'bund': round(b0, 1), 'top': round(b0 + R0.uniform(0.25, 0.7), 1), 'farve': R0.choice(['#dedbd1', '#e2dfd6', '#d3cfc3'])} for b0 in (0, 0, 0, 0.7, 1.2, 1.6)]
+        for n, e in D2['shelters']['aaben_side'].items(): ud['huse'][n]['saerlig'] = 'shelter'; t = [float(q) for q in re.findall(r'-?\d+\.\d+', e)]; ud['huse'][n]['aabner'] = [(t[0] + t[2]) / 2, (t[1] + t[3]) / 2]
+# Containerpladsen ved Sundsørevej (Lucas 23/12-2026): tre blå containere på en jordplads med haveaffald ud mod vandet
+blaa = iter(['#3f6fa8', '#2f5f9c', '#4a7db5'])
+for t in ud['ting']:
+    if t.get('p') and math.hypot(t['p'][0] + 1113, t['p'][1] - 140) < 45:
+        if t['slags'] == 'container' and t.get('r') and max(math.hypot(q[0] - t['r'][0][0], q[1] - t['r'][0][1]) for q in t['r']) > 4: t['farve'] = next(blaa, '#3f6fa8')
+        if t['slags'] == 'grusplads': # jordpladsen går helt ud under bunkerne mod vandet
+            t['farve'] = '#a98a74' if len(t['r']) > 8 else '#5f5148'
+            if len(t['r']) > 8: t['r'] = [[-1132, 108], [-1118, 110]] + t['r'][1:12] + [[-1105, 159], [-1112, 163], [-1124, 166], [-1133, 162], [-1139, 148], [-1138, 128], [-1136, 114]]
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
 for t in ud['ting']:

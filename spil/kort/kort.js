@@ -53,6 +53,7 @@ function rektangel(r) {
 const SLAGS = { korn: 'farmland', jord: 'farmland', graes: 'meadow', plantage: 'orchard', brak: 'brak' };
 for (const m of set.marker) { const felt = { c: SLAGS[m.slags] || 'meadow', valg: m.slags === 'korn' ? 0 : m.slags === 'jord' ? 1 : undefined, v: m.retning == null ? undefined : (m.retning - 90) * Math.PI / 180, raekke: m.raekke };
   if (m.r) data.arealer.push({ ...felt, r: m.r }); else { const a = data.arealer.filter(a => a.c !== 'residential' && iPolygon(m.p[0], m.p[1], a.r)).sort((x, y) => areal(x.r) - areal(y.r))[0]; if (a) Object.assign(a, felt); } }
+if (set.traer.figen) for (const a of data.arealer) if (a.figen) a.r = set.traer.figen;
 const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !== 'road') continue; for (let i = 0; i < q.p.length - 1; i++) { const a = q.p[i], c = q.p[i + 1], dx = c[0] - a[0], dz = c[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dz * t - p[1]); if (d < 25 && (!bedst || d < bedst.d)) bedst = { d, q }; } } return bedst && bedst.q; };
 { const fund = set.veje.map(v => [v, vejVed(v.p)]), ret = set.veje_ret.map(v => [v, vejVed(v.p)]); // slå alle op, før noget flyttes
   for (const [v, q] of fund) if (q && v.til) { // kun stykket mellem p og "til" får den belægning: del vejen i to dér
@@ -92,9 +93,9 @@ const TRAEER = (() => {
   const iHus = (x, z) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + 2 && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + 2);
   const iPlantage = (x, z) => PL.some(({ r, k }) => x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, r)); // her står æbletræerne i rækker (længere nede)
   const hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
-  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !set.traer.vaek.some(r => iPolygon(t[0], t[1], r)) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
+  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !set.traer.vaek.some(r => iPolygon(t[0], t[1], r)) && !set.traer.enkelt.some(q => Math.abs(q[0] - t[0]) + Math.abs(q[1] - t[1]) < 0.8) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
   // Rettet efter skråfotos: hvad der er fældet (vaek), hvilken slags træer der står et sted, og læhegn, som højdekortet har misset
-  { const NR = { loev: 0, busk: 1, poppel: 2, aeble: 3, gran: 4 }, bredde = (h, s) => s === 'poppel' ? 3.4 : s === 'busk' ? Math.max(1.8, h * 0.95) : s === 'gran' ? h * 0.42 : Math.min(h * 0.72, 7.5);
+  { const NR = { loev: 0, birk: 0, pil: 0, figen: 0, busk: 1, slaaen: 1, poppel: 2, aeble: 3, frugt: 3, gran: 4, fyr: 4 }, bredde = (h, s) => s === 'poppel' ? 3.4 : s === 'birk' ? h * 0.46 : s === 'figen' ? h * 1.35 : s === 'pil' ? h * 0.85 : s === 'busk' || s === 'slaaen' ? Math.max(1.8, h * 0.95) : s === 'fyr' ? h * 0.4 : s === 'gran' ? h * 0.42 : Math.min(h * 0.72, 7.5);
     for (const q of set.traer.slags) for (const t of ud) if (t[3] >= 5 && iPolygon(t[0], t[1], q.r)) { t[4] = NR[q.slags]; if (q.slags === 'poppel') t[2] = Math.min(t[2], 4); if (q.slags === 'gran') t[2] = Math.min(t[2], t[3] * 0.48); }
     for (const [x, z, h, s] of set.traer.nye) if (paaLand(x, z)) ud.push([x, z, bredde(h, s), h, NR[s] ?? 0]);
     for (const q of set.traer.raekker) for (let i = 0, rest = 0; i < q.linje.length - 1; i++) { const a = q.linje[i], b = q.linje[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let d = rest; for (; d < L; d += q.afstand) { const h = q.hoejde * (0.86 + rnd() * 0.28), x = a[0] + (b[0] - a[0]) * d / L + rnd() * 0.8 - 0.4, z = a[1] + (b[1] - a[1]) * d / L + rnd() * 0.8 - 0.4; if (!iHus(x, z)) ud.push([x, z, bredde(h, q.slags) * (0.9 + rnd() * 0.2), h, NR[q.slags] ?? 0]); } rest = d - L; } }
@@ -106,6 +107,7 @@ const TRAEER = (() => {
   const FELTER = data.arealer.filter(a => ['orchard', 'meadow', 'farmland', 'brak'].includes(a.c)).map(a => ({ a, k: kasse(a.r) })), oeverst = (x, z) => { for (let i = FELTER.length - 1; i >= 0; i--) { const { a, k } = FELTER[i]; if (x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, a.r)) return a; } }; // ligger to marker oven på hinanden, gælder den øverste
   for (const a of data.arealer) {
     if (a.c !== 'orchard') continue; const o = rektangel(a.r), tyk = a.raekke && a.raekke < 7, trin = tyk ? 2.6 : 6.6, raekke = a.raekke || 8.4; // smalle rækker med små træer tæt på hinanden, hvor fotoet viser det
+    if (a.figen && set.traer.figen) continue; // figenbuskene er sat én for én efter fotos
     if (a.figen) { for (let u = -o.a; u <= o.a; u += 8.5) for (let v = -o.b + 4; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !iHus(x, z)) { ud.push([x, z, 5.6 + rnd(), 3 + rnd() * 0.8, 0]); } } continue; } // figenplantagen bag Askø-Krukken: lave, brede træer i rækker
     // rækkerne går den vej, de gør på luftfotoet (a.v); ellers langs markens længste side
     const ux = a.v == null ? o.ux : Math.cos(a.v), uz = a.v == null ? o.uz : Math.sin(a.v), R = Math.hypot(o.a, o.b);
@@ -274,7 +276,7 @@ function byg(stil) {
   scene.add(moleKant.net(mat({ vertexColors: true, side: THREE.DoubleSide })));
 
   // Husene (se huse.js)
-  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
+  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, saerlige: set.saerlige, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
 
   if (S.billedbog) { // tynde streger om huse, kyst og marker
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(streger, 3)); scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x5c4a3a, transparent: true, opacity: 0.75 })));
