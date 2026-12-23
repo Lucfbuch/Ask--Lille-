@@ -160,9 +160,9 @@
         klip -= dt; if (fuld) { fuldTid += dt; if (fuldTid > 9) { fuldTid = 0; sig(t.fuld, true, 2.8); } }
         // dyr foran skærebordet: stands, og lad dem løbe
         for (const d of dyr) { if (d.tilstand !== 'skjult') continue; const dx = d.x - m.x, dy = d.y - m.y, fr = dx * fx + dy * fy, si = -dx * fy + dy * fx; if (fr > 1.2 * u && fr < 8.4 * u && Math.abs(si) < 4 * u) { d.tilstand = 'op'; d.t = 0; m.stop = 1.7; const v = Math.atan2(dy, dx) + (si >= 0 ? .55 : -.55); d.vx = Math.cos(v); d.vy = Math.sin(v); S.lyd('kast'); if (!sagt[d.slags]) { sagt[d.slags] = 1; sig(t[d.slags], true, 2.6); } } }
-        // læs af: tanken er fuld, eller man peger på vognen
+        // læs af: tanken er fuld, og man styrer selv derhen, eller man peger på vognen
         const du = Math.hypot(m.x - ux, m.y - uy);
-        if (tank > .02 && m.stop <= 0 && ((fuld && du < 1.7 * w) || (tank > TANK * .15 && tg && !tg.tast && tg.y > gh + .12 * w && Math.abs(tg.x - ux) < 1.6 * w && du < 1.3 * w))) m.laes = { fase: 'ind', t: 0, x: m.x, y: m.y, a: m.a, da: vinkel(Math.PI - m.a) };
+        if (tank > .02 && m.stop <= 0 && ((fuld && tg && du < 1.7 * w) || (tank > TANK * .15 && tg && !tg.tast && tg.y > gh + .12 * w && Math.abs(tg.x - ux) < 1.6 * w && du < 1.3 * w))) m.laes = { fase: 'ind', t: 0, x: m.x, y: m.y, a: m.a, da: vinkel(Math.PI - m.a) };
         if (Math.abs(snur) > 2.4 * TAU && !sagt.oer) { sagt.oer = 1; S.fig[foerer()].oer = 2.4; S.lyd('oer'); sig(t.oer, true, 2.6); }
       }
       const p = pct(); if (p >= 50 && !sagt.halv) { sagt.halv = 1; sig(t.halv); } if (p >= 88 && p < 100 && !sagt.snart) { sagt.snart = sig(t.snart) ? 1 : 0; }
