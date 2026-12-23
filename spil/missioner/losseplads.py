@@ -1,15 +1,15 @@
-# Lossepladsen: missionens tekster og det, siden bygges med. Se LAESMIG.md. Billederne er tegnet i Blender; kilden ligger i projektmappen under spilunivers/kilde/losseplads/.
+# Genbrugspladsen (hed Lossepladsen til 23/12; filerne hedder stadig losseplads): missionens tekster og det, siden bygges med. Se LAESMIG.md. Billederne er tegnet i Blender; kilden ligger i projektmappen under spilunivers/kilde/losseplads/.
 # Missionen tegnes med spilmotoren Phaser (spil/motor/phaser.min.js), som losseplads.js selv henter.
 M = dict(
-    v_js=3, v_css=1, v_billeder=2,
+    v_js=4, v_css=1, v_billeder=2,
     ikon='losseplads/ikon',
     tid=60,
-    da=dict(titel='Lossepladsen', beskr='En mission med Askør og Lilleør. Kast affaldet i de rigtige containere på containerpladsen på Askø, før den sure mand bliver for sur.',
+    da=dict(titel='Genbrugspladsen', beskr='En mission med Askør og Lilleør. Kast affaldet i de rigtige containere på genbrugspladsen på Askø, før den sure mand bliver for sur.',
             ind='Traileren er fuld, og det hele skal kastes i den rigtige container. Den sure mand går rundt og holder øje.',
             regler=[('losseplads/regel1', 'Kast tingen i den rigtige container'), ('losseplads/regel2', 'Fejl gør ham sur'), ('losseplads/regel3', 'Helt sur? Så tager han et billede')],
             hvem='Hvem skal kaste?', pc='Træk tingen bagud med musen, sigt, og slip. Klik på det, der lander ved siden af. Du kan også sigte med piletasterne, kaste med mellemrum og samle op med X.',
             mobil='Træk tingen bagud med fingeren, sigt, og slip. Tryk på det, der lander ved siden af.', point='I den rigtige container', tid='Tid tilbage'),
-    en=dict(titel='The tip', beskr='A mission with Askør and Lilleør. Throw the rubbish into the right containers at the container yard on Askø before the grumpy man gets too grumpy.',
+    en=dict(titel='The recycling centre', beskr='A mission with Askør and Lilleør. Throw the rubbish into the right containers at the recycling centre on Askø before the grumpy man gets too grumpy.',
             ind='The trailer is full, and everything has to be thrown into the right container. The grumpy man walks around and keeps an eye on you.',
             regler=[('losseplads/regel1', 'Throw the thing into the right container'), ('losseplads/regel2', 'Mistakes make him grumpy'), ('losseplads/regel3', 'Too grumpy? He takes a picture')],
             hvem='Who is going to throw?', pc='Pull the thing back with the mouse, aim, and let go. Click whatever lands on the ground. You can also aim with the arrow keys, throw with space and pick up with X.',

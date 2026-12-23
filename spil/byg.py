@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 4, 2  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 10, 6, 9  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 10, 7, 9  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 3  # univers.js og billederne univers*.webp på oversigten
 V_MISSION = 2  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
@@ -134,18 +134,18 @@ NYE = {
                    pc='Steuere mit der Maus oder den Pfeilen nach oben und unten. Jeder Zusammenstoß kostet 6 Minuten.', mobil='Zieh die Fähre mit dem Finger nach oben und unten. Jeder Zusammenstoß kostet 6 Minuten.', point='Äpfel', min='Minuten unterwegs', enhed='Min.', boss='Kommune Lolland'),
     },
     'vaettelysspil': {
-        'da': dict(titel='Find vættelys', beskr='Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.',
+        'da': dict(titel='Find vættelys', beskr='Et lille spil med Askør og Lilleør. Gå langs stranden og find vættelys og et forstenet søpindsvin mellem stenene.',
                    ind='Et vættelys er den forstenede spids af en blæksprutte, der levede i havet for over 66 millioner år siden. Man kan finde dem på Askø og Lilleø, så kig godt efter.', tegning='Den brune spids er det, der blev til vættelyset.',
-                   regler=[('v', 'Vættelys', '1'), ('s', 'Forstenet søpindsvin', '3')], hvem='Hvem skal med på stranden?',
-                   pc='Klik på dem, du finder. Du kan skubbe stenene væk med et klik.', mobil='Tryk på dem, du finder. Du kan skubbe stenene væk med et tryk.', point='Point', tid='Tid tilbage'),
-        'en': dict(titel='Find the belemnites', beskr='A little game with Askør and Lilleør. Find belemnites and fossil sea urchins among the stones on the beach.',
+                   regler=[('v', 'Vættelys', 'mange'), ('s', 'Forstenet søpindsvin', 'kun ét')], hvem='Hvem skal med på stranden?',
+                   pc='Klik på det, du tror er et vættelys. Pinde og aflange sten ligner. Farven ses bedst, lige når en bølge har gjort stenene våde. Med tastatur: piletaster og mellemrum.', mobil='Tryk på det, du tror er et vættelys. Pinde og aflange sten ligner. Farven ses bedst, lige når en bølge har gjort stenene våde.', point='Vættelys', tid='Så langt er du nået'),
+        'en': dict(titel='Find the belemnites', beskr='A little game with Askør and Lilleør. Walk along the beach and find belemnites and a fossil sea urchin among the stones.',
                    ind='A belemnite is the fossil tip of a squid-like animal that lived in the sea more than 66 million years ago. You can find them on Askø and Lilleø, so look closely.', tegning='The brown tip is the part that turned into the fossil.',
-                   regler=[('v', 'Belemnite', '1'), ('s', 'Fossil sea urchin', '3')], hvem='Who is coming to the beach?',
-                   pc='Click the ones you find. A click also pushes stones aside.', mobil='Tap the ones you find. A tap also pushes stones aside.', point='Points', tid='Time left'),
-        'de': dict(titel='Finde Donnerkeile', beskr='Ein kleines Spiel mit Askør und Lilleør. Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen am Strand.',
+                   regler=[('v', 'Belemnites', 'many'), ('s', 'Fossil sea urchin', 'just one')], hvem='Who is coming to the beach?',
+                   pc='Click what you think is a belemnite. Sticks and long stones look much the same. The colour shows best just after a wave has made the stones wet. Keyboard: arrow keys and space.', mobil='Tap what you think is a belemnite. Sticks and long stones look much the same. The colour shows best just after a wave has made the stones wet.', point='Belemnites', tid='How far you have walked'),
+        'de': dict(titel='Finde Donnerkeile', beskr='Ein kleines Spiel mit Askør und Lilleør. Geh am Strand entlang und finde Donnerkeile und einen versteinerten Seeigel zwischen den Steinen.',
                    ind='Ein Donnerkeil ist die versteinerte Spitze eines Tintenfischs, der vor über 66 Millionen Jahren im Meer lebte. Man kann sie auf Askø und Lilleø finden, also schau genau hin.', tegning='Aus der braunen Spitze wurde der Donnerkeil.',
-                   regler=[('v', 'Donnerkeil', '1'), ('s', 'Versteinerter Seeigel', '3')], hvem='Wer kommt mit an den Strand?',
-                   pc='Klick an, was du findest. Mit einem Klick schiebst du auch Steine weg.', mobil='Tipp an, was du findest. So schiebst du auch Steine weg.', point='Punkte', tid='Verbleibende Zeit'),
+                   regler=[('v', 'Donnerkeile', 'viele'), ('s', 'Versteinerter Seeigel', 'nur einer')], hvem='Wer kommt mit an den Strand?',
+                   pc='Klick an, was du für einen Donnerkeil hältst. Stöcke und längliche Steine sehen ähnlich aus. Die Farbe sieht man am besten, kurz nachdem eine Welle die Steine nass gemacht hat. Tastatur: Pfeiltasten und Leertaste.', mobil='Tipp an, was du für einen Donnerkeil hältst. Stöcke und längliche Steine sehen ähnlich aus. Die Farbe sieht man am besten, kurz nachdem eine Welle die Steine nass gemacht hat.', point='Donnerkeile', tid='So weit bist du gekommen'),
     },
 }
 KOMPAS = '<svg viewBox="0 0 64 64" aria-hidden="true"><g><path class="n" d="M32 15.5 37 32H27z"/><path class="s" d="M32 48.5 27 32h10z"/><text x="32" y="12.6">N</text><text x="56.4" y="35.6">ØØ</text><text x="32" y="59">S</text><text x="7.6" y="35.6">V</text></g></svg>'
@@ -345,7 +345,7 @@ KORT_MISSIONER = [
      ('Alarmen går. Kør ud, og sluk ilden på marken.', 'The alarm goes off. Drive out and put out the fire in the field.', 'Alarm! Fahr los und lösch das Feuer auf dem Feld.')),
     ('hoest', 'hoest', 'marken-lindholm-siden', 700, 30, ('Marken', 'The field', 'Das Feld'),
      ('Kornet er modent. Kør mejetærskeren, og høst marken.', 'The wheat is ripe. Drive the combine and harvest the field.', 'Das Korn ist reif. Fahr den Mähdrescher und ernte das Feld.')),
-    ('losseplads', 'losseplads', 'containerpladsen', 420, 32, ('Lossepladsen', 'The tip', 'Der Wertstoffhof'),
+    ('losseplads', 'losseplads', 'containerpladsen', 420, 32, ('Genbrugspladsen', 'The recycling centre', 'Der Wertstoffhof'),
      ('Traileren er fuld. Få det hele i den rigtige container.', 'The trailer is full. Get everything into the right container.', 'Der Anhänger ist voll. Bring alles in den richtigen Container.')),
     ('sommerhus', 'sommerhus', 'roede-sommerhuse-paa-plaenen', 520, 32, ('Sommerhusene', 'The summer houses', 'Die Sommerhäuser'),
      ('Det gamle sommerhus bag diget er til salg. Gør det til dit eget.', 'The old summer house behind the dike is for sale. Make it your own.', 'Das alte Sommerhaus hinter dem Deich steht zum Verkauf. Mach es zu deinem.')),

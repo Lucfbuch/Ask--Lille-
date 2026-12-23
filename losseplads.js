@@ -22,7 +22,7 @@
       skilt: ['Pap', 'Glas', 'Metal', 'Træ', 'Haveaffald'],
       ting: ['En papkasse', 'Pap', 'En æggebakke', 'Paprør', 'En flaske', 'En flaske', 'Flasker', 'Et syltetøjsglas', 'Et cykelhjul', 'En gryde', 'Et rør', 'En spand', 'Brædder', 'En palle', 'En stol', 'En trækasse', 'Grene', 'Visne blade', 'Visne blomster', 'Et grantræ', 'Et gammelt skab'],
       opslag: { cont: (ting, g) => `${ting} i containeren til ${g.toLowerCase()}. Helt ærligt!`, jord: ting => `${ting} midt på pladsen. Helt ærligt!`, hoved: ting => `${ting} lige i hovedet. Helt ærligt!`, hegn: ting => `${ting} over hegnet. Helt ærligt!` },
-      navn: 'Den sure mand', sted: 'Lige nu på lossepladsen', surt: n => `${n} synes, det er surt`,
+      navn: 'Den sure mand', sted: 'Lige nu på genbrugspladsen', surt: n => `${n} synes, det er surt`,
       klar: 'Træk tingen bagud, sigt, og slip.', brum: ['Hrmf!', 'Nej, nej, nej.', 'Kan du ikke se skiltet?', 'Det er da løgn.'], rod: ['Hvem smider det her?', 'Det ligger og flyder!', 'Op i containeren med det.'], raab: ['Nu er det nok! Du ryger på Facebook!', 'Så er det nu! Det her skal på Facebook!'], naa: ['Hm.', 'Nå.', 'Det var da rigtigt.'],
       tip: ['Det var pap.', 'Det var glas.', 'Det var metal.', 'Det var træ.', 'Det hørte til haveaffald.'], pyt: 'Pyt. Det sker for alle.', godt: ['Flot!', 'Lige i containeren!', 'Sådan!'], av: ['Av!', 'Hov!', 'Mit hoved!'], over: 'Den røg over hegnet!', saml: ['Nået!', 'Reddet!'], tryk: 'Den ramte ved siden af. Tryk på den, før den sure mand når derhen!',
       stribe: n => `${n} i træk!`, laes: 'Nyt læs! Og containerne er flyttet.', vind: 'Det blæser. Pap og blade flyver med vinden.', koe: 'Der holder biler i kø. Skynd dig!', skab: 'Til sidst: det gamle skab. Det er tungt!',
@@ -33,11 +33,11 @@
       skilt: ['Cardboard', 'Glass', 'Metal', 'Wood', 'Garden waste'],
       ting: ['A cardboard box', 'Cardboard', 'An egg carton', 'Cardboard tubes', 'A bottle', 'A bottle', 'Bottles', 'A jam jar', 'A bicycle wheel', 'A pot', 'A pipe', 'A bucket', 'Planks', 'A pallet', 'A chair', 'A wooden crate', 'Branches', 'Dead leaves', 'Wilted flowers', 'A fir tree', 'An old wardrobe'],
       opslag: { cont: (ting, g) => `${ting} in the container for ${g.toLowerCase()}. Honestly!`, jord: ting => `${ting} in the middle of the yard. Honestly!`, hoved: ting => `${ting} right on my head. Honestly!`, hegn: ting => `${ting} over the fence. Honestly!` },
-      navn: 'The grumpy man', sted: 'Just now at the tip', surt: n => `${n} think this is sour`,
+      navn: 'The grumpy man', sted: 'Just now at the recycling centre', surt: n => `${n} think this is sour`,
       klar: 'Pull the thing back, aim, and let go.', brum: ['Hrmph!', 'No, no, no.', 'Can you not see the sign?', 'Unbelievable.'], rod: ['Who is throwing this about?', 'What a mess!', 'Into the container with it.'], raab: ['That does it! You are going on Facebook!', 'Right! This is going on Facebook!'], naa: ['Hm.', 'Well.', 'That was right.'],
       tip: ['That was cardboard.', 'That was glass.', 'That was metal.', 'That was wood.', 'That was garden waste.'], pyt: 'Never mind. It happens to everyone.', godt: ['Nice!', 'Right in the container!', 'There you go!'], av: ['Ouch!', 'Hey!', 'My head!'], over: 'It went over the fence!', saml: ['Got it!', 'Saved!'], tryk: 'That one missed. Tap it before the grumpy man gets there!',
       stribe: n => `${n} in a row!`, laes: 'A new load! And the containers have moved.', vind: 'It is windy. Cardboard and leaves drift with the wind.', koe: 'Cars are queuing. Hurry up!', skab: 'Last of all: the old wardrobe. It is heavy!',
-      slut: n => `${n} of ${ANTAL} in the right container`, efter: ['A tough day at the tip. The grumpy man needs a moment to calm down.', 'Well thrown. The grumpy man only grumbles a little.', 'The grumpy man can hardly find anything to complain about.'], fotos: n => n === 1 ? 'He managed to put one picture on Facebook.' : `He managed to put ${n} pictures on Facebook.`,
+      slut: n => `${n} of ${ANTAL} in the right container`, efter: ['A tough day at the recycling centre. The grumpy man needs a moment to calm down.', 'Well thrown. The grumpy man only grumbles a little.', 'The grumpy man can hardly find anything to complain about.'], fotos: n => n === 1 ? 'He managed to put one picture on Facebook.' : `He managed to put ${n} pictures on Facebook.`,
       fakta: 'Glass can be melted into new glass again and again. That is why it gets its own container.'
     },
     de: {
