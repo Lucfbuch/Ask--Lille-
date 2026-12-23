@@ -1456,7 +1456,7 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
   .nav-delt .nav-hoejre-links{grid-column:4;justify-self:start;padding-left:40px}
   .nav-hoejre .nav-cta{grid-column:5;justify-self:end;font-size:13.6px;padding-block:6px}
   .nav-delt .nav-links{gap:30px}
-  .nav-delt .nav-links a{font-size:14.7px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blaek);opacity:1;padding:5px 0}
+  .nav-delt .nav-links a{font-size:16.2px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blaek);opacity:1;padding:3px 0 2px}
   .nav-delt .nav-links a:hover{color:#9A3B26}
   nav.top,nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
   /* Intet flytter sig ved scroll (ellers ryster menuen) */
@@ -1466,13 +1466,20 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
 }
 @media(min-width:1101px) and (max-width:1280px){
   .nav-delt .nav-links{gap:18px}
-  .nav-delt .nav-links a{font-size:13.6px;letter-spacing:.08em}
+  .nav-delt .nav-links a{font-size:15px;letter-spacing:.08em}
   .nav-delt .nav-venstre{padding-right:24px}.nav-delt .nav-hoejre-links{padding-left:24px}
 }
 /* Engelsk og tysk: ordene i menuen er længere, så der ikke er plads til Askør og Lilleør mellem sprogknappen og første
    punkt. Sprogknappen rykker derfor op til 56px mod venstre (aldrig nærmere skærmkanten end 52px), så de står samme sted
    som på dansk i stedet for helt ude ved skærmkanten (Lucas, 23. dec 2026). Se findPlads() i maskot.js */
 @media(min-width:1281px){html:not([lang=da]) .nav-delt .sprog{margin-left:max(-56px,598px - 50vw)}}
+/* De længere ord må ikke skubbe logoet ud af midten, så de står lidt tættere end på dansk */
+@media(min-width:1281px){
+  html:not([lang=da]) .nav-delt .nav-links{gap:20px}
+  html:not([lang=da]) .nav-delt .nav-links a{letter-spacing:.085em}
+  html:not([lang=da]) .nav-delt .nav-venstre{padding-right:28px}
+  html:not([lang=da]) .nav-delt .nav-hoejre-links{padding-left:28px}
+}
 @media(min-width:1101px){section[id]{scroll-margin-top:90px}}
 /* Historie: arkivfotos i topcollagen (dec 2026). Vandmærket nederst til venstre skal blive synligt. */
 .h-sub-arkiv img{object-position:left bottom}
