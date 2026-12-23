@@ -83,7 +83,7 @@
   }
   function rykRoeg(dt) { for (const p of roeg) { p.liv -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx += dt * (p.damp ? 4 : 9); } roeg = roeg.filter(p => p.liv > 0); }
   const sig = (tekst, tid_ = 2.6, vigtig = true) => { if (!vigtig && S.ur - sidstBoble < 8) return; sidstBoble = S.ur; S.boble(tekst, hjStd, tid_); };
-  const hjMaal = () => { const s = clamp(Math.min(S.W, S.H) * .00036, .14, .2); return [S.W - 420 * s, S.H + 150 * s, s]; }, hjStd = () => { const [x, y, s] = hjMaal(); return [x - 40 * s, y - 900 * s]; };
+  const hjMaal = () => { const s = clamp(Math.min(S.W, S.H) * .00036, .14, .2); return [S.W - 470 * s, S.H + 70 * s, s]; }, hjStd = () => { const [x, y, s] = hjMaal(); return [x - 40 * s, y - 900 * s]; };
 
   // ---------- Første del: brandbilen kører selv, og man vælger vej i krydsene
   const zoom = () => Math.max(S.W / BW, S.H / BH, clamp(Math.min(S.W, S.H) / 560, .72, 1.05));
@@ -118,7 +118,7 @@
     bil.v = oensket > bil.v ? Math.min(oensket, bil.v + 9 * dt) : Math.max(oensket, bil.v - 22 * dt); bil.s += bil.v * dt;
     if (stop <= .3 && bil.v < 1.5) {
       bil.v = 0;
-      if (bil.forkert || (!ud.length && bil.til !== maalet.stop)) { bil.bak = true; bil.hold = .9; bil.bip = 0; bil.forkert = false; S.lyd('bump'); sig(ud.length || bil.s < k.len - 8 ? t.forkert : t.blind, 2.6); anden().kig = [0, -.6]; anden().gys(.8); }
+      if (bil.forkert || (!ud.length && bil.til !== maalet.stop)) { bil.bak = true; bil.hold = .9; bil.bip = 0; bil.forkert = false; S.lyd('bump'); sig(ud.length || bil.s < k.len - 8 ? t.forkert : t.blind, 2.6); anden().kig = [0, -.6]; anden().gys(.8); mig().gys(.8); }
       else if (bil.til === maalet.stop) { fase = 'skift'; faseT = 0; S.boble(null); S.lyd('find'); }
     }
     if (bil.s >= k.len && bil.til !== maalet.stop) { // gennem knuden
@@ -174,7 +174,7 @@
   function startSluk() {
     const L = plads(); fase = 'sluk'; faseT = 0; roeg = []; draaber = []; sod = .12; blusSagt = false; sproejt = false; nede = false; straale = [0, 0]; tastet = false;
     pletter = L.g.ild.map(([x, y, st], i) => ({ x, y, st, h: 1, f: i * 1.7, ramt: 0, ude: false, lav: 1 }));
-    sigte = sigteMaal = [L.ox + L.ow * .5, L.oy - L.ow * .2]; elTal.textContent = pletter.length; sig(t.fremme[mus ? 1 : 0], 3.4); mig().kig = [.8, -.2];
+    sigte = sigteMaal = [L.ox + L.ow * .5, L.oy - L.ow * .2]; elTal.textContent = pletter.length; sig(t.fremme[mus ? 1 : 0], 3.4); mig().kig = [.8, -.2]; mig().hold = false; mig().spil('op'); anden().peg = null;
   }
   const pletSted = (L, p) => [L.ox + p.x * L.os, L.oy + p.y * L.os];
   function bane(L) { // vandets bue fra mundingen til sigtet
@@ -192,8 +192,8 @@
     for (const p of pletter) {
       if (p.ude) continue; const [x, y] = pletSted(L, p), fh = L.ow * .2 * p.st * (.32 + .68 * p.h), d = Math.hypot(sigte[0] - x, sigte[1] - (y - fh * .35)); p.ramt -= dt;
       if (rammer && d < R * 1.3) { p.h -= dt * (1 - .45 * d / (R * 1.3)) / (3 * p.st); p.ramt = .35; p.lav = Math.min(p.lav, p.h); if (Math.random() < dt * 14) puf(x + r(-fh, fh) * .3, y - fh * .4, r(-10, 14), r(-70, -40), r(5, 9) * L.os * 1.6, r(.5, .9), true); }
-      else if (p.ramt <= 0 && p.h < 1) { p.h = Math.min(1, p.h + dt / 7); if (p.h > .97 && p.lav < .5 && !blusSagt) { blusSagt = true; sig(t.blus, 2.8, false); mig().gys(.7); } }
-      if (p.h <= 0) { p.ude = true; sus(.6, .06); S.lyd('find'); for (let i = 0; i < 9; i++) puf(x + r(-14, 14), y - r(0, 20), r(-18, 22), r(-80, -34), r(6, 12) * L.os * 1.6, r(.7, 1.3), true); elTal.textContent = pletter.filter(q => !q.ude).length; elPoint.classList.remove('plus'); void elPoint.offsetWidth; elPoint.classList.add('plus'); mig().jubel(false, .5); continue; }
+      else if (p.ramt <= 0 && p.h < 1) { p.h = Math.min(1, p.h + dt / 7); if (p.h > .97 && p.lav < .5 && !blusSagt) { blusSagt = true; sig(t.blus, 2.8, false); mig().gys(.7); anden().gys(.9); } }
+      if (p.h <= 0) { p.ude = true; sus(.6, .06); S.lyd('find'); for (let i = 0; i < 9; i++) puf(x + r(-14, 14), y - r(0, 20), r(-18, 22), r(-80, -34), r(6, 12) * L.os * 1.6, r(.7, 1.3), true); elTal.textContent = pletter.filter(q => !q.ude).length; elPoint.classList.remove('plus'); void elPoint.offsetWidth; elPoint.classList.add('plus'); mig().jubel(false, .5); anden().jubel(false, .7); continue; }
       hede += p.h; tilbage++;
       if (Math.random() < dt * (rolig ? 2 : 5) * p.h) puf(x + r(-6, 6), y - fh * .9, r(4, 16), r(-58, -36), r(7, 12) * L.os * 1.7, r(1.6, 2.6), false);
     }
@@ -233,7 +233,7 @@
   // ---------- Fælles forløb
   function saetAebler(n) { aebler = n; [...elAebler.children].forEach((e, i) => { e.className = i < n ? '' : 'vaek'; }); }
   function forfra() {
-    fase = 'hvile'; maalet = null; kryds = null; roeg = []; draaber = []; pletter = []; sproejt = false; tid = 0; S.ler.style.cursor = ''; for (const g of [S.fig.a, S.fig.l]) { g.greb = null; g.haeld = 0; }
+    fase = 'hvile'; maalet = null; kryds = null; roeg = []; draaber = []; pletter = []; sproejt = false; tid = 0; S.ler.style.cursor = ''; for (const g of [S.fig.a, S.fig.l]) { g.greb = null; g.haeld = 0; g.peg = null; g.hold = false; }
     const g = NET.g, k = naboer[g].find(n => n.til === 2).k; bil = { k, fra: g, til: 2, s: 0, v: 0, vis: 0, doede: [], kom: -1 }; bil.vis = bilSted()[2];
     Z = zoom(); const n = NET.n[g]; kam = px(n[0], n[1] - 30); elAebler.hidden = true; saetAebler(3); styrke(vandG, 0); styrke(ildG, 0);
   }
@@ -243,7 +243,7 @@
     let kn = NET.g, kr = 0, forrige = -1; for (let i = 0; i < 20 && kn !== maalet.stop; i++) { const ud = naboer[kn].filter(n => n.k.i !== forrige); if (ud.length > 1 && kn !== NET.g) kr++; const v = ud.reduce((a, b) => dist[b.til] < dist[a.til] ? b : a); forrige = v.k.i; kn = v.til; }
     const par = dist[NET.g] / 13 + kr * 2.5 + 27; graenser = [par * 1.3 + 5, par * 1.9 + 16];
     fase = 'alarm'; faseT = 0; tid = 0; elTal.textContent = TING[maalet.slags].ild.length; elAebler.hidden = false; elAebler.classList.toggle('groen', Mission.til && Mission.hvem === 'l'); saetAebler(3);
-    kam = px(maalet.x, maalet.y + 20); sig(t.brand, 3.2); anden().kig = [-.6, -.6]; sidstBoble = S.ur;
+    kam = px(maalet.x, maalet.y + 20); sig(t.brand, 3.2); anden().kig = [-.6, -.6]; anden().gys(.5); sidstBoble = S.ur;
   }
   addEventListener('keydown', e => { if (S.tilstand !== 'spil' || S.pause || !e.key.startsWith('Arrow')) return; e.preventDefault(); tast[e.key] = true; if (fase === 'koer') vaelgRetning({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0); else if (fase === 'sluk') tastet = true; });
   addEventListener('keyup', e => { tast[e.key] = false; });
@@ -257,6 +257,7 @@
       if (fase === 'skift' && faseT > .9) startSluk();
       if (fase !== 'sluk') {
         const [x, y, v] = bilSted(); let dv = v - bil.vis; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); bil.vis += dv * Math.min(1, dt * 6); mig().haeld = clamp(dv * Math.cos(bil.vis) * 1.6 + (bil.bak ? -.12 : 0), -.38, .38); mig().kig = [clamp(Math.cos(bil.vis), -1, 1) * .8, clamp(-Math.sin(bil.vis), -1, .6) * -.6]; // gnomen i lugen læner sig i svingene
+        mig().hold = fase === 'koer' && bil.v > 7 && !bil.bak; anden().peg = fase === 'alarm' && faseT > .35 && faseT < 2.2 ? [S.W * .5, S.H * .46] : null; // holder på æblet i fart; hjælperen peger på røgen
         const p = px(x, y), frem = 16 * KM, m0 = px(maalet.x, maalet.y + 20), g = NET.n[NET.g], g0 = px(g[0], g[1] - 30);
         if (fase === 'alarm') { const u = rolig ? (faseT > 1.5 ? 1 : 0) : glid(clamp((faseT - 1.5) / 1.5, 0, 1)); kam = [lerp(m0[0], g0[0], u), lerp(m0[1], g0[1], u)]; }
         else { const k = Math.min(1, dt * 2.6), mx = p[0] + Math.cos(bil.vis) * frem * (bil.v / 15), my = p[1] - Math.sin(bil.vis) * frem * SIN * (bil.v / 15) - 12 * KM; kam = [lerp(kam[0], mx, k), lerp(kam[1], my, k)]; }
@@ -286,6 +287,7 @@
   S.ler.addEventListener('pointerup', slip); S.ler.addEventListener('pointercancel', slip);
 
   window.__brand = { get s() { return { fase, bil, kryds, pletter, tid, graenser, aebler, maalet, plads: fase === 'sluk' ? plads() : null }; }, vaelg, pletSted };
-  S.fig.a.toej = S.fig.l.toej = 'brand'; // brandjakke (spil-faelles.js, TOEJ)
+  S.fig.a.toej = S.fig.l.toej = 'brand'; S.fig.a.led = S.fig.l.led = true; // levende led (prøve): albuer, vægt og rigtige bevægelser
+  // brandjakke (spil-faelles.js, TOEJ)
   S.koer(['brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur']);
 })();

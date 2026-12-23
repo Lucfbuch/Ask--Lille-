@@ -51,7 +51,122 @@ const SpilFaelles = (() => {
         c.strokeStyle = '#fbf3e6'; c.lineWidth = 9 * Math.min(1, g.mund * 1.6); c.beginPath(); top(); c.stroke(); c.restore(); c.strokeStyle = 'rgba(110,36,28,.85)'; c.lineWidth = 3; c.stroke(); c.restore();
       }
     }
-    g.jubel = (stor = false, t = .7) => { g.glad = t; g.stor = stor; if (!rolig && !g.hop) g.hopv = stor ? 900 : 560; };
+    // ---------- Levende led (prøve, dec 2026). Slås til med g.led = true. Samme billeder som før, men armene har albuer, benene knæ,
+    // og kroppen kan flytte vægten. Bevægelserne er små "klip" (jubel, gys, gang, vink, peg), som lægges oven på hvilen.
+    // Hænder regnes fra egen skulder: x udad fra kroppen, y nedad, i tegningens mål. Fødder: x udad, y opad, drejning.
+    const L = (() => {
+      const [sx, sy] = R.skulder, [hx, hy] = R.haand, arm = Math.hypot(hx - sx, hy - sy), sp = 2 * R.akse + (navn === 'a' ? 20 : 4), H = R.haand_aaben = navn === 'a'
+        ? { led: [98, 622], ret: -1.72, spejl: true, form: [[-6, 452], [172, 452], [172, 598], [44, 640], [-6, 640]], aerme: .80 }
+        : { led: [600, 560], ret: -1.5, spejl: false, form: [[505, 390], [680, 390], [680, 552], [540, 546], [505, 540]], aerme: .75 };
+      const ben = ['benV', 'benH'].map(n => { const [, , w, h, X, Y] = R.lag[n]; return { n, cx: X + w, top: Y, bund: Y + h * 2 }; });
+      return { sx, sy, arm, sp, k0: Math.atan2(hy - sy, hx - sx), hvil: [hx - sx, hy - sy - 16], H, ben, over: arm * .43 };
+    })();
+    const nul = () => ({ px: 0, py: 0, rk: 0, rh: 0, sq: 0, h: [[...L.hvil], [...L.hvil]], aab: [0, 0], f: [[0, 0, 0], [0, 0, 0]] });
+    const P = nul(), V = {}; // den stilling, der tegnes, og fjedrenes fart
+    let klip = null, gang = 0, gangF = 0, pjat = r(3, 6), pjatT = 0, pjatN = 0, boej = [1, 1];
+    g.led = false; g.gang = 0; g.peg = null; g.hold = false; // gang: -1..1 (løb ud over 1,3). peg: [x, y] på skærmen. hold: en hånd på æblet
+    g.spil = (n, o = {}) => { klip = { n, t: 0, ...o }; };
+    function maalStilling(dt) {
+      const M = nul(), t = g.tid, [rx, ry] = L.hvil;
+      if (!rolig) { // hvile: vægten vandrer fra ben til ben, armene dingler lidt hver for sig
+        const w = Math.sin(t * .55) + .35 * Math.sin(t * 1.3 + 2); M.px = w * 9; M.rk = -w * .012;
+        M.h[0] = [rx + Math.sin(t * 1.5) * 6, ry + Math.cos(t * 1.1) * 5]; M.h[1] = [rx + Math.sin(t * 1.3 + 2) * 6, ry + Math.cos(t * 1.2 + 1) * 5];
+        if ((pjat -= dt) < 0) { pjat = r(4, 8); pjatT = 1.6; pjatN = Math.floor(Math.random() * 3); }
+        if (pjatT > 0 && !klip && !g.gang) { pjatT -= dt; const u = Math.sin(clamp(pjatT / 1.6, 0, 1) * Math.PI);
+          if (pjatN === 0) { M.f[0][2] = -u * .22; M.f[1][2] = u * .22; M.py -= u * 6; M.rk += u * .02; } // vipper på hælene
+          else if (pjatN === 1) { M.h[1] = [lerp(rx, 18, u), lerp(ry, 222, u)]; M.px += u * 16; M.rk -= u * .035; M.f[0][1] = u * 10; M.f[0][2] = u * .12; } // hånden i siden
+          else { M.py += Math.sin(u * Math.PI * 2) * 14; M.h[0][1] -= u * 26; M.h[1][1] -= u * 26; } } // lille gyng i knæene
+      }
+      // gang: vralter fra side til side, løfter fødderne og svinger armene modsat
+      gang = lerp(gang, g.gang, Math.min(1, dt * 8));
+      if (Math.abs(gang) > .03) {
+        const a = Math.min(1.6, Math.abs(gang)), ret = Math.sign(gang), loeb = clamp((a - 1) * 2.5, 0, 1); gangF += dt * (5.6 + a * 4.4); const si = Math.sin(gangF), co = Math.cos(gangF), u = Math.min(1, a * 1.6);
+        M.px += -si * 15 * u; M.py += (-Math.abs(co) * 9 + 5) * u; M.rk += (ret * (.05 + .07 * loeb) + si * .04) * u; M.rh -= si * .03 * u;
+        [0, 1].forEach(i => { const op = Math.max(0, i ? -si : si), sd = i ? -1 : 1; M.f[i] = [co * sd * ret * 12 * u * (i ? -1 : 1), op * (52 + 30 * loeb) * u, op * .2 * ret * sd * u];
+          const sv = (i ? si : -si) * u; M.h[i] = [lerp(rx + 8, 96, loeb) + sv * 16, lerp(ry - 24 - Math.max(0, sv) * 78, 196 - sv * 74, loeb)]; });
+      }
+      if (g.hold) { const sdr = 1; M.h[sdr] = [-26, -338]; M.aab[sdr] = 1; M.rh += .03; } // den ene hånd holder på æblet
+      if (g.vink > 0) { const i = navn === 'l' ? 0 : 1; M.h[i] = [132 + Math.sin(t * 9.5) * 44, -196 - Math.abs(Math.sin(t * 9.5)) * 14]; M.aab[i] = 1; M.rk += (i ? .03 : -.03); M.rh += (i ? -.04 : .04) + Math.sin(t * 9.5) * .012; M.px += i ? 8 : -8; }
+      if (g.kast > 0) { const u = 1 - g.kast, op = u < .3 ? -glid(u / .3) * .5 : Math.sin(Math.min(1, (u - .3) * 1.9) * Math.PI); M.h[0] = [lerp(rx, 170, Math.max(0, op)) - Math.min(0, op) * 60, lerp(ry, -170, Math.max(0, op)) - Math.min(0, op) * -40]; M.rk += op * .07; M.aab[0] = op > .5 ? 1 : 0; M.h[1] = [rx + 40 * Math.abs(op), ry - 50 * Math.abs(op)]; }
+      if (g.gysT > 0) { M.rk -= .07; M.py -= 12; M.h[0] = [122, -92]; M.h[1] = [112, -120]; M.aab = [1, 1]; M.f[1] = [14, 34, .22]; M.rh -= .04; }
+      if (klip) { klip.t += dt; const k = klip, u = k.t;
+        if (k.n === 'jubel') { // går ned i knæ, springer med armene i vejret, lander blødt, og bliver ved med at juble, så længe g.glad varer
+          const ned = u < .16 ? glid(u / .16) : 0;
+          if (ned) { M.py += ned * 58; M.sq = ned * .05; M.h[0] = [rx + 46, ry - 96]; M.h[1] = [rx + 46, ry - 96]; }
+          else { if (!k.sat) { k.sat = true; if (!rolig) { g.hop = .01; g.hopv = k.stor ? 1080 : 760; } }
+            const luft = g.hop > 0, v = u * (k.stor ? 15 : 0);
+            M.h[0] = k.stor ? [128 + Math.sin(v) * 22, -282 + Math.cos(v) * 30] : [84, -272]; M.h[1] = k.stor ? [128 - Math.sin(v) * 22, -282 - Math.cos(v) * 30] : [26, 214]; M.aab = k.stor ? [1, 1] : [0, 0];
+            if (luft) { M.f[0] = [26, 34, -.3]; M.f[1] = [26, 34, .3]; } else if (k.stor) { M.rk += Math.sin(u * 8) * .05; M.px += Math.sin(u * 8) * 14; if (!rolig && g.glad > .5 && u - (k.sidst || 0) > .42) { k.sidst = u; g.hop = .01; g.hopv = 520; } }
+            if (g.glad <= 0 && !luft) klip = null; }
+        } else if (k.n === 'op') { // dukker op (af en luge): kommer nedefra og strækker sig
+          const v = clamp(u / .5, 0, 1); M.py += (1 - glid(v)) * 300; M.h[0] = [lerp(40, rx, v), lerp(60, ry, v)]; M.h[1] = [lerp(40, rx, v), lerp(60, ry, v)]; if (u > .9) klip = null;
+        } else klip = null;
+      }
+      if (g.peg && g.sted) { const [x, y, s] = g.sted, dx = (g.peg[0] - x) / s, dy = (g.peg[1] - y) / s, i = dx > 0 ? 0 : 1, sd = i ? -1 : 1, ox = (i ? L.sp - L.sx : L.sx) - R.akse, oy = L.sy - R.hofte, l = Math.hypot(dx - ox, dy - oy) || 1; // peger med den arm, der er nærmest, den anden hånd i siden
+        M.h[i] = [(dx - ox) / l * L.arm * 1.04 * sd, (dy - oy) / l * L.arm * 1.04]; M.h[1 - i] = [18, 222]; M.rk += sd * .05; M.px += sd * 12; }
+      return M;
+    }
+    function ledTrin(dt) {
+      const M = maalStilling(dt), fj = (o, n, m, k, d) => { const key = n; if (rolig) { o[n] = m; return; } const vv = V[key + (o.id || '')] || 0, a = (m - o[n]) * k - vv * d, v2 = vv + a * dt; V[key + (o.id || '')] = v2; o[n] += v2 * dt; };
+      for (const n of ['px', 'py', 'rk', 'rh', 'sq']) fj(P, n, M[n], n === 'py' ? 260 : 150, n === 'py' ? 20 : 15);
+      [0, 1].forEach(i => { const h = P.h[i], f = P.f[i]; h.id = 'h' + i; f.id = 'f' + i; const hk = klip || g.gysT > 0 ? 300 : 190, hd = klip || g.gysT > 0 ? 19 : 15; fj(h, 0, M.h[i][0], hk, hd); fj(h, 1, M.h[i][1], hk, hd); fj(f, 0, M.f[i][0], 380, 26); fj(f, 1, M.f[i][1], 380, 26); fj(f, 2, M.f[i][2], 300, 22); P.aab[i] = M.aab[i]; });
+    }
+    // En arm som en bøjelig slange: billedet skæres i skiver langs armen og lægges ud ad en bane skulder-albue-hånd med rund albue
+    function armLed(i, T) {
+      const { sx, sy, arm, sp, k0, H } = L, spejl = i === 1, sk = T(spejl ? sp - sx : sx, sy), S0 = [spejl ? sp - sk[0] : sk[0], sk[1]];
+      let hx, hy; const gr = g.greb && g.sted && g.greb[i];
+      if (gr) { const [x, y, s] = g.sted, dx = (gr[0] - x) / s, dy = (gr[1] - y) / s + g.hop, co = Math.cos(-g.laen), si = Math.sin(-g.laen), fx = R.akse + dx * co - dy * si, fy = R.hofte + dx * si + dy * co; const o = g['gr' + i] || (g['gr' + i] = { x: fx, y: fy }); o.x = lerp(o.x, fx, .5); o.y = lerp(o.y, fy, .5); hx = spejl ? sp - o.x : o.x; hy = o.y; }
+      else { g['gr' + i] = null; hx = S0[0] + P.h[i][0]; hy = S0[1] + P.h[i][1]; }
+      // skulderen følger hånden lidt op
+      const loeft = clamp((S0[1] - hy) / arm, 0, 1) * 16, S = [S0[0], S0[1] - loeft]; let dx = hx - S[0], dy = hy - S[1], d = Math.hypot(dx, dy) || 1; const maxl = arm * (gr ? 1.3 : 1.1);
+      if (d > maxl) { dx *= maxl / d; dy *= maxl / d; d = maxl; }
+      const str = Math.max(1, d / arm), l1 = L.over * str, l2 = (arm - L.over) * str, dd = clamp(d, Math.abs(l1 - l2) + 2, l1 + l2), a = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), ux = dx / d, uy = dy / d;
+      const E1 = [S[0] + ux * a - uy * h, S[1] + uy * a + ux * h], E2 = [S[0] + ux * a + uy * h, S[1] + uy * a - ux * h], sc = e => e[0] * .5 + e[1]; // albuen vil udad og nedad
+      if (sc(E1) - sc(E2) > 24) boej[i] = 1; else if (sc(E2) - sc(E1) > 24) boej[i] = -1; const E = boej[i] > 0 ? E1 : E2, Hd = [S[0] + dx, S[1] + dy];
+      // banen: lige stykke, rund albue, lige stykke
+      const rund = Math.min(l1 * .62, l2 * .5), A = [lerp(E[0], S[0], rund / l1), lerp(E[1], S[1], rund / l1)], Bp = [lerp(E[0], Hd[0], rund / l2), lerp(E[1], Hd[1], rund / l2)], pk = [S, A];
+      for (let k = 1; k <= 8; k++) { const q = k / 8, w = 1 - q; pk.push([w * w * A[0] + 2 * w * q * E[0] + q * q * Bp[0], w * w * A[1] + 2 * w * q * E[1] + q * q * Bp[1]]); } pk.push(Hd);
+      const ln = [0]; for (let k = 1; k < pk.length; k++) ln.push(ln[k - 1] + Math.hypot(pk[k][0] - pk[k - 1][0], pk[k][1] - pk[k - 1][1])); const tot = ln[ln.length - 1];
+      const paa = u => { const s2 = u / arm * tot; let k = 1; while (k < pk.length - 1 && ln[k] < s2) k++; const a0 = pk[k - 1], b0 = pk[k], q = (s2 - ln[k - 1]) / (ln[k] - ln[k - 1] || 1); return [lerp(a0[0], b0[0], q), lerp(a0[1], b0[1], q), Math.atan2(b0[1] - a0[1], b0[0] - a0[0])]; };
+      const cr = Math.cos(k0), sr = Math.sin(k0), aaben = P.aab[i] > .5, slut = aaben ? H.aerme : .74, N = 13;
+      c.save(); if (spejl) { c.translate(sp, 0); c.scale(-1, 1); }
+      if (aaben) { const [wx, wy, wv] = paa(arm * (H.aerme - .05)); c.save(); c.translate(wx, wy); c.rotate(wv - H.ret * (H.spejl ? -1 : 1) + (H.spejl ? Math.PI : 0)); if (H.spejl) c.scale(-1, 1); c.rotate(0); c.translate(-H.led[0], -H.led[1]); c.beginPath(); H.form.forEach((q, k) => k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.clip(); const [x, y, w, hh, X, Y] = R.lag.vink; c.drawImage(B[ark], x, y, w, hh, X, Y, w * 2, hh * 2); c.restore(); }
+      let forrige = null;
+      for (let k = 0; k <= N; k++) {
+        const u0 = k / N * slut * arm, u1 = (k + 1) / N * slut * arm, sidste = k === N, um = sidste ? u0 : (u0 + u1) / 2, [x, y, v] = paa(Math.min(um, arm * (aaben ? H.aerme : 1)));
+        const dv = forrige === null ? 0 : Math.abs(Math.atan2(Math.sin(v - forrige), Math.cos(v - forrige))), ov = 2 + 70 * dv; forrige = v;
+        c.save(); c.translate(x, y); c.rotate(v); c.scale(str, 1); c.beginPath();
+        if (k === 0) { c.rect(-70, -160, 70 + (u1 - um) + 1, 320); } else if (sidste) c.rect(-ov, -160, aaben ? ov + .5 : 400, 320); else c.rect(-(um - u0) - ov, -160, (u1 - u0) + ov + 1, 320);
+        c.clip(); if (k === 0) { c.beginPath(); c.arc(8, 0, 66, 0, 7); c.rect(20, -160, 200, 320); c.clip(); } // rund skulder i stedet for ærmets spids
+        c.rotate(-k0); c.translate(-(sx + cr * um), -(sy + sr * um));
+        if (k === 0) { const t = paa2(); if (t && t.skulder) { const q = c.createRadialGradient(sx - 10, sy + 18, 4, sx - 2, sy + 32, 40); q.addColorStop(0, t.skulder[0]); q.addColorStop(1, t.skulder[1]); c.fillStyle = q; c.beginPath(); c.arc(sx - 2, sy + 32, 38, 0, 7); c.fill(); } }
+        lag('arm'); c.restore();
+      }
+      c.restore();
+    }
+    const paa2 = () => paa();
+    function benLed(i) {
+      const b = L.ben[i], sd = i ? 1 : -1, f = P.f[i], top = b.top + P.py, hx = b.cx + P.px, ax = b.cx + sd * f[0], ay = R.knae - f[1], [x, y, w, h, X, Y] = R.lag[b.n], kn = (R.knae - Y) / 2, hh = Math.max(30, ay - top), sy = hh / (R.knae - Y), bred = 1 + clamp(1 - sy, -.1, .5) * .22;
+      c.save(); c.translate(ax, ay); c.rotate(f[2]); c.translate(-b.cx, -R.knae); c.drawImage(B[ark], x, y + kn - 4, w, h - kn + 4, X, R.knae - 8, w * 2, (h - kn + 4) * 2); c.restore(); // støvlen
+      c.save(); c.transform(bred, 0, (ax - hx) / hh, sy, hx, top); c.translate(-b.cx, -Y); c.drawImage(B[ark], x, y, w, kn + 5, X, Y, w * 2, (kn + 5) * 2); c.restore(); // buksebenet
+    }
+    function tegnLed(del) {
+      const aand = rolig ? 0 : Math.sin(g.tid * 2.1) * 4.5, bx = R.akse + P.px, by = R.hofte + P.py, co = Math.cos(P.rk), si = Math.sin(P.rk), kx = 1 + P.sq, ky = 1 - P.sq * 1.4;
+      const T = (x, y) => { const dx = (x - R.akse) * kx, dy = (y - R.hofte) * ky; return [bx + dx * co - dy * si, by + dx * si + dy * co]; };
+      const ind = f => { c.save(); c.translate(bx, by); c.rotate(P.rk); c.scale(kx, ky); c.translate(-R.akse, -R.hofte); f(); c.restore(); };
+      if (del !== 'arme') {
+        if (g.ben) { benLed(0); benLed(1); }
+        ind(() => {
+          c.save(); c.translate(g.ix * 7, -aand + g.iy * 4);
+          om(...R.hals, g.hoved + P.rh + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); });
+          c.restore();
+          c.save(); c.translate(R.akse, R.hofte); c.scale(1 + aand * .0012, 1 + aand / (R.hofte - R.hals[1])); c.translate(-R.akse, -R.hofte); lag('krop'); c.restore();
+          if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 - P.rk * .8 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n));
+        });
+      }
+      if (del !== 'krop') { c.save(); c.translate(0, -aand * .8); armLed(0, T); armLed(1, T); c.restore(); }
+    }
+    g.jubel = (stor = false, t = .7) => { g.glad = t; g.stor = stor; if (g.led) { if (!klip || klip.n !== 'jubel' || stor && !klip.stor || !g.hop && klip.t > .5) g.spil('jubel', { stor, sat: g.hop > 0 }); return; } if (!rolig && !g.hop) g.hopv = stor ? 900 : 560; };
     g.gys = (t = .7) => { g.gysT = t; if (!rolig && !g.hop) g.hopv = 430; }; // et lille sæt: store øjne og åben mund
     g.trin = dt => {
       g.tid += dt; g.oer = Math.max(0, g.oer - dt); g.glad = Math.max(0, g.glad - dt); g.kast = Math.max(0, g.kast - dt / .34); g.vink = Math.max(0, g.vink - dt); g.lukker = Math.max(0, g.lukker - dt); g.snak = Math.max(0, g.snak - dt); g.gysT = Math.max(0, g.gysT - dt);
@@ -61,7 +176,7 @@ const SpilFaelles = (() => {
       const rok = g.oer > 0 ? Math.sin(g.tid * 5) * .22 : g.kig[0] * .09 + (rolig ? 0 : Math.sin(g.tid * .7) * .024) - (g.gysT > 0 ? .09 : 0);
       fjeder(g, 'hoved', rok, 120, 11, dt); fjeder(g, 'blad', Math.sin(g.tid * 1.9) * .06 - g.hopv * .0003, 150, 7, dt); fjeder(g, 'flet', -g.hoved * .8 - g.hopv * .0002, 90, 6.5, dt);
       g.luk = lerp(g.luk, g.lukker > 0 ? 1 : 0, Math.min(1, dt * 38)); g.mund = lerp(g.mund, g.glad > 0 ? Math.min(1, g.glad * 3) : g.oer > 0 ? .5 : g.gysT > 0 ? .7 : g.snak > 0 ? (rolig ? .28 : .1 + .5 * Math.max(0, Math.sin(g.tid * 14)) * (.55 + .45 * Math.sin(g.tid * 4.7))) : 0, Math.min(1, dt * (g.snak > 0 ? 24 : 15)));
-      haender(dt);
+      haender(dt); if (g.led) ledTrin(dt);
       const k = Math.min(1, dt * 10); g.ix = lerp(g.ix, g.kig[0], k); g.iy = lerp(g.iy, g.kig[1], k);
     };
     // Hænderne. g.greb = [[x, y] eller null, [x, y] eller null] på skærmen får dem til at række derhen (først den arm, der sidder til højre i billedet)
@@ -80,6 +195,7 @@ const SpilFaelles = (() => {
       c = cc; c.save(); c.translate(x, y - g.hop * s); c.scale(s * (1 - g.klem * .5), s * (1 + g.klem));
       if (g.ben) { c.translate(0, R.saal - R.hofte); c.rotate(g.laen * .5); c.translate(0, R.hofte - R.saal); } else c.rotate(g.laen); // læner sig fra livet, eller fra sålerne når benene er med
       c.translate(-R.akse, -R.hofte);
+      if (g.led) { tegnLed(del); c.restore(); return; }
       const aand = rolig ? 0 : Math.sin(g.tid * 2.1) * 4.5;
       const vinker = g.vink > 0; if (del !== 'arme') { if (vinker) om(...R.vinkled, (navn === 'a' ? 1 : -1) * (Math.sin(g.tid * 9) * .12 + .02), () => lag('vink'));
       c.save(); c.translate(g.ix * 7, -aand + g.iy * 4);
