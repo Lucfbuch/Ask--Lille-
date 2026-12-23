@@ -589,7 +589,7 @@ footer a:hover{color:#fff}
 .aar-kilde a{color:inherit;text-decoration:underline;text-decoration-color:rgba(120,90,50,.45);text-underline-offset:3px}
 .aar-kilde a:hover{color:var(--aeble);text-decoration-color:currentColor}
 .aar-stop p+p{margin-top:12px}
-.moerk .sek-lede a[href*="#grupper"]{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.moerk .sek-lede a[href]{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .hist-bog{margin:32px 0 0;padding-top:28px;border-top:1px solid rgba(232,240,236,.18);max-width:640px}
 .hist-bog p{margin:0;font-size:17px;color:rgba(232,240,236,.85)}
 .hist-bog p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
