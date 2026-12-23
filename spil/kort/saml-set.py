@@ -25,6 +25,7 @@ def hus(x):
     if x.get('tagfarve'): u['tagfarve'] = frisk(x['tagfarve'], x.get('tag'), True)
     v = x.get('vinduer')
     if isinstance(v, str) and re.match(r'#[0-9a-f]{6}$', v, re.I) and v.lower() < '#c': u['vinduer'] = v  # kun mørke rammer er værd at nævne
+    if x.get('fac'): u['fac'] = x['fac']
     if x.get('r'):
         r = x['r']; h = x.get('hoej_side')
         if x.get('form') == 'ensidig' and isinstance(h, list) and len(r) == 4: # læg den høje side først, så r[0]-r[1] altid er den
@@ -53,6 +54,7 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
         elif x.get('r'): h = hus(x); h.update({'del': x['del_af']} if x.get('del_af') is not None else {}); ud['nye'].append(h)
 for fil in glob.glob(K + '/hele-oeen-land-alle-marker.json') + sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')):
     L = json.load(open(fil))
+    for q in L.get('dige', []): ud.setdefault('dige', []).append({'p': R1(q['p'])})
     for q in L.get('hegn', []):
         m = (q.get('linje') or q.get('p') or [[-200, 800]]); m = m[len(m) // 2]
         if not (-450 < m[0] < -60 and 680 < m[1] < 1000): ud['traer']['raekker'].append({'linje': R1(q.get('linje') or q['p']), 'hoejde': q.get('hoejde') or 5, 'afstand': max(2.5, q.get('afstand') or 4), 'slags': q.get('slags') if q.get('slags') in ('loev', 'busk', 'poppel', 'gran') else 'loev'})
@@ -99,6 +101,8 @@ def side(v):
     if isinstance(v.get('varmepumpe'), dict): u.setdefault('kasser', []).append({**v['varmepumpe'], 'dybde': 0.4, 'farve': '#d5d8d8'})
     return u
 def sider(v): return {k: side(fri(w)) for k, w in v.items() if k in ('nord', 'syd', 'oest', 'vest') and isinstance(w, dict)}
+for u in list(ud['huse'].values()) + ud['nye']:
+    if u.get('fac'): u['fac'] = sider(u['fac'])
 for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
     D2 = json.load(open(fil))
     for nr, v in D2.items():

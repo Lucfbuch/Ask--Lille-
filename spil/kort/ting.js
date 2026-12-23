@@ -58,6 +58,17 @@ export function bygTing({ ting, vand = [], iPolygon, scene, mat, S, Samler, boks
   if (G.p.length) { const net = G.net(mat({ vertexColors: true, side: THREE.DoubleSide })); net.castShadow = net.receiveShadow = true; scene.add(net); }
 }
 
+// Stranddiget: et tværsnit [meter ind i land, meter over havet] trukket langs vandkanten. Enderne løber ud i terrænet, der er tegnet fladt i højden 1.
+export function bygDige({ d, G, eng, S }) {
+  const P = [], c = new THREE.Color(), sne = S.aarstid === 'vinter', L = [0]; d.p.forEach((a, i) => { const b = d.p[i + 1]; if (!b) return P.push(a); const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 12)); for (let k = 0; k < n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); });
+  for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const nor = P.map((_, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; }); // ind mod land
+  const sten = c.set(0xb4b1a6).lerp(new THREE.Color(0xe4eaf0), sne ? 0.35 : 0).getHex(), graes = c.set(eng).multiplyScalar(0.93).getHex(), sti = c.set(eng).lerp(new THREE.Color(0xb7a981), sne ? 0.15 : 0.5).getHex();
+  const prof = [[-1.6, -0.5], [0.2, 1.05], [2.7, 1.9], [4.1, 2.75], [4.6, 2.75], [5.8, 2.6], [9.2, 1.02]], farve = [sten, sten, graes, sti, graes, graes]; // de samme mål som på fotoet; kun indersiden er kortere, fordi engen her ligger over havet
+  for (let i = 0; i < P.length - 1; i++) { const pk = (j, q) => { const k = Math.min(1, L[j] / 14, (L[L.length - 1] - L[j]) / 14), y = q[1] > 1.05 ? 1.03 + (q[1] - 1.03) * k : q[1]; return [P[j][0] + nor[j][0] * q[0], y, P[j][1] + nor[j][1] * q[0]]; };
+    for (let m = 0; m < farve.length; m++) { G.saet(farve[m], m < 2 ? 0.9 + 0.16 * ((i * 7) % 5) / 4 : 1); G.firkant(pk(i, prof[m]), pk(i + 1, prof[m]), pk(i + 1, prof[m + 1]), pk(i, prof[m + 1])); } }
+}
+
 // Et vejbånd med skarpe kanter, der følger svingene. b er bredden i meter.
 export function vejbaand(Sm, p, b, y) {
   const n = p.length, A = [], B = []; for (let i = 0; i < n; i++) { const a = p[Math.max(0, i - 1)], c = p[Math.min(n - 1, i + 1)], q = p[i], d1 = Math.hypot(q[0] - a[0], q[1] - a[1]) || 1, d2 = Math.hypot(c[0] - q[0], c[1] - q[1]) || 1; let x = (i ? (q[0] - a[0]) / d1 : 0) + (i < n - 1 ? (c[0] - q[0]) / d2 : 0), z = (i ? (q[1] - a[1]) / d1 : 0) + (i < n - 1 ? (c[1] - q[1]) / d2 : 0); const l = Math.hypot(x, z) || 1, bred = b / 2 * (i && i < n - 1 ? Math.min(1.5, 2 / l) : 1); x /= l; z /= l; A.push([q[0] - z * bred, y, q[1] + x * bred]); B.push([q[0] + z * bred, y, q[1] - x * bred]); }
