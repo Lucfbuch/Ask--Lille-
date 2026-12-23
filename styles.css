@@ -2348,3 +2348,11 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .aar-foto figcaption span{color:var(--graa)}
 .aar-stop .aar-foto+p.aar-kilde{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.aar-foto a{transition:none}}
+.aar-skift .aar-valg{display:flex;gap:6px;margin-bottom:10px}
+.aar-skift .aar-valg button{font:inherit;font-size:15px;line-height:1;padding:8px 14px;border-radius:999px;border:1px solid var(--linje);background:transparent;color:var(--blaek);cursor:pointer}
+.aar-skift .aar-valg button[aria-pressed="true"]{background:var(--blaek);border-color:var(--blaek);color:#fff}
+.aar-skift .aar-valg button:focus-visible{outline:2px solid var(--aeble);outline-offset:2px}
+.aar-bane{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start}
+.aar-bane::-webkit-scrollbar{display:none}
+.aar-dia{flex:0 0 100%;scroll-snap-align:start}
+.aar-dia img{border-radius:4px;box-shadow:0 6px 16px rgba(60,40,20,.10)}
