@@ -1628,6 +1628,15 @@ section.ind{padding:34px 0 64px}
 }
 @media(prefers-reduced-motion:reduce){.em-k img,.ak-ark{transition:none}.em-k:hover img,.ak:hover .ak-ark{transform:none}}
 
+/* Tak til dem, der har samlet det (nederst i Museumsarkivet) */
+section.tak-sek{background:#E9E1CF}
+.tak-sek .wrap{padding-top:44px} /* oven i de 20px, som et afsnit efter et andet får */
+.mag .tak-sek h2{max-width:none}
+.tak-g{display:grid;grid-template-columns:1fr 1fr;gap:26px 70px;margin-top:28px}
+.mag .tak-sek h3{font:600 26px/1.2 'Source Serif 4',Georgia,serif;color:#2F5A3C;margin:0 0 8px}
+.tak-g p{font-size:18px;line-height:1.6;text-wrap:pretty}
+@media(max-width:620px){.tak-sek .wrap{padding-top:32px}.tak-g{grid-template-columns:1fr}}
+
 /* Det store billede */
 .ark-boks{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#16241D;color:#F3EEE2}
 .ark-boks[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -1737,6 +1746,11 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .betal dd{margin:0;font-weight:600;font-size:16px;line-height:1.35;color:var(--blaek);font-variant-numeric:tabular-nums}
 .betal .kopier{grid-column:2;grid-row:1/3;font:500 15px 'Source Sans 3',system-ui,sans-serif;color:#2F5A3C;background:none;border:1px solid rgba(47,90,60,.5);border-radius:999px;padding:8px 13px;cursor:pointer}
 .betal .kopier:hover,.betal .kopier.ok{background:#2F5A3C;color:#fff}
+body:has(.hop--5) section[id]:not(.moerk){scroll-margin-top:calc(var(--nb) + 74px)} /* luft mellem undermenuen og den lille overskrift */
+/* Fem genveje: den første fylder hele rækken, resten står to og to */
+.hop--5 a:first-child{grid-column:1/-1;border-right:0}
+.hop--5 a:nth-child(even){padding-left:0;border-right:1px solid rgba(120,90,50,.2)}
+.hop--5 a:nth-child(odd):not(:first-child){padding-left:18px;border-right:0}
 .h-mag:has(.hop) .gren{opacity:.09}
 .fold-i p a{color:#2F5A3C}
 .fold-i>.pil{color:#2F5A3C;font-weight:600;font-size:16px;text-decoration:none}

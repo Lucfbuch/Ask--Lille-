@@ -19,7 +19,7 @@ Siden er på dansk, med engelske og tyske versioner af forsiden, turistsiden og 
 - [Askø Digelag](https://askoe-lilleoe.dk/digelaget.html): Digelaget har ansvaret for digerne, der holder havet ude fra de lave dele af Askø.
 - [Pumpelaget Askø Kirkevig](https://askoe-lilleoe.dk/pumpelaget.html): Pumpelaget holder den gamle Kirkevig tør. Det hedder egentlig Landindvindingslaget Askø Kirkevig.
 - [Historie](https://askoe-lilleoe.dk/historie.html): Øernes historie fra 1231 til i dag
-- [Arkivet](https://askoe-lilleoe.dk/billedarkiv.html): Gamle billeder, avisudklip, bøger, fortællinger og film om øerne, med søgning og ti emner
+- [Museumsarkivet](https://askoe-lilleoe.dk/billedarkiv.html): Gamle billeder, avisudklip, bøger, fortællinger og film om øerne, med søgning og ti emner
 - [Kalender](https://askoe-lilleoe.dk/kalender.html): De næste arrangementer på øerne og alle Facebook-grupperne
 
 ## English and German

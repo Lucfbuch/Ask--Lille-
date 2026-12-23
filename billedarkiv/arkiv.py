@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arkivet (billedarkiv.html + en/ + de/) og de ti emner øverst på Historie.
+"""Museumsarkivet (billedarkiv.html + en/ + de/) og de ti emner øverst på Historie.
 
 billeder.json er listen over de billeder, der VISES. Kun billeder, vi må vise, må stå i den.
 ting.json er alt det andet: avisudklip, bøger, fortællinger, film, rapporter og museets sider. De ligger hos
@@ -66,7 +66,7 @@ REGLER = {
                r'|kaptajn|skibsfører|karbo|jørgensen|frederiksen|rasmussen|mænd|folketingsmedlem',
 }
 UI = {
-    'overskrift': ('Arkivet', 'The archive', 'Das Archiv'),
+    'overskrift': ('Museumsarkivet', 'The museum archive', 'Das Museumsarchiv'),
     'spm': ('Hvad vil du vide mere om?', 'What would you like to know more about?', 'Worüber möchtest du mehr wissen?'),
     'soeg': ('Søg i arkivet', 'Search the archive', 'Im Archiv suchen'),
     'felt': ('Søg gård, navn eller årstal', 'Search a name, place or year', 'Name, Ort oder Jahr suchen'),
