@@ -259,7 +259,7 @@ function byg(stil) {
   const jord = T.malLand({ px: lille ? 2048 : 4096, x0: TX0, z0: TZ0, str: TS, land: LAND, arealer: data.arealer, skov: data.skov, veje: VEJE, huse: HUSE, traeer: TRAEER, strand: set.strand, F, billedbog: S.billedbog, rektangel });
   const landGeo = saml(LAND.map(r => flade(r, 1.0))); { const lp = landGeo.attributes.position, lu = landGeo.attributes.uv; for (let i = 0; i < lp.count; i++) lu.setXY(i, (lp.getX(i) - TX0) / TS, 1 - (lp.getZ(i) - TZ0) / TS); }
   const landNet = new THREE.Mesh(landGeo, mat({ map: jord })); landNet.receiveShadow = true; scene.add(landNet);
-  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(0xffffff), S.aften ? 0 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
+  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(S.aften ? 0x55657c : 0xffffff), S.aften ? 0.7 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
 
   // veje, stier og moler
   const vej = new Samler();

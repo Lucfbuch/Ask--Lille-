@@ -128,6 +128,9 @@ for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
         import random; R0 = random.Random(5)
         for s in ('nord', 'syd', 'oest', 'vest'): l[s]['felter'] = [{'fra': round(R0.uniform(0.2, l[s]['bredde'] - 2), 1), 'bredde': round(R0.uniform(0.5, 1.7), 1), 'bund': round(b0, 1), 'top': round(b0 + R0.uniform(0.25, 0.7), 1), 'farve': R0.choice(['#dedbd1', '#e2dfd6', '#d3cfc3'])} for b0 in (0, 0, 0, 0.7, 1.2, 1.6)]
         for n, e in D2['shelters']['aaben_side'].items(): ud['huse'][n]['saerlig'] = 'shelter'; t = [float(q) for q in re.findall(r'-?\d+\.\d+', e)]; ud['huse'][n]['aabner'] = [(t[0] + t[2]) / 2, (t[1] + t[3]) / 2]
+# De tre huse ved plantagen på Lilleø er alle gule (Lucas 23/12-2026)
+for h in [ud['huse'].get(n) for n in ('543', '544', '545')] + [q for q in ud['nye'] if q.get('del') in (543, 544, 545)]:
+    if h and (h.get('murfarve') or 'del' not in h): h['murfarve'] = '#edcb6b'
 # Containerpladsen ved Sundsørevej (Lucas 23/12-2026): tre blå containere på en jordplads med haveaffald ud mod vandet
 blaa = iter(['#3f6fa8', '#2f5f9c', '#4a7db5'])
 for t in ud['ting']:
