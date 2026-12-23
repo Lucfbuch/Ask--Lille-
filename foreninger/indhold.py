@@ -1,7 +1,8 @@
 """Teksterne til foreningernes undersider på dansk, engelsk og tysk.
 
 Hver forening har: fil (sidens navn), gruppe (hvor den står på Øbo), navn, kort (linjen på Øbo),
-lede og afsnit (overskrift + tekst). fold=True gør et afsnit til en folder, man åbner med plusset.
+lede og afsnit (overskrift + tekst). top er billedet øverst (med det punkt i billedet, der skal blive i udsnittet), foto er billedet ved et afsnit, og side er
+billederne ved siden af folderne: (filnavn i images/ uden endelse, billedtekst på tre sprog). fold=True gør et afsnit til en folder, man åbner med plusset.
 {BESTYRELSE}, {VEDTAEGTER} og {DOKUMENTER} fyldes ud fra foreninger/beboerforeningen.json.
 Skriv ingen navne, priser eller datoer ind for andre end Beboerforeningen: de har deres egne sider.
 """
@@ -16,6 +17,8 @@ FORENINGER = [
     # ------------------------------------------------------------------ ALB
     dict(
         fil='beboerforeningen', gruppe='top',
+        top=('skolen', dict(da='Beboerhuset i den gamle skole på Askø', en='The community house in the old school on Askø', de='Das Gemeinschaftshaus in der alten Schule auf Askø'), '50% 62%'),
+        side=[('faellesskab/02', dict(da='Fællesspisning ved skolen', en='Communal dinner at the school', de='Gemeinsames Essen an der Schule')), ('faellesskab/04', dict(da='Langbord i festteltet', en='Long tables in the marquee', de='Lange Tische im Festzelt')), ('shelter', dict(da='De to sheltere', en='The two shelters', de='Die zwei Shelter'))],
         navn=dict(da='Askø/Lilleø Beboerforening', en='The residents’ association', de='Der Bewohnerverein'),
         liste=dict(da='Askø/Lilleø Beboerforening (ALB)', en='The residents’ association (ALB)', de='Der Bewohnerverein (ALB)'),
         label=dict(da='Forening · ALB', en='Association · ALB', de='Verein · ALB'),
@@ -27,7 +30,7 @@ FORENINGER = [
             en='Askø/Lilleø Beboerforening is for everyone with a house on the islands, year-round residents and summer house owners alike. It organises the year’s shared events, rents out bikes, shelters and rooms, and speaks for the islands with the municipality.',
             de='Askø/Lilleø Beboerforening ist für alle mit einem Haus auf den Inseln, ob fest wohnend oder mit Sommerhaus. Der Verein organisiert die gemeinsamen Veranstaltungen, vermietet Fahrräder, Shelter und Zimmer und vertritt die Inseln gegenüber der Kommune.'),
         afsnit=[
-            dict(id='om',
+            dict(id='om', foto=('faellesskab/07', dict(da='Dans på pladsen', en='Dancing in the square', de='Tanz auf dem Platz')),
                  h=dict(da='Hvad foreningen laver', en='What the association does', de='Was der Verein macht'),
                  da='<p>Beboerforeningen er den ældste forening på øerne, hvis man ser bort fra menighedsrådet. Formålet er at styrke fællesskabet med kulturelle arrangementer, fælles ture og fester. Sommerudflugten, æbleplukket, julebankoen og fællesspisningerne er foreningens.</p><p>Foreningen har også kontakten til Lolland Kommune, når det gælder kultur og fritid, park og vej og ældre og sundhed.</p>',
                  en='<p>The residents’ association is the oldest association on the islands, apart from the parish council. Its purpose is to strengthen the community through cultural events, shared trips and parties. The summer outing, the apple picking, the Christmas bingo and the communal dinners are all the association’s.</p><p>The association is also the islands’ contact with Lolland Municipality on culture and leisure, parks and roads, and care for the elderly.</p>',
@@ -81,6 +84,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ ASG
     dict(
         fil='grundejerforeningen', gruppe='top',
+        top=('sommerhus-strandvig', dict(da='Sommerhuse i Askø Strandvig', en='Summer houses in Askø Strandvig', de='Sommerhäuser in Askø Strandvig'), '50% 58%'),
         navn=dict(da='Askø Strandvig Grundejerforening', en='The landowners’ association', de='Der Grundbesitzerverein'),
         liste=dict(da='Askø Strandvig Grundejerforening (ASG)', en='The landowners’ association (ASG)', de='Der Grundbesitzerverein (ASG)'),
         label=dict(da='Forening · ASG', en='Association · ASG', de='Verein · ASG'),
@@ -91,12 +95,12 @@ FORENINGER = [
             de='Askø Strandvig Grundejerforening kümmert sich um das Sommerhausgebiet Askø Strandvig: Straßen, Kanalisation, Kläranlage, Dränage und Gemeinschaftsflächen. Das Wasserwerk gehört dazu und versorgt ganz Askø mit Wasser.'),
         knap=dict(href=ASG, da='Gå til askoe-nyt.dk', en='Go to askoe-nyt.dk', de='Zu askoe-nyt.dk'),
         afsnit=[
-            dict(id='om',
+            dict(id='om', foto=('front-badebro', dict(da='Badebroen en stille aften', en='The bathing jetty on a calm evening', de='Der Badesteg an einem stillen Abend')),
                  h=dict(da='Hvad foreningen laver', en='What the association does', de='Was der Verein macht'),
                  da='<p>Foreningen opstod, da den gamle Kirkevig blev udstykket til sommerhusgrunde i 1967. Der er omkring 260 grunde. Foreningen står for stamvejene, kloakken, rensningsanlægget og drænene i Askø Strandvig og for fritidshusene på nordsiden af Østerhovedvej. Til hverdag bliver der slået græs på fællesarealerne og passet badebro.</p><p>Bestyrelsen tager sig også af lokalplaner, ansøgninger og dispensationer og er en stemme i de lokale sager, fx færgen og internettet.</p>',
                  en='<p>The association was formed when the old bay Kirkevig was divided into summer house plots in 1967. There are about 260 plots. The association is responsible for the main roads, the sewers, the sewage plant and the drains in Askø Strandvig, and for the holiday homes on the north side of Østerhovedvej. From day to day it mows the shared green areas and looks after the bathing jetty.</p><p>The board also deals with local plans, applications and exemptions, and has a say in local matters such as the ferry and the internet connection.</p>',
                  de='<p>Der Verein entstand, als die alte Bucht Kirkevig 1967 in Sommerhausgrundstücke aufgeteilt wurde. Es gibt rund 260 Grundstücke. Der Verein ist für die Hauptwege, die Kanalisation, die Kläranlage und die Dränage in Askø Strandvig zuständig, ebenso für die Ferienhäuser an der Nordseite des Østerhovedvej. Im Alltag wird auf den Gemeinschaftsflächen Gras gemäht und der Badesteg gepflegt.</p><p>Der Vorstand kümmert sich auch um Bebauungspläne, Anträge und Ausnahmen und hat eine Stimme in örtlichen Fragen wie der Fähre und dem Internet.</p>'),
-            dict(id='anlaeg',
+            dict(id='anlaeg', foto=('boern-legeplads', dict(da='Naturlegepladsen ved Nordstranden', en='The nature playground at Nordstranden', de='Der Naturspielplatz am Nordstrand')),
                  h=dict(da='Rensningsanlæg og legeplads', en='Sewage plant and playground', de='Kläranlage und Spielplatz'),
                  da='<p>I 2011 blev rensningsanlægget bygget om til et moderne biologisk anlæg, og grundejerne betalte selv.</p><p>Naturlegepladsen ved Nordstranden stod færdig i 2014. Den er betalt med støtte fra staten, og den er ikke kun for grundejerne. Alle må bruge den.</p>',
                  en='<p>In 2011 the sewage plant was rebuilt as a modern biological plant, paid for by the landowners themselves.</p><p>The nature playground at Nordstranden was finished in 2014. It was paid for with a government grant, and it is not just for the landowners. Everyone is welcome to use it.</p>',
@@ -127,6 +131,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ Købmanden
     dict(
         fil='koebmandens-foreninger', gruppe='butik',
+        top=('koebmand/02', dict(da='Ved disken i købmanden', en='At the counter in the shop', de='An der Theke im Laden'), '50% 56%'),
         navn=dict(da='Købmandens foreninger', en='The village shop associations', de='Die Vereine des Kaufmannsladens'),
         label=dict(da='Foreninger · Butik', en='Associations · Shop', de='Vereine · Laden'),
         kort=dict(da='Drives af frivillige. Du kan også give en hånd.', en='Run by volunteers. You can lend a hand too.', de='Von Freiwilligen betrieben. Du kannst auch mithelfen.'),
@@ -136,17 +141,17 @@ FORENINGER = [
             de='Hinter dem Kaufmannsladen auf Askø stehen zwei Vereine. Askø Butiksforening gehört das Haus, und die Genossenschaft Askø Købmand betreibt den Laden mit Freiwilligen.'),
         knap=dict(href=KOEB, da='Gå til askoe-koebmand.dk', en='Go to askoe-koebmand.dk', de='Zu askoe-koebmand.dk'),
         afsnit=[
-            dict(id='butiksforeningen',
+            dict(id='butiksforeningen', foto=('koebmand/01', dict(da='Købmanden på Konemadevej', en='The shop on Konemadevej', de='Der Laden am Konemadevej')),
                  h=dict(da='Askø Butiksforening', en='Askø Butiksforening', de='Askø Butiksforening'),
                  da='<p>Da Brugsen lukkede i 1983, blev butiksforeningen stiftet. Siden har den ejet huset, holdt det ved lige og lejet det ud som købmandsbutik. Foreningen ejer også det faste inventar og har fået penge fra fonde til blandt andet solceller og fryserum.</p><p>Alle grunde i Askø Strandvig Grundejerforening er automatisk medlem, og de fleste fastboende og andre sommerhusejere er også med.</p>',
                  en='<p>When the co-op closed in 1983, Butiksforeningen was founded. Since then it has owned the building, maintained it and let it as a village shop. It also owns the fixtures and has received grants from foundations for solar panels and a freezer room, among other things.</p><p>Every plot in the landowners’ association is automatically a member, and most year-round residents and other summer house owners have joined too.</p>',
                  de='<p>Als der Konsum 1983 schloss, wurde Butiksforeningen gegründet. Seitdem gehört dem Verein das Haus, er hält es instand und vermietet es als Kaufmannsladen. Ihm gehört auch die feste Einrichtung, und er hat Mittel aus Stiftungen bekommen, unter anderem für Solarzellen und einen Tiefkühlraum.</p><p>Alle Grundstücke im Grundbesitzerverein sind automatisch Mitglied, und die meisten fest Wohnenden und anderen Sommerhausbesitzer sind es auch.</p>'),
-            dict(id='andelsforeningen',
+            dict(id='andelsforeningen', foto=('koebmand/03', dict(da='Inde i butikken', en='Inside the shop', de='Im Laden')),
                  h=dict(da='Andelsforeningen Askø Købmand', en='The cooperative Askø Købmand', de='Die Genossenschaft Askø Købmand'),
                  da='<p>Andelsforeningen blev stiftet i 2010 og lejer huset af butiksforeningen. Pengene til det første varelager kom fra salg af andelsbeviser, hjulpet på vej af en arbejdsgruppe og en midlertidig iscafé.</p><p>Siden har butikken været drevet af frivillige, der ikke får løn, både fastboende og sommerhusfolk. Der er åbent hele året, med færre varer og kortere åbningstid om vinteren. Hvor meget der er åbent, afhænger af, hvor mange frivillige der er.</p>',
                  en='<p>The cooperative was founded in 2010 and rents the building from Butiksforeningen. The money for the first stock came from selling shares, helped along by a working group and a temporary ice cream café.</p><p>Since then the shop has been run by unpaid volunteers, both year-round residents and summer house owners. It is open all year, with fewer goods and shorter hours in winter. How much it is open depends on how many volunteers there are.</p>',
                  de='<p>Die Genossenschaft wurde 2010 gegründet und mietet das Haus von Butiksforeningen. Das Geld für das erste Warenlager kam aus dem Verkauf von Anteilscheinen, unterstützt von einer Arbeitsgruppe und einem vorübergehenden Eiscafé.</p><p>Seitdem wird der Laden von unbezahlten Freiwilligen betrieben, fest Wohnenden wie Sommerhausbesitzern. Er ist das ganze Jahr geöffnet, im Winter mit weniger Waren und kürzeren Öffnungszeiten. Wie lange geöffnet ist, hängt davon ab, wie viele Freiwillige es gibt.</p>'),
-            dict(id='vaer-med',
+            dict(id='vaer-med', foto=('koebmand/08', dict(da='Frivillige i butikken ved juletid', en='Volunteers in the shop at Christmas', de='Freiwillige im Laden zur Weihnachtszeit')),
                  h=dict(da='Sådan kan du være med', en='How you can take part', de='So kannst du mitmachen'),
                  da='<p>Alle kan købe et andelsbevis, uanset om man bor fast på øen, har sommerhus eller bare er på besøg. Så er du med til at holde liv i butikken. Du kan også give en hånd som frivillig. Kig forbi, og sig hej.</p><p>Åbningstider, varer og andelsbeviser står på <a href="' + KOEB + '">købmandens egen hjemmeside</a>.</p>',
                  en='<p>Anyone can buy a share, whether you live on the island, own a summer house or are just visiting. That way you help keep the shop going. You can also lend a hand as a volunteer. Drop by and say hello.</p><p>Opening hours, goods and shares are on <a href="' + KOEB + '">the shop’s own website</a> (in Danish).</p>',
@@ -160,6 +165,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ Sognet
     dict(
         fil='sognet', gruppe='butik',
+        top=('kirke', dict(da='Askø Kirke set fra marken', en='Askø Church seen from the field', de='Die Kirche von Askø vom Feld aus'), '50% 38%'),
         navn=dict(da='Askø-Lilleø Sogn', en='Askø-Lilleø Parish', de='Kirchengemeinde Askø-Lilleø'),
         label=dict(da='Kirke · Menighedsråd', en='Church · Parish council', de='Kirche · Gemeinderat'),
         kort=dict(da='Askø Kirke, gudstjenester og kirkelige arrangementer.', en='Askø Church, services and church events.', de='Die Kirche von Askø, Gottesdienste und Veranstaltungen.'),
@@ -169,7 +175,7 @@ FORENINGER = [
             de='Der Kirchengemeinderat kümmert sich um die Kirche von Askø und steht hinter den Gottesdiensten und Veranstaltungen in der Kirche.'),
         knap=dict(href='https://sogn.dk/askoe', da='Gå til sogn.dk/askoe', en='Go to sogn.dk/askoe', de='Zu sogn.dk/askoe'),
         afsnit=[
-            dict(id='sognet',
+            dict(id='sognet', foto=('kirkesti', dict(da='Kirkestien', en='The church path', de='Der Kirchweg')),
                  h=dict(da='Sognet', en='The parish', de='Die Gemeinde'),
                  da='<p>Askø og Lilleø er ét sogn. Det hører til Bandholm-Askø Pastorat i Maribo Domprovsti, Lolland-Falsters Stift, og deler præst med Bandholm på Lolland.</p>',
                  en='<p>Askø and Lilleø are one parish. It belongs to the pastorate of Bandholm-Askø in the deanery of Maribo, in the diocese of Lolland-Falster, and shares its priest with Bandholm on Lolland.</p>',
@@ -179,7 +185,7 @@ FORENINGER = [
                  da='<p>Kalenderen over gudstjenester og arrangementer står på <a href="https://sogn.dk/askoe">sognets egen side</a>. Der står også, hvem der sidder i <a href="https://sogn.dk/askoe/menighedsraad/">menighedsrådet</a>.</p><p>Vil du i kontakt med sognet, så skriv til <a href="mailto:askoe.sogn@km.dk">askoe.sogn@km.dk</a>.</p>',
                  en='<p>The calendar of services and events is on <a href="https://sogn.dk/askoe">the parish’s own page</a> (in Danish). It also shows who sits on <a href="https://sogn.dk/askoe/menighedsraad/">the parish council</a>.</p><p>To get in touch with the parish, write to <a href="mailto:askoe.sogn@km.dk">askoe.sogn@km.dk</a>.</p>',
                  de='<p>Der Kalender mit Gottesdiensten und Veranstaltungen steht auf <a href="https://sogn.dk/askoe">der Seite der Gemeinde</a> (auf Dänisch). Dort steht auch, wer im <a href="https://sogn.dk/askoe/menighedsraad/">Kirchengemeinderat</a> sitzt.</p><p>Die Gemeinde erreichst du unter <a href="mailto:askoe.sogn@km.dk">askoe.sogn@km.dk</a>.</p>'),
-            dict(id='kirken',
+            dict(id='kirken', foto=('oebo-kirke-sne', dict(da='Askø Kirke i sne', en='Askø Church in the snow', de='Die Kirche von Askø im Schnee')),
                  h=dict(da='Askø Kirke', en='Askø Church', de='Die Kirche von Askø'),
                  da='<p>Den lille hvidkalkede kirke blev bygget omkring år 1500 som anneks til Fejø Kirke. Dengang lå den tæt ved bredden af den åbne Kirkevig, kun to meter over havet. Under stormfloden i 1872 søgte folk tilflugt i kirketårnet.</p><p><a href="{P}historie.html">Læs mere om øernes historie</a>.</p>',
                  en='<p>The small whitewashed church was built around 1500 as an annexe to Fejø Church. Back then it stood close to the shore of the open bay Kirkevig, only two metres above the sea. During the storm surge of 1872 people took refuge in the church tower.</p><p><a href="historie.html">Read more about the islands’ history</a>.</p>',
@@ -188,6 +194,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ Sejlklubben
     dict(
         fil='sejlklubben', gruppe='havn',
+        top=('hero-havn', dict(da='Askø Havn en stille morgen', en='Askø harbour on a calm morning', de='Der Hafen von Askø an einem stillen Morgen'), '50% 62%'),
         navn=dict(da='Askø Sejlklub', en='Askø Sejlklub', de='Askø Sejlklub'),
         liste=dict(da='Askø Sejlklub', en='Askø Sejlklub, the sailing club', de='Askø Sejlklub, der Segelclub'),
         label=dict(da='Forening · Havn', en='Association · Harbour', de='Verein · Hafen'),
@@ -198,17 +205,17 @@ FORENINGER = [
             de='Der Segelclub kümmert sich um den Hafen von Askø. Der Club stellt den Hafenmeister, und seine Mitglieder halten den Hafen das ganze Jahr über in Ordnung.'),
         knap=dict(href=SEJL, da='Gå til askø-sejlklub.dk', en='Go to askø-sejlklub.dk', de='Zu askø-sejlklub.dk'),
         afsnit=[
-            dict(id='klubben',
+            dict(id='klubben', foto=('standerhejsning-hd', dict(da='Standerhejsning ved klubhuset', en='Raising the burgee at the clubhouse', de='Standerhissen am Clubhaus')),
                  h=dict(da='Klubben', en='The club', de='Der Club'),
                  da='<p>Askø Sejlklub blev stiftet den 24. maj 1980 af Aage Jørgensen, Bjørn Karbo og Erwin Keincke. Klubbens logo er tegnet af Bjarke Karbo. Bestyrelsen har tre medlemmer, som vælges på generalforsamlingen om foråret.</p>',
                  en='<p>Askø Sejlklub was founded on 24 May 1980 by Aage Jørgensen, Bjørn Karbo and Erwin Keincke. The club’s logo was drawn by Bjarke Karbo. The board has three members, elected at the annual general meeting in spring.</p>',
                  de='<p>Askø Sejlklub wurde am 24. Mai 1980 von Aage Jørgensen, Bjørn Karbo und Erwin Keincke gegründet. Das Logo des Clubs stammt von Bjarke Karbo. Der Vorstand hat drei Mitglieder, die im Frühjahr auf der Jahresversammlung gewählt werden.</p>'),
-            dict(id='havnen',
+            dict(id='havnen', foto=('havn-broer', dict(da='Broerne i Askø Havn', en='The jetties in Askø harbour', de='Die Stege im Hafen von Askø')),
                  h=dict(da='Havnen', en='The harbour', de='Der Hafen'),
                  da='<p>Askø Havn hører under Lolland Havne. Siden 1. juli 2013 har sejlklubben haft opgaven som havnefoged. Der er 17 pladser til sejlbåde og 43 til mindre både og joller, og havnehuset fra 2009 står åbent for gæstesejlere.</p><p><a href="{P}sejlere.html">Alt om havnen for sejlere</a>.</p>',
                  en='<p>Askø Harbour is part of Lolland Havne, the municipal harbours. Since 1 July 2013 the sailing club has acted as harbour master. There are 17 berths for sailing boats and 43 for smaller boats and dinghies, and the harbour house from 2009 is open to visiting sailors.</p><p><a href="sejlere.html">Everything about the harbour for sailors</a>.</p>',
                  de='<p>Der Hafen von Askø gehört zu Lolland Havne, den Häfen der Kommune. Seit dem 1. Juli 2013 stellt der Segelclub den Hafenmeister. Es gibt 17 Plätze für Segelboote und 43 für kleinere Boote und Jollen, und das Hafenhaus von 2009 steht Gastseglern offen.</p><p><a href="sejlere.html">Alles über den Hafen für Segler</a>.</p>'),
-            dict(id='aaret',
+            dict(id='aaret', foto=('havnehuset', dict(da='Havnehuset', en='The harbour house', de='Das Hafenhaus')),
                  h=dict(da='Årets gang', en='The club’s year', de='Das Jahr im Club'),
                  da='<p>Om foråret er der standerhejsning og generalforsamling, og bagefter giver klubben frokost. Sæsonen slutter om efteråret med standerstrygning og gule ærter. En eller to gange om året mødes medlemmerne til arbejdsdag, hvor der bliver repareret og malet.</p>',
                  en='<p>In spring the club hoists its pennant and holds its annual meeting, followed by lunch on the club. The season ends in autumn, when the pennant is lowered and the members eat yellow split pea soup together. Once or twice a year the members meet for a working day of repairs and painting.</p>',
@@ -222,6 +229,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ Jagtforeningen
     dict(
         fil='jagtforeningen', gruppe='havn',
+        top=('mosaik-fasan', dict(da='En fasankok i græsset', en='A cock pheasant in the grass', de='Ein Fasanenhahn im Gras'), '50% 22%'),
         navn=dict(da='Askø Jagtforening', en='Askø Jagtforening', de='Askø Jagtforening'),
         label=dict(da='Forening · Jagt', en='Association · Hunting', de='Verein · Jagd'),
         kort=dict(da='For øens jægere.', en='For the island’s hunters.', de='Für die Jäger der Insel.'),
@@ -244,6 +252,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ Digelaget
     dict(
         fil='digelaget', gruppe='vand',
+        top=('vinter', dict(da='Kysten en vinterdag', en='The coast on a winter day', de='Die Küste an einem Wintertag'), '50% 60%'),
         navn=dict(da='Askø Digelag', en='Askø Digelag', de='Askø Digelag'),
         liste=dict(da='Askø Digelag', en='Askø Digelag', de='Askø Digelag'),
         label=dict(da='Lag · Diger', en='Guild · Dikes', de='Verband · Deiche'),
@@ -272,6 +281,7 @@ FORENINGER = [
     # ------------------------------------------------------------------ Pumpelaget
     dict(
         fil='pumpelaget', gruppe='vand',
+        top=('vinter-sommerhuse', dict(da='Sommerhuse i sne i Askø Strandvig', en='Summer houses in the snow in Askø Strandvig', de='Sommerhäuser im Schnee in Askø Strandvig'), '50% 72%'),
         navn=dict(da='Pumpelaget Askø Kirkevig', en='Pumpelaget Askø Kirkevig', de='Pumpelaget Askø Kirkevig'),
         label=dict(da='Lag · Afvanding', en='Guild · Drainage', de='Verband · Entwässerung'),
         kort=dict(da='Afvander de lave arealer ved Kirkevig.', en='Drains the low-lying land at Kirkevig.', de='Entwässert die tiefen Flächen bei Kirkevig.'),
