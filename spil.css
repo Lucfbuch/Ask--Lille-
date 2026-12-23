@@ -66,7 +66,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .spil-hav .spil-regler{gap:12px}.spil-strand .spil-regler{gap:14px;font-size:15px}.spil-hav .spil-regler img{height:44px}
 .hav-vej{top:66px;width:calc(100% - 32px);font-size:14px;height:22px}
 .hav-boss{top:96px;right:12px;padding:6px 14px 11px}
-.spil-boble{font-size:16px;padding:7px 12px 8px}
+.spil-boble{font-size:16px;padding:7px 12px 8px;max-width:min(250px,56vw)}
 .spil-alle{margin-top:8px}
 .vaet-tegning{margin-top:10px}.vaet-tegning img{width:min(230px,80%)}
 .spil-hud .hav-min{padding:0 14px 0 11px;gap:6px}}

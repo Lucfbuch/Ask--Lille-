@@ -1,0 +1,43 @@
+/* Renovér et sommerhus (sommerhus.html, en/ og de/). Resten af udseendet kommer fra aeblespil.css og spil.css */
+.spil-sommerhus{background:#0e5f8c}
+.spil-sommerhus .spil-tegnet{gap:18px}
+.spil-sommerhus .spil-tegnet img{height:84px;border-radius:10px}
+.spil-sommerhus .spil-tegnet li{max-width:140px}
+.spil-sommerhus .spil-point img{border-radius:50%}
+.spil-sommerhus .spil-point b{min-width:1.9em}
+/* Panelet med valgene: under billedet på en telefon på højkant, til højre på en bred skærm */
+.sh-dok{position:absolute;left:0;right:0;bottom:0;height:var(--dok,300px);box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px 12px 14px;background:#FBF8F1;box-shadow:0 -3px 16px rgba(20,41,20,.22);color:#21352B;z-index:1}
+.sh-dok[hidden]{display:none}
+.sh-tom>*{visibility:hidden}
+.sh-side .sh-dok{left:auto;top:0;width:var(--dok,330px);height:auto;padding:16px 16px 18px;gap:12px;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
+.sh-side.koerer .spil-hud{right:calc(var(--dok,330px) + 16px)}
+/* Slutskærmen lægger sig, hvor panelet var, så man stadig kan se sit hus */
+.spil-sommerhus .spil-slut{left:0;top:auto;bottom:0;transform:none;width:100%;min-height:var(--dok,300px);padding:18px 20px 18px;border-radius:0;box-shadow:0 -3px 16px rgba(20,41,20,.22);animation:sh-ind .3s ease-out;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.spil-sommerhus .spil-slut[hidden]{display:none}
+.sh-side .spil-slut{left:auto;right:0;top:0;width:var(--dok,330px);min-height:0;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
+@keyframes sh-ind{from{opacity:0}to{opacity:1}}
+.sh-faner{display:flex;justify-content:space-between;gap:4px}
+.sh-fane{position:relative;flex:0 1 46px;aspect-ratio:1;min-width:0;padding:0;border:2px solid #D9CDB4;border-radius:50%;background:#EFE6D3;color:#21352B;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}
+.sh-fane svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sh-fane[aria-selected=true]{background:#21352B;border-color:#21352B;color:#FBF8F1}
+.sh-fane.lavet::after{content:"";position:absolute;right:-4px;top:-4px;width:15px;height:15px;border-radius:50%;border:2px solid #FBF8F1;background:#3F6A2C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.5 2.5 5-5.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.sh-hoved{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
+.spil-sommerhus .sh-dok h2.sh-titel{margin:0;font:600 22px/1.1 'Source Serif 4',Georgia,serif;max-width:none;color:inherit}
+.sh-faerdig.spil-knap{margin:0;padding:8px 22px 9px;font-size:16px;min-height:42px}
+.sh-valg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 10px;align-content:start;flex:1;min-height:0}
+.sh-side .sh-valg{grid-template-columns:repeat(2,1fr);gap:14px 12px}.sh-side .sh-brik{font-size:15.5px;gap:5px}
+.sh-brik{width:100%;max-width:var(--bb,none);justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:none;color:inherit;font:600 14px/1.15 'Source Sans 3',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh-bil{position:relative;display:block;width:100%;aspect-ratio:3/2;border-radius:11px;background:#EFE6D3 url(images/spil/sommerhus/valg.webp?v=1) 0 0/600% 300%;box-shadow:inset 0 0 0 1px rgba(33,53,43,.16);transition:transform .15s}
+.sh-farve .sh-bil{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 1px,transparent 1px 12%),linear-gradient(rgba(255,255,255,.14),rgba(0,0,0,.08));background-size:auto;background-color:var(--f)}
+.sh-brik[aria-pressed=true] .sh-bil{box-shadow:0 0 0 2px #FBF8F1,0 0 0 5px #B23425}
+.sh-brik[aria-pressed=true] .sh-bil::after{content:"";position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:#B23425 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.5 2.5 5-5.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.sh-brik span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.sh-fane:focus-visible,.sh-brik:focus-visible .sh-bil{outline:3px solid #1B5FA8;outline-offset:3px}
+.sh-brik:focus{outline:0}
+@media(hover:hover){.sh-fane:hover{transform:translateY(-2px)}.sh-brik:hover .sh-bil{transform:translateY(-2px)}}
+@media(max-height:600px){.sh-side .sh-valg{grid-template-columns:repeat(3,1fr);gap:8px}.sh-side .sh-brik{font-size:13.5px;gap:3px}}
+@media(max-height:460px){.sh-side .sh-dok{padding:10px 12px;gap:7px}.sh-side .sh-valg{gap:6px 8px}.sh-brik{font-size:12.5px;gap:2px}.sh-titel{font-size:18px}.sh-hoved{min-height:32px}.sh-fane{flex-basis:36px}}
+@media(prefers-reduced-motion:reduce){.sh-fane,.sh-bil{transition:none}}
+/* Lave skærme: slutskærmen strammes, så knapperne kan være der */
+@media(max-height:600px){.spil-sommerhus .spil-slut{padding:10px 16px 12px;overflow-y:auto;max-height:100%}.spil-sommerhus .spil-slut h2{font-size:23px}.spil-sommerhus .spil-slut p{font-size:15.5px}.spil-sommerhus .spil-aebler{margin:5px 0 2px}.spil-sommerhus .spil-aebler img{width:38px;height:38px}
+.spil-sommerhus .spil-panel p.spil-vidste{margin-top:7px;padding-top:7px;font-size:14.5px;line-height:1.3}.spil-sommerhus .spil-slut .spil-raekke{margin-top:9px;gap:8px}.spil-sommerhus .spil-slut .spil-knap{min-height:42px;padding:7px 16px;font-size:16px}}

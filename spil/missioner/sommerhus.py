@@ -1,0 +1,20 @@
+"""Renovér et sommerhus: tekster og det, siden bygges med. Se LAESMIG.md. Selve missionen ligger i sommerhus.js."""
+M = dict(
+    v_js=1, v_css=1, v_billeder=1,
+    ikon='sommerhus/ikon',
+    da=dict(titel='Renovér et sommerhus', beskr='En mission med Askør og Lilleør. Det gamle sommerhus på Askø er til salg. Mal det, læg nyt tag og lav haven, som du vil have den.',
+            ind='Det gamle sommerhus bag diget er til salg. Gør det til dit eget.',
+            regler=[('sommerhus/regel1', 'Huset er slidt'), ('sommerhus/regel2', 'Lav det, som du vil')],
+            hvem='Hvem flytter ind?', pc='Klik på det, du vil lave om. Du kan vælge om lige så tit, du vil.', mobil='Tryk på det, du vil lave om. Du kan vælge om lige så tit, du vil.',
+            point='Lavet'),
+    en=dict(titel='Do up a summer house', beskr='A mission with Askør and Lilleør. The old summer house on Askø is for sale. Paint it, give it a new roof and make the garden your own.',
+            ind='The old summer house behind the dike is for sale. Make it your own.',
+            regler=[('sommerhus/regel1', 'The house is worn'), ('sommerhus/regel2', 'Make it yours')],
+            hvem='Who is moving in?', pc='Click what you want to change. You can change your mind as often as you like.', mobil='Tap what you want to change. You can change your mind as often as you like.',
+            point='Done'),
+    de=dict(titel='Ein Sommerhaus herrichten', beskr='Eine Mission mit Askør und Lilleør. Das alte Sommerhaus auf Askø steht zum Verkauf. Streich es, deck das Dach neu und gestalte den Garten, wie du magst.',
+            ind='Das alte Sommerhaus hinter dem Deich steht zum Verkauf. Mach es zu deinem.',
+            regler=[('sommerhus/regel1', 'Das Haus ist alt'), ('sommerhus/regel2', 'Mach es, wie du magst')],
+            hvem='Wer zieht ein?', pc='Klick auf das, was du ändern willst. Du kannst dich so oft umentscheiden, wie du magst.', mobil='Tipp auf das, was du ändern willst. Du kannst dich so oft umentscheiden, wie du magst.',
+            point='Fertig'),
+)
