@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arkivet (billedarkiv.html + en/ + de/) og de ti emner øverst på Historie.
+"""Museumsarkivet (billedarkiv.html + en/ + de/) og de ti emner øverst på Historie.
 
 billeder.json er listen over de billeder, der VISES. Kun billeder, vi må vise, må stå i den.
 ting.json er alt det andet: avisudklip, bøger, fortællinger, film, rapporter og museets sider. De ligger hos
@@ -66,7 +66,7 @@ REGLER = {
                r'|kaptajn|skibsfører|karbo|jørgensen|frederiksen|rasmussen|mænd|folketingsmedlem',
 }
 UI = {
-    'overskrift': ('Arkivet', 'The archive', 'Das Archiv'),
+    'overskrift': ('Museumsarkivet', 'The museum archive', 'Das Museumsarchiv'),
     'spm': ('Hvad vil du vide mere om?', 'What would you like to know more about?', 'Worüber möchtest du mehr wissen?'),
     'soeg': ('Søg i arkivet', 'Search the archive', 'Im Archiv suchen'),
     'felt': ('Søg gård, navn eller årstal', 'Search a name, place or year', 'Name, Ort oder Jahr suchen'),
@@ -81,6 +81,8 @@ UI = {
     'tegning': ('Tegning', 'Drawing', 'Zeichnung'),
     'postkort': ('Postkort', 'Postcard', 'Postkarte'),
     'ukendt': ('fotograf ukendt', 'photographer unknown', 'Fotograf unbekannt'),
+    'fra': ('Fra', 'From', 'Vom'),
+    'findes': ('Findes hos', 'Kept at', 'Liegt im'),
     'laes': ('Læs hos', 'Read at', 'Lesen bei'),
     'se': ('Se hos', 'Watch at', 'Ansehen bei'),
     'dansk': ('', ' (in Danish)', ' (auf Dänisch)'),
@@ -227,18 +229,25 @@ def billede(b, s):
 
 
 def ting(b, s):
-    """Et kort, der fører ud til den, der ejer teksten eller filmen. Kun vores egne ord, aldrig kopieret tekst."""
+    """Et kort, der fører til teksten eller filmen: hos os selv eller hos den, der ejer den."""
     i, a = LANG.index(s), aar(b, s)
     tekst = f'<span class="ak-d">{esc(paa(b["tekst"], s)[0])}</span>' if b.get('tekst') else ''
-    hvor = f'{ui("se" if b["art"] == "film" else "laes", s)} {b["kilde"]}{ui("dansk", s)}'
+    link = b.get('link')
+    egen = link and not link.startswith('http')  # museets filer og tekster ligger hos os selv
+    if not link: hvor = f'{ui("findes", s)} {b["kilde"]}'
+    elif egen: hvor = f'{ui("fra", s)} {b["kilde"]}{ui("dansk", s)}'
+    else: hvor = f'{ui("se" if b["art"] == "film" else "laes", s)} {b["kilde"]}{ui("dansk", s)}'
     foerst, _, sidst = hvor.rpartition(' ')  # pilen må ikke stå alene på en linje
+    pil = f'<span aria-hidden="true"> {"→" if egen else "↗"}</span>' if link else ''
     navn = ARTER[b['art']][0][i]
     hl = '' if s == 'da' else ' hreflang="da"'
     maerke = f'<i>{esc(a.split("–")[0])}</i>' if a else ''
-    return (f'<a class="ak ak-p" href="{esc(b["link"])}"{hl} data-art="{b["art"]}" data-emne="{" ".join(b["tema"])}" data-ord="{esc(emneord(b, s))}">'
+    # Uden link er kortet en henvisning: vi må ikke lægge teksten ud, og den ligger ikke andre steder på nettet
+    start = f'<a class="ak ak-p" href="{SPROG[s] if egen else ""}{esc(link)}"{hl}' if link else '<div class="ak ak-p ak-u"'
+    return (f'{start} data-art="{b["art"]}" data-emne="{" ".join(b["tema"])}" data-ord="{esc(emneord(b, s))}">'
             f'<span class="ak-b" aria-hidden="true"><span class="ak-ark ak-{b["art"]}">{maerke}</span></span>'
             f'<span class="ak-m">{navn}{" · " + esc(a) if a else ""}</span>'
-            f'<b>{esc(paa(b["titel"], s)[0])}</b>{tekst}<span class="ak-h">{esc(foerst)} <span class="ak-pil">{esc(sidst)}<span aria-hidden="true"> ↗</span></span></span></a>')
+            f'<b>{esc(paa(b["titel"], s)[0])}</b>{tekst}<span class="ak-h">{esc(foerst)} <span class="ak-pil">{esc(sidst)}{pil}</span></span>{"</a>" if link else "</div>"}')
 
 
 def soegefelt(s):

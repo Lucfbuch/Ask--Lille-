@@ -1585,6 +1585,7 @@ section.ind{padding:34px 0 64px}
 .ak-ark{width:100%;height:84%;display:flex;flex-direction:column;gap:9px;padding:15px 16px;background:#FFFDF7;box-shadow:0 2px 14px rgba(60,40,20,.16);transition:transform .25s ease}
 .ak:hover .ak-ark{transform:translateY(-5px)}
 .ak-ark i{font:600 26px/1 'Source Serif 4',Georgia,serif;color:var(--aeble-moerk);white-space:nowrap;font-variant-numeric:lining-nums}
+.ak-u .ak-h{color:var(--graa);font-weight:400}.ak-u:hover .ak-ark{transform:none}
 .ak-ark::after{content:"";flex:1;background:repeating-linear-gradient(#DDD4C2 0 2px,transparent 2px 9px)}
 .ak-avis{border-top:5px double rgba(27,42,46,.6)}
 .ak-avis::after{background:repeating-linear-gradient(#D3CAB8 0 2px,transparent 2px 8px);-webkit-mask:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%);mask:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%)}
@@ -1627,6 +1628,55 @@ section.ind{padding:34px 0 64px}
   .ak-bog{width:72%}.ak-bog i{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.em-k img,.ak-ark{transition:none}.em-k:hover img,.ak:hover .ak-ark{transform:none}}
+
+/* Tak til dem, der har samlet det (nederst i Museumsarkivet) */
+section.tak-sek{background:#E9E1CF}
+.tak-sek .wrap{padding-top:44px} /* oven i de 20px, som et afsnit efter et andet får */
+.mag .tak-sek h2{max-width:none}
+.tak-g{display:grid;grid-template-columns:1fr 1fr;gap:26px 70px;margin-top:28px}
+.mag .tak-sek h3{font:600 26px/1.2 'Source Serif 4',Georgia,serif;color:#2F5A3C;margin:0 0 8px}
+.tak-g p{font-size:18px;line-height:1.6;text-wrap:pretty}
+@media(max-width:620px){.tak-sek .wrap{padding-top:32px}.tak-g{grid-template-columns:1fr}}
+
+/* Askø Museums tekster (museum-*.html) */
+.mu-sek{padding:26px 0 30px}
+.mu{display:grid;grid-template-columns:320px minmax(0,1fr);gap:64px;align-items:start}
+.mu--en,.mu--bred{grid-template-columns:minmax(0,1fr)}
+.mu-side{position:sticky;top:104px}
+.mu-side figure{margin:0 0 26px}
+.mu-side img{display:block;width:100%;height:auto;border-radius:4px}
+.mu-side figcaption{font-size:15px;line-height:1.45;margin-top:9px}
+.mu-side figcaption span{color:var(--graa)}
+.mu-hop p{font:600 19px/1.2 'Source Serif 4',Georgia,serif;color:#3F6A4C;margin:0 0 8px}
+.mu-hop a{display:block;padding:8px 0;font-size:16px;line-height:1.35;color:#2F5A3C;text-decoration:none;border-top:1px solid rgba(120,90,50,.2)}
+.mu-hop a:hover{text-decoration:underline;text-underline-offset:3px}
+.mu-tekst>*{max-width:68ch}
+.mu--bred .mu-tekst>*{max-width:none}
+.mu--kilder .mu-tekst>*{max-width:none}
+.mu--kilder ul{columns:2;column-gap:64px}
+.mu--kilder li{break-inside:avoid}
+.mu-tekst p,.mu-tekst li{font-size:18.5px;line-height:1.7;color:#33434A;overflow-wrap:break-word}
+.mu-tekst p{margin:0 0 16px}
+.mag .mu-tekst h2{font-size:30px;line-height:1.2;margin:40px 0 12px;scroll-margin-top:110px}
+.mag .mu-tekst>h2:first-child{margin-top:0}
+.mag .mu-tekst h3{font-size:21px;margin:26px 0 8px}
+.mu-tekst ul{margin:0 0 18px;padding-left:20px}
+.mu-tekst li{margin-bottom:6px}
+.mu-tekst a{color:#2F5A3C;text-decoration:underline;text-decoration-color:rgba(47,90,60,.4);text-underline-offset:3px}
+.mu-tekst a:hover{text-decoration-color:currentColor}
+.mu-tekst .mu-dok{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
+.mu-tekst .mu-dok li{margin:0;line-height:1.3}
+.mu-dok a{display:block;padding:11px 16px;background:#FFFDF7;border:1px solid rgba(120,90,50,.25);border-radius:6px;font-size:16.5px;font-weight:600;text-decoration:none}
+.mu-dok a::after{content:"pdf";margin-left:9px;font-weight:400;font-size:14.5px;color:var(--graa)}
+.mu-dok a:hover{border-color:#2F5A3C}
+.mu-tekst .mu-kredit{margin-top:40px;padding-top:16px;border-top:1px solid rgba(120,90,50,.25);font-size:16px;color:var(--graa)}
+.mu-kort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.mu-tekst .mu-kort a{display:block;text-decoration:none;color:inherit}
+.mu-kort img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#EDE5D4;border-radius:4px;margin-bottom:10px}
+.mu-kort b{display:block;font:600 21px/1.2 'Source Serif 4',Georgia,serif}
+.mu-kort span{font-size:16px;color:var(--graa)}
+.mu-kort a:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.mu{grid-template-columns:minmax(0,1fr);gap:26px}.mu-side{position:static}.mu-hop{display:none}.mu--kilder ul{columns:1}.mu-kort{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.mu-tekst p,.mu-tekst li{font-size:18px}.mag .mu-tekst h2{font-size:26px;margin-top:32px}}
 
 /* Det store billede */
 .ark-boks{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#16241D;color:#F3EEE2}
@@ -1737,6 +1787,11 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .betal dd{margin:0;font-weight:600;font-size:16px;line-height:1.35;color:var(--blaek);font-variant-numeric:tabular-nums}
 .betal .kopier{grid-column:2;grid-row:1/3;font:500 15px 'Source Sans 3',system-ui,sans-serif;color:#2F5A3C;background:none;border:1px solid rgba(47,90,60,.5);border-radius:999px;padding:8px 13px;cursor:pointer}
 .betal .kopier:hover,.betal .kopier.ok{background:#2F5A3C;color:#fff}
+body:has(.hop--5) section[id]:not(.moerk){scroll-margin-top:calc(var(--nb) + 74px)} /* luft mellem undermenuen og den lille overskrift */
+/* Fem genveje: den første fylder hele rækken, resten står to og to */
+.hop--5 a:first-child{grid-column:1/-1;border-right:0}
+.hop--5 a:nth-child(even){padding-left:0;border-right:1px solid rgba(120,90,50,.2)}
+.hop--5 a:nth-child(odd):not(:first-child){padding-left:18px;border-right:0}
 .h-mag:has(.hop) .gren{opacity:.09}
 .fold-i p a{color:#2F5A3C}
 .fold-i>.pil{color:#2F5A3C;font-weight:600;font-size:16px;text-decoration:none}

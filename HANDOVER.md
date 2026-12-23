@@ -28,7 +28,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `oebo.html` | Alt for øboer, sommerhusbeboere og folk, der overvejer at flytte hertil: praktisk, beredskab, alle foreninger, hverdagen, færgesituationen. ALB og ASG står øverst ved siden af hinanden, resten i tre grupper under; skriv aldrig, at nogen er vigtigere |
 | `oe-liv.html` | **Kun en viderestilling** til `oebo.html` (slået sammen dec 2026). Også på en/ og de/ |
 | `historie.html` | Øernes historie |
-| `billedarkiv.html` | Arkivet: gamle billeder, avisudklip, bøger, fortællinger, film og rapporter med søgning og ti emner (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
+| `billedarkiv.html` | Museumsarkivet: gamle billeder, avisudklip, bøger, fortællinger, film og rapporter med søgning og ti emner (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
 | `kalender.html` | **"Kalender"** (dec 2026; før "Følg med" og "Aktiviteter"): automatisk kalender fra de åbne Facebook-grupper og Askø-Krukkens side (Krukkens åbningsdage skal med, andre steders almindelige åbningstider ikke) plus links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
 | `foreninger.html` | **Kun en viderestilling** til `oebo.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
@@ -59,7 +59,7 @@ Lucas vil **ikke selv skulle opdatere noget**. Derfor:
 - Havnetakster: link til https://lollandhavne.lolland.dk/lystbaadehavne (de laver en ny takstside hvert år). Havnefoged-kontakt: https://lollandhavne.lolland.dk/lystbaadehavne/askoe
 - Færgen: sejlplan https://lolland-ferry.teambooking.dk/timetable · booking https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK
 - Shelter: book via https://bookenshelter.dk/naturlandet/shelterplads/askoe/
-- Askø Museum: https://askoemuseum.dk/ (den gamle `askø-museum.dk` er udløbet, og **`askoe-museum.dk` er overtaget af en casinoside — link aldrig dertil**).
+- Askø Museum: https://askoemuseum.dk/ (skal ikke linkes, se afsnit 12; den gamle `askø-museum.dk` er udløbet, og **`askoe-museum.dk` er overtaget af en casinoside — link aldrig dertil**).
 - Askø-Krukken: åbningsdage slås op på https://www.facebook.com/Askoe.Krukken/
 
 ### Facebook-grupper og -sider (tjekket 19. dec 2026)
@@ -200,9 +200,14 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 - Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
 - Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.
 
-## 12. Arkivet (dec 2026)
+## 12. Museumsarkivet (dec 2026)
 
-- Lucas valgte 23/12-2026 en sektion øverst på Historie med alle ti emner som små billeder og et søgefelt; de fører til Arkivet, som stadig ligger på adressen `billedarkiv.html` (`?emne=storm`, `?q=mejeri`).
+- Navn, undermenu og tak (Lucas, 23/12-2026): Arkivet hedder nu Museumsarkivet, Historie har undermenu som Turist og Øbo, og nederst i arkivet står afsnittet `#tak` om Askø Museum og Bent Hansen. Det skal blive stående.
+- Lav ikke links til `askoemuseum.dk`: Lucas regner med at lukke den. Museet har sagt ja til, at vi lægger dets materiale hos os (Lucas, 23/12-2026).
+- Museets tekster: teksten ligger i `billedarkiv/museum/`, dokumenterne i `dokumenter/museum/` og de gamle kort i `images/museum/`. `python3 billedarkiv/museum.py` bygger de 12 sider `museum-*.html` (kun på dansk) og tager menu, footer og versionsnumre fra `billedarkiv.html`, så byg igen, når de ændres. Ret aldrig direkte i `museum-*.html`.
+- Museets ja dækker ikke det, andre har skrevet. Kort uden `link` i `ting.json` er derfor kun henvisninger ("Findes hos Askø Museum"): aviser efter 1955, Mie Lobedanz' fortællinger, Høgsteds bog, kirkens brochure m.m. Slægtstavlerne med nulevende personer og de fire dødsulykker er heller ikke lagt ud. Får vi lov, så læg filen i `dokumenter/museum/` og sæt `link` på.
+
+- Lucas valgte 23/12-2026 en sektion øverst på Historie med alle ti emner som små billeder og et søgefelt; de fører til Museumsarkivet, som stadig ligger på adressen `billedarkiv.html` (`?emne=storm`, `?q=mejeri`).
 - `billedarkiv/ting.json` er alt det, der ikke er billeder: avisudklip, bøger, fortællinger, film, rapporter og Askø Museums sider. Kun en titel og en linje med **vores egne ord** på da/en/de plus et link. Kopiér aldrig museets eller avisernes tekst eller filer herind uden et ja.
 - Dødsulykker og stamtavler med nulevende står ikke som egne kort; der linkes kun til museets oversigter.
 - `python3 billedarkiv/arkiv.py byg` bygger både arkivsiderne og de ti emner på `historie.html` (mellem EMNER-mærkerne) på alle tre sprog. Kør den efter hver ændring i listerne, og efter `oversaet.py`.
