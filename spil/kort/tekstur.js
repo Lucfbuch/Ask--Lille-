@@ -130,8 +130,8 @@ export function malLand(o) {
     for (const s of o.strand || []) if (s.slags !== 'siv') { flade(g, s.r); const f = s.slags === 'sten' ? 0x9d978a : F.sand; g.fillStyle = rgba(f, 0.8); g.fill(); g.strokeStyle = rgba(f, 0.35); g.lineWidth = 3 * k; g.stroke(); }
     // veje: mørk rabat under, så selve vejen, og to hjulspor på markvejene
     for (const v of o.veje) { if (v.s !== 'road') continue; const stor = v.c === 'unclassified' || v.c === 'residential', mellem = v.c === 'service' || v.c === 'unknown', b = v.bredde ? v.bredde * 0.85 : stor ? 4.2 : mellem ? 3 : v.c === 'track' ? 3.2 : 2;
-      g.strokeStyle = rgba(0x20280f, 0.22); g.lineWidth = (b + 3.5) * k; sti(g, v.p); g.stroke();
-      g.strokeStyle = hex(stor || mellem ? F.vej : F.sti, mellem ? 0.94 : 1); g.lineWidth = b * k; sti(g, v.p); g.stroke();
+      g.strokeStyle = rgba(0x20280f, v.overflade === 'graes' ? 0.1 : 0.22); g.lineWidth = (b + 3.5) * k; sti(g, v.p); g.stroke();
+      g.strokeStyle = v.overflade === 'graes' ? rgba(F.sti, 0.4) : hex(stor || mellem ? F.vej : F.sti, mellem ? 0.94 : 1); g.lineWidth = b * k; sti(g, v.p); g.stroke();
       if (v.c === 'track' || v.overflade === 'graes') { g.strokeStyle = rgba(F.eng, 0.55); g.lineWidth = 0.9 * k; sti(g, v.p); g.stroke(); }
       else if (stor) { g.strokeStyle = 'rgba(0,0,0,0.07)'; g.lineWidth = 1.2 * k; sti(g, v.p); g.stroke(); } }
     // mørkere, hvor huse og træer møder jorden
