@@ -1591,5 +1591,192 @@
   },
   "kilde": "Askø Museum",
   "link": "https://askoemuseum.dk/kilder/"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag",
+   "gaard",
+   "kirke",
+   "storm"
+  ],
+  "titel": {
+   "da": "Niels Stenfeldts bog om Askø",
+   "en": "Niels Stenfeldt’s book about Askø",
+   "de": "Niels Stenfeldts Buch über Askø"
+  },
+  "tekst": {
+   "da": "Hele bogen, 140 sider.",
+   "en": "The whole book, 140 pages.",
+   "de": "Das ganze Buch, 140 Seiten."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/01/Bog-om-Askoe-Steenfelt.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1954",
+  "fra": 1954,
+  "tema": [
+   "plan",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Askø Sogn af Jens Tyge Møller",
+   "en": "The parish of Askø by Jens Tyge Møller",
+   "de": "Die Gemeinde Askø von Jens Tyge Møller"
+  },
+  "tekst": {
+   "da": "En geograf beskriver øerne, som de så ud i 1954. Fra Geografisk Tidsskrift.",
+   "en": "A geographer describes the islands as they were in 1954. From Geografisk Tidsskrift.",
+   "de": "Ein Geograf beschreibt die Inseln, wie sie 1954 aussahen. Aus Geografisk Tidsskrift."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/01/Geografisk-Tidsskrift.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1872",
+  "fra": 1872.15,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Stormfloden 13. november 1872",
+   "en": "The storm flood of 13 November 1872",
+   "de": "Die Sturmflut vom 13. November 1872"
+  },
+  "tekst": {
+   "da": "39 sider om katastrofen på øerne og på Lolland og Falster, samlet af Bent Hansen.",
+   "en": "39 pages on the disaster on the islands and on Lolland and Falster, compiled by Bent Hansen.",
+   "de": "39 Seiten über die Katastrophe auf den Inseln und auf Lolland und Falster, zusammengestellt von Bent Hansen."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/01/Stormflod-paa-Askoe-1872-v5.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "2021",
+  "fra": 2021.2,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Brochure om Askø Kirke",
+   "en": "Brochure about Askø Church",
+   "de": "Broschüre über die Kirche von Askø"
+  },
+  "tekst": {
+   "da": "16 sider om kirken.",
+   "en": "16 pages about the church.",
+   "de": "16 Seiten über die Kirche."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/01/Brochure-2021.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2015",
+  "fra": 2015.4,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Forslag til ø-politik",
+   "en": "Proposal for an island policy",
+   "de": "Vorschlag für eine Inselpolitik"
+  },
+  "tekst": {
+   "da": "Om Askø, Lilleø, Fejø og Femø i Lolland Kommune.",
+   "en": "On Askø, Lilleø, Fejø and Femø in Lolland Municipality.",
+   "de": "Über Askø, Lilleø, Fejø und Femø in der Gemeinde Lolland."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/01/2015-Oe-politik-i-Lolland-Kommune-forslag.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2021",
+  "fra": 2021.6,
+  "tema": [
+   "faerge",
+   "plan"
+  ],
+  "titel": {
+   "da": "Havnerapport for 27 småøer",
+   "en": "Harbour report for 27 small islands",
+   "de": "Hafenbericht für 27 kleine Inseln"
+  },
+  "tekst": {
+   "da": "En gennemgang af de danske småøers havne.",
+   "en": "A review of the harbours on Denmark’s small islands.",
+   "de": "Ein Überblick über die Häfen der kleinen dänischen Inseln."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/01/2021-Havnerapport-LAG.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1902",
+  "fra": 1902.71,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Mere om gårdbranden",
+   "en": "More about the farm fire",
+   "de": "Mehr über den Hofbrand"
+  },
+  "tekst": {
+   "da": "Avisen fra 26. september 1902.",
+   "en": "The newspaper of 26 September 1902.",
+   "de": "Die Zeitung vom 26. September 1902."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/02/1902-09-26-Brand.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1952",
+  "fra": 1952.72,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Brandkatastrofen på Askø",
+   "en": "The fire disaster on Askø",
+   "de": "Die Brandkatastrophe auf Askø"
+  },
+  "tekst": {
+   "da": "Avisen fra 19. september 1952.",
+   "en": "The newspaper of 19 September 1952.",
+   "de": "Die Zeitung vom 19. September 1952."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/02/1952-09-19-Brandkatastrofe.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1974",
+  "fra": 1974.3,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Udbygninger brændte ned",
+   "en": "Outbuildings burned down",
+   "de": "Nebengebäude abgebrannt"
+  },
+  "tekst": {
+   "da": "Avisen fra 27. april 1974.",
+   "en": "The newspaper of 27 April 1974.",
+   "de": "Die Zeitung vom 27. April 1974."
+  },
+  "kilde": "Askø Museum",
+  "link": "https://askoemuseum.dk/wp-content/uploads/2023/02/1974-04-27-Udbygninger-nedbraendt.pdf"
  }
 ]
