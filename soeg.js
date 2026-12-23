@@ -18,7 +18,7 @@
       henter: 'Et øjeblik …', fejl: 'Søgningen kunne ikke hente siderne. Prøv igen om lidt.',
       antal: n => n === 1 ? '1 resultat' : n + ' resultater', flere: n => 'Vis ' + n + ' mere',
       rettet: o => 'Viser resultater for ', intet: o => 'Vi fandt ikke noget om ”' + o + '”.',
-      hjaelp: 'Prøv et af ordene her, eller spørg i øernes Facebook-gruppe.', spoerg: 'Spørg i Facebook-gruppen →',
+      arkiv: o => 'Søg efter ”' + o + '” i Museumsarkivet →', hjaelp: 'Prøv et af ordene her, eller spørg i øernes Facebook-gruppe.', spoerg: 'Spørg i Facebook-gruppen →',
       proev: {
         '': ['Færgen', 'Købmand', 'Overnatning', 'Lej en cykel', 'Frokost', 'Børn'],
         'sejlere.html': ['Toilet og bad', 'Betaling', 'Wifi', 'Strøm', 'Købmand', 'Lej en cykel'],
@@ -34,7 +34,7 @@
       henter: 'One moment …', fejl: 'The search could not load the pages. Please try again shortly.',
       antal: n => n === 1 ? '1 result' : n + ' results', flere: n => 'Show ' + n + ' more',
       rettet: () => 'Showing results for ', intet: o => 'We found nothing about “' + o + '”.',
-      hjaelp: 'Try one of these words, or ask in the islands’ Facebook group.', spoerg: 'Ask in the Facebook group →',
+      arkiv: o => 'Search the museum archive for “' + o + '” →', hjaelp: 'Try one of these words, or ask in the islands’ Facebook group.', spoerg: 'Ask in the Facebook group →',
       proev: {
         '': ['Ferry', 'Shop', 'Shelter', 'Bikes', 'Lunch', 'Children'],
         'sejlere.html': ['Toilet', 'Payment', 'Wifi', 'Electricity', 'Shop', 'Bikes'],
@@ -50,7 +50,7 @@
       henter: 'Einen Moment …', fejl: 'Die Suche konnte die Seiten nicht laden. Bitte gleich noch einmal versuchen.',
       antal: n => n === 1 ? '1 Ergebnis' : n + ' Ergebnisse', flere: n => n + ' weitere anzeigen',
       rettet: () => 'Ergebnisse für ', intet: o => 'Wir haben nichts zu „' + o + '“ gefunden.',
-      hjaelp: 'Versuchen Sie eines dieser Wörter, oder fragen Sie in der Facebook-Gruppe der Inseln.', spoerg: 'In der Facebook-Gruppe fragen →',
+      arkiv: o => 'Im Museumsarchiv nach „' + o + '“ suchen →', hjaelp: 'Versuchen Sie eines dieser Wörter, oder fragen Sie in der Facebook-Gruppe der Inseln.', spoerg: 'In der Facebook-Gruppe fragen →',
       proev: {
         '': ['Fähre', 'Kaufmann', 'Übernachten', 'Fahrrad', 'Mittagessen', 'Kinder'],
         'sejlere.html': ['Toilette', 'Bezahlen', 'WLAN', 'Strom', 'Kaufmann', 'Fahrrad'],
@@ -262,11 +262,14 @@
     if (ord(raa).join('').length < 2) { status.textContent = TEKST.proevOverskrift; bund.append(proevKnapper()); return; }
     if (!liste) { status.textContent = TEKST.henter; hent().then(() => vis(true), () => { status.textContent = TEKST.fejl; }); return; }
     const { led, rettet, fund } = soeg(raa);
+    // Gamle billeder, bøger og aviser har deres egen søgning, som også leder inde i teksten
+    const arkiv = el('a', 'soeg-spoerg soeg-arkiv', TEKST.arkiv(raa));
+    arkiv.href = new URL((sprog === 'da' ? '' : sprog + '/') + 'billedarkiv.html?q=' + encodeURIComponent(raa), rod).href;
     if (!fund.length) {
       status.className = 'soeg-status intet';
       status.append(el('b', '', TEKST.intet(raa)), el('span', '', TEKST.hjaelp));
       const a = el('a', 'soeg-spoerg', TEKST.spoerg); a.href = FB;
-      bund.append(proevKnapper(), a);
+      bund.append(proevKnapper(), arkiv, a);
       return;
     }
     felt.setAttribute('aria-expanded', 'true');
@@ -288,6 +291,7 @@
       li.append(a); ul.append(li);
     });
     if (fund.length > vist) { const k = el('button', 'soeg-flere', TEKST.flere(fund.length - vist)); k.type = 'button'; k.addEventListener('click', () => { vist = fund.length; vis(); felt.focus(); }); bund.append(k); }
+    bund.append(arkiv);
   }
   // Et rettet ord vises, som det staves på siden (med æ, ø og å)
   function synligt(q) {
