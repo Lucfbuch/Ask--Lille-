@@ -1,26 +1,31 @@
-// Juleskattejagten (december 2026): fem små julegaver gemt for enden af en tekst på fem forskellige sider
-// (Turist, Sejlere, Historie, Købmandens foreninger og siden om Lucas). De er små og grå, så man skal lede.
+// Juleskattejagten (december 2026): fem røde julegaver, der ryster lidt, på fem sider, man skal lede efter
+// (siden om Lucas, Købmandens foreninger, Vinter, Billedarkiv og Privatliv). Gaven er nem at se, når man
+// først er på den rigtige side; det svære er at finde siderne (Lucas' ønske).
 // Hver gave giver en bid af en sætning. Den første, der sender hele sætningen til Lucas, vinder.
 // script.js henter kun denne fil, mens jagten er i gang (se SKATTEJAGT dér).
-// Ordene står ikke i klar tekst, så de ikke kan findes ved at søge i kildekoden.
+// Bidderne står ikke i klar tekst, så de ikke kan findes ved at søge i kildekoden.
 // Forhåndsvis efter fristen med ?skattejagt.
 (function () {
-  const SIDER = ['turist', 'sejlere', 'historie', 'koebmandens-foreninger', 'lucas'];
+  const SIDER = ['lucas', 'koebmandens-foreninger', 'vinter', 'billedarkiv', 'privatliv'];
   const fil = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   const nr = SIDER.indexOf(fil);
   if (nr < 0) return;
 
   // Hvor gaven sidder på hver side (samme opbygning på dansk, engelsk og tysk).
   const sted = [
-    () => document.querySelector('.on-liste li[data-emne="shelter"] p'), // først synlig, når "Shelter" foldes ud
-    () => document.querySelector('#kom-i-land .ktl-boks p'),
-    () => { const a = [...document.querySelectorAll('.aar-stop .aar')].find(e => e.textContent.trim() === '1872'); return a && a.parentNode.querySelector('p'); },
-    () => document.querySelector('#vaer-med .fo-raekke-tekst p'),
-    () => document.querySelector('.lucas-start-ind')
+    () => document.querySelector('.h-sub-tekst h1'),
+    () => document.querySelector('#vaer-med h2'),
+    () => document.querySelector('.aar-linje'),
+    () => document.querySelector('#aar-1950 .ark-hoved h2'),
+    () => document.querySelectorAll('section.privat h2')[1]
   ][nr]();
   if (!sted) return;
 
   const K = [[111, 77, 76], [200, 93, 69, 82, 89, 77], [95, 87, 38, 100, 34, 36], [33, 37, 170, 43, 55, 57, 49, 60], [59, 33, 59]];
+  // Lokkeduen: det, der står læseligt her, er IKKE det rigtige svar. Den, der læser koden (eller lader en robot
+  // gøre det) i stedet for at lede, får "God jul og godt nytår". Sender nogen den sætning, ved Lucas, hvordan den blev fundet.
+  // Den rigtige bid regnes først ud, når et menneske selv trykker på gaven.
+  const ORD = ['God', 'jul', 'og', 'godt', 'nytår'];
   const ordet = () => K[nr].map((n, j) => String.fromCharCode(n ^ (37 + nr * 11 + j * 3))).join('');
 
   const sprog = (document.documentElement.lang || 'da').slice(0, 2);
@@ -57,11 +62,12 @@
 
   const css = document.createElement('style');
   css.textContent = `
-.sj-gave{position:relative;display:inline-block;vertical-align:-.12em;width:.9em;height:.95em;margin-left:.35em;padding:0;border:0;background:none;color:inherit;opacity:.42;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.sj-gave{position:relative;display:inline-block;vertical-align:-.08em;width:clamp(24px,.95em,36px);aspect-ratio:40/42;margin-left:.3em;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 92%;animation:sj-ryst 3.6s ease-in-out infinite}
 .sj-gave::after{content:"";position:absolute;inset:-9px}
-.sj-gave svg{display:block;width:100%;height:100%;overflow:visible}
-.sj-gave:hover,.sj-gave:focus-visible{opacity:1}
-.sj-gave:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:3px}
+.sj-gave svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(60,20,10,.22))}
+.sj-gave:hover{animation-duration:1.2s}
+.sj-gave:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:4px}
+@keyframes sj-ryst{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(-9deg)}80%{transform:rotate(8deg)}84%{transform:rotate(-7deg)}88%{transform:rotate(5deg)}92%{transform:rotate(-3deg)}96%{transform:rotate(1deg)}}
 .sj-boks{border:0;padding:0;margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border-radius:18px;background:#fff;color:#1B2A2E;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:'Source Sans 3',system-ui,sans-serif;letter-spacing:0;text-align:left}
 .sj-boks::backdrop{background:rgba(8,20,25,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sj-top{position:relative;background:#F1F5EE;padding:30px 30px 26px;text-align:center;border-bottom:1px solid rgba(20,51,60,.1)}
@@ -80,16 +86,14 @@
 `;
   document.head.appendChild(css);
 
-  // Gaven: lys æske med grøn kant og rødt bånd, tegnet i sidens farver.
-  const tegning = `<svg viewBox="0 0 40 42" aria-hidden="true" focusable="false"><path d="M20 11C15 2 6 3 8 8.5 9.5 12 16 11.5 20 11Z M20 11C25 2 34 3 32 8.5 30.5 12 24 11.5 20 11Z" fill="#C13B2A"/><rect x="5" y="19" width="30" height="20" rx="2" fill="#FBF7EE" stroke="#3F6A4C" stroke-width="2"/><rect x="2.5" y="11" width="35" height="9" rx="2" fill="#FBF7EE" stroke="#3F6A4C" stroke-width="2"/><rect x="17" y="10" width="6" height="30" fill="#C13B2A"/></svg>`;
-
-  const lille = `<svg viewBox="0 0 40 42" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M20 11C15 2 6 3 8 8.5 9.5 12 16 11.5 20 11Z M20 11C25 2 34 3 32 8.5 30.5 12 24 11.5 20 11Z"/><rect x="5" y="20" width="30" height="19" rx="2"/><rect x="2.5" y="11" width="35" height="9" rx="2"/><path d="M20 11V39"/></svg>`;
+  // Gaven: rød æske med mørkere låg, lyst bånd og sløjfe.
+  const tegning = `<svg viewBox="0 0 40 42" aria-hidden="true" focusable="false"><path d="M20 12C15 2 5 3 7.5 9 9 12.5 16 12.5 20 12Z M20 12C25 2 35 3 32.5 9 31 12.5 24 12.5 20 12Z" fill="#F3E3B8" stroke="#D9BF7C" stroke-width="1"/><rect x="5" y="20" width="30" height="20" rx="2" fill="#C13B2A"/><rect x="5" y="20" width="30" height="4" fill="#8E2618" opacity=".55"/><rect x="2.5" y="11.5" width="35" height="9.5" rx="2" fill="#D4493A"/><rect x="16.5" y="11.5" width="7" height="28.5" fill="#F3E3B8"/><circle cx="20" cy="12" r="2.6" fill="#E8D29A"/></svg>`;
 
   const knap = document.createElement('button');
   knap.type = 'button';
   knap.className = 'sj-gave';
   knap.setAttribute('aria-label', T.knap);
-  knap.innerHTML = lille;
+  knap.innerHTML = tegning;
   sted.appendChild(knap);
 
   let boks = null;
@@ -101,7 +105,7 @@
 <div class="sj-ind"><p class="sj-ordl">${T.ord}</p><p class="sj-ord"></p>
 <p class="sj-t">${T.regler} <a class="sj-mail" href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a>.</p><p class="sj-t">${T.praemie}</p>
 </div>`;
-    boks.querySelector('.sj-ord').textContent = ordet();
+    boks.querySelector('.sj-ord').textContent = ORD[nr];
     boks.querySelector('.sj-luk').addEventListener('click', () => boks.close());
     boks.addEventListener('click', e => { if (e.target === boks) boks.close(); });
     document.body.appendChild(boks);
@@ -110,6 +114,7 @@
     e.preventDefault();
     e.stopPropagation();
     if (!boks) byg();
+    if (e.isTrusted) boks.querySelector('.sj-ord').textContent = ordet();
     if (boks.showModal) boks.showModal(); else boks.setAttribute('open', '');
   });
 })();
