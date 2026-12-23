@@ -1,5 +1,5 @@
 // Juleskattejagten (december 2026): fem røde julegaver, der ryster lidt, på fem sider, man skal lede efter
-// (siden om Lucas, Købmandens foreninger, Vinter, Billedarkiv og Privatliv). Gaven er nem at se, når man
+// (siden om Lucas, Købmandens foreninger, tidslinjen på Historie, Vinter og Privatliv). Gaven er nem at se, når man
 // først er på den rigtige side; det svære er at finde siderne (Lucas' ønske).
 // Hver gave giver en bid af en sætning, og slutningen kan ikke gættes. Den første, der sender hele sætningen til Lucas, vinder.
 // script.js henter kun denne fil, mens jagten er i gang (se SKATTEJAGT dér).
@@ -23,7 +23,7 @@
   // og tæl skattejagt.js?v= op i script.js. Så viser alle gaver "Vinderen er fundet" i stedet for ordene.
   const VINDER = false;
 
-  const SIDER = ['lucas', 'koebmandens-foreninger', 'vinter', 'billedarkiv', 'privatliv'];
+  const SIDER = ['lucas', 'koebmandens-foreninger', 'vinter', 'historie', 'privatliv'];
   const fil = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   const nr = SIDER.indexOf(fil);
   if (nr < 0) return;
@@ -33,7 +33,7 @@
     () => document.querySelector('.h-sub-tekst h1'),
     () => document.querySelector('#vaer-med h2'),
     () => document.querySelector('.aar-linje'),
-    () => document.querySelector('#aar-1950 .ark-hoved h2'),
+    () => { const a = [...document.querySelectorAll('.aar-stop .aar')].find(e => e.textContent.trim() === '1952'); return a && a.parentNode.querySelector('h3'); },
     () => document.querySelectorAll('section.privat h2')[1]
   ][nr]();
   if (!sted) return;
