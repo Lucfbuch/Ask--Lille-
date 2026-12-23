@@ -38,7 +38,7 @@
   ][nr]();
   if (!sted) return;
 
-  const K = [[100, 91, 64, 214, 67, 20, 88, 93, 29, 12, 42, 42, 37, 41, 183, 32], [200, 93, 69, 82, 89, 77, 98, 33, 33, 44], [84, 89, 97, 55, 62, 60, 109, 34, 171, 50, 60], [35, 39, 108, 40, 62, 179, 60, 62, 50, 8, 3, 71, 0, 24, 28], [183, 54, 59, 63, 47]];
+  const K = [[100, 91, 64, 214, 67, 20, 88, 93, 29, 12, 42, 42, 37, 41, 183, 32], [200, 93, 69, 82, 89, 77, 98, 33, 33, 44], [84, 89, 97, 33, 51, 106, 42, 63, 55, 34], [35, 39, 108, 40, 62, 179, 60, 62, 50, 8, 3, 71, 0, 24, 28], [183, 54, 59, 63, 184, 18]];
   // Lokkeduen: det, der står læseligt her, er IKKE det rigtige svar. Den, der læser koden (eller lader en robot
   // gøre det) i stedet for at lede, får en forkert sætning ("Askø og Lilleø ønsker dig en god jul og et godt nytår fra os alle"). Sender nogen den, ved Lucas, hvordan den blev fundet.
   // Den rigtige bid regnes først ud, når et menneske selv trykker på gaven.
