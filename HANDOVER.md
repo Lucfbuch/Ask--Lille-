@@ -260,9 +260,9 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 `gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
 
-## Låsen før lanceringen (til 24. december 2026 kl. 12)
+## Låsen før lanceringen (til 24. december 2026 kl. 10)
 
-`laas.js` ligger øverst i `<head>` på alle sider. Indtil kl. 12 dansk tid viser den kun julegaven med en nedtælling (samme `gave.js`), og bagefter åbner siden af sig selv, uden at noget skal udgives. Den låser kun på askoe-lilleoe.dk, ikke lokalt. Forhåndsvis med `?laas` eller `?laas=5`. Søgemaskiner slipper ind. Lucas har et link med en nøgle; nøglen må ikke stå i koden. Efter jul kan `laas.js` og linjen på siderne slettes.
+`laas.js` ligger øverst i `<head>` på alle sider. Indtil kl. 10 dansk tid viser den kun julegaven med en nedtælling (samme `gave.js`), og bagefter åbner siden af sig selv, uden at noget skal udgives. Den låser kun på askoe-lilleoe.dk, ikke lokalt. Forhåndsvis med `?laas` eller `?laas=5`. Søgemaskiner slipper ind. Lucas har et link med en nøgle; nøglen må ikke stå i koden. Efter jul kan `laas.js` og linjen på siderne slettes.
 
 ## Juleskattejagten (til 3. januar 2027)
 

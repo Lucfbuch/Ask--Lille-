@@ -20,11 +20,11 @@
 
   const T = {
     da: { til: 'Til øerne', ny: 'Ny hjemmeside', knap: 'Pak den op', tak: 'Tak til alle, der har sendt billeder til siden.', hjalp: 'Det har været en stor hjælp.',
-      snart: 'Åbner juleaftensdag kl. 12', enhed: ['timer', 'min.', 'sek.'], faerge: 'Skal du med færgen?', book: 'Book færgen' },
+      snart: 'Åbner juleaftensdag kl. 10', enhed: ['timer', 'min.', 'sek.'], faerge: 'Skal du med færgen?', book: 'Book færgen' },
     en: { til: 'For the islands', ny: 'A new website', knap: 'Unwrap it', tak: 'Thank you to everyone who sent photos for the site.', hjalp: 'It has been a great help.',
-      snart: 'Opens on 24 December at 12 noon, Danish time', enhed: ['hours', 'min', 'sec'], faerge: 'Taking the ferry?', book: 'Book the ferry' },
+      snart: 'Opens on 24 December at 10 am, Danish time', enhed: ['hours', 'min', 'sec'], faerge: 'Taking the ferry?', book: 'Book the ferry' },
     de: { til: 'Für die Inseln', ny: 'Eine neue Website', knap: 'Auspacken', tak: 'Danke an alle, die Bilder für die Seite geschickt haben.', hjalp: 'Das war eine große Hilfe.',
-      snart: 'Öffnet am 24.\u00a0Dezember um 12\u00a0Uhr', enhed: ['Std.', 'Min.', 'Sek.'], faerge: 'Mit der Fähre unterwegs?', book: 'Fähre buchen' }
+      snart: 'Öffnet am 24.\u00a0Dezember um 10\u00a0Uhr', enhed: ['Std.', 'Min.', 'Sek.'], faerge: 'Mit der Fähre unterwegs?', book: 'Fähre buchen' }
   }[document.documentElement.lang] || null;
   if (!T) return;
 

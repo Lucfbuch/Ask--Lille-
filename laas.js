@@ -1,12 +1,12 @@
-// Låsen før lanceringen: indtil den 24. december 2026 kl. 12 dansk tid viser alle sider kun julegaven med en nedtælling.
-// Den åbner af sig selv; der skal ikke udgives noget kl. 12. Låser kun på askoe-lilleoe.dk, ikke lokalt.
+// Låsen før lanceringen: indtil den 24. december 2026 kl. 10 dansk tid viser alle sider kun julegaven med en nedtælling.
+// Den åbner af sig selv; der skal ikke udgives noget kl. 10. Låser kun på askoe-lilleoe.dk, ikke lokalt.
 // Forhåndsvis med ?laas (eller ?laas=5, så åbner den efter 5 sekunder). Lucas' egen vej ind er ?ind=<nøgle>;
 // her står kun et aftryk af nøglen. Søgemaskiner slipper ind, så de ikke tror, at siderne er tomme.
 (function(){
   const NOEGLE = '1e9aylg16va3yr';
   const q = new URLSearchParams(location.search);
   const proev = q.has('laas');
-  let aabner = Date.UTC(2026, 11, 24, 11);
+  let aabner = Date.UTC(2026, 11, 24, 9);
   if (proev) aabner = Date.now() + (Number(q.get('laas')) || 66245) * 1000;
   else {
     if (!/(^|\.)askoe-lilleoe\.dk$/.test(location.hostname) || Date.now() >= aabner) return;
@@ -32,7 +32,7 @@
   const skrift = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('fonts/fonts.css?v=2', rod).href });
   const vp = Object.assign(document.createElement('meta'), { name: 'viewport', content: 'width=device-width, initial-scale=1' });
   document.head.append(vp, maerke, stil, skrift);
-  document.title = { en: 'Opens at 12 noon on 24 December', de: 'Öffnet am 24. Dezember um 12 Uhr' }[sprog] || 'Åbner den 24. december kl. 12';
+  document.title = { en: 'Opens at 10 am on 24 December', de: 'Öffnet am 24. Dezember um 10 Uhr' }[sprog] || 'Åbner den 24. december kl. 10';
   document.title += ' · Askø & Lilleø';
 
   window.gaveLaas = {
@@ -43,7 +43,7 @@
       location.replace(new URL((sprog === 'da' ? '' : sprog + '/') + (proev ? 'index.html?gave' : ''), rod).href);
     }
   };
-  document.head.append(Object.assign(document.createElement('script'), { src: new URL('gave.js?v=5', rod).href }));
+  document.head.append(Object.assign(document.createElement('script'), { src: new URL('gave.js?v=6', rod).href }));
 
   // Går besøgendes ur forkert, så brug serverens tid
   if (!proev) fetch(her, { method: 'HEAD', cache: 'no-store' }).then(r => {
