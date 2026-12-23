@@ -2,7 +2,7 @@
 AEBLER = '\n  <div class="brand-aebler" aria-hidden="true" hidden><i></i><i></i><i></i></div>'  # de æbler, man har tilbage at køre om
 
 M = dict(
-    v_js=3, v_css=1, v_billeder=2,
+    v_js=4, v_css=1, v_billeder=3,
     ikon='brandbil/flamme',
     ekstra=dict(da=AEBLER, en=AEBLER, de=AEBLER),
     da=dict(titel='Brandbilen', beskr='Alarmen går på Askø. Kør brandbilen efter røgen gennem byen, og sluk ilden med vandkanonen. En mission i Askør og Lilleørs univers.',

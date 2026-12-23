@@ -230,6 +230,46 @@
     mig().tegn(c, lu[0], lu[1] + 16 * L.bs, fs, 'arme'); // hænderne ligger oven på strålerøret
   }
 
+  // ---------- Den lille film i starten (Lucas, 23. dec 2026): man ser brandstationen, porten går op, brandbilen kører ud, og så stiger man op til kortet.
+  // Garagen er tegnet efter fotoet fra 2012 (hvide blokke, rød plade i gavlen, bred port). Billederne og målene laves af r_station.py og pak_station.py.
+  // Kameraet ser lige ind, så porten er en firkant i billedet, og bilen kan gøres større, som den kommer nærmere. Vises første gang på siden; et tryk springer den over.
+  const ST = {"w":1200,"h":900,"f":1858.0,"cx":553.6,"cy":523.6,"kam":[-0.6,-24.0,2.3],"port":[[433.6,364.8],[766.4,701.6]],"lampe":[600.4,330.7],"klokke":[815.1,441.6],"portb":{"x":428.6,"y":365.1,"w":343,"h":336},"bil":{"w":1084,"h":592,"yf":-10.8,"anker":[517.1,539.6],"luge":[-0.2,3.62,3.44]}};
+  const FILM = { port: [.55, 1.75], ud: [1.85, 3.75], op: 3.7, stig: 4.75, slut: 5.6 }; let filmSet = false;
+  function filmFlade() { const k = Math.max(S.W / ST.w, S.H / ST.h); return { k, ox: clamp(S.W / 2 - 600 * k, S.W - ST.w * k, 0), oy: clamp(S.H * .5 - 506 * k, S.H - ST.h * k, 0) }; }
+  const filmYf = () => { const u = clamp((faseT - FILM.ud[0]) / (FILM.ud[1] - FILM.ud[0]), 0, 1), bak = Math.sin(clamp(u / .12, 0, 1) * Math.PI) * .25, v = clamp((u - .1) / .9, 0, 1); return 2.4 + bak + (-9 - 2.4) * (1 - Math.pow(1 - v, 2.6)); }; // sætter sig lidt tilbage, kører ud og bremser
+  function trinFilm(dt) {
+    const f = faseT, f0 = f - dt, ved = t0 => f >= t0 && f0 < t0;
+    if (f < FILM.ud[0] && Math.floor(f / .13) !== Math.floor(f0 / .13)) tone(1568, 0, .1, .028);                       // klokken
+    if (f > FILM.port[0] && f < FILM.port[1] && Math.floor(f / .09) !== Math.floor(f0 / .09)) tone(96, 0, .06, .03, 'triangle', 80); // porten rasler op
+    if (ved(FILM.ud[0])) { tone(147, 0, .5, .05, 'triangle'); tone(185, 0, .5, .035, 'triangle'); }                      // hornet
+    if (ved(.15)) { anden().gys(.6); sig(t.brand, 3); }
+    if (ved(FILM.op)) { mig().spil('op'); mig().vink = 1.1; mig().kig = [.2, -.2]; }
+    if (f >= FILM.slut) startAlarm(true);
+  }
+  function tegnFilm(c) {
+    const { k, ox, oy } = filmFlade(), f = faseT, [kx, ky, kz] = ST.kam, u = glid(clamp((f - FILM.stig) / (FILM.slut - FILM.stig), 0, 1));
+    c.fillStyle = '#2f7fd6'; c.fillRect(0, 0, S.W, S.H);
+    c.save(); c.translate(S.W / 2, S.H * (.5 + u * 1.05)); c.scale(1 + u * .25, 1 + u * .25); c.translate(-S.W / 2, -S.H / 2); c.translate(ox, oy); c.scale(k, k); // til sidst stiger man op: billedet glider ned og væk
+    c.drawImage(B.station, 0, 0, ST.w, ST.h);
+    const yf = filmYf(), d = yf - ky, q = (ST.bil.yf - ky) / d, P = (x, y, z) => [ST.cx + ST.f * (x - kx) / (y - ky), ST.cy - ST.f * (z - kz) / (y - ky)];
+    const [[px0, py0], [px1, py1]] = ST.port, aaben = glid(clamp((f - FILM.port[0]) / (FILM.port[1] - FILM.port[0]), 0, 1)), koerer = f > FILM.ud[0] && f < FILM.ud[1], hop = koerer && !rolig ? Math.sin(f * 21) * 1.6 * q : 0, [ax, ay] = P(0, yf, 0);
+    const bil = () => {
+      if (f > FILM.op - .05) { const [lx, ly] = P(ST.bil.luge[0], yf + ST.bil.luge[1], ST.bil.luge[2]); mig().tegn(c, lx, ly + 34 * q + hop, .0031 * ST.f / (d + ST.bil.luge[1])); }
+      c.drawImage(B['station-bil'], ax - ST.bil.anker[0] * q, ay - ST.bil.anker[1] * q + hop, ST.bil.w * q, ST.bil.h * q);
+      const glo = (x, y, z, rr, farve) => { const [gx, gy] = P(x, yf + y, z), g = c.createRadialGradient(gx, gy + hop, 0, gx, gy + hop, rr * q); g.addColorStop(0, farve + '.85)'); g.addColorStop(1, farve + '0)'); c.fillStyle = g; c.fillRect(gx - rr * q, gy + hop - rr * q, rr * q * 2, rr * q * 2); };
+      for (const sx of [-1, 1]) glo(sx * .86, 0, 1.32, 46, 'rgba(255,244,200,');                                             // forlygterne
+      if (!rolig) glo(Math.floor(f * 5) % 2 ? .5 : -.5, 1.15, 3.5, 60, 'rgba(110,180,255,');                                  // de blå blink skiftes
+    };
+    c.save(); c.beginPath(); c.rect(px0, py0, px1 - px0, py1 - py0); c.clip();
+    if (yf > 0) { bil(); c.fillStyle = `rgba(16,18,22,${.5 * clamp(yf / 2.4, 0, 1)})`; c.fillRect(px0, py0, px1 - px0, py1 - py0); }    // inde i garagen står bilen i halvmørke
+    if (aaben < 1) c.drawImage(B['station-port'], ST.portb.x, ST.portb.y - aaben * (ST.portb.h + 4), ST.portb.w, ST.portb.h);
+    c.restore();
+    if (f < FILM.ud[0] + .3 && !rolig && Math.floor(f * 6) % 2 === 0) { const [lx, ly] = ST.lampe, g = c.createRadialGradient(lx, ly, 0, lx, ly, 70); g.addColorStop(0, 'rgba(255,90,60,.8)'); g.addColorStop(1, 'rgba(255,90,60,0)'); c.fillStyle = g; c.fillRect(lx - 70, ly - 70, 140, 140); } // lampen over porten
+    if (yf <= 0) bil();
+    c.restore();
+    if (f < .4) { c.fillStyle = `rgba(251,248,241,${1 - glid(f / .4)})`; c.fillRect(0, 0, S.W, S.H); }
+  }
+
   // ---------- Fælles forløb
   function saetAebler(n) { aebler = n; [...elAebler.children].forEach((e, i) => { e.className = i < n ? '' : 'vaek'; }); }
   function forfra() {
@@ -242,14 +282,17 @@
     // hvor hurtigt skal det gå: vejens længde, et lille ophold i hvert kryds og tiden med vandkanonen
     let kn = NET.g, kr = 0, forrige = -1; for (let i = 0; i < 20 && kn !== maalet.stop; i++) { const ud = naboer[kn].filter(n => n.k.i !== forrige); if (ud.length > 1 && kn !== NET.g) kr++; const v = ud.reduce((a, b) => dist[b.til] < dist[a.til] ? b : a); forrige = v.k.i; kn = v.til; }
     const par = dist[NET.g] / 13 + kr * 2.5 + 27; graenser = [par * 1.3 + 5, par * 1.9 + 16];
-    fase = 'alarm'; faseT = 0; tid = 0; elTal.textContent = TING[maalet.slags].ild.length; elAebler.hidden = false; elAebler.classList.toggle('groen', Mission.til && Mission.hvem === 'l'); saetAebler(3);
-    kam = px(maalet.x, maalet.y + 20); sig(t.brand, 3.2); anden().kig = [-.6, -.6]; anden().gys(.5); sidstBoble = S.ur;
+    tid = 0; elTal.textContent = TING[maalet.slags].ild.length; elAebler.hidden = false; elAebler.classList.toggle('groen', Mission.til && Mission.hvem === 'l'); saetAebler(3);
+    if (!filmSet && !rolig && B.station) { filmSet = true; fase = 'film'; faseT = 0; kam = px(maalet.x, maalet.y + 20); anden().kig = [-.7, -.3]; } else startAlarm(false);
   }
+  function startAlarm(fraFilm) { fase = 'alarm'; faseT = 0; fraFilmen = fraFilm; kam = px(maalet.x, maalet.y + 20); anden().kig = [-.6, -.6]; mig().vink = 0; if (!fraFilm) { sig(t.brand, 3.2); anden().gys(.5); } sidstBoble = S.ur; }
+  let fraFilmen = false;
   addEventListener('keydown', e => { if (S.tilstand !== 'spil' || S.pause || !e.key.startsWith('Arrow')) return; e.preventDefault(); tast[e.key] = true; if (fase === 'koer') vaelgRetning({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0); else if (fase === 'sluk') tastet = true; });
   addEventListener('keyup', e => { tast[e.key] = false; });
   function trin(dt) {
     if (S.tilstand !== 'spil') { rykRoeg(dt); return; }
     faseT += dt; rykRoeg(dt); if (kryds) kryds.t += dt;
+    if (fase === 'film') { trinFilm(dt); return; }
     if (fase === 'koer' || fase === 'sluk') { tid += dt; const n = tid > graenser[1] ? 1 : tid > graenser[0] ? 2 : 3; if (n !== aebler) saetAebler(n); const naer = tid > graenser[0] - 6 && tid < graenser[0] ? 2 : tid > graenser[1] - 6 && tid < graenser[1] ? 1 : -1; [...elAebler.children].forEach((e, i) => e.classList.toggle('snart', i === naer)); }
     if (fase === 'alarm' || fase === 'koer' || fase === 'skift') {
       if (fase === 'alarm') { if (Math.floor(faseT / .12) !== Math.floor((faseT - dt) / .12) && faseT < 2.4) tone(1568, 0, .1, .025); if (faseT > 3.1) { fase = 'koer'; faseT = 0; } }
@@ -269,7 +312,9 @@
     }
   }
   function tegn(c) {
-    if (fase === 'sluk' || fase === 'faerdig') tegn2(c); else tegn1(c);
+    if (fase === 'film') tegnFilm(c); else if (fase === 'sluk' || fase === 'faerdig') tegn2(c);
+    else if (fase === 'alarm' && fraFilmen && faseT < .7) { const u = 1 - glid(faseT / .7); c.save(); c.translate(S.W / 2, S.H / 2); c.scale(1 + u * .3, 1 + u * .3); c.translate(-S.W / 2, -S.H / 2); tegn1(c); c.restore(); c.fillStyle = `rgba(47,127,214,${u})`; c.fillRect(0, 0, S.W, S.H); } // ned fra himlen til kortet
+    else tegn1(c);
     if (fase === 'skift') { c.fillStyle = `rgba(251,248,241,${glid(clamp(faseT / .8, 0, 1))})`; c.fillRect(0, 0, S.W, S.H); }
     if (fase === 'sluk' && faseT < .5) { c.fillStyle = `rgba(251,248,241,${1 - glid(faseT / .5)})`; c.fillRect(0, 0, S.W, S.H); }
     if (S.tilstand === 'spil' && fase !== 'skift') { const [x, y, s] = hjMaal(); anden().tegn(c, x, y, s); }
@@ -279,6 +324,7 @@
   // ---------- Finger, mus og taster
   S.ler.addEventListener('pointerdown', e => {
     if (S.tilstand !== 'spil' || S.pause) return; const [x, y] = S.punkt(e);
+    if (fase === 'film') { faseT = Math.max(faseT, FILM.stig); return; } // et tryk springer filmen over
     if (fase === 'koer' && kryds) { const n = NET.n[kryds.knude], vw = S.W / Z, vh = S.H / Z, sx = clamp(kam[0] - vw / 2, 0, BW - vw), sy = clamp(kam[1] - vh / 2, 0, BH - vh), [nx, ny] = px(n[0], n[1]); vaelgRetning(x / Z + sx - nx, y / Z + sy - ny); }
     else if (fase === 'sluk') { nede = true; tastet = false; sproejt = true; sigteMaal = [x, y]; try { S.ler.setPointerCapture(e.pointerId); } catch (f) {} }
   });
@@ -286,8 +332,8 @@
   const slip = () => { nede = false; if (!tastet) sproejt = false; };
   S.ler.addEventListener('pointerup', slip); S.ler.addEventListener('pointercancel', slip);
 
-  window.__brand = { get s() { return { fase, bil, kryds, pletter, tid, graenser, aebler, maalet, plads: fase === 'sluk' ? plads() : null }; }, vaelg, pletSted };
+  window.__brand = { get s() { return { fase, faseT, bil, kryds, pletter, tid, graenser, aebler, maalet, plads: fase === 'sluk' ? plads() : null }; }, vaelg, pletSted };
   S.fig.a.toej = S.fig.l.toej = 'brand'; S.fig.a.led = S.fig.l.led = true; // levende led (prøve): albuer, vægt og rigtige bevægelser
   // brandjakke (spil-faelles.js, TOEJ)
-  S.koer(['brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur']);
+  S.koer(['brandbil/station', 'brandbil/station-port', 'brandbil/station-bil', 'brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur']);
 })();
