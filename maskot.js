@@ -343,8 +343,8 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
 
-    // Midt mellem sprogknappen og det næste punkt i menuen. Er der for smalt (de lange ord på engelsk og tysk),
-    // så mellem færgen (44 px) og sprogknappen, lidt mindre hvis det er nødvendigt
+    // Midt mellem sprogknappen og det næste punkt i menuen (på engelsk og tysk gør styles.css plads ved at rykke
+    // sprogknappen mod venstre). Er der alligevel for smalt, så lige til venstre for sprogknappen, lidt mindre hvis nødvendigt
     const BRED = 110;
     function findPlads(){
       // Telefon: ganske små, midt mellem navnet og sprogknappen
@@ -361,9 +361,10 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       if (innerWidth < 1101) return false; // her har menuen ingen linje i toppen
       const ting = [...menu.querySelectorAll('.nav-inner a,.nav-inner button')].map(e => e.getBoundingClientRect()).filter(r => r.width).sort((a, b) => a.left - b.left);
       const kant = ting[0].left, slut = ting.filter(r => r.left < ting[0].right).reduce((m, r) => Math.max(m, r.right), 0), naeste = ting.find(r => r.left >= slut);
-      let k = 1, x = naeste ? (slut + naeste.left - BRED) / 2 : 0;
-      if (!naeste || x - slut < 12) {
-        k = Math.min(1, (kant - 44 - 14) / BRED); x = Math.min(84, kant - 6 - BRED * k);
+      // Er der lidt for smalt, bliver de en smule mindre (ned til 80 %) frem for at flytte helt ud til siden
+      let k = naeste ? Math.min(1, (naeste.left - slut - 20) / BRED) : 0, x = naeste ? (slut + naeste.left - BRED * k) / 2 : 0;
+      if (k < .8) {
+        k = Math.min(1, (kant - 44 - 14) / BRED); x = kant - 6 - BRED * k;
         if (k < .72) return false;
       }
       el.style.left = x + 'px';
