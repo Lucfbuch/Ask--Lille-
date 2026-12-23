@@ -2433,3 +2433,5 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .lucas-se{margin-top:10px}
 .lucas-se a{font-weight:600;color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:4px}
 @media(max-width:760px){.lucas-start{padding:40px 0 56px}.mag .lucas-start h2{font-size:27px}.lucas-opslag{grid-template-columns:1fr;gap:40px}}
+.lucas-kilde a{color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
+.lucas-kilde a::before{display:none!important}
