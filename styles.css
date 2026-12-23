@@ -1463,6 +1463,10 @@ footer .foot-om h2.foot-h{margin-bottom:6px}
   .nav-delt .nav-links a{font-size:13px;letter-spacing:.08em}
   .nav-delt .nav-venstre{padding-right:24px}.nav-delt .nav-hoejre-links{padding-left:24px}
 }
+/* Engelsk og tysk: ordene i menuen er længere, så der ikke er plads til Askør og Lilleør mellem sprogknappen og første
+   punkt. Sprogknappen rykker derfor op til 56px mod venstre (aldrig nærmere skærmkanten end 52px), så de står samme sted
+   som på dansk i stedet for helt ude ved skærmkanten (Lucas, 23. dec 2026). Se findPlads() i maskot.js */
+@media(min-width:1281px){html:not([lang=da]) .nav-delt .sprog{margin-left:max(-56px,598px - 50vw)}}
 @media(min-width:1101px){section[id]{scroll-margin-top:80px}}
 /* Historie: arkivfotos i topcollagen (dec 2026). Vandmærket nederst til venstre skal blive synligt. */
 .h-sub-arkiv img{object-position:left bottom}
