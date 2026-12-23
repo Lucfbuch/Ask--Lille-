@@ -2455,3 +2455,25 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 #start{scroll-margin-top:70px}
 @media(prefers-reduced-motion:no-preference){html:has(.lucas-mere){scroll-behavior:smooth}}
 @media(max-width:620px){.lucas-mere{display:none}}
+
+/* ===== Forsiden: Askør og Lilleør sidder på "Æbler og Lilleø-vin" og peger på spillene (dec 2026) =====
+   Kortet er her en div: overskriften er linket til Turist og dækker hele kortet, figurerne og taleboblen er linket til spil.html. */
+.s6-o-link{color:inherit;text-decoration:none}
+.s6-o-link::after{content:"";position:absolute;inset:-600px -40px -40px}
+.gnom-spil{position:absolute;left:-4px;bottom:calc(100% - 5px);z-index:2;display:block;color:#1F2A2E;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gnom-spil img{position:static;display:block;width:76px;height:auto;inset:auto;object-fit:contain;transform:none;transform-origin:50% 100%;filter:drop-shadow(0 3px 5px rgba(8,20,25,.45));transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.s6-o:hover .gnom-spil img{transform:none}
+.gnom-boble{position:absolute;left:calc(100% + 9px);bottom:26px;width:138px;padding:9px 12px 10px;border-radius:14px;background:#FFFDF8;font-family:'Source Sans 3',system-ui,sans-serif;font-style:normal;font-size:14px;line-height:1.25;font-weight:500;letter-spacing:0;text-wrap:balance;box-shadow:0 6px 18px rgba(8,20,25,.28);transform-origin:0 80%;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.gnom-boble b{display:block;font-weight:700;white-space:nowrap}
+.gnom-boble::before{content:"";position:absolute;left:-6px;bottom:14px;width:13px;height:13px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.gnom-spil:hover img,.gnom-spil:focus-visible img{transform:translateY(-3px) rotate(-2deg)}
+.gnom-spil:hover .gnom-boble,.gnom-spil:focus-visible .gnom-boble{transform:scale(1.04)}
+.gnom-spil:focus-visible{outline:none}
+.gnom-spil:focus-visible .gnom-boble{outline:2px solid #1F3A5F;outline-offset:2px}
+@media(max-width:620px){
+  .gnom-spil{left:-3px;bottom:calc(100% - 4px)}
+  .gnom-spil img{width:56px}
+  .gnom-boble{left:2px;bottom:calc(100% + 7px);width:max-content;max-width:min(132px,calc(50vw - 46px));padding:6px 10px 7px;font-size:12.5px;line-height:1.2;border-radius:12px;transform-origin:20% 100%}
+  .gnom-boble b{display:none}
+  .gnom-boble::before{left:20px;bottom:-5px;width:11px;height:11px}
+}
