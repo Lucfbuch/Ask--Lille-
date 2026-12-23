@@ -225,7 +225,7 @@ function byg(stil) {
   const jord = T.malLand({ px: lille ? 2048 : 4096, x0: TX0, z0: TZ0, str: TS, land: LAND, arealer: data.arealer, skov: data.skov, veje: data.veje, huse: HUSE, traeer: TRAEER, F, billedbog: S.billedbog, rektangel });
   const landGeo = saml(LAND.map(r => flade(r, 1.0))); { const lp = landGeo.attributes.position, lu = landGeo.attributes.uv; for (let i = 0; i < lp.count; i++) lu.setXY(i, (lp.getX(i) - TX0) / TS, 1 - (lp.getZ(i) - TZ0) / TS); }
   const landNet = new THREE.Mesh(landGeo, mat({ map: jord })); landNet.receiveShadow = true; scene.add(landNet);
-  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.8), roughness: 0.12, metalness: 0.3, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
+  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(0xffffff), S.aften ? 0 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
 
   // veje, stier og moler
   const vej = new Samler();
@@ -459,7 +459,49 @@ function byg(stil) {
       // Når alle otte steder er klaret, er der fest i Askø by: guirlander på kryds og tværs og flaget hejst.
       fest() { const p = sted('askoe-by'); if (!p) return; [[0, 0, 0.2], [26, -14, 1.3], [-24, 12, -0.5], [8, 30, 2.2], [-10, -30, 0.9]].forEach(([dx, dz, v], i) => frem('fest' + i, ledig([p[0] + dx, p[1] + dz], 5), g => { guirlande(g); if (!i) flagstang(g, 0, 4, 15); }, v, 1.9)); },
     };
-    Object.assign(levende.spor, mere); }
+    Object.assign(levende.spor, mere);
+    // Liv i Askø by, som altid er der: en traktor med halmvogn kører hovedvejen gennem byen og tilbage, en drage står over skolens plæne,
+    // en flok stære kredser over tagene, og en sejlbåd krydser ude på vandet. Hver ting er en funktion i levende.liv, som tegn() kalder med tiden.
+    levende.liv = []; const by = sted('askoe-by');
+    if (by && !S.miniature) {
+      // traktoren: de to lange veje, der mødes i byen, sat sammen til én rute
+      const ender = data.veje.filter(v => v.s === 'road' && v.c === 'unclassified').map(v => { const d0 = Math.hypot(v.p[0][0] - by[0], v.p[0][1] - by[1]), d1 = Math.hypot(v.p[v.p.length - 1][0] - by[0], v.p[v.p.length - 1][1] - by[1]); let L = 0; for (let i = 0; i < v.p.length - 1; i++) L += Math.hypot(v.p[i + 1][0] - v.p[i][0], v.p[i + 1][1] - v.p[i][1]); return { p: d0 < d1 ? v.p.slice().reverse() : v.p, d: Math.min(d0, d1), L }; }).filter(v => v.d < 80).sort((p, q) => q.L - p.L).slice(0, 2);
+      if (ender.length === 2) {
+        const rute = [...ender[0].p, ...ender[1].p.slice().reverse()], led = []; let L = 0; for (let i = 0; i < rute.length - 1; i++) { const d = Math.hypot(rute[i + 1][0] - rute[i][0], rute[i + 1][1] - rute[i][1]); led.push(d); L += d; }
+        const g = new THREE.Group(), roed = 0xc8261c, sort = 0x22252a;
+        boks(g, roed, 3.4, 1.5, 1.7, 1.3, 2.3, 0); boks(g, roed, 2.2, 1.2, 1.9, -1.2, 2.2, 0); boks(g, 0x3a4046, 2.1, 2.1, 1.8, -1.1, 3.9, 0); boks(g, 0xbfe3f2, 0.12, 1.4, 1.5, -0.02, 4, 0); boks(g, 0xf4f1ea, 2.3, 0.22, 2, -1.1, 5.05, 0); cyl(g, 0x555c60, 0.13, 1.6, 2.3, 3.8, 0.5);
+        for (const [x, r, z] of [[-1.4, 1.55, 1.25], [-1.4, 1.55, -1.25], [2.2, 0.9, 1.05], [2.2, 0.9, -1.05]]) { const h = cyl(g, sort, r, 0.75, x, r, z); h.rotation.x = Math.PI / 2; const n = cyl(g, 0xe0b93a, r * 0.42, 0.8, x, r, z); n.rotation.x = Math.PI / 2; }
+        boks(g, 0x555c60, 1.6, 0.16, 0.16, -3.3, 1.3, 0); boks(g, 0x4f7f45, 5, 0.9, 2.3, -6.6, 1.75, 0); for (const z of [1.25, -1.25]) { const h = cyl(g, sort, 0.85, 0.55, -6.6, 0.85, z); h.rotation.x = Math.PI / 2; }
+        for (const x of [-7.9, -5.4]) { const b = cyl(g, 0xdcc06a, 1.15, 2.1, x, 3.3, 0); b.rotation.x = Math.PI / 2; }
+        g.scale.setScalar(k * 2.2); scene.add(g); levende.traktor = g; const TUR1 = L / 11; // sekunder for én vej
+        levende.liv.push(t => { const f = (t % (TUR1 * 2)) / TUR1, frem2 = f < 1, u = frem2 ? f : 2 - f; let m = Math.min(L - 0.01, blød(u) * L), i = 0; // sagte i gang og sagte ned, før den vender
+          while (i < led.length - 1 && m > led[i]) m -= led[i++]; const a = rute[i], b = rute[i + 1], q = m / led[i]; g.position.set(a[0] + (b[0] - a[0]) * q, 0.95 + Math.sin(t * 9) * 0.05, a[1] + (b[1] - a[1]) * q);
+          const maalV = -Math.atan2(b[1] - a[1], b[0] - a[0]) + (frem2 ? 0 : Math.PI); let dv = maalV - g.rotation.y; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); g.rotation.y += dv * Math.min(1, (S._dt || 0.016) * 3.5 + (frosset ? 1 : 0)); });
+      }
+      // dragen over skolens plæne (kun om dagen)
+      const sk = sted('skolen');
+      if (sk && !S.aften) {
+        const fod = ledig([sk[0] - 16, sk[1] + 14], 6), form = new THREE.Shape(); form.moveTo(0, 2.6); form.lineTo(1.9, 0.4); form.lineTo(0, -2.9); form.lineTo(-1.9, 0.4); form.closePath();
+        const drage = new THREE.Mesh(new THREE.ShapeGeometry(form), new THREE.MeshBasicMaterial({ color: 0xd6392a, side: THREE.DoubleSide })), kors = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 5.2), new THREE.MeshBasicMaterial({ color: 0xf2c230, side: THREE.DoubleSide })), tvaers = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.34), new THREE.MeshBasicMaterial({ color: 0xf2c230, side: THREE.DoubleSide }));
+        kors.position.set(0, -0.15, 0.02); tvaers.position.set(0, 0.4, 0.02); const dg = new THREE.Group(); dg.add(drage, kors, tvaers); dg.scale.setScalar(k * 2.4); scene.add(dg); levende.drage = dg;
+        const snorG = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), snor = new THREE.Line(snorG, new THREE.LineBasicMaterial({ color: 0xf4f1ea, transparent: true, opacity: 0.8 })); snor.frustumCulled = false; scene.add(snor);
+        const haleG = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 6 }, () => new THREE.Vector3())), hale = new THREE.Line(haleG, new THREE.LineBasicMaterial({ color: 0xf2c230 })); hale.frustumCulled = false; scene.add(hale);
+        levende.liv.push(t => { const x = fod[0] + 20 + Math.sin(t * 0.5) * 7 + Math.sin(t * 1.3) * 2, y = (40 + Math.sin(t * 0.8) * 4) * k, z = fod[1] - 12 + Math.cos(t * 0.37) * 5; dg.position.set(x, y, z); dg.rotation.set(-0.5, 0.5 + Math.sin(t * 0.5) * 0.25, Math.sin(t * 1.3) * 0.22);
+          const sp = snorG.attributes.position; sp.setXYZ(0, fod[0], 1.5, fod[1]); sp.setXYZ(1, (fod[0] + x) / 2, y * 0.4, (fod[1] + z) / 2); sp.setXYZ(2, x, y - 2.5 * k, z); sp.needsUpdate = true;
+          const hp = haleG.attributes.position; for (let i = 0; i < 6; i++) hp.setXYZ(i, x - i * 1.1 * k + Math.sin(t * 4 - i) * 0.5 * k, y - (6.5 + i * 2.2) * k, z + Math.cos(t * 3.3 - i * 0.8) * 0.6 * k); hp.needsUpdate = true; });
+      }
+      // stærene: en lille flok i kileform, der kredser over byen (kun om dagen)
+      if (!S.aften) { const kortT = laerred(64, c => { c.strokeStyle = '#fff'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(8, 38); c.quadraticCurveTo(22, 18, 32, 34); c.quadraticCurveTo(42, 18, 56, 38); c.stroke(); }), fugle = [];
+        for (let i = 0; i < 13; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: kortT, color: 0x4a4440, transparent: true, opacity: 0.85, depthWrite: false, fog: false })); sp.layers.set(1); scene.add(sp); fugle.push(sp); }
+        levende.liv.push(t => { const v = t * 0.11, cx = by[0] + Math.cos(v) * 120 + Math.cos(v * 2.3) * 30, cz = by[1] + Math.sin(v) * 95, rx = -Math.sin(v), rz = Math.cos(v); fugle.forEach((sp, i) => { const rk = Math.ceil(i / 2), side = i % 2 ? 1 : -1; sp.position.set(cx - rx * rk * 3.4 + rz * side * rk * 2.6, (58 + Math.sin(t * 0.6 + i) * 2.5 - rk * 0.6) * k, cz - rz * rk * 3.4 - rx * side * rk * 2.6); const st = 2.1 * k; sp.scale.set(st, st * (0.5 + 0.5 * Math.sin(t * 9 + i * 1.7)), 1); }); }); }
+      // sejlbåden: en rolig runde på åbent vand, fri af land og af færgens rute
+      { const hv = sted('havnen') || by, fri = (x, z) => !paaLand(x, z) && FAERGERUTE.every((a, i) => { const b = FAERGERUTE[i + 1]; if (!b) return true; const dx = b[0] - a[0], dz = b[1] - a[1], q = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - q * dx, z - a[1] - q * dz) > 110; }); let midt = null;
+        for (let r = 260; r < 900 && !midt; r += 60) for (let v = 0; v < 6.28 && !midt; v += 0.35) { const cx = hv[0] + Math.cos(v) * r, cz = hv[1] + Math.sin(v) * r; if (Array.from({ length: 14 }, (_, i) => i / 14 * 6.283).every(a => fri(cx + Math.cos(a) * 150, cz + Math.sin(a) * 110) && fri(cx + Math.cos(a) * 190, cz + Math.sin(a) * 150))) midt = [cx, cz]; }
+        if (midt) { const g = new THREE.Group(), hvid = S.aften ? 0xaab0cc : 0xfbfaf4; boks(g, hvid, 7.5, 1.1, 2.3, 0, 0.5, 0); boks(g, 0x2c5a8a, 7.7, 0.3, 2.4, 0, 0.05, 0); cyl(g, 0x8a6a45, 0.14, 10, 0.4, 5.6, 0);
+          const sejl = (pkt) => { const f = new THREE.Shape(); f.moveTo(...pkt[0]); f.lineTo(...pkt[1]); f.lineTo(...pkt[2]); f.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(f), new THREE.MeshBasicMaterial({ color: hvid, side: THREE.DoubleSide })); g.add(m); return m; };
+          sejl([[0.2, 1.6], [0.2, 10.4], [-3.9, 1.6]]); sejl([[0.7, 1.4], [0.7, 9], [3.6, 1.4]]); g.scale.setScalar(k * 2.1); scene.add(g); levende.sejler = g;
+          levende.liv.push(t => { const v = t * 0.035; g.position.set(midt[0] + Math.cos(v) * 150, 0.2 + Math.sin(t * 1.1) * 0.25, midt[1] + Math.sin(v) * 110); g.rotation.set(Math.sin(t * 0.9) * 0.05, -Math.atan2(Math.cos(v) * 110, -Math.sin(v) * 150), 0.1 + Math.sin(t * 0.7) * 0.03); }); } }
+    } }
 
   // skyer: nogle få lave over øerne og et lag højt oppe, som turen ned går igennem
   const skyKort = [T.skyBillede(1), T.skyBillede(2), T.skyBillede(3)], skyer = new THREE.Group(); scene.add(skyer); levende.skyer = [];
@@ -540,6 +582,7 @@ function tegn(nu) {
   for (const sp of levende.roeg) { const u = (t * 0.07 + sp.userData.fase) % 1, q = sp.userData.fra; sp.position.set(q[0] + u * 16, q[1] + 1 + u * 22, q[2] + u * 5); const str = 2.5 + u * 11; sp.scale.set(str, str * 0.8, 1); sp.material.opacity = Math.sin(u * Math.PI) * (S.aften ? 0.32 : 0.42); }
   for (const sp of levende.maager) { const m = sp.userData, v = m.fase + t * m.fart; sp.position.set(m.cx + Math.cos(v) * m.r, m.y + Math.sin(v * 1.7) * 6, m.cz + Math.sin(v) * m.r); const str = 7; sp.scale.set(str, str * (0.55 + 0.45 * Math.sin(t * 5 + m.fase * 3)), 1); }
   for (const d of levende.dyr) d.userData.flyt(d, t);
+  for (const f of levende.liv || []) f(t);
   if (film) film.tegn(t); else renderer.render(scene, kamera);
   if (efter) efter(t);
 }
