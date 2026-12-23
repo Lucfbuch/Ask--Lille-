@@ -418,7 +418,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   const SKATTEJAGT = true;
   if ((SKATTEJAGT && nu < new Date(2027, 0, 4)) || q.has('skattejagt')) {
     const j = document.createElement('script');
-    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'skattejagt.js?v=1');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'skattejagt.js?v=2');
     document.body.appendChild(j);
   }
 
