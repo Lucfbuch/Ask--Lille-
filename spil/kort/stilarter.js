@@ -106,6 +106,38 @@ export const STILARTER = [
   },
 ];
 
+// Årstiderne. Kortet følger sidens årstid (samme måneder som script.js): sommer er stilen, som den står,
+// de andre lægger deres egne farver oven på. Om aftenen (Blå time) regnes farverne om, så sne bliver blålig i stedet for kridhvid.
+const AARSTID = {
+  foraar: {
+    farver: { land: 0x8fbe58, marker: [0x9fd05c, 0x9a7a54, 0xe6d24c, 0x7cba4e], eng: 0x86c85a, plantage: 0x78ba50, sommerhus: 0x8cc260,
+      trae: [0x7dba4c, 0x8ecb5a, 0x6aae44, 0xa6d66a], poppel: 0x86c452, frugt: 0xf6dce6 }, // raps i blomst og æbleblomster
+    aebler: false,
+  },
+  efteraar: {
+    farver: { land: 0x93a052, marker: [0xc7a55c, 0x8a6b48, 0xb5975a, 0x86a54e], eng: 0x8fa450, plantage: 0x80943e, sommerhus: 0x94a456,
+      trae: [0xd9862c, 0xe0a932, 0x8a8a3a, 0xb55a2a], poppel: 0xe2b934 }, // stub og pløjejord, gule og røde træer
+    gloed: 0x3a2408,
+  },
+  vinter: {
+    farver: { land: 0xd8dfe8, sand: 0xdcdad0, marker: [0xdfe5ec, 0xcfd8e3, 0xe4e6e8, 0xc6d1de], eng: 0xd4dce6, plantage: 0xccd6e0, gaard: 0xc6c6c2, sommerhus: 0xd2dae2,
+      vej: 0xa9afb8, sti: 0xbfc0bc, soe: 0xa8c4d8, tag: [0xdba99c, 0xa4acb6, 0xd6cba8, 0x8e96a0, 0xcdbcaa], // et tyndt lag sne på tagene, så farven stadig kan anes
+      trae: [0x6e665c, 0xd9e0e6, 0xb4bcc4, 0x8c8880], poppel: 0x8a8478 }, // nøgne kroner, nogle med rim
+    gloed: 0x1c1c1e, aebler: false,
+    dag: { dis: { farve: 0xdde6ee }, vand: { farve: 0x1d4f6e }, lavvande: { farve: '150,190,205', alfa: 0.32 }, himmel: { top: 0x6f9fce, horisont: 0xdde6ee }, himmellys: { ned: 0xb8c4d0 } },
+  },
+};
+export function aarstidNu(d = new Date()) { const m = d.getMonth(); return m === 11 ? 'jul' : m <= 1 ? 'vinter' : m <= 4 ? 'foraar' : m <= 7 ? 'sommer' : 'efteraar'; }
+export function medAarstid(stil, navn) {
+  const a = AARSTID[navn === 'jul' ? 'vinter' : navn]; if (!a) return stil;
+  const dag = STILARTER.find(x => x.id === 5), erDag = stil.id === 5, del = c => [c >> 16 & 255, c >> 8 & 255, c & 255];
+  const flyt = (ny, fraDag, fraStil) => { if (erDag || fraDag == null || fraStil == null) return ny; const n = del(ny), d = del(fraDag), t = del(fraStil), c = n.map((v, i) => v * Math.min(1, t[i] / Math.max(d[i], 24))), graa = (c[0] + c[1] + c[2]) / 3; return c.map(v => Math.max(0, Math.min(255, Math.round((v * 0.6 + graa * 0.4) * 0.82)))).reduce((x, v) => x << 8 | v, 0); }; // aldrig lysere end om dagen, og lidt gråere, så sneen ikke bliver lilla
+  const ud = { ...stil, farver: { ...stil.farver }, gloed: a.gloed, aebler: a.aebler };
+  for (const k in a.farver) { const ny = a.farver[k], d = dag.farver[k] ?? dag.farver.trae[0], t = stil.farver[k] ?? stil.farver.trae[0]; ud.farver[k] = Array.isArray(ny) ? ny.map((c, i) => flyt(c, d[i], t[i])) : flyt(ny, d, t); }
+  if (erDag && a.dag) for (const k in a.dag) ud[k] = { ...stil[k], ...a.dag[k] };
+  return ud;
+}
+
 // Steder, der får en prik på kortet (id fra steder.json) og et kort navn.
 export const PRIKKER = [
   ['havnen', 'Havnen'], ['kirken', 'Kirken'], ['koebmanden', 'Købmanden'], ['skolen', 'Skolen'],

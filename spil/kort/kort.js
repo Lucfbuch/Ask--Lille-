@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Water } from 'three/addons/objects/Water.js';
-import { STILARTER } from './stilarter.js';
+import { STILARTER, medAarstid } from './stilarter.js';
 import * as T from './tekstur.js';
 import { bygTrae } from './natur.js';
 import { Efterbehandling } from './film.js';
@@ -297,12 +297,12 @@ function byg(stil) {
   { const dybde = lille ? 1 : 2, bark = mat({ map: T.barkBillede(), color: 0x6e5a48 }), dummy = new THREE.Object3D(), fv = new THREE.Color(), akse = new THREE.Vector3(0, 1, 0);
     const slags = [['loev', 21, 0], ['loev', 22, 0], ['loev', 23, 0], ['busk', 24, 0], ['poppel', 25, 0], ['loev', 26, 1]]; // 3 løvtræer, hegn, poppel, æbletræ
     const hold = slags.map(() => []); TRAEER.forEach((t, i) => { if (lille && t[4] === 3 && i % 2) return; hold[t[4] === 1 ? 3 : t[4] === 2 ? 4 : t[4] === 3 ? 5 : i % 3].push(t); });
-    slags.forEach(([form, seed, aebler], n) => { if (!hold[n].length) return; const model = bygTrae(seed, form, dybde), blad = T.bladBillede(seed, aebler && !S.aften);
-      const bm = mat({ map: blad, alphaTest: 0.5, side: THREE.DoubleSide, emissive: S.aften ? 0x000000 : 0x243a12 }), blade = new THREE.InstancedMesh(model.blade, bm, hold[n].length), grene = form === 'busk' ? null : new THREE.InstancedMesh(model.gren, bark, hold[n].length);
+    slags.forEach(([form, seed, aebler], n) => { if (!hold[n].length) return; const model = bygTrae(seed, form, dybde), blad = T.bladBillede(seed, aebler && !S.aften && S.aebler !== false);
+      const bm = mat({ map: blad, alphaTest: 0.5, side: THREE.DoubleSide, emissive: S.aften ? 0x000000 : S.gloed ?? 0x243a12 }), blade = new THREE.InstancedMesh(model.blade, bm, hold[n].length), grene = form === 'busk' ? null : new THREE.InstancedMesh(model.gren, bark, hold[n].length);
       blade.customDepthMaterial = new THREE.MeshDepthMaterial({ map: blad, alphaTest: 0.5, side: THREE.DoubleSide });
       hold[n].forEach((t, i) => { const str = t[4] === 1 ? 1 : S.trae.str, bredde = t[2] * 2.9 * str, hoejde = (t[4] === 2 ? t[3] * 1.7 : t[4] === 1 ? t[3] * 1.5 : t[3] * 2.3) * str * (hx / 2.2);
         dummy.position.set(t[0], 0.95, t[1]); dummy.quaternion.setFromAxisAngle(akse, rnd() * 6.283); dummy.scale.set(bredde, hoejde, bredde); dummy.updateMatrix(); blade.setMatrixAt(i, dummy.matrix); if (grene) grene.setMatrixAt(i, dummy.matrix);
-        fv.setHex(t[4] === 2 ? F.poppel : F.trae[Math.floor(rnd() * 4)]).multiplyScalar(1.45 + rnd() * 0.3); blade.setColorAt(i, fv); });
+        fv.setHex(t[4] === 2 ? F.poppel : t[4] === 3 && F.frugt ? F.frugt : F.trae[Math.floor(rnd() * 4)]).multiplyScalar(1.45 + rnd() * 0.3); blade.setColorAt(i, fv); });
       blade.castShadow = true; scene.add(blade); if (grene) { grene.castShadow = true; scene.add(grene); } });
   }
 
@@ -457,7 +457,7 @@ addEventListener('resize', () => { if (!S) return; tilpas(); bygSkylag(); if (tu
 export const kort = {
   THREE, data, lille, hjemme: true,
   // Byg kortet (5 = dag, 4 = aften) og stil kameraet over skyerne.
-  start(stilId) { byg(STILARTER.find(x => x.id === stilId) || STILARTER[4]); tur = { t0: 0 }; styr.enabled = false; turTil(0); tur = null; requestAnimationFrame(loekke); },
+  start(stilId, aarstid) { byg(medAarstid(STILARTER.find(x => x.id === stilId) || STILARTER[4], aarstid)); tur = { t0: 0 }; styr.enabled = false; turTil(0); tur = null; requestAnimationFrame(loekke); },
   flyvNed(f) { startTur(f); },
   landStraks(f) { stilKamera(slut.pos, MIDTE); naarLandet = f || null; landet(); },
   flyvTil(x, z, afstand, el, tid, saa) { kort.hjemme = false; flyvTil(x, z, afstand, el, tid); if (flyv) flyv.saa = saa; },

@@ -2,6 +2,7 @@
 // Startskærm, turen ned, stederne på kortet, linjen nederst, missionerne i en ramme oven på kortet, æblerne og certifikatet.
 // Selve kortet står i kort.js, lyden i lyd.js. Tekster, steder og missioner kommer fra siden (spil/byg.py skriver dem i #u-data).
 // Intet bliver gemt på enheden: figur, lyd og æbler huskes kun, så længe siden er åben.
+import { aarstidNu } from './stilarter.js';
 import { lyd } from './lyd.js';
 import data from './data.json';
 
@@ -15,6 +16,8 @@ krop.classList.toggle('grov', matchMedia('(pointer: coarse)').matches);
 if (q.has('proeve')) krop.classList.add('proeve'); // til afprøvning: ingen glidende overgange, så et stillbillede viser det færdige
 const rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const aften = q.has('aften') || (!q.has('dag') && (time >= 20 || time < 6));
+// Samme årstid som resten af siden. ?aarstid=vinter, foraar, sommer eller efteraar viser en anden.
+const aarstid = ['vinter', 'foraar', 'sommer', 'efteraar', 'jul'].includes(q.get('aarstid')) ? q.get('aarstid') : aarstidNu();
 const AEBLE = '<svg viewBox="0 0 20 22" aria-hidden="true"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2Z"/></svg>';
 
 let kort = null, hvem = null, lydTil = true, valgt = null, ramme = null, fremme = false, certVist = false;
@@ -140,13 +143,13 @@ document.querySelectorAll('.u-valg button').forEach(k => k.addEventListener('cli
 function klar(k) {
   kort = k; kort.efterHvertBillede(flyt); krop.classList.add('klar'); visLyd();
   // Kan enheden slet ikke følge med i 3D, og er man ikke fløjet ned endnu, vises kortet som billede i stedet.
-  kort.forSloev = () => { if (hvem || kort.flad) return; kort.pause(true); import('./flad.js').then(m => klar(m.fladtKort())).catch(() => kort.pause(false)); };
+  kort.forSloev = () => { if (hvem || kort.flad) return; kort.pause(true); import('./flad.js').then(m => klar(m.fladtKort(aarstid))).catch(() => kort.pause(false)); };
   if (q.has('proeve')) window.proeveUnivers = { begynd, vaelg: id => vaelg(STEDER.find(s => s.id === id || s.sted === id)), aabn: id => aabn(MISSIONER.find(s => s.id === id)), hele, landet: () => { hvem = hvem || 'a'; krop.classList.add('i-gang'); kort.landStraks(landet); }, giv: (id, n) => { aebler[id] = n; visPrik(MISSIONER.find(s => s.id === id)); visLinje(); }, flyt, STEDER, visCert };
 }
 // Kortet bygges efter første billede, så "Henter kortet" når at stå der.
 requestAnimationFrame(() => setTimeout(() => {
-  (q.has('fladt') ? Promise.reject(new Error('bedt om det flade kort')) : import('./kort.js').then(m => { m.kort.start(aften ? 4 : 5); return m.kort; }))
-    .catch(fejl => { console.warn('Kortet vises som billede:', fejl); return import('./flad.js').then(m => m.fladtKort()); })
+  (q.has('fladt') ? Promise.reject(new Error('bedt om det flade kort')) : import('./kort.js').then(m => { m.kort.start(aften ? 4 : 5, aarstid); return m.kort; }))
+    .catch(fejl => { console.warn('Kortet vises som billede:', fejl); return import('./flad.js').then(m => m.fladtKort(aarstid)); })
     .then(klar).catch(fejl => { console.warn(fejl); $('.u-venter').textContent = T.fejl; });
 }, 30));
 addEventListener('pagehide', () => lyd.stop());
