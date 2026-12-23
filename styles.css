@@ -2307,7 +2307,7 @@ section#film{padding-bottom:84px}
 /* ===== Forsidens top på pc: luftfotoet af øerne i fuld bredde, teksten i havet til venstre (dec 2026) =====
    Lucas valgte den blandt mange skitser: den lyse menu bliver øverst, øerne står til højre, og havet toner blødt ud bag teksten.
    Fotoet (images/front-oer-pc, lavet af forside-top/luftfoto_pc.py) slutter lige vest for Askø. Havet tegnes derfor videre
-   til venstre med fotoets egne kantfarver (--kv) og til højre på meget brede skærme (--kh). Teksten følger sidens faste bredde
+   til venstre med fotoets egne kantfarver (--kv) og til højre for Østerhoved (--kh). Teksten følger sidens faste bredde
    (--m), fotoet fylder resten (--x, --w), så øen aldrig går ind under overskriften. Tjek altid 1280, 1385, 1920 og 3440 px. */
 .tegn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .h-forside .hero-lede{max-width:46ch;color:var(--graa)}
@@ -2316,20 +2316,20 @@ section#film{padding-bottom:84px}
   .h-forside{
     --kv:linear-gradient(#b4e6f9 0,#bde5f9 3.6%,#cceaf8 7.1%,#d3e8f6 10.7%,#cfe7f4 14.3%,#a2d7f2 17.9%,#7bc3e9 21.4%,#6aa6cf 25%,#65a6ca 28.6%,#5ea8da 32.1%,#55a2d5 35.7%,#4390c6 39.3%,#2b6eb0 42.9%,#21609c 46.4%,#1e588b 50%,#1d567b 53.6%,#2a566c 57.1%,#3c636c 60.7%,#385c60 64.3%,#25464b 67.9%,#0c2938 71.4%,#071b2f 75%,#061828 78.6%,#041425 82.1%,#03121e 85.7%,#04101c 89.3%,#030e1a 92.9%,#020c17 100%);
     --kh:linear-gradient(#b4e6f9 0,#c5eefc 3.6%,#d2f0fa 7.1%,#d9f0fa 10.7%,#d3ebf7 14.3%,#c1e6f8 17.9%,#8dd2f3 21.4%,#81c8ef 25%,#8fcef0 28.6%,#7cc3ec 32.1%,#52a3de 35.7%,#4d9dda 39.3%,#4394d1 42.9%,#317ec5 46.4%,#236bb2 50%,#1d58a2 53.6%,#1b4d8d 57.1%,#1f487e 60.7%,#1c4470 64.3%,#183b60 67.9%,#143352 71.4%,#102c46 75%,#0e283e 78.6%,#0d2739 82.1%,#0a1e2f 85.7%,#071826 89.3%,#05121e 92.9%,#020c17 100%);
-    --khr:linear-gradient(#b4e6f9 0,#c5eefc 3.6%,#d2f0fa 7.1%,#d9f0fa 10.7%,#d3ebf7 14.3%,#c1e6f8 17.9%,#8dd2f3 21.4%,#81c8ef 25%,#8fcef0 28.6%,#7cc3ec 32.1%,#52a3de 35.7%,#4d9dda 39.3%,#4394d1 42.9%,#317ec5 46.4%,#236bb2 50%,#1d58a2 53.6%,#1b4d8d 57.1%,#1f487e 60.7%,#39647b 64.3%,#324f68 67.9%,#5d6c7a 71.4%,#4e6f6c 75%,#4a6f6b 78.6%,#0d2739 82.1%,#0a1e2f 85.7%,#071826 89.3%,#05121e 92.9%,#020c17 100%);
     --m:max(24px,calc((100vw - 1140px)/2 + 24px));
     --h1:clamp(54px,5.4vw,82px);
-    --x:calc(var(--m) + max(4.5*var(--h1),300px));
-    --w:min(calc(100vw - var(--x)),2200px);
+    --x:calc(var(--m) + max(4.05*var(--h1),285px));
+    --w:min(calc((100vw - var(--x))*.93),2200px);
+    --f:1.0181;
     --y:calc(50% - .42*var(--w));
     position:relative;overflow:hidden;padding:0;height:calc(100vh - var(--nh));height:calc(100svh - var(--nh));min-height:540px;max-height:max(560px,66vw);background:#F5EFE4}
   /* Fotoet og havet omkring det */
   .h-luft{display:block;position:absolute;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(#b4e6f9 50%,#020c17 50%)}
   .h-luft-hav{position:absolute;left:0;right:0;top:var(--y);height:calc(var(--w)*.69136);background:var(--kv)}
-  .h-luft-hav::before,.h-luft-hav::after{content:"";position:absolute;inset:0}
-  .h-luft-hav::before{left:50%;background:var(--khr);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
-  .h-luft-hav::after{background:var(--kh);-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) + var(--w)),#000 calc(var(--x) + var(--w) + 5vw));mask-image:linear-gradient(90deg,transparent calc(var(--x) + var(--w)),#000 calc(var(--x) + var(--w) + 5vw))}
-  .h-luft picture{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:2200/1521;-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.2%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1.2%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .h-luft-hav::after{content:"";position:absolute;inset:0;background:var(--kh);-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) + .4*var(--w)),#000 calc(var(--x) + .8*var(--w)));mask-image:linear-gradient(90deg,transparent calc(var(--x) + .4*var(--w)),#000 calc(var(--x) + .8*var(--w)))}
+  /* --w er bredden på fotoets gamle udsnit, som højder og slør regnes ud fra. Selve filen er --f gange så bred: den har også vandet til højre for
+     Østerhoved og er tonet ud i --kh, så havet fortsætter ud til skærmens kant. De sidste 7 % af pladsen er luft til højre for øen. */
+  .h-luft picture{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*var(--f));height:calc(var(--w)*.69136);-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.2%),linear-gradient(transparent,#000 4%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1.2%),linear-gradient(transparent,#000 4%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
   .h-luft img{display:block;width:100%;height:100%}
   /* Havblåt slør bag teksten. Det ganges på (multiply), så vandet bliver dybere blåt i stedet for gråt, og det følger en blød kurve,
      så man ikke ser, hvor det begynder og slutter. Himlen øverst er fri. */
