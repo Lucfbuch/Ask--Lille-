@@ -423,6 +423,44 @@ function byg(stil) {
       if (frosset || matchMedia('(prefers-reduced-motion: reduce)').matches) return saet(1); saet(0); const t0 = performance.now(), trin = () => { const v = Math.min(1, (performance.now() - t0 - 700) / 1300); saet(Math.max(0, v)); if (v < 1 && levende.baller === net) requestAnimationFrame(trin); }; requestAnimationFrame(trin);
     } }; }
 
+  // De andre missioner sætter en lille ting ved stedet: brandbilen holder ude, der er flag ved købmanden og sommerhusene, fyldte kurve i plantagen,
+  // et sandslot på stranden, en tom trailer på lossepladsen og flagguirlande på havnen. Tingene bygges af enkle klodser og popper frem.
+  { const sted = id => (data.steder.find(q => q.id === id) || {}).p, sat = {}, k = hx / 2.2, r7 = tilfaeldig(57);
+    const iHus = (x, z, luft) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + luft && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + luft);
+    const ledig = (p, luft, vand) => { for (let r = 0; r < 60; r += 3) for (let v = 0.6; v < 6.9; v += 0.5) { const x = p[0] + Math.cos(v) * r, z = p[1] + Math.sin(v) * r; if (!iHus(x, z, luft) && (vand || [[0, 0], [luft, 0], [-luft, 0], [0, luft], [0, -luft]].every(q => paaLand(x + q[0], z + q[1])))) return [x, z]; } return p; };
+    const boks = (g, farve, b, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b, h, d), mat({ color: farve })); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+    const cyl = (g, farve, r, h, x, y, z, r2) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r2 == null ? r : r2, r, h, 12), mat({ color: farve })); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+    const dug = (g, tegn, b, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ map: laerred(64, tegn), side: THREE.DoubleSide, color: S.aften ? 0x8f96bd : 0xffffff })); m.position.set(x, y, z); g.add(m); return m; };
+    const dannebrog = (c, n) => { c.fillStyle = '#c8102e'; c.fillRect(0, 0, n, n); c.fillStyle = '#fff'; c.fillRect(n * 0.3, 0, n * 0.14, n); c.fillRect(0, n * 0.43, n, n * 0.14); };
+    const flagstang = (g, x, z, h) => { cyl(g, 0xf4f1ea, 0.28, h, x, h / 2, z, 0.18); const m = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), mat({ color: 0xd6a94a })); m.position.set(x, h + 0.2, z); g.add(m); dug(g, dannebrog, 6.2, 4.6, x + 3.3, h - 2.6, z); };
+    const guirlande = g => { cyl(g, 0xf4f1ea, 0.3, 11, -11, 5.5, 0, 0.2); cyl(g, 0xf4f1ea, 0.3, 11, 11, 5.5, 0, 0.2); const farver = [0xc8261c, 0xf2c230, 0x2f6fd0, 0xf4f1ea, 0x5b8f4e];
+      for (let i = 0; i < 11; i++) { const u = i / 10, x = -11 + u * 22, y = 10.6 - Math.sin(u * Math.PI) * 2.4, f = new THREE.Mesh(new THREE.ConeGeometry(0.85, 1.9, 3), mat({ color: farver[i % 5], side: THREE.DoubleSide })); f.scale.z = 0.12; f.rotation.x = Math.PI; f.position.set(x, y - 0.95, 0); g.add(f); }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, 0.25, 0.5, 0.75, 1].map(u => new THREE.Vector3(-11 + u * 22, 10.7 - Math.sin(u * Math.PI) * 2.4, 0))), 16, 0.07, 4), mat({ color: 0x3a3a3a }))); };
+    const frem = (id, p, byg, drej, stor = 1) => { if (!p || sat[id]) return; const g = new THREE.Group(); byg(g); g.position.set(p[0], 0.95, p[1]); g.rotation.y = drej || 0; scene.add(g); sat[id] = g;
+      const saet = v => g.scale.setScalar(Math.max(0.001, k * stor * (v < 1 ? v * (1 + Math.sin(v * Math.PI) * 0.3) : 1)));
+      if (frosset || matchMedia('(prefers-reduced-motion: reduce)').matches) return saet(1); saet(0); const t0 = performance.now(), trin = () => { const v = Math.min(1, (performance.now() - t0 - 700) / 800); saet(Math.max(0, v)); if (v < 1) requestAnimationFrame(trin); }; requestAnimationFrame(trin); };
+    const mere = {
+      brandbil() { const p = sted('brandbilens-garage'); frem('brandbil', p && ledig([p[0] + 12, p[1] + 12], 11), g => { // den røde brandbil holder ude foran garagen
+        boks(g, 0xc8261c, 9.5, 3.4, 4, 0, 2.6, 0); boks(g, 0xc8261c, 3.2, 2.2, 4, -3.1, 5.3, 0); boks(g, 0xbfe3f2, 0.2, 1.5, 3.4, -4.75, 5.4, 0); boks(g, 0xe9e6de, 6, 0.35, 0.9, 1.6, 4.5, 0); boks(g, 0x2f6fd0, 0.8, 0.5, 2.2, -3.1, 6.6, 0);
+        for (const [x, z] of [[-3, 2.05], [-3, -2.05], [3, 2.05], [3, -2.05]]) { const h = cyl(g, 0x22252a, 1.1, 0.7, x, 1.1, z); h.rotation.x = Math.PI / 2; } }, 0.5, 1.6); },
+      koebmand() { const p = sted('koebmanden'); frem('koebmand', p && ledig([p[0] + 6, p[1] + 10], 5), g => { // flaget er hejst, og varerne står i kasser udenfor
+        flagstang(g, 0, 0, 15); for (const [x, y, z, f] of [[4, 0.9, 2, 0xb98a55], [6.1, 0.9, 2.3, 0xa77b48], [5, 2.7, 2.1, 0xc59a63], [8.2, 0.9, 1.6, 0x5b8f4e]]) boks(g, f, 1.9, 1.8, 1.9, x, y, z).rotation.y = r7() * 0.5; }, 0, 1.35); },
+      aebler() { const p = sted('lilleoe-plantagerne'); frem('aebler', p && ledig([p[0] + 14, p[1] + 16], 8), g => { // fyldte æblekurve ved vejen
+        for (const [x, z] of [[0, 0], [4.4, 1.2], [2, 4.2], [-3.6, 2.8], [6.6, 4.6]]) { cyl(g, 0xb98a55, 1.5, 1.7, x, 0.85, z, 1.9); for (let i = 0; i < 7; i++) { const a = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 6), mat({ color: i % 3 ? 0xc8261c : 0xd9a22a })); a.position.set(x + (r7() - 0.5) * 2.2, 1.8 + r7() * 0.5, z + (r7() - 0.5) * 2.2); g.add(a); } } }, 0, 2.2); },
+      vaettelys() { const p = sted('stranden-ved-legepladsen'); frem('vaettelys', p && ledig([p[0] + 10, p[1] + 2], 9), g => { // et sandslot med flag
+        const sand = 0xe8d39a; cyl(g, sand, 5.2, 1.6, 0, 0.8, 0, 4.6); cyl(g, sand, 2.4, 2.6, 0, 2.9, 0, 2); for (const [x, z] of [[-3.4, -3.4], [3.4, -3.4], [-3.4, 3.4], [3.4, 3.4]]) { cyl(g, sand, 1.3, 3.4, x, 1.7, z, 1.1); cyl(g, sand, 1.2, 1.2, x, 4, z, 0.05); }
+        cyl(g, 0x8a6a45, 0.12, 3.6, 0, 6, 0); dug(g, c => { c.fillStyle = '#c8261c'; c.beginPath(); c.moveTo(0, 0); c.lineTo(64, 32); c.lineTo(0, 64); c.fill(); }, 2.2, 1.5, 1.15, 7, 0); }, 0, 2); },
+      losseplads() { const p = sted('containerpladsen'); frem('losseplads', p && ledig([p[0] + 12, p[1] + 10], 9), g => { // den tomme trailer står pænt parkeret
+        boks(g, 0x9aa3a8, 7, 0.4, 4, 0, 1.5, 0); boks(g, 0x7d868b, 7, 1.5, 0.25, 0, 2.4, 1.9); boks(g, 0x7d868b, 7, 1.5, 0.25, 0, 2.4, -1.9); boks(g, 0x7d868b, 0.25, 1.5, 4, 3.4, 2.4, 0); boks(g, 0x7d868b, 0.25, 0.9, 4, -3.4, 2.1, 0); boks(g, 0x555c60, 3.4, 0.25, 0.25, -5.1, 1.5, 0);
+        for (const z of [2.2, -2.2]) { const h = cyl(g, 0x22252a, 0.95, 0.6, 0.6, 0.95, z); h.rotation.x = Math.PI / 2; } }, -0.4, 1.9); },
+      sommerhus() { const p = sted('roede-sommerhuse-paa-plaenen'); frem('sommerhus', p && ledig([p[0] + 8, p[1] + 8], 5), g => flagstang(g, 0, 0, 17), 0, 1.35); }, // flaget er hejst ved sommerhuset
+      faerge() { const p = sted('havnen'); frem('faerge', p && ledig([p[0] - 6, p[1] - 14], 6), g => { // flagguirlande på havnen
+        guirlande(g); }, 0.3, 2.2); },
+      // Når alle otte steder er klaret, er der fest i Askø by: guirlander på kryds og tværs og flaget hejst.
+      fest() { const p = sted('askoe-by'); if (!p) return; [[0, 0, 0.2], [26, -14, 1.3], [-24, 12, -0.5], [8, 30, 2.2], [-10, -30, 0.9]].forEach(([dx, dz, v], i) => frem('fest' + i, ledig([p[0] + dx, p[1] + dz], 5), g => { guirlande(g); if (!i) flagstang(g, 0, 4, 15); }, v, 1.9)); },
+    };
+    Object.assign(levende.spor, mere); }
+
   // skyer: nogle få lave over øerne og et lag højt oppe, som turen ned går igennem
   const skyKort = [T.skyBillede(1), T.skyBillede(2), T.skyBillede(3)], skyer = new THREE.Group(); scene.add(skyer); levende.skyer = [];
   for (let i = 0; i < S.skyer; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: skyKort[i % 3], color: F.sky, transparent: true, opacity: S.aften ? 0.5 : 0.9, depthWrite: false, fog: false })); const b = 330 + rnd() * 260; sp.scale.set(b, b * 0.6, 1); sp.position.set(-3000 + rnd() * 6000, 300 + rnd() * 130, -2300 + rnd() * 3400); sp.layers.set(1); skyer.add(sp); levende.skyer.push(sp); }
