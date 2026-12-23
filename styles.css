@@ -1956,8 +1956,11 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 .bo-note{border-top:1px solid rgba(120,90,50,.22);padding-top:18px;margin:0 0 14px;font-size:16px;color:#3A4A4E;max-width:61ch}
 .bo-kort{display:inline-block;padding:6px 0;font-size:16px;font-weight:600;color:var(--aeble);text-decoration:none}
 .bo-kort:hover{text-decoration:underline}
-.bo-spil{margin:2px 0 0}
-.bo-spil img{display:inline-block;width:26px;height:26px;vertical-align:-7px;margin-right:6px}
+.bo-spil{margin:10px 0 0}
+.bo-spil .bo-kort{display:inline-flex;align-items:center;gap:12px;padding:0}
+.bo-spil img{flex:none;width:59px;height:60px;transition:transform .25s ease;transform-origin:50% 100%}
+.bo-spil .bo-kort:hover img{transform:rotate(-4deg) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.bo-spil img{transition:none}.bo-spil .bo-kort:hover img{transform:none}}
 @media(max-width:900px){
   .bo-grid{display:block}
   .bo-billeder{gap:16px 8px;margin-bottom:26px}
