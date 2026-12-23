@@ -55,7 +55,8 @@ body[data-stil="4"] #hvid{background:#8a87b6}
 .klar .u-start{opacity:1;pointer-events:auto}
 .i-gang .u-start{opacity:0;pointer-events:none;transition-duration:.5s}
 .u-start h1{font:600 clamp(34px,6.2vw,64px)/1.05 var(--serif);letter-spacing:-.01em;text-wrap:balance;max-width:16em}
-.u-ind{font-size:clamp(17px,2.1vw,21px);max-width:26em;text-wrap:balance}
+.u-ind{display:grid;gap:.5em;font-size:clamp(16px,1.55vw,19px);line-height:1.45;max-width:35em}
+.u-ind p{text-wrap:balance}
 .u-hvem{margin-top:clamp(8px,2.5vh,26px);font:600 clamp(18px,2.2vw,22px)/1.2 var(--sans)}
 .u-valg{display:flex;justify-content:center;gap:clamp(18px,6vw,70px)}
 .u-valg button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 10px 10px;border:0;background:none;color:var(--groen)}
@@ -204,11 +205,27 @@ body[data-stil="4"] .prik svg{filter:drop-shadow(0 0 7px rgba(255,214,150,.75))}
   .u-kilde{font-size:11px}
   .u-start{padding-top:64px;gap:8px}
 }
+/* telefon med browserens bjælker fremme: figurerne giver plads til teksten */
+@media (max-width:600px) and (max-height:720px){
+  .u-ind{font-size:15px;line-height:1.4;gap:.35em}
+  .u-hvem{margin-top:4px}
+  .u-valg img{height:clamp(104px,23vh,170px)}
+  .u-valg button{gap:4px;padding-bottom:4px}
+}
+@media (max-width:600px) and (max-height:580px){
+  .u-start{padding-top:58px;gap:5px}
+  .u-start h1{font-size:29px}
+  .u-ind{font-size:14px;line-height:1.35}
+  .u-valg img{height:clamp(92px,19vh,120px)}
+  .u-valg span{font-size:20px}
+  .u-sprog a{padding:3px 0}
+}
 @media (max-height:520px){
   .u-start{padding-top:44px;gap:4px}
   .u-start h1{font-size:clamp(26px,5vh,40px)}
+  .u-ind{font-size:14px;line-height:1.35;gap:.2em;max-width:52em}
   .u-hvem{margin-top:2px}
-  .u-valg img{height:clamp(96px,30vh,170px)}
+  .u-valg img{height:clamp(92px,27vh,170px)}
   .u-lydnote{font-size:14px}
   .u-linje{min-height:52px}
 }
