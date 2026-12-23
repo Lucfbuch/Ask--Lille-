@@ -1,0 +1,14 @@
+/* Brandbilen (brandbil.html, en/ og de/). Bygger oven på aeblespil.css og spil.css */
+.spil-brandbil{background:#7c9a52}
+/* æblerne øverst: så mange får man, hvis ilden bliver slukket nu */
+.brand-aebler{position:absolute;left:50%;top:14px;height:48px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;pointer-events:none;filter:drop-shadow(0 2px 5px rgba(20,41,20,.35))}
+.brand-aebler i{display:block;width:34px;height:34px;background:url(images/spil/roed.webp?v=1) center/contain no-repeat;transition:opacity .4s,filter .4s,transform .4s}
+.brand-aebler.groen i{background-image:url(images/spil/groen.webp?v=1)}
+.brand-aebler i.vaek{filter:grayscale(1);opacity:.34;transform:scale(.82)}
+.brand-aebler i.snart{animation:brand-snart .5s infinite alternate ease-in-out}
+@keyframes brand-snart{to{transform:scale(.8);opacity:.6}}
+.spil-brandbil .spil-regler.spil-tegnet{gap:12px}
+.spil-brandbil .spil-regler.spil-tegnet li{max-width:104px}
+@media(max-width:620px){.brand-aebler{top:12px}.spil-brandbil .spil-regler.spil-tegnet{gap:6px}.spil-brandbil .spil-regler.spil-tegnet li{font-size:14px;max-width:92px}}
+@media(max-width:380px){.brand-aebler{gap:0}.brand-aebler i{width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.brand-aebler i.snart{animation:none}}

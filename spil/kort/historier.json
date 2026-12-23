@@ -1,0 +1,1048 @@
+[
+ {
+  "id": "askoe-by",
+  "navn": {
+   "da": "Askø by",
+   "en": "Askø village",
+   "de": "Das Dorf Askø"
+  },
+  "tekst": {
+   "da": "Askø står første gang på skrift i 1231, da kong Valdemar Sejr fik skrevet ned, hvad kronen ejede. Øen hørte under kongen i flere hundrede år, så bønderne her var aldrig bundet til en herremand. I 1832 blev jorden delt på en ny måde, og de fleste gårde flyttede ud på markerne. Fra 1955 til 1973 lavede øen sin egen strøm på et lille elværk midt i byen. Dieselmotorerne larmede dag og nat, og der var kun strøm nok til, at én vaskemaskine kunne køre ad gangen. Derfor måtte familierne aftale, hvem der vaskede hvornår.",
+   "en": "Askø first appears in writing in 1231, when King Valdemar had a list made of everything the crown owned. The island belonged to the king for hundreds of years, so the farmers here were never tied to a lord of the manor. In 1832 the land was divided up in a new way, and most farms moved out into the fields. From 1955 to 1973 the island made its own electricity at a small power plant in the middle of the village. The diesel engines were noisy day and night, and there was only enough power for one washing machine at a time. So the families had to agree on who did their washing when.",
+   "de": "Askø wird 1231 zum ersten Mal schriftlich erwähnt, als König Waldemar aufschreiben ließ, was der Krone gehörte. Die Insel gehörte jahrhundertelang dem König, deshalb waren die Bauern hier nie an einen Gutsherrn gebunden. 1832 wurde das Land neu aufgeteilt, und die meisten Höfe zogen hinaus auf die Felder. Von 1955 bis 1973 machte die Insel ihren eigenen Strom in einem kleinen Kraftwerk mitten im Dorf. Die Dieselmotoren lärmten Tag und Nacht, und der Strom reichte nur für eine Waschmaschine gleichzeitig. Die Familien mussten also absprechen, wer wann waschen durfte."
+  },
+  "kilder": [
+   [
+    "Lex, Askø",
+    "https://lex.dk/Ask%C3%B8"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Mie Lobedanz, Ø-historier: Da Askø og Lilleø fejrede elektrificeringen i 1973",
+    "https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=15"
+   ]
+  ],
+  "aar": "1231",
+  "billeder": []
+ },
+ {
+  "id": "kirken",
+  "navn": {
+   "da": "Askø Kirke",
+   "en": "Askø Church",
+   "de": "Die Kirche von Askø"
+  },
+  "tekst": {
+   "da": "Den lille hvide kirke er bygget omkring år 1500. Dengang lå den helt nede ved vandet, og man kunne sejle næsten hen til døren, for marken bagved var en vig. Inde i kirken hænger et skib under loftet. Det er en model af et sejlskib med tre master, som en skipper fra Askø byggede og forærede kirken i 1867. Skibet hedder \"Askø's Enighed\". Da havet oversvømmede øen i 1872, løb folk op i kirketårnet for at komme væk fra vandet. Nogle år har der boet tårnfalke i tårnet.",
+   "en": "The little white church was built around the year 1500. Back then it stood right by the water, and you could sail almost up to the door, because the field behind it was an inlet. Inside, a ship hangs from the ceiling. It is a model of a three-masted sailing ship that a skipper from Askø built and gave to the church in 1867. The ship is called \"Askø's Enighed\", which means Askø's Unity. When the sea flooded the island in 1872, people ran up into the church tower to get away from the water. Some years kestrels have nested in the tower.",
+   "de": "Die kleine weiße Kirche wurde um das Jahr 1500 gebaut. Damals stand sie direkt am Wasser, und man konnte fast bis zur Tür segeln, denn das Feld dahinter war eine Bucht. In der Kirche hängt ein Schiff unter der Decke. Es ist das Modell eines Segelschiffs mit drei Masten, das ein Schiffer aus Askø gebaut und der Kirche 1867 geschenkt hat. Das Schiff heißt \"Askø's Enighed\", auf Deutsch Askøs Einigkeit. Als das Meer 1872 die Insel überflutete, liefen die Leute auf den Kirchturm, um sich vor dem Wasser zu retten. In manchen Jahren haben Turmfalken im Turm gebrütet."
+  },
+  "kilder": [
+   [
+    "Lex, Askø Kirke",
+    "https://lex.dk/Ask%C3%B8_Kirke"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ]
+  ],
+  "aar": "ca. 1500",
+  "billeder": [
+   {
+    "fil": "images/arkiv/014.webp",
+    "w": 900,
+    "h": 659,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Kirken set fra kirkegården i 1922",
+     "en": "The church seen from the churchyard in 1922",
+     "de": "Die Kirche vom Friedhof aus, 1922"
+    },
+    "kredit": "Achton Friis. Det Kgl. Bibliotek, Digitale samlinger",
+    "aar": "1922",
+    "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8"
+   },
+   {
+    "fil": "images/arkiv/017.webp",
+    "w": 655,
+    "h": 900,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Koret på kirken i 1922",
+     "en": "The chancel of the church in 1922",
+     "de": "Der Chor der Kirche, 1922"
+    },
+    "kredit": "Achton Friis. Det Kgl. Bibliotek, Digitale samlinger",
+    "aar": "1922",
+    "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8"
+   },
+   {
+    "fil": "images/spil/steder/032.jpg",
+    "w": 900,
+    "h": 591,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Kirken på et postkort fra 1955",
+     "en": "The church on a postcard from 1955",
+     "de": "Die Kirche auf einer Postkarte von 1955"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1955",
+    "link": "https://arkiv.dk/vis/608477"
+   },
+   {
+    "fil": "images/spil/steder/038.jpg",
+    "w": 900,
+    "h": 569,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Inde i kirken, 1955",
+     "en": "Inside the church, 1955",
+     "de": "In der Kirche, 1955"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1955",
+    "link": "https://arkiv.dk/vis/608488"
+   }
+  ]
+ },
+ {
+  "id": "pesttjoernen",
+  "navn": {
+   "da": "Pesttjørnen på kirkegården",
+   "en": "The plague hawthorn in the churchyard",
+   "de": "Der Pestdorn auf dem Friedhof"
+  },
+  "tekst": {
+   "da": "I hjørnet af kirkegården står en gammel tjørn. I årene 1710 og 1711 hærgede pesten i Danmark, og Askø blev brugt som karantæneø. Rejsende, som måske var syge, skulle vente i et pesthus på øen, før de måtte komme ind til Lolland. De, der døde af pesten, blev begravet i det fjerneste hjørne af kirkegården, og der blev plantet tjørn, så ingen kom for tæt på gravene. Tjørnen står der stadig, mere end 300 år efter.",
+   "en": "In the corner of the churchyard stands an old hawthorn. In 1710 and 1711 the plague swept through Denmark, and Askø was used as a quarantine island. Travellers who might be ill had to wait in a plague house on the island before they were allowed on to Lolland. Those who died of the plague were buried in the far corner of the churchyard, and hawthorn was planted so that nobody came too close to the graves. The hawthorn is still there, more than 300 years later.",
+   "de": "In der Ecke des Friedhofs steht ein alter Weißdorn. In den Jahren 1710 und 1711 wütete die Pest in Dänemark, und Askø wurde als Quarantäneinsel benutzt. Reisende, die vielleicht krank waren, mussten in einem Pesthaus auf der Insel warten, bevor sie nach Lolland weiterdurften. Wer an der Pest starb, wurde in der hintersten Ecke des Friedhofs begraben, und man pflanzte Weißdorn, damit niemand den Gräbern zu nahe kam. Der Weißdorn steht dort noch immer, mehr als 300 Jahre später."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Niels Stenfeldt, Træk af livet på Askø i svundne tider, 1931",
+    "https://fejoe.info/wp-content/steenfeldt/Tr%C3%A6k%20af%20livet%20p%C3%A5%20Ask%C3%B8%20i%20svundne%20tider.pdf"
+   ],
+   [
+    "Lex, Askø Kirke",
+    "https://lex.dk/Ask%C3%B8_Kirke"
+   ]
+  ],
+  "aar": "1710-11",
+  "p": [
+   -106.7,
+   270.9
+  ],
+  "billeder": [
+   {
+    "fil": "images/arkiv/018.webp",
+    "w": 900,
+    "h": 661,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Tjørnene i kirkegårdens sydøstlige hjørne, 1922",
+     "en": "The hawthorns in the south-east corner of the churchyard, 1922",
+     "de": "Die Weißdorne in der Südostecke des Friedhofs, 1922"
+    },
+    "kredit": "Achton Friis. Det Kgl. Bibliotek, Digitale samlinger",
+    "aar": "1922",
+    "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8"
+   },
+   {
+    "fil": "images/arkiv/016.webp",
+    "w": 900,
+    "h": 659,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Foden af kirketårnet og tjørnene, 1922",
+     "en": "The foot of the church tower and the hawthorns, 1922",
+     "de": "Der Fuß des Kirchturms und die Weißdorne, 1922"
+    },
+    "kredit": "Achton Friis. Det Kgl. Bibliotek, Digitale samlinger",
+    "aar": "1922",
+    "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8"
+   }
+  ]
+ },
+ {
+  "id": "skolen",
+  "navn": {
+   "da": "Den gamle skole",
+   "en": "The old school",
+   "de": "Die alte Schule"
+  },
+  "tekst": {
+   "da": "Børn på Askø har gået i skole siden 1700-tallet. Omkring 1858 var der 60 børn i øens skole. Huset her er bygget i 1952 og var skole fra 1957 til 1988. Der var så få børn, at læreren og præsten var den samme person. Om søndagen stod han i kirken, og om mandagen stod han ved tavlen. Skolen lukkede, da der ikke var børn nok, og den sidste præst og lærer rejste. I dag er huset øens beboerhus. Her holder beboerforeningen møder og fester, og man kan leje en seng for natten.",
+   "en": "Children on Askø have gone to school since the 1700s. Around 1858 there were 60 children in the island school. This house was built in 1952 and was the school from 1957 to 1988. There were so few children that the teacher and the vicar were one and the same person. On Sundays he stood in the church, and on Mondays he stood at the blackboard. The school closed when there were not enough children and the last vicar and teacher moved away. Today the house is the island's community hall. The residents' association holds meetings and parties here, and you can rent a bed for the night.",
+   "de": "Kinder auf Askø gehen seit dem 18. Jahrhundert zur Schule. Um 1858 gab es 60 Kinder in der Inselschule. Dieses Haus wurde 1952 gebaut und war von 1957 bis 1988 die Schule. Es gab so wenige Kinder, dass der Lehrer und der Pfarrer ein und dieselbe Person waren. Sonntags stand er in der Kirche, montags an der Tafel. Die Schule schloss, als es nicht mehr genug Kinder gab und der letzte Pfarrer und Lehrer wegzog. Heute ist das Haus das Gemeinschaftshaus der Insel. Hier trifft sich der Bewohnerverein zu Versammlungen und Festen, und man kann ein Bett für die Nacht mieten."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Askø og Lilleøs hjemmeside, Øbo",
+    "https://askoe-lilleoe.dk/oebo.html"
+   ]
+  ],
+  "aar": "1952",
+  "billeder": [
+   {
+    "fil": "images/spil/steder/035.jpg",
+    "w": 900,
+    "h": 614,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Elever foran skolen sidst i 1950'erne",
+     "en": "Pupils in front of the school in the late 1950s",
+     "de": "Schüler vor der Schule, Ende der 1950er Jahre"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1955-1960",
+    "link": "https://arkiv.dk/vis/814688"
+   }
+  ]
+ },
+ {
+  "id": "koebmanden",
+  "navn": {
+   "da": "Købmanden",
+   "en": "The village shop",
+   "de": "Der Kaufmannsladen"
+  },
+  "tekst": {
+   "da": "Der har været butik på Askø i mere end hundrede år. Den første købmand, man kender til, handlede her fra 1885. I 1920 gik fem øboere sammen og startede en brugsforening lige her, hvor butikken ligger i dag. Brugsen lukkede i 1983, men øboerne ville ikke undvære deres butik. Siden 2010 har de derfor selv passet den. Dem, der står bag disken, er frivillige, som bor på øen eller har sommerhus her, og de får ikke løn for det. For at skaffe penge til de første varer lavede de en iscafé og solgte andelsbeviser.",
+   "en": "There has been a shop on Askø for more than a hundred years. The first shopkeeper we know of traded here from 1885. In 1920 five islanders got together and started a co-operative shop right here, where the shop is today. The co-op closed in 1983, but the islanders did not want to be without their shop. So since 2010 they have run it themselves. The people behind the counter are volunteers who live on the island or have a summer house here, and they are not paid for it. To raise money for the first stock they set up an ice cream café and sold shares in the shop.",
+   "de": "Auf Askø gibt es seit mehr als hundert Jahren einen Laden. Der erste Kaufmann, den man kennt, verkaufte hier ab 1885. 1920 taten sich fünf Inselbewohner zusammen und gründeten einen Konsumverein, genau hier, wo der Laden heute liegt. Der Konsum schloss 1983, aber die Inselbewohner wollten nicht ohne ihren Laden sein. Seit 2010 führen sie ihn deshalb selbst. Hinter der Theke stehen Freiwillige, die auf der Insel wohnen oder hier ein Ferienhaus haben, und sie bekommen kein Geld dafür. Um die ersten Waren bezahlen zu können, machten sie ein Eiscafé auf und verkauften Anteilscheine."
+  },
+  "kilder": [
+   [
+    "Askø Købmandshandel, Købmandens historie",
+    "http://www.askoe-koebmand.dk/koebmandens-historie"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ]
+  ],
+  "aar": "1920",
+  "billeder": [
+   {
+    "fil": "images/arkiv/008.webp",
+    "w": 600,
+    "h": 399,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Askø Købmandsforretning på et postkort fra 1914",
+     "en": "The village shop on a postcard from 1914",
+     "de": "Der Kaufmannsladen auf einer Postkarte von 1914"
+    },
+    "kredit": "Fotograf ukendt. Den gamle hjemmeside visitaskoe.dk",
+    "aar": "1914",
+    "link": "https://visitaskoe.dk"
+   },
+   {
+    "fil": "images/spil/steder/024.jpg",
+    "w": 900,
+    "h": 608,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Askø Brugsforening i 1942",
+     "en": "The Askø co-op in 1942",
+     "de": "Der Konsumverein von Askø, 1942"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1942",
+    "link": "https://arkiv.dk/vis/3726586"
+   },
+   {
+    "fil": "images/spil/steder/031.jpg",
+    "w": 900,
+    "h": 526,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Brugsen omkring 1960",
+     "en": "The co-op around 1960",
+     "de": "Der Konsum um 1960"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1955-1965",
+    "link": "https://arkiv.dk/vis/697941"
+   },
+   {
+    "fil": "images/spil/steder/110.jpg",
+    "w": 900,
+    "h": 570,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Købmandshandlen åbner i 1983",
+     "en": "The shop opens in 1983",
+     "de": "Der Laden wird 1983 eröffnet"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1983",
+    "link": "https://arkiv.dk/vis/653603"
+   }
+  ]
+ },
+ {
+  "id": "museet",
+  "navn": {
+   "da": "Askø Museum",
+   "en": "Askø Museum",
+   "de": "Das Museum von Askø"
+  },
+  "tekst": {
+   "da": "Museet ligger i den lave gule længe ved præstegården. Det blev startet i 1994 af to kvinder fra øen, og det passes stadig af frivillige. Indenfor kan du se, hvordan folk på øen boede for hundrede år siden. Der er et køkken med brændekomfur, en stue med dækket bord og et hjørne med gamle skolepulte. Det ældste på museet er redskaber af flint fra stenalderen, som er fundet på øen. Museet har kun åbent nogle få dage om året, mest om sommeren.",
+   "en": "The museum is in the low yellow building next to the vicarage. It was started in 1994 by two women from the island, and it is still run by volunteers. Inside you can see how people on the island lived a hundred years ago. There is a kitchen with a wood-burning stove, a living room with the table laid, and a corner with old school desks. The oldest things in the museum are flint tools from the Stone Age, found on the island. The museum is only open a few days a year, mostly in summer.",
+   "de": "Das Museum liegt in dem niedrigen gelben Gebäude neben dem Pfarrhof. Es wurde 1994 von zwei Frauen von der Insel gegründet und wird bis heute von Freiwilligen betreut. Drinnen kann man sehen, wie die Menschen auf der Insel vor hundert Jahren gewohnt haben. Es gibt eine Küche mit Holzherd, eine Stube mit gedecktem Tisch und eine Ecke mit alten Schulbänken. Das Älteste im Museum sind Werkzeuge aus Feuerstein aus der Steinzeit, die auf der Insel gefunden wurden. Das Museum ist nur an wenigen Tagen im Jahr geöffnet, meistens im Sommer."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Askø og Lilleøs hjemmeside, Historie",
+    "https://askoe-lilleoe.dk/historie.html"
+   ]
+  ],
+  "aar": "1994",
+  "billeder": []
+ },
+ {
+  "id": "mejeriet",
+  "navn": {
+   "da": "Mejeriet",
+   "en": "The dairy",
+   "de": "Die Molkerei"
+  },
+  "tekst": {
+   "da": "Her lå Askø Andelsmejeri. Det blev bygget i 1923, efter at øens bønder havde holdt mange lange møder for at blive enige. Hver morgen kørte mælkekuskene rundt til gårdene og hentede mælken i store junger, og på mejeriet blev den til smør. I 1949 kom der mælk fra 24 gårde. I 1951 begyndte mejeristen også at lave ost, og den blev gemt i en frugtkælder over for Brugsen, mens den modnede. En vinter sneede det så meget, at mejeriet måtte holde stille, og så sad mændene og spillede kort i stedet. Mejeriet lukkede i 1958, men huset står her endnu.",
+   "en": "This was the Askø co-operative dairy. It was built in 1923, after the island's farmers had held many long meetings to reach agreement. Every morning the milk drivers went round the farms and collected the milk in big churns, and at the dairy it was made into butter. In 1949 milk came in from 24 farms. In 1951 the dairyman also began making cheese, and it was kept in a fruit cellar across from the co-op shop while it matured. One winter it snowed so much that the dairy had to stop, and the men sat and played cards instead. The dairy closed in 1958, but the house is still here.",
+   "de": "Hier lag die Genossenschaftsmolkerei von Askø. Sie wurde 1923 gebaut, nachdem die Bauern der Insel viele lange Versammlungen abgehalten hatten, um sich zu einigen. Jeden Morgen fuhren die Milchkutscher zu den Höfen und holten die Milch in großen Kannen, und in der Molkerei wurde Butter daraus. 1949 kam Milch von 24 Höfen. 1951 fing der Meier an, auch Käse zu machen, und der Käse reifte in einem Obstkeller gegenüber vom Konsum. In einem Winter schneite es so stark, dass die Molkerei stillstehen musste, und die Männer saßen stattdessen beim Kartenspiel. Die Molkerei schloss 1958, aber das Haus steht noch."
+  },
+  "kilder": [
+   [
+    "Mie Lobedanz, Ø-historier: Askø Andelsmejeri",
+    "https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=9"
+   ],
+   [
+    "Askø og Lilleøs hjemmeside, Historie",
+    "https://askoe-lilleoe.dk/historie.html"
+   ]
+  ],
+  "aar": "1923",
+  "billeder": [
+   {
+    "fil": "images/spil/steder/034.jpg",
+    "w": 900,
+    "h": 487,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Askø Mejeri på et postkort fra 1955",
+     "en": "The dairy on a postcard from 1955",
+     "de": "Die Molkerei auf einer Postkarte von 1955"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1955",
+    "link": "https://arkiv.dk/vis/608540"
+   },
+   {
+    "fil": "images/spil/steder/070.jpg",
+    "w": 900,
+    "h": 619,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Mejeriet i 1974, efter at det var lukket",
+     "en": "The dairy in 1974, after it had closed",
+     "de": "Die Molkerei 1974, nach der Schließung"
+    },
+    "kredit": "Bent Hansen, Folketidende. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1974",
+    "link": "https://arkiv.dk/vis/653550"
+   }
+  ]
+ },
+ {
+  "id": "gadekaeret",
+  "navn": {
+   "da": "Gadekæret",
+   "en": "The village pond",
+   "de": "Der Dorfteich"
+  },
+  "tekst": {
+   "da": "Gadekæret har ligget midt i byen, så længe nogen kan huske. Før i tiden blev det brugt til at vande dyrene, og hvis det brændte, hentede man vand her. På et postkort fra omkring 1915 står en flok børn og soppe i kæret. I 1868 gravede øboerne en lang kanal fra gadekæret og ned til kysten. Når det regner meget, løber vandet fra kæret ud i kanalen i stedet for ud i gaderne. Derfor bliver byen ikke oversvømmet.",
+   "en": "The village pond has been in the middle of the village for as long as anyone can remember. In the old days it was used for watering the animals, and if there was a fire, this is where people fetched water. On a postcard from around 1915 a group of children are paddling in the pond. In 1868 the islanders dug a long canal from the pond down to the coast. When it rains a lot, the water from the pond runs into the canal instead of into the streets. That is why the village does not flood.",
+   "de": "Der Dorfteich liegt mitten im Dorf, solange man zurückdenken kann. Früher wurden hier die Tiere getränkt, und wenn es brannte, holte man hier das Löschwasser. Auf einer Postkarte von etwa 1915 steht eine Gruppe Kinder im Teich und planscht. 1868 gruben die Inselbewohner einen langen Kanal vom Teich bis hinunter zur Küste. Wenn es viel regnet, läuft das Wasser aus dem Teich in den Kanal statt auf die Straßen. Deshalb wird das Dorf nicht überschwemmt."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ]
+  ],
+  "billeder": [
+   {
+    "fil": "images/arkiv/013.webp",
+    "w": 900,
+    "h": 646,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Gården nord for gadekæret, 1922",
+     "en": "The farm north of the pond, 1922",
+     "de": "Der Hof nördlich des Teichs, 1922"
+    },
+    "kredit": "Achton Friis. Det Kgl. Bibliotek, Digitale samlinger",
+    "aar": "1922",
+    "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8"
+   },
+   {
+    "fil": "images/spil/steder/010.jpg",
+    "w": 900,
+    "h": 573,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Børn i gadekæret, postkort fra omkring 1915",
+     "en": "Children in the pond, postcard from around 1915",
+     "de": "Kinder im Teich, Postkarte von etwa 1915"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1915-1920",
+    "link": "https://arkiv.dk/vis/6765376"
+   },
+   {
+    "fil": "images/spil/steder/030.jpg",
+    "w": 900,
+    "h": 547,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Gadekæret og skolen sidst i 1950'erne",
+     "en": "The pond and the school in the late 1950s",
+     "de": "Der Teich und die Schule, Ende der 1950er Jahre"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1955-1960",
+    "link": "https://arkiv.dk/vis/814692"
+   }
+  ]
+ },
+ {
+  "id": "brandbilens-garage",
+  "navn": {
+   "da": "Brandbilens garage",
+   "en": "The fire engine's garage",
+   "de": "Die Garage des Feuerwehrautos"
+  },
+  "tekst": {
+   "da": "Hvis det brænder på en ø, kan brandvæsenet ikke bare køre derhen. Derfor har Askø sin egen brandbil, og den holder her. Brandfolkene er øboere, som har lært at slukke ild, og de rykker ud, når nogen ringer 112. Er branden stor, kommer der hjælp fra Lolland med færgen. Øen har haft sin egen sprøjte i mange år, og det er alligevel gået galt nogle gange, hvor en gård er brændt ned. På øens sommerfester har brandbilen sprøjtet skum ud over plænen, så børnene kunne lege i det.",
+   "en": "If there is a fire on an island, the fire brigade cannot just drive there. That is why Askø has its own fire engine, and this is where it is kept. The firefighters are islanders who have learned to put out fires, and they turn out when someone calls 112. If the fire is big, help comes from Lolland on the ferry. The island has had its own fire pump for many years, and even so it has gone wrong a few times, when a farm burned down. At the island's summer parties the fire engine has sprayed foam across the lawn for the children to play in.",
+   "de": "Wenn es auf einer Insel brennt, kann die Feuerwehr nicht einfach hinfahren. Deshalb hat Askø ein eigenes Feuerwehrauto, und hier steht es. Die Feuerwehrleute sind Inselbewohner, die gelernt haben, Feuer zu löschen, und sie rücken aus, wenn jemand die 112 anruft. Ist der Brand groß, kommt Hilfe aus Lolland mit der Fähre. Die Insel hat seit vielen Jahren ihre eigene Spritze, und trotzdem ist es ein paar Mal schiefgegangen, und ein Hof ist abgebrannt. Bei den Sommerfesten der Insel hat das Feuerwehrauto Schaum über die Wiese gespritzt, damit die Kinder darin spielen konnten."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Øbo",
+    "https://askoe-lilleoe.dk/oebo.html"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ]
+  ],
+  "billeder": [
+   {
+    "fil": "images/spil/steder/054.jpg",
+    "w": 900,
+    "h": 669,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Askø Brandstation omkring 1970",
+     "en": "The Askø fire station around 1970",
+     "de": "Die Feuerwache von Askø um 1970"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1968-1972",
+    "link": "https://arkiv.dk/vis/657656"
+   }
+  ]
+ },
+ {
+  "id": "askoe-krukken",
+  "navn": {
+   "da": "Askø-Krukken",
+   "en": "Askø-Krukken",
+   "de": "Askø-Krukken"
+  },
+  "tekst": {
+   "da": "I det gule hus ligger caféen Askø-Krukken, hvor man kan få kaffe, kage og mad. Huset er blevet bygget helt om og sat i stand fra kælder til tag. I haven bag huset ligger en hel plantage med figentræer. Figner kommer egentlig fra varme lande omkring Middelhavet, men på Askø er vejret mildt nok til, at de kan blive modne. I 2022 stod der omkring 85 figentræer. Fignerne bliver kogt til syltetøj, som er økologisk, og som man kan købe med hjem i glas.",
+   "en": "The yellow house is the café Askø-Krukken, where you can get coffee, cake and food. The house has been completely rebuilt and done up from cellar to roof. In the garden behind it there is a whole orchard of fig trees. Figs really come from warm countries around the Mediterranean, but on Askø the weather is mild enough for them to ripen. In 2022 there were about 85 fig trees. The figs are made into organic jam, which you can buy in jars to take home.",
+   "de": "In dem gelben Haus liegt das Café Askø-Krukken, wo es Kaffee, Kuchen und Essen gibt. Das Haus wurde vom Keller bis zum Dach ganz umgebaut und neu hergerichtet. Im Garten dahinter liegt eine ganze Plantage mit Feigenbäumen. Feigen kommen eigentlich aus warmen Ländern am Mittelmeer, aber auf Askø ist das Wetter mild genug, dass sie reif werden. 2022 standen dort etwa 85 Feigenbäume. Aus den Feigen wird Bio-Marmelade gekocht, die man im Glas mit nach Hause nehmen kann."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Turist",
+    "https://askoe-lilleoe.dk/turist.html"
+   ]
+  ],
+  "billeder": []
+ },
+ {
+  "id": "havnen",
+  "navn": {
+   "da": "Havnen",
+   "en": "The harbour",
+   "de": "Der Hafen"
+  },
+  "tekst": {
+   "da": "Havnen ligger på Askøs sydspids, som hedder Konemade Hage. Her er folk gået i land på øen i flere hundrede år. Engang lå der fiskerbåde og skibe med varer, og i 1913 lagde et dampskib til her. I dag er det mest sejlbåde, der kommer på besøg om sommeren. Sejlklubben, som blev startet i 1980, passer havnen. Hold øje med vandet, for sælerne kommer tit ind i havnen for at hvile sig, og om sommeren svømmer der marsvin efter færgen.",
+   "en": "The harbour is at the southern tip of Askø, which is called Konemade Hage. People have come ashore here for hundreds of years. Once there were fishing boats and cargo ships, and in 1913 a steamship called here. Today it is mostly sailing boats that visit in summer. The sailing club, which was started in 1980, looks after the harbour. Keep an eye on the water, because seals often come into the harbour to rest, and in summer porpoises swim after the ferry.",
+   "de": "Der Hafen liegt an der Südspitze von Askø, die Konemade Hage heißt. Hier sind die Menschen seit Jahrhunderten an Land gegangen. Früher lagen hier Fischerboote und Frachtschiffe, und 1913 legte ein Dampfschiff an. Heute kommen im Sommer vor allem Segelboote zu Besuch. Der Segelclub, der 1980 gegründet wurde, kümmert sich um den Hafen. Behalte das Wasser im Auge, denn die Seehunde kommen oft in den Hafen, um sich auszuruhen, und im Sommer schwimmen Schweinswale hinter der Fähre her."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Askø og Lilleøs hjemmeside, Øbo",
+    "https://askoe-lilleoe.dk/oebo.html"
+   ]
+  ],
+  "billeder": [
+   {
+    "fil": "images/arkiv/007.webp",
+    "w": 679,
+    "h": 507,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Dampskibet Rudkjøbing lægger til ved Askø i 1913",
+     "en": "The steamship Rudkjøbing calls at Askø in 1913",
+     "de": "Das Dampfschiff Rudkjøbing legt 1913 in Askø an"
+    },
+    "kredit": "Fotograf ukendt. Den gamle hjemmeside visitaskoe.dk",
+    "aar": "1913",
+    "link": "https://visitaskoe.dk"
+   },
+   {
+    "fil": "images/spil/steder/079.jpg",
+    "w": 900,
+    "h": 710,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Havnen i isvinteren 1978-79",
+     "en": "The harbour in the ice winter of 1978-79",
+     "de": "Der Hafen im Eiswinter 1978/79"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1978-1979",
+    "link": "https://arkiv.dk/vis/686550"
+   },
+   {
+    "fil": "images/hero-havn.jpg",
+    "w": 2200,
+    "h": 1650,
+    "tid": "nu",
+    "tekst": {
+     "da": "Havnen i dag",
+     "en": "The harbour today",
+     "de": "Der Hafen heute"
+    },
+    "kredit": "Lucas Buch"
+   },
+   {
+    "fil": "images/galleri/jolle-2.jpg",
+    "w": 1200,
+    "h": 1600,
+    "tid": "nu",
+    "tekst": {
+     "da": "Jollerne med Havnehuset bagved",
+     "en": "The dinghies with the harbour house behind",
+     "de": "Die Jollen mit dem Hafenhaus dahinter"
+    },
+    "kredit": "Lucas Buch"
+   }
+  ]
+ },
+ {
+  "id": "faergelejet",
+  "navn": {
+   "da": "Færgelejet",
+   "en": "The ferry berth",
+   "de": "Der Fähranleger"
+  },
+  "tekst": {
+   "da": "Siden 1869 har der sejlet skib til Askø efter en fast plan. I begyndelsen kom det kun én gang om ugen. I 1950'erne skulle klappen, som bilerne kører i land på, hejses med håndkraft. Dengang frøs havet tit til om vinteren. Så kunne færgen ikke sejle, og postbudet måtte gå de syv kilometer over isen og trække posten hjem på en slæde. Det stod ligefrem i hans kontrakt, at han skulle gøre det. I isvinteren 1979 blev mad og andre varer kørt over isen fra Bandholm. I dag sejler færgen til Kragenæs.",
+   "en": "Since 1869 a ship has sailed to Askø on a regular timetable. At first it came only once a week. In the 1950s the ramp that the cars drive ashore on had to be raised by hand. In those days the sea often froze over in winter. Then the ferry could not sail, and the postman had to walk the seven kilometres across the ice, pulling the post home on a sledge. It actually said in his contract that he had to do so. In the ice winter of 1979, food and other goods were driven across the ice from Bandholm. Today the ferry sails to Kragenæs.",
+   "de": "Seit 1869 fährt ein Schiff nach einem festen Fahrplan nach Askø. Am Anfang kam es nur einmal in der Woche. In den 1950er Jahren musste die Klappe, über die die Autos an Land fahren, von Hand hochgezogen werden. Damals fror das Meer im Winter oft zu. Dann konnte die Fähre nicht fahren, und der Postbote musste die sieben Kilometer über das Eis gehen und die Post auf einem Schlitten nach Hause ziehen. Das stand sogar in seinem Vertrag. Im Eiswinter 1979 wurden Lebensmittel und andere Waren von Bandholm aus über das Eis gefahren. Heute fährt die Fähre nach Kragenæs."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Mie Lobedanz, Der var en gang et posthus på Askø",
+    "https://landsbyhistorier.dk/der-var-en-gang-et-posthus-paa-askoe/"
+   ],
+   [
+    "Askø og Lilleøs hjemmeside, Historie",
+    "https://askoe-lilleoe.dk/historie.html"
+   ]
+  ],
+  "aar": "1869",
+  "billeder": [
+   {
+    "fil": "images/spil/steder/104.jpg",
+    "w": 900,
+    "h": 605,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Over isen fra Bandholm til Askø i 1979",
+     "en": "Across the ice from Bandholm to Askø in 1979",
+     "de": "Über das Eis von Bandholm nach Askø, 1979"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1979",
+    "link": "https://arkiv.dk/vis/687446"
+   },
+   {
+    "fil": "images/spil/steder/039.jpg",
+    "w": 900,
+    "h": 484,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Færgen Femøsund i 1956",
+     "en": "The ferry Femøsund in 1956",
+     "de": "Die Fähre Femøsund, 1956"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1956",
+    "link": "https://arkiv.dk/vis/592706"
+   },
+   {
+    "fil": "images/vinter-faergen.jpg",
+    "w": 1600,
+    "h": 1200,
+    "tid": "nu",
+    "tekst": {
+     "da": "Færgen en vinterdag",
+     "en": "The ferry on a winter's day",
+     "de": "Die Fähre an einem Wintertag"
+    },
+    "kredit": "Lucas Buch"
+   }
+  ]
+ },
+ {
+  "id": "saelstenen",
+  "navn": {
+   "da": "Sælstenen",
+   "en": "The Seal Stone",
+   "de": "Der Seehundstein"
+  },
+  "tekst": {
+   "da": "Den store sten ude i vandet hedder Sælstenen. Navnet har den, fordi sæler godt kan lide at ligge på sten, der stikker op af havet. Der ligger de og tørrer pelsen og hviler sig, når de har fanget fisk. Sælerne ved Askø er spættede sæler. De kan dykke i flere minutter ad gangen, og ungerne kan svømme, få timer efter at de er født. Ser du en sæl, så bliv på afstand, så den ikke bliver bange og hopper i vandet.",
+   "en": "The big stone out in the water is called Sælstenen, the Seal Stone. It got its name because seals like to lie on stones that stick up out of the sea. There they dry their fur and rest after catching fish. The seals around Askø are harbour seals. They can dive for several minutes at a time, and the pups can swim just a few hours after they are born. If you see a seal, keep your distance so it does not get scared and jump into the water.",
+   "de": "Der große Stein draußen im Wasser heißt Sælstenen, der Seehundstein. Den Namen hat er, weil Seehunde gern auf Steinen liegen, die aus dem Meer ragen. Dort trocknen sie ihr Fell und ruhen sich aus, wenn sie Fische gefangen haben. Die Robben bei Askø sind Seehunde. Sie können mehrere Minuten am Stück tauchen, und die Jungen können schon wenige Stunden nach der Geburt schwimmen. Wenn du einen Seehund siehst, halte Abstand, damit er nicht erschrickt und ins Wasser springt."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Turist",
+    "https://askoe-lilleoe.dk/turist.html"
+   ]
+  ],
+  "billeder": []
+ },
+ {
+  "id": "oesterhoved",
+  "navn": {
+   "da": "Østerhoved",
+   "en": "Østerhoved",
+   "de": "Østerhoved"
+  },
+  "tekst": {
+   "da": "Østerhoved er Askøs østligste spids. Herude er der kun marker, himmel og vand, og det er et godt sted at kigge efter dyr. Tit ligger der sæler på stenene, og hvis vandet er blankt, kan man være heldig at se rygfinnen på et marsvin. Marsvinet er Danmarks eneste hval, og det bliver ikke meget længere end et barn. Over markerne flyver viber og lærker, og nogle gange kommer en havørn forbi. Den har et vingefang på over to meter.",
+   "en": "Østerhoved is the easternmost point of Askø. Out here there is only field, sky and water, and it is a good place to look for animals. Seals often lie on the stones, and if the water is calm you may be lucky enough to see the back fin of a porpoise. The harbour porpoise is Denmark's only whale, and it does not grow much longer than a child. Lapwings and larks fly over the fields, and sometimes a white-tailed eagle comes by. Its wings measure more than two metres from tip to tip.",
+   "de": "Østerhoved ist die östlichste Spitze von Askø. Hier draußen gibt es nur Felder, Himmel und Wasser, und es ist ein guter Platz, um nach Tieren Ausschau zu halten. Oft liegen Seehunde auf den Steinen, und wenn das Wasser glatt ist, sieht man mit etwas Glück die Rückenflosse eines Schweinswals. Der Schweinswal ist Dänemarks einziger Wal, und er wird nicht viel länger als ein Kind. Über den Feldern fliegen Kiebitze und Lerchen, und manchmal kommt ein Seeadler vorbei. Seine Flügel messen von Spitze zu Spitze mehr als zwei Meter."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Turist",
+    "https://askoe-lilleoe.dk/turist.html"
+   ]
+  ],
+  "billeder": []
+ },
+ {
+  "id": "stenalderbopladsen",
+  "navn": {
+   "da": "Bopladsen på havbunden",
+   "en": "The settlement on the seabed",
+   "de": "Der Wohnplatz auf dem Meeresgrund"
+  },
+  "tekst": {
+   "da": "Her under vandet boede der mennesker i stenalderen. Dengang stod havet lavere, så der var tørt land, hvor der nu er hav. Da der i 2014 skulle lægges et nyt kabel ud til Askø, fandt dykkere fra Vikingeskibsmuseet bopladsen på havbunden. Der lå en masse pilespidser af flint og en båd, som var hugget ud af en enkelt træstamme. Båden er omkring 6.500 år gammel. Den var revnet i den ene ende, og nogen havde lappet den med en strimmel bark og harpiks. Det er en af de ældste både, der er fundet i Danmark.",
+   "en": "People lived here under the water in the Stone Age. Back then the sea was lower, so there was dry land where there is now sea. When a new cable was to be laid out to Askø in 2014, divers from the Viking Ship Museum found the settlement on the seabed. There were lots of flint arrowheads and a boat carved out of a single tree trunk. The boat is about 6,500 years old. It had cracked at one end, and someone had patched it with a strip of bark and resin. It is one of the oldest boats ever found in Denmark.",
+   "de": "Hier unter dem Wasser wohnten in der Steinzeit Menschen. Damals stand das Meer niedriger, und wo heute Meer ist, war trockenes Land. Als 2014 ein neues Kabel nach Askø gelegt werden sollte, fanden Taucher vom Wikingerschiffsmuseum den Wohnplatz auf dem Meeresgrund. Dort lagen viele Pfeilspitzen aus Feuerstein und ein Boot, das aus einem einzigen Baumstamm gehauen war. Das Boot ist etwa 6.500 Jahre alt. Es war an einem Ende gerissen, und jemand hatte es mit einem Streifen Rinde und Harz geflickt. Es ist eines der ältesten Boote, die in Dänemark gefunden wurden."
+  },
+  "kilder": [
+   [
+    "Vikingeskibsmuseet",
+    "https://www.vikingeskibsmuseet.dk/om-museet/nyheder-og-presse/pressemeddelelser/vikingeskibsmuseet-pressemeddelelser/pressemeddelelse-vikingeskibsmuseet-og-seas-nve-finder-6500-aar-gammel-baad"
+   ],
+   [
+    "Lex, Askø-stammebåden",
+    "https://lex.dk/Ask%C3%B8-stammeb%C3%A5den"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ]
+  ],
+  "aar": "ca. 4500 f.Kr.",
+  "p": [
+   -1500.0,
+   1900.0
+  ],
+  "billeder": []
+ },
+ {
+  "id": "sommerhusomraadet",
+  "navn": {
+   "da": "Sommerhusområdet",
+   "en": "The summer house area",
+   "de": "Das Ferienhausgebiet"
+  },
+  "tekst": {
+   "da": "Hvor du står nu, var der engang hav. Vigen hed Kirkevig, og man kunne sejle helt op til kirken. I 1868 byggede øboerne et dige og tørrede vigen ud, så de kunne få mere jord at dyrke. Manden, der fik idéen, satsede alle sine penge på det og døde fattig. Fire år efter, en novembernat i 1872, kom der stormflod. Diget brød to steder, vandet stod næsten to meter højere end normalt, og Askø blev delt i to. I 1967 blev den gamle havbund til 261 grunde med sommerhuse. Jorden ligger stadig lavere end havet, så digerne skal passes godt.",
+   "en": "Where you are standing now, there was once sea. The inlet was called Kirkevig, and you could sail all the way up to the church. In 1868 the islanders built a dyke and drained the inlet to get more land to farm. The man who had the idea put all his money into it and died poor. Four years later, on a November night in 1872, there was a storm surge. The dyke broke in two places, the water stood almost two metres higher than normal, and Askø was split in two. In 1967 the old seabed became 261 plots with summer houses. The ground is still lower than the sea, so the dykes have to be well looked after.",
+   "de": "Wo du jetzt stehst, war früher Meer. Die Bucht hieß Kirkevig, und man konnte bis zur Kirche segeln. 1868 bauten die Inselbewohner einen Deich und legten die Bucht trocken, um mehr Ackerland zu bekommen. Der Mann, der die Idee hatte, setzte sein ganzes Geld darauf und starb arm. Vier Jahre später, in einer Novembernacht 1872, kam eine Sturmflut. Der Deich brach an zwei Stellen, das Wasser stand fast zwei Meter höher als normal, und Askø wurde in zwei Teile geteilt. 1967 wurden aus dem alten Meeresboden 261 Grundstücke mit Ferienhäusern. Der Boden liegt immer noch tiefer als das Meer, deshalb müssen die Deiche gut gepflegt werden."
+  },
+  "kilder": [
+   [
+    "Kjeld Hansen, Det tabte land: Kirkevig",
+    "https://www.dettabteland.dk/lollandfalstermoen/kirkevig.pdf"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ]
+  ],
+  "aar": "1868",
+  "billeder": []
+ },
+ {
+  "id": "pumpehuset",
+  "navn": {
+   "da": "Pumpehuset",
+   "en": "The pump house",
+   "de": "Das Pumpenhaus"
+  },
+  "tekst": {
+   "da": "Det lille røde hus har et vigtigt arbejde. Markerne og sommerhusene bag diget ligger lavere end havet, så regnvandet kan ikke løbe væk af sig selv. Det samler sig i den lange kanal, og pumpen i huset løfter det over diget og ud i havet. I 1931 var det en vindmølle, der trak pumpen. I 1946 kom der en dieselmotor, og siden 1960 har en elmotor klaret det. Hvis pumpen gik i stå i lang tid, ville der langsomt komme vand på engene igen.",
+   "en": "The little red house has an important job. The fields and summer houses behind the dyke lie lower than the sea, so the rainwater cannot run away by itself. It gathers in the long canal, and the pump in the house lifts it over the dyke and out into the sea. In 1931 the pump was driven by a windmill. In 1946 a diesel engine took over, and since 1960 an electric motor has done the work. If the pump stopped for a long time, water would slowly cover the meadows again.",
+   "de": "Das kleine rote Haus hat eine wichtige Aufgabe. Die Felder und Ferienhäuser hinter dem Deich liegen tiefer als das Meer, deshalb kann das Regenwasser nicht von allein abfließen. Es sammelt sich in dem langen Kanal, und die Pumpe im Haus hebt es über den Deich hinaus ins Meer. 1931 wurde die Pumpe von einer Windmühle angetrieben. 1946 kam ein Dieselmotor, und seit 1960 macht ein Elektromotor die Arbeit. Wenn die Pumpe lange stillstünde, würde das Wasser langsam wieder die Wiesen bedecken."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Kjeld Hansen, Det tabte land: Kirkevig",
+    "https://www.dettabteland.dk/lollandfalstermoen/kirkevig.pdf"
+   ]
+  ],
+  "aar": "1931",
+  "p": [
+   413.5,
+   1092.5
+  ],
+  "billeder": []
+ },
+ {
+  "id": "legepladsen",
+  "navn": {
+   "da": "Legepladsen og badebroen",
+   "en": "The playground and the bathing jetty",
+   "de": "Der Spielplatz und der Badesteg"
+  },
+  "tekst": {
+   "da": "Legepladsen er bygget af hele træstammer, og den er lavet af grundejerforeningen i sommerhusområdet. Her er klatretårn, rutsjebane og gynger, og ved siden af ligger en fodboldbane og en volleyballbane. Lidt længere henne går badebroen ud i vandet. Vandet er meget lavt langt ud, så det er et godt sted at fange krabber og lede efter rejer. Om vinteren kan der ligge is helt op om broens ben.",
+   "en": "The playground is built from whole tree trunks, and it was made by the homeowners' association in the summer house area. There is a climbing tower, a slide and swings, and next to it a football pitch and a volleyball court. A little further along, the bathing jetty goes out into the water. The water is very shallow a long way out, so it is a good place to catch crabs and look for shrimps. In winter there can be ice all the way up around the legs of the jetty.",
+   "de": "Der Spielplatz ist aus ganzen Baumstämmen gebaut, und der Grundeigentümerverein im Ferienhausgebiet hat ihn angelegt. Es gibt einen Kletterturm, eine Rutsche und Schaukeln, und daneben liegen ein Fußballplatz und ein Volleyballfeld. Ein Stück weiter führt der Badesteg ins Wasser. Das Wasser ist weit hinaus sehr flach, deshalb kann man hier gut Krebse fangen und nach Garnelen suchen. Im Winter liegt manchmal Eis bis hinauf an die Beine des Stegs."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Turist",
+    "https://askoe-lilleoe.dk/turist.html"
+   ],
+   [
+    "Askø og Lilleøs hjemmeside, Øbo",
+    "https://askoe-lilleoe.dk/oebo.html"
+   ]
+  ],
+  "billeder": []
+ },
+ {
+  "id": "daemningen",
+  "navn": {
+   "da": "Dæmningen",
+   "en": "The causeway",
+   "de": "Der Damm"
+  },
+  "tekst": {
+   "da": "Dæmningen er fra 1914 og er næsten 750 meter lang. Før den blev bygget, var Lilleø en ø for sig. I mange hundrede år boede der ingen derovre. Øen blev brugt til køer, som blev sejlet over om foråret fra Kvæghjørne, lige her hvor dæmningen begynder, og hentet hjem igen om efteråret. Det er derfor, stedet hedder Kvæghjørne. Under stormfloden i 2006 pressede havet så hårdt på, at dæmningen var ved at give efter. Nogle landmænd arbejdede hele natten med deres maskiner og reddede den, og dermed også sommerhusene bagved.",
+   "en": "The causeway dates from 1914 and is almost 750 metres long. Before it was built, Lilleø was an island of its own. For many hundreds of years nobody lived over there. The island was used for cattle, which were ferried across in spring from Kvæghjørne, right here where the causeway begins, and brought home again in autumn. That is how the place got its name, which means Cattle Corner. During the storm surge of 2006 the sea pushed so hard that the causeway nearly gave way. Some farmers worked all night with their machines and saved it, and with it the summer houses behind.",
+   "de": "Der Damm ist von 1914 und fast 750 Meter lang. Bevor er gebaut wurde, war Lilleø eine eigene Insel. Viele hundert Jahre lang wohnte dort drüben niemand. Die Insel wurde für Kühe genutzt, die im Frühling von Kvæghjørne aus, genau hier, wo der Damm beginnt, hinübergefahren und im Herbst wieder geholt wurden. Daher hat der Ort seinen Namen, er bedeutet Viehecke. Bei der Sturmflut 2006 drückte das Meer so stark, dass der Damm beinahe nachgab. Einige Bauern arbeiteten die ganze Nacht mit ihren Maschinen und retteten ihn, und damit auch die Ferienhäuser dahinter."
+  },
+  "kilder": [
+   [
+    "Lex, Askø",
+    "https://lex.dk/Ask%C3%B8"
+   ],
+   [
+    "Lex, Lilleø",
+    "https://lex.dk/Lille%C3%B8"
+   ],
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Kjeld Hansen, Det tabte land: Kirkevig",
+    "https://www.dettabteland.dk/lollandfalstermoen/kirkevig.pdf"
+   ]
+  ],
+  "aar": "1914",
+  "billeder": [
+   {
+    "fil": "images/spil/steder/029.jpg",
+    "w": 900,
+    "h": 613,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Dæmningen på et postkort fra 1950",
+     "en": "The causeway on a postcard from 1950",
+     "de": "Der Damm auf einer Postkarte von 1950"
+    },
+    "kredit": "Fotograf ukendt. Maribo Lokalhistoriske Arkiv, arkiv.dk",
+    "aar": "1950",
+    "link": "https://arkiv.dk/vis/608520"
+   },
+   {
+    "fil": "images/daemning-aften.jpg",
+    "w": 2000,
+    "h": 1500,
+    "tid": "nu",
+    "tekst": {
+     "da": "Dæmningen en aften",
+     "en": "The causeway one evening",
+     "de": "Der Damm an einem Abend"
+    },
+    "kredit": "Indsendt til hjemmesiden"
+   },
+   {
+    "fil": "images/aarstider/foraar-22.webp",
+    "w": 1700,
+    "h": 1133,
+    "tid": "nu",
+    "tekst": {
+     "da": "Dæmningen i modlys",
+     "en": "The causeway against the light",
+     "de": "Der Damm im Gegenlicht"
+    },
+    "kredit": "Belinda"
+   }
+  ]
+ },
+ {
+  "id": "lilleoe-plantagerne",
+  "navn": {
+   "da": "Lilleø",
+   "en": "Lilleø",
+   "de": "Lilleø"
+  },
+  "tekst": {
+   "da": "Lilleø betyder den lille ø, og den er kun en fjerdedel så stor som Askø. Indtil 1840'erne boede der ingen mennesker her. I 1845 var fire familier flyttet herover, 23 mennesker i alt. Rigtige veje fik øen først i 1936. Før det kørte man med hestevogn i et hjulspor langs stranden. Bønderne gav selv jorden til vejene, og årstallet 1936 står stadig i cementen omkring et rør under vejen. Strøm fra et kabel fik Lilleø i 1973. En gårdejer blev så glad, at han lod lyset være tændt dag og nat i 14 dage i alle sine stalde og lader.",
+   "en": "Lilleø means the little island, and it is only a quarter the size of Askø. Until the 1840s nobody lived here. By 1845 four families had moved over, 23 people in all. The island did not get proper roads until 1936. Before that, people drove their horse-drawn carts in a wheel track along the beach. The farmers gave the land for the roads themselves, and the year 1936 can still be seen in the cement around a pipe under the road. Lilleø got electricity by cable in 1973. One farmer was so pleased that he left the lights on day and night for 14 days in all his stables and barns.",
+   "de": "Lilleø bedeutet die kleine Insel, und sie ist nur ein Viertel so groß wie Askø. Bis in die 1840er Jahre wohnte hier niemand. 1845 waren vier Familien herübergezogen, insgesamt 23 Menschen. Richtige Straßen bekam die Insel erst 1936. Davor fuhr man mit dem Pferdewagen in einer Radspur am Strand entlang. Die Bauern gaben das Land für die Straßen selbst her, und die Jahreszahl 1936 steht noch heute im Zement um ein Rohr unter der Straße. Strom aus einem Kabel bekam Lilleø 1973. Ein Hofbesitzer freute sich so sehr, dass er das Licht 14 Tage lang Tag und Nacht in allen Ställen und Scheunen brennen ließ."
+  },
+  "kilder": [
+   [
+    "Spor i Landskabet, infotavlerne på Askø Kirkesti",
+    "https://www.visitaskoe.dk/?page_id=1206"
+   ],
+   [
+    "Mie Lobedanz, De banede vejen på Lilleø",
+    "https://landsbyhistorier.dk/de-banede-vejen-paa-lilleoe/"
+   ],
+   [
+    "Mie Lobedanz, Ø-historier: Da Askø og Lilleø fejrede elektrificeringen i 1973",
+    "https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=15"
+   ],
+   [
+    "Lex, Lilleø",
+    "https://lex.dk/Lille%C3%B8"
+   ]
+  ],
+  "aar": "1840'erne",
+  "billeder": [
+   {
+    "fil": "images/arkiv/019.webp",
+    "w": 900,
+    "h": 659,
+    "tid": "dengang",
+    "tekst": {
+     "da": "Bag en bondegård på Lilleø, 1922",
+     "en": "Behind a farm on Lilleø, 1922",
+     "de": "Hinter einem Bauernhof auf Lilleø, 1922"
+    },
+    "kredit": "Achton Friis. Det Kgl. Bibliotek, Digitale samlinger",
+    "aar": "1922",
+    "link": "https://digitalesamlinger.kb.dk/?q=Ask%C3%B8"
+   },
+   {
+    "fil": "images/aarstider/foraar-10.webp",
+    "w": 1700,
+    "h": 1133,
+    "tid": "nu",
+    "tekst": {
+     "da": "En fasan mellem rækkerne i plantagen",
+     "en": "A pheasant between the rows in the orchard",
+     "de": "Ein Fasan zwischen den Reihen der Plantage"
+    },
+    "kredit": "Belinda"
+   }
+  ]
+ },
+ {
+  "id": "mosteriet",
+  "navn": {
+   "da": "Mosteriet og æbleplantagerne",
+   "en": "The juice press and the apple orchards",
+   "de": "Die Mosterei und die Apfelplantagen"
+  },
+  "tekst": {
+   "da": "Jorden på Lilleø er god til frugttræer, og vandet rundt om øen holder på varmen, så frosten sjældent tager blomsterne om foråret. Derfor står æbletræerne i lange rækker over næsten hele øen. Om efteråret bliver æblerne plukket og kørt herhen til laden. Her bliver de kværnet og presset, og saften bliver tappet på flasker uden at blive filtreret. Derfor er mosten uklar og smager af hele æblet. Flaskerne kan købes hos købmanden på Askø.",
+   "en": "The soil on Lilleø is good for fruit trees, and the water around the island holds the warmth, so frost seldom kills the blossom in spring. That is why the apple trees stand in long rows across almost the whole island. In autumn the apples are picked and brought here to the barn. Here they are crushed and pressed, and the juice is bottled without being filtered. That is why the juice is cloudy and tastes of the whole apple. You can buy the bottles at the shop on Askø.",
+   "de": "Der Boden auf Lilleø ist gut für Obstbäume, und das Wasser rund um die Insel hält die Wärme, sodass der Frost im Frühling selten die Blüten erwischt. Deshalb stehen die Apfelbäume in langen Reihen fast über die ganze Insel. Im Herbst werden die Äpfel gepflückt und hierher in die Scheune gefahren. Hier werden sie gemahlen und gepresst, und der Saft wird in Flaschen gefüllt, ohne gefiltert zu werden. Deshalb ist der Most trüb und schmeckt nach dem ganzen Apfel. Die Flaschen gibt es beim Kaufmann auf Askø."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Turist",
+    "https://askoe-lilleoe.dk/turist.html"
+   ]
+  ],
+  "billeder": [
+   {
+    "fil": "images/aarstider/foraar-04.webp",
+    "w": 1125,
+    "h": 1500,
+    "tid": "nu",
+    "tekst": {
+     "da": "Lyserøde knopper på et æbletræ",
+     "en": "Pink buds on an apple tree",
+     "de": "Rosa Knospen an einem Apfelbaum"
+    },
+    "kredit": "Bui"
+   }
+  ]
+ },
+ {
+  "id": "lilleoe-gaardbutik",
+  "navn": {
+   "da": "Lilleø Gårdbutik",
+   "en": "Lilleø farm shop",
+   "de": "Der Hofladen auf Lilleø"
+  },
+  "tekst": {
+   "da": "I gårdbutikken kan du købe det, der vokser på øen: æbler, most og vin. Ja, vin. På Lilleø står der vinstokke på marken, selv om vindruer mest gror i varme lande. Stokkene står i lange rækker på pæle, og om foråret gror der mælkebøtter imellem dem. Sidst på sommeren hænger druerne i klaser, og om efteråret bliver de plukket og lavet til vin.",
+   "en": "In the farm shop you can buy what grows on the island: apples, juice and wine. Yes, wine. There are vines in the fields on Lilleø, even though grapes mostly grow in warm countries. The vines stand in long rows on posts, and in spring dandelions grow between them. In late summer the grapes hang in bunches, and in autumn they are picked and made into wine.",
+   "de": "Im Hofladen kann man kaufen, was auf der Insel wächst: Äpfel, Most und Wein. Ja, Wein. Auf Lilleø stehen Weinstöcke auf dem Feld, obwohl Trauben meist in warmen Ländern wachsen. Die Stöcke stehen in langen Reihen an Pfählen, und im Frühling wächst Löwenzahn dazwischen. Im Spätsommer hängen die Trauben in dicken Büscheln, und im Herbst werden sie gepflückt und zu Wein gemacht."
+  },
+  "kilder": [
+   [
+    "Askø og Lilleøs hjemmeside, Turist",
+    "https://askoe-lilleoe.dk/turist.html"
+   ]
+  ],
+  "billeder": [
+   {
+    "fil": "images/vinmark.jpg",
+    "w": 1200,
+    "h": 1600,
+    "tid": "nu",
+    "tekst": {
+     "da": "Vinmarken på Lilleø",
+     "en": "The vineyard on Lilleø",
+     "de": "Das Weinfeld auf Lilleø"
+    },
+    "kredit": "Bui"
+   }
+  ]
+ },
+ {
+  "id": "lindholm",
+  "navn": {
+   "da": "Lindholm",
+   "en": "Lindholm",
+   "de": "Lindholm"
+  },
+  "tekst": {
+   "da": "Den lille ø derude hedder Lindholm. Den 12. september 1906 stod opfinderen Jacob Ellehammer på øen med en flyvemaskine, han selv havde bygget. Den havde en motor med tre cylindre og var bundet med en ståltråd til en pæl midt på øen, så den kørte rundt i en cirkel. Så lettede den. Flyet fløj 42 meter og kom knap en halv meter op over jorden. Det var en af de første gange, et fly med motor lettede i Europa. I dag bor der ingen på Lindholm. Øen er fredet, så fuglene kan være i fred, og man må ikke gå i land.",
+   "en": "The small island out there is called Lindholm. On 12 September 1906 the inventor Jacob Ellehammer stood on the island with a flying machine he had built himself. It had a three-cylinder engine and was tied by a steel wire to a post in the middle of the island, so that it ran round in a circle. Then it took off. The plane flew 42 metres and rose barely half a metre above the ground. It was one of the first times a plane with an engine took off in Europe. Today nobody lives on Lindholm. The island is protected so that the birds are left in peace, and you are not allowed to go ashore.",
+   "de": "Die kleine Insel dort draußen heißt Lindholm. Am 12. September 1906 stand der Erfinder Jacob Ellehammer auf der Insel mit einer Flugmaschine, die er selbst gebaut hatte. Sie hatte einen Motor mit drei Zylindern und war mit einem Stahldraht an einem Pfahl in der Mitte der Insel festgemacht, sodass sie im Kreis fuhr. Dann hob sie ab. Das Flugzeug flog 42 Meter weit und kam knapp einen halben Meter über den Boden. Es war eines der ersten Male, dass in Europa ein Flugzeug mit Motor abhob. Heute wohnt niemand auf Lindholm. Die Insel steht unter Naturschutz, damit die Vögel ihre Ruhe haben, und man darf nicht an Land gehen."
+  },
+  "kilder": [
+   [
+    "Lex, Lindholm",
+    "https://lex.dk/Lindholm_-_%C3%B8_nord_for_Lolland"
+   ],
+   [
+    "Ingeniøren, Ellehammer svævede momentvis",
+    "https://ing.dk/artikel/ellehammer-svaevede-momentvis"
+   ]
+  ],
+  "aar": "1906",
+  "p": [
+   -2916,
+   1730
+  ],
+  "billeder": []
+ },
+ {
+  "id": "posthuset",
+  "navn": {
+   "da": "Det gamle posthus",
+   "en": "The old post office",
+   "de": "Das alte Postamt"
+  },
+  "tekst": {
+   "da": "Den 1. april 1863 fik Askø sit eget sted, hvor man kunne sende og hente breve. Fra 1921 lå posthuset i det røde murstenshus her, og det måtte kalde sig \"Kongelig Postekspedition\". Indenfor var der en luge, som blev skubbet til side, når det blev ens tur, og på væggen hang billeder af kongen og dronningen. Børn syntes, det var så højtideligt, at de næsten ikke turde bede om frimærker. Posthuset lukkede den 30. september 1968. I dag er huset et privat sommerhus, så man må nøjes med at kigge fra vejen.",
+   "en": "On 1 April 1863 Askø got its own place for sending and collecting letters. From 1921 the post office was in the red brick house here, and it was allowed to call itself a \"Royal Post Office\". Inside there was a hatch that was slid aside when it was your turn, and pictures of the king and queen hung on the wall. Children found it so solemn that they hardly dared ask for stamps. The post office closed on 30 September 1968. Today the house is a private summer house, so you will have to make do with looking from the road.",
+   "de": "Am 1. April 1863 bekam Askø eine eigene Stelle, an der man Briefe aufgeben und abholen konnte. Ab 1921 lag das Postamt in dem roten Backsteinhaus hier, und es durfte sich \"Königliche Postexpedition\" nennen. Drinnen gab es eine Luke, die zur Seite geschoben wurde, wenn man an der Reihe war, und an der Wand hingen Bilder vom König und von der Königin. Kinder fanden das so feierlich, dass sie sich kaum trauten, nach Briefmarken zu fragen. Das Postamt schloss am 30. September 1968. Heute ist das Haus ein privates Ferienhaus, man kann es also nur von der Straße aus ansehen."
+  },
+  "kilder": [
+   [
+    "Mie Lobedanz, Der var en gang et posthus på Askø",
+    "https://landsbyhistorier.dk/der-var-en-gang-et-posthus-paa-askoe/"
+   ]
+  ],
+  "aar": "1863",
+  "p": [
+   -225.1,
+   156.0
+  ],
+  "billeder": []
+ }
+]

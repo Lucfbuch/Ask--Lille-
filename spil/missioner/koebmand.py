@@ -1,0 +1,21 @@
+"""Købmanden: tekster og det, siden bygges med. Se LAESMIG.md. Selve missionen ligger i koebmand.js."""
+M = dict(
+    v_js=2, v_css=1, v_billeder=1,
+    ikon='koebmand/ikon',
+    tid=120,
+    da=dict(titel='Købmanden', beskr='En mission med Askør og Lilleør. Pas købmandens butik på Askø, og giv øens dyr de varer, de kommer efter.',
+            ind='Købmanden skal ned til færgen efter varer. Vil du passe butikken imens?',
+            regler=[('koebmand/regel1', 'Giv kunden det, der er i boblen'), ('koebmand/regel2', 'Er der tomt? Tryk på kassen')],
+            hvem='Hvem skal stå bag disken?', pc='Klik på varerne. Du kan også bruge piletasterne og Enter.', mobil='Tryk på varerne.',
+            point='Kunder', tid='Tid tilbage'),
+    en=dict(titel='The island shop', beskr='A mission with Askør and Lilleør. Mind the shop on Askø and give the island animals the goods they come for.',
+            ind='The grocer has gone to the ferry to fetch goods. Will you mind the shop meanwhile?',
+            regler=[('koebmand/regel1', 'Give them what is in the bubble'), ('koebmand/regel2', 'Empty? Tap the crate')],
+            hvem='Who stands behind the counter?', pc='Click the goods. You can also use the arrow keys and Enter.', mobil='Tap the goods.',
+            point='Customers', tid='Time left'),
+    de=dict(titel='Der Inselladen', beskr='Eine Mission mit Askør und Lilleør. Pass auf den Laden auf Askø auf und gib den Tieren der Insel, was sie kaufen möchten.',
+            ind='Der Kaufmann holt Waren von der Fähre. Passt du solange auf den Laden auf?',
+            regler=[('koebmand/regel1', 'Gib dem Kunden, was in der Blase ist'), ('koebmand/regel2', 'Leer? Tipp auf die Kiste')],
+            hvem='Wer steht hinter der Theke?', pc='Klick auf die Waren. Es geht auch mit den Pfeiltasten und Enter.', mobil='Tipp auf die Waren.',
+            point='Kunden', tid='Verbleibende Zeit'),
+)

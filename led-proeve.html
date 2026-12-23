@@ -1,0 +1,17 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="robots" content="noindex"><body style="margin:0;background:#cfe3d2"><canvas id="c"></canvas>
+<script>window.Mission={til:false,hvem:'a',send(){}}</script><script src="spil-faelles.js"></script><script>
+// Prøveside til figurernes bevægelser: ?led=1|0, ?vis=navn,navn, ?toej=brand, ?z=.3
+const { figur, hent, B } = SpilFaelles, q = new URLSearchParams(location.search), led = q.get('led') !== '0', toej = q.get('toej'), Z = +q.get('z') || .3;
+const ALLE = { hvile: g => {}, gaa: g => { g.gang = .9; }, loeb: g => { g.gang = -1.5; }, jubel: g => { g.jubel(true, 2.2); }, ja: g => { g.jubel(false, .8); }, vink: g => { g.vink = 9; }, gys: g => { g.gys(1.2); },
+  peg: (g, x, y) => { g.peg = [x + 300, y - 260]; g.kig = [.8, -.4]; }, hold: g => { g.hold = true; g.haeld = -.08; }, kast: g => { g.kast = 1; } };
+const vis = (q.get('vis') || Object.keys(ALLE).join(',')).split(','), cv = document.getElementById('c'), c = cv.getContext('2d');
+const bw = 520 * Z / .3, W = cv.width = Math.max(2, vis.length) * bw, H = cv.height = 2 * 560 * Z / .3 + 20;
+hent(['askoer', 'lilleoer']).then(() => toej ? hent(['toej/askoer-' + toej, 'toej/lilleoer-' + toej]) : 0).then(() => {
+  const F = []; vis.forEach((n, i) => ['a', 'l'].forEach((k, j) => { const g = figur(k); g.toej = toej; g.led = led; g.ben = true; g.tid = 2; const x = (i + .5) * bw, y = (j * 560 + 360) * Z / .3; F.push([g, x, y, n]); }));
+  const tegn = () => { c.fillStyle = '#cfe3d2'; c.fillRect(0, 0, W, H); F.forEach(([g, x, y, n]) => { c.fillStyle = 'rgba(30,60,40,.16)'; c.beginPath(); c.ellipse(x, y + 432 * Z, 150 * Z * (1 - Math.min(.5, g.hop / 900)), 26 * Z, 0, 0, 7); c.fill(); g.tegn(c, x, y, Z); c.fillStyle = '#1d3a2a'; c.font = '600 15px sans-serif'; c.textAlign = 'center'; c.fillText(n, x, 18 + (y > H / 2 ? H / 2 : 0)); }); };
+  let sat = false; window.frem = sek => { for (let i = 0; i < Math.round(sek * 60); i++) { F.forEach(([g, x, y, n]) => { g.trin(1 / 60); if (!sat && g.tid > 2.3) ALLE[n](g, x, y); }); if (!sat && F[0][0].tid > 2.3) sat = true; } tegn(); };
+  window.igen = () => { sat = false; F.forEach(([g]) => { g.tid = 2; g.gang = 0; g.peg = null; g.hold = false; g.vink = 0; }); };
+  tegn(); frem(0); if (q.get('t')) frem(+q.get('t')); if (q.has('live')) { let s = performance.now(); (function l(n) { frem(Math.min(.05, (n - s) / 1000)); s = n; requestAnimationFrame(l); })(s); }
+  document.body.classList.add('klar');
+});
+</script></body></html>

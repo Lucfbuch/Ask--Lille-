@@ -20,9 +20,12 @@
     }
   }, t = T[sprog] || T.da;
 
+  // I universet (se mission.js): 8 point giver 2 æbler, 16 giver 3. Kilderne står i samme rækkefølge som fakta.
+  const KILDER = [['Lex, belemnitter', 'https://lex.dk/belemnitter'], ['Lex, belemnitter', 'https://lex.dk/belemnitter'], ['GEUS, Danske forsteninger', 'https://data.geus.dk/pure-pdf/Kort%20fortalt%203%20-%20Danske%20forsteninger.pdf'], ['GEUS, Danske forsteninger', 'https://data.geus.dk/pure-pdf/Kort%20fortalt%203%20-%20Danske%20forsteninger.pdf'], ['GEUS, Danske forsteninger', 'https://data.geus.dk/pure-pdf/Kort%20fortalt%203%20-%20Danske%20forsteninger.pdf']];
+  const MELODI = { bpm: 84, mel: 'a4 . c5 . e5 . d5 c5 a4 . . . g4 . a4 . c5 . d5 . e5 . . . g5 . e5 . d5 . c5 a4 c5 . . . d5 . c5 . a4 . g4 . a4 . . . . . - .', bas: 'a2 . . . e3 . . . a2 . . . e3 . . . f2 . . . c3 . . . g2 . . . d3 . . . a2 . . . e3 . . . a2 . . . . . . .' };
   const TID = 60, C = 190, STEN = 21; // felterne i images/spil/strand/sten.webp: 0-20 sten, 21-22 muslinger, 23-26 pinde
   let W, H, ST = 80, ting = [], flyver = [], glimt = [], tekst = [], ringe = [], runde = 0, tid = TID, point = 0, antalV = 0, antalS = 0, boelge = 0, byttet = false, vaad = 0, hint = 0, sidsteTal = 0, bedst = 0, faktaNr = Math.floor(Math.random() * 5), saaet = {}, sagtOer = false, efter = 0, mus = null, stille = 0;
-  const S = lav({ start, trin, tegn, maal, forfra }), elPoint = S.$('.spil-point b'), elTid = S.$('.spil-tid b');
+  const S = lav({ start, trin, tegn, maal, forfra, melodi: Mission.til && MELODI }), elPoint = S.$('.spil-point b'), elTid = S.$('.spil-tid b');
   const makker = () => S.hvem === 'a' ? 'l' : 'a', smal = () => W < 700;
   // figurerne står i hjørnerne: x, livets højde og skala
   const plads = n => { const h = S.tilstand === 'spil' || S.tilstand === 'slutter', s = clamp(H / 3300, .14, .28) * (smal() ? .85 : 1), v = h ? (n === S.hvem) : n === 'a', b = 330 * s; if (h && !v && smal()) return null; return [v ? b + (smal() ? 2 : 34) : W - b - (smal() ? 2 : 34), H + (smal() ? 60 : 40) * s, s]; };
@@ -93,7 +96,7 @@
     for (const n of ['a', 'l']) { const p = plads(n); if (!p) continue; const m = mus || [W / 2, H * .4], dx = m[0] - p[0], dy = m[1] - (p[1] - 600 * p[2]), l = Math.hypot(dx, dy) || 1; S.fig[n].kig = [dx / l * Math.min(1, l / 90), dy / l * Math.min(1, l / 90)]; }
   }
   function faerdig() {
-    const rek = point > bedst && bedst > 0; elPoint.textContent = point; S.slut(point === 1 ? t.slut1 : t.slut(point), t.fandt(antalV, antalS) + (rek ? ' ' + t.rekord : bedst ? ' ' + t.bedst(Math.max(bedst, point)) : ''), t.fakta[faktaNr++ % t.fakta.length]); bedst = Math.max(bedst, point); S.fig.a.jubel(true, 1.2); S.fig.l.jubel(true, 1.2);
+    const rek = point > bedst && bedst > 0; elPoint.textContent = point; S.slut(point === 1 ? t.slut1 : t.slut(point), t.fandt(antalV, antalS) + (rek ? ' ' + t.rekord : bedst ? ' ' + t.bedst(Math.max(bedst, point)) : ''), t.fakta[faktaNr % t.fakta.length], Mission.til && { aebler: point >= 16 ? 3 : point >= 8 ? 2 : 1, kilde: KILDER[faktaNr % KILDER.length] }); faktaNr++; bedst = Math.max(bedst, point); S.fig.a.jubel(true, 1.2); S.fig.l.jubel(true, 1.2);
   }
 
   const felt = (c, ark, nr, x, y, s, rot) => { c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.drawImage(B[ark], nr % 8 * C, Math.floor(nr / 8) * C, C, C, -s / 2, -s / 2, s, s); c.restore(); };

@@ -29,7 +29,16 @@
   const f = { y: 0, til: 0, v: 0, vip: 0, ryst: 0, saar: 0, drej: 0, frem: 0, vaek: 0 };
   let ting = [], aebler = [], papir = [], skum = [], tekst = [], boss = null, fase = 'sejl', faseT = 0, minutter = 0, kasser = 0, naeste = 0, omveje = 0, forbiNr = 0, fart = 1, havn = 0, bedst = 0, taster = new Set(), sidsteY = 0, kasseVent = 0, sagtKasse = false, dyster = 0;
 
-  const S = lav({ start, trin, tegn, maal, forfra });
+  // I universet (åbnet fra kortet, se mission.js) kan man ikke tabe: Kragenæs giver 1 æble, Bandholm 2, og Bandholm på højst 30 minutter 3.
+  const UNI = Mission.til && {
+    da: { ind: 'Sejl fra Askø til Bandholm på under 45 minutter, ellers ender I i Kragenæs. Lige før havnen venter Lolland Kommune.', kragenaes: 'Kragenæs', tekst: 'Der gik 45 minutter, og I endte i Kragenæs. Du får et æble for turen.', fakta: 'Askø fik sin første helt egen færge i 1963. Den var købt brugt i Norge og havde plads til 10 biler.', kilde: 'Askø Nyt, juni 2013' },
+    en: { ind: 'Sail from Askø to Bandholm in under 45 minutes, or you end up in Kragenæs. Lolland Municipality is waiting just before the harbour.', kragenaes: 'Kragenæs', tekst: 'It took 45 minutes, and you ended up in Kragenæs. You get an apple for the trip.', fakta: 'Askø got its very own ferry for the first time in 1963. It was bought second-hand in Norway and had room for 10 cars.', kilde: 'Askø Nyt, June 2013' },
+    de: { ind: 'Fahr in unter 45 Minuten von Askø nach Bandholm, sonst landet ihr in Kragenæs. Kurz vor dem Hafen wartet die Kommune Lolland.', kragenaes: 'Kragenæs', tekst: 'Es sind 45 Minuten vergangen, und ihr seid in Kragenæs gelandet. Für die Fahrt bekommst du einen Apfel.', fakta: '1963 bekam Askø seine erste eigene Fähre. Sie war gebraucht in Norwegen gekauft und hatte Platz für 10 Autos.', kilde: 'Askø Nyt, Juni 2013' }
+  }[sprog];
+  const uni = n => UNI && { aebler: n, kilde: [UNI.kilde, 'https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/Ask%C3%B8Nyt/Ask%C3%B8Nyt%20juni%202013.pdf#page=6'] };
+  const MELODI = { bpm: 104, mel: 'd5 . f5 a5 . g5 f5 . e5 d5 . . a4 . d5 f5 . e5 d5 . c5 d5 . . f5 . a5 c6 . a5 g5 . f5 e5 . . d5 . f5 e5 . d5 c5 . e5 d5 . .', bas: 'd3 . . a3 . . d3 . . a3 . . d3 . . a3 . . c3 . . g3 . . f3 . . c3 . . c3 . . g3 . . d3 . . a3 . . a2 . . d3 . .' };
+  const S = lav({ start, trin, tegn, maal, forfra, melodi: UNI && MELODI });
+  if (UNI) S.$('.spil-start p').textContent = UNI.ind;
   const elMin = S.$('.hav-min b'), elAeb = S.$('.spil-point b'), elVej = S.$('.hav-vej i'), elVejB = S.$('.hav-vej'), elBoss = S.$('.hav-boss'), elLiv = S.$('.hav-boss i');
   const hos = n => () => { const g = plads(n); return [g[0], g[1] - 640 * g[2]]; };
   const kapt = () => S.hvem, makker = () => S.hvem === 'a' ? 'l' : 'a';
@@ -181,10 +190,10 @@
   // 45 minutter er gået: færgen driver af mod Kragenæs
   let vejStop = 0;
   function tab() { vejStop = parseFloat(elVej.style.left) || 0; minutter = MAKS; fase = 'tabt'; faseT = 0; f.vaek = 0; f.drej = 3.8; f.saar = 0; aebler = []; ting = ting.filter(q => q.slags !== 'sag'); S.lyd('oer'); S.fig.a.oer = S.fig.l.oer = 6; S.boble(t.tab, hos(kapt()), 3); }
-  function tabt() { S.lyd('bump'); S.slut(t.tabt, t.tabtTekst); elVejB.hidden = elBoss.hidden = true; fase = 'fremme'; }
+  function tabt() { S.lyd('bump'); if (UNI) S.slut(UNI.kragenaes, UNI.tekst, UNI.fakta, uni(1)); else S.slut(t.tabt, t.tabtTekst); elVejB.hidden = elBoss.hidden = true; fase = 'fremme'; }
   function faerdig() {
     const m = Math.max(1, Math.floor(minutter)), rek = bedst && m < bedst; S.lyd('slut');
-    S.slut(t.slut(m), t.godt + (rek ? ' ' + t.rekord : bedst ? ' ' + t.bedst(Math.min(m, bedst)) : '')); bedst = bedst ? Math.min(bedst, m) : m; elVejB.hidden = true; S.fig.a.vink = S.fig.l.vink = 60; fase = 'fremme';
+    S.slut(t.slut(m), t.godt + (rek ? ' ' + t.rekord : bedst ? ' ' + t.bedst(Math.min(m, bedst)) : ''), UNI && UNI.fakta, uni(m <= 30 ? 3 : 2)); bedst = bedst ? Math.min(bedst, m) : m; elVejB.hidden = true; S.fig.a.vink = S.fig.l.vink = 60; fase = 'fremme';
   }
 
   // ---------- Tegning

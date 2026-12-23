@@ -1,0 +1,12 @@
+{
+  "name": "universkort",
+  "private": true,
+  "description": "Bygger universkort.js (3D-kortet i Askør og Lilleørs univers). three.js og kortdata pakkes med ind, så siden ikke henter noget udefra.",
+  "scripts": {
+    "byg": "sh byg.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.188.0"
+  }
+}

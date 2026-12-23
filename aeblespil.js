@@ -304,9 +304,14 @@
   // ---------- Spillets gang
   let tilstand = 'start', tid = TID, point = 0, misset = 0, naeste = 0, sidsteX = 0, guld = [], bedst = 0, pause = false, sidsteTal = 0, efter = 0;
   const vis = (el, v) => { el.hidden = !v; };
+  // I universet (åbnet fra kortet, se mission.js): point for 2 og 3 æbler, en "Vidste du?" og en lille melodi
+  const AEBLER = [20, 40], FAKTA = { da: ['I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.', 'Lex, Askø'], en: ['In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.', 'Lex, Askø'], de: ['1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.', 'Lex, Askø'] }[document.documentElement.lang] || [];
+  const MELODI = { bpm: 112, mel: 'e5 g5 a5 g5 e5 d5 c5 . d5 e5 g5 e5 d5 . . - e5 g5 a5 c6 a5 g5 e5 . d5 e5 d5 c5 c5 . . -', bas: 'c3 . g3 . c3 . g3 . f3 . c3 . g3 . g2 . c3 . g3 . a2 . e3 . f3 . g3 . c3 . . .' };
+  const musik = Mission.musik(() => ac, () => stille || pause || tilstand !== 'spil');
   function start(hvem) {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (ac && ac.state === 'suspended') ac.resume();
+    if (Mission.til) musik.start(MELODI);
     const to = hvem === 'begge'; valgt = hvem;
     spillere = to ? [askoer, lilleoer] : [hvem === 'l' ? lilleoer : askoer]; hjaelper = to ? null : hvem === 'l' ? askoer : lilleoer;
     for (const g of gnomer) { g.fyld = []; g.greb = 0; g.vink = 0; g.fart = 1; g.oppe = false; g.vises = true; g.stor = false; }
@@ -329,9 +334,10 @@
     $('.spil-slut h2').textContent = point + ' ' + (point === 1 ? (document.documentElement.lang === 'en' ? 'point' : document.documentElement.lang === 'de' ? 'Punkt' : t.point) : t.point);
     $('.spil-slut p').textContent = (spillere.length > 1 ? t.greb2(askoer.greb, lilleoer.greb) : t.greb(spillere[0].greb)) + (rek ? ' ' + t.rekord : bedst > 0 ? ' ' + t.bedst(Math.max(bedst, point)) : '');
     bedst = Math.max(bedst, point);
+    if (Mission.til) Mission.slut({ aebler: point >= AEBLER[1] ? 3 : point >= AEBLER[0] ? 2 : 1, fakta: FAKTA[0], kilde: [FAKTA[1], 'https://lex.dk/Ask%C3%B8'] });
     vis(hud, false); vis(slutPanel, true); boks.classList.remove('koerer'); $('.spil-igen').focus({ preventScroll: true, focusVisible: false });
   }
-  function tilStart() { tilstand = 'start'; hjaelper = null; spillere = []; aebler = []; for (const g of gnomer) { g.vink = 1; g.fyld = []; g.oppe = false; g.vises = true; } opstil(true); vis(slutPanel, false); vis(startPanel, true); $('.spil-valg button').focus({ preventScroll: true, focusVisible: false }); }
+  function tilStart() { tilstand = 'start'; hjaelper = null; spillere = []; aebler = []; for (const g of gnomer) { g.vink = 1; g.fyld = []; g.oppe = false; g.vises = true; } opstil(true); vis(slutPanel, false); vis(startPanel, true); $('.spil-valg button,.spil-startknap').focus({ preventScroll: true, focusVisible: false }); }
   function saetPause(p) { if (p && tilstand !== 'spil') return; pause = p; vis(pausePanel, p); if (p) $('.spil-videre').focus({ preventScroll: true, focusVisible: false }); }
 
   function spilTrin(dt) {
@@ -392,7 +398,8 @@
   $('.spil-igen').onclick = () => start(valgt); $('.spil-skift').onclick = tilStart;
   $('.spil-videre').onclick = () => { saetPause(false); ler.focus({ preventScroll: true }); }; $('.spil-stop').onclick = () => { saetPause(false); vis(hud, false); boks.classList.remove('koerer'); tilStart(); };
   pauseKnap.onclick = () => saetPause(true);
-  lydKnap.onclick = () => { stille = !stille; lydKnap.setAttribute('aria-pressed', stille); lydKnap.setAttribute('aria-label', stille ? t.lydTil : t.lydFra); };
+  const lydVis = () => { lydKnap.setAttribute('aria-pressed', stille); lydKnap.setAttribute('aria-label', stille ? t.lydTil : t.lydFra); }; if (!Mission.lyd) { stille = true; lydVis(); }
+  lydKnap.onclick = () => { stille = !stille; lydVis(); Mission.send('lyd', { til: !stille }); };
   ler.addEventListener('contextmenu', e => e.preventDefault());
 
   // ---------- Ét billede
@@ -461,7 +468,8 @@
     tegn();
   }
   hent.then(() => {
-    maal(); new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== W || Math.round(b.height) !== H) { maal(); tegn(); } }).observe(boks);
+    Mission.klar(boks, start); maal();
+    if (Mission.til) { const e = { da: ['Styr med musen eller piletasterne.', 'Træk med fingeren.'], en: ['Use the mouse or the arrow keys.', 'Drag with your finger.'], de: ['Steuere mit der Maus oder den Pfeiltasten.', 'Zieh mit dem Finger.'] }[document.documentElement.lang]; if (e) { $('.spil-pc').textContent = e[0]; $('.spil-mobil').textContent = e[1]; } } new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== W || Math.round(b.height) !== H) { maal(); tegn(); } }).observe(boks);
     new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) saetPause(true); }).observe(boks);
     boks.classList.add('klar'); sidst = performance.now(); requestAnimationFrame(loekke);
   }).catch(() => boks.classList.add('fejl'));
