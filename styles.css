@@ -2356,3 +2356,39 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .aar-bane::-webkit-scrollbar{display:none}
 .aar-dia{flex:0 0 100%;scroll-snap-align:start}
 .aar-dia img{border-radius:4px;box-shadow:0 6px 16px rgba(60,40,20,.10)}
+/* Foreningssiderne var for zoomet ind (23. dec 2026): overskrift og indledning har nu samme størrelse som de andre undersider.
+   På pc står navnet på en grøn flade til venstre og billedet til højre helt ud til kanten, så man ser næsten hele billedet.
+   På telefon er billedet lavere, så det ikke fylder den halve skærm. */
+.mag .fo-top h1{font-size:clamp(34px,4.2vw,60px);line-height:1.04}
+.fo-lede{font-size:clamp(19px,1.5vw,21px);line-height:1.5;max-width:36em}
+.fo-intro{padding-top:44px}
+@media(min-width:861px){
+  .fo-top img{left:50%;width:50%}
+  .fo-top::after{display:none}
+  .fo-top .wrap>*{max-width:calc(50% - 44px)}
+  .fo-top .wrap{padding-top:34px;padding-bottom:44px}
+  .mag .fo-top h1,.mag .fo-top .sek-label{text-shadow:none}
+  .mag .fo-top .sek-label{color:#B5E29A;margin-bottom:12px}
+}
+@media(max-width:860px){
+  .fo-top{height:clamp(260px,80vw,420px)}
+  .fo-intro{padding-top:26px}
+}
+/* Lave pc-vinduer (fx en MacBook, 1385 x 740): undersidernes top med "På denne side" skal kunne ses uden at rulle */
+@media(min-width:1101px) and (max-height:840px){
+  .h-sub{padding-top:34px}
+  .h-sub .brod{margin-bottom:16px}
+  .h-sub h1{font-size:clamp(40px,4.1vw,58px);margin-bottom:16px}
+  .h-sub .hero-lede{margin-bottom:22px}
+  .h-sub .hero-actions{margin-top:0}
+  .h-sub .hop{margin-top:20px}
+  .h-sub .hop-t{margin-bottom:6px}
+  .h-sub .hop a{padding-top:8px;padding-bottom:8px}
+  .h-sub .hop strong{font-size:19px}
+  .h-sub .hop span{font-size:14px;margin-top:1px}
+  .h-sub .hop a::after{top:13px}
+  /* En lang liste (Turist har otte) viser kun navnene, ellers når den ikke at være der */
+  .h-sub .hop-r:has(a:nth-child(7)) span{display:none}
+  .h-sub .hop-r:has(a:nth-child(7)) a{padding-top:10px;padding-bottom:10px}
+  .h-sub .hop-r:has(a:nth-child(7)) a::after{top:15px}
+}
