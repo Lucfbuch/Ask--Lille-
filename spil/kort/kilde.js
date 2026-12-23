@@ -149,7 +149,7 @@ function historie(s) {
   const tekst = el('div', 'h-tekst'); if (h.aar) tekst.append(el('p', 'h-aar', h.aar));
   const navn = el('h2', '', h.navn); navn.id = 'h-navn'; tekst.append(navn);
   for (const afsnit of h.tekst.split(/\n\s*\n/)) tekst.append(el('p', '', afsnit));
-  if (h.kilder.length) { const k = el('p', 'h-kilder'); k.append(el('b', '', T.kilder + ': ')); h.kilder.forEach(([n, l], i) => { if (i) k.append(' · '); const a = el('a', '', n); a.href = l; a.target = '_blank'; a.rel = 'noopener'; k.append(a); }); tekst.append(k); }
+  if (h.kilder.length) { const k = el('p', 'h-kilder'); k.append(el('b', '', T.kilder + ': ')); h.kilder.forEach(([n, l], i) => { if (i) k.append(' · '); if (!l) return k.append(n); const a = el('a', '', n); a.href = l; a.target = '_blank'; a.rel = 'noopener'; k.append(a); }); tekst.append(k); }
   hBoks.append(luk, tekst);
   if (h.billeder.length) {
     const B = h.billeder, fig = el('div', 'h-billeder'), ram = el('div', 'h-ramme'), img = el('img'), under = el('div', 'h-under'), tid = el('p', 'h-tid'), bt = el('p', 'h-billedtekst'), kr = el('p', 'h-kredit'); let nr = 0;
