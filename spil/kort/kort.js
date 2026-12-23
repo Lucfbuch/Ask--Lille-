@@ -165,8 +165,8 @@ const fastPlet = (g, x, y, r, a) => { const gr = g.createRadialGradient(x, y, 0,
 const laerredEl = document.getElementById('kort'), rod = laerredEl.dataset.rod || '';
 const lille = Math.min(innerWidth, innerHeight) < 600;
 const renderer = new THREE.WebGLRenderer({ canvas: laerredEl, antialias: true, preserveDrawingBuffer: location.search.includes('proeve'), powerPreference: 'high-performance' });
-// Tæthed: højst 5,5 mio. punkter i alt. I et stort vindue på en Retina-skærm er det antallet af punkter, der koster tid, ikke husene og træerne.
-const taethed = loft => Math.min(devicePixelRatio || 1, loft, Math.max(1, Math.sqrt(5.5e6 / (innerWidth * innerHeight))));
+// Tæthed: højst 4,4 mio. punkter i alt. I et stort vindue på en Retina-skærm er det antallet af punkter, der koster tid, ikke husene og træerne.
+const taethed = loft => Math.min(devicePixelRatio || 1, loft, Math.max(1, Math.sqrt(4.4e6 / (innerWidth * innerHeight))));
 let taethedLoft = lille ? 1.75 : 2; renderer.setPixelRatio(taethed(taethedLoft));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
 const kamera = new THREE.PerspectiveCamera(38, 1, 20, 90000); kamera.layers.enable(1);
