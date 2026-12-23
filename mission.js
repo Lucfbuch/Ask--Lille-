@@ -17,7 +17,7 @@ const Mission = (() => {
   // Besked til kortet. Uden for en ramme er der intet kort at sende til, så "luk" går til kortets side.
   function send(type, ekstra) {
     if (!til) return;
-    if (parent !== window) parent.postMessage({ univers: 1, mission: navn, type, ...ekstra }, location.origin);
+    if (parent !== window) parent.postMessage({ univers: 1, mission: navn, type, ...ekstra }, location.origin === 'null' ? '*' : location.origin); // 'null': en forhåndsvisning i en lukket ramme har ingen adresse at sende til
     else if (type === 'luk') location.href = 'univers.html';
   }
 

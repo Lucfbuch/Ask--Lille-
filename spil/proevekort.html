@@ -60,7 +60,7 @@ function aabn(id, fil) {
   document.body.append(ramme); skriv('åbner ' + ramme.src.replace(location.origin, ''));
 }
 addEventListener('message', e => {
-  if (e.origin !== location.origin || !e.data || e.data.univers !== 1) return;
+  if (!ramme || e.source !== ramme.contentWindow || e.origin !== location.origin || !e.data || e.data.univers !== 1) return;
   const d = e.data; skriv(JSON.stringify(d));
   if (d.type === 'resultat') aebler[d.mission] = Math.max(aebler[d.mission] || 0, d.aebler);
   if (d.type === 'lyd') lyd.checked = d.til;
