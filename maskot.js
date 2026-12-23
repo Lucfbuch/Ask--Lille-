@@ -542,6 +542,9 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     };
     const ens = f => { const alle = f.flatMap(a => [bag(a.l, a.o), bag(a.r, a.o), bag(a.l, a.b), bag(a.r, a.b)]); return alle.every(e => e === alle[0]); };
     function find(){
+      // Aldrig hen over forsidens luftfoto, og heller ikke hængende i dets underkant (Lucas' ønske). Billedet fanger ikke klik, så tomt() ser det ikke
+      const top = document.querySelector('.h-forside'), topBund = top ? top.getBoundingClientRect().bottom + 12 : -1e4;
+      const fri = m => m.felt.every(a => a.o > topBund);
       const mulige = [], B = document.documentElement.clientWidth, H = innerHeight;
       for (const e of kanter()) {
         const q = e.getBoundingClientRect(), l = Math.max(q.left, 0) + 18 + HALV, h = Math.min(q.right, B) - 18 - HALV;
@@ -562,7 +565,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
       // Med hovedet nedad er sjovest, så det bliver prøvet først
       mulige.sort((a, b) => (b.slags === 'haeng') - (a.slags === 'haeng'));
       if (Math.random() < .4) mulige.reverse();
-      const fundet = mulige.slice(0, 60).find(m => kant(m.e, ...m.prik) && ens(m.felt) && m.felt.every(a => tomt(a)));
+      const fundet = mulige.filter(fri).slice(0, 60).find(m => kant(m.e, ...m.prik) && ens(m.felt) && m.felt.every(a => tomt(a)));
       if (fundet) return fundet;
       // Er der ingen kant at holde i, kigger de ind fra siden af skærmen
       const side = [];
@@ -572,7 +575,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
             : [{ l: B - HOEJ - 4, r: B - 1, o: y - HALV - 4, b: y + HALV + 4 }, { l: B - HOEJ - SIG, r: B - HOEJ, o: y - 12, b: y + 12 }],
           prik: [0, 0, v ? 4 : B - 4, y] });
       bland(side);
-      return side.find(m => ens(m.felt) && m.felt.every(a => tomt(a)));
+      return side.find(m => fri(m) && ens(m.felt) && m.felt.every(a => tomt(a)));
     }
     const ved = () => { const q = spor.e.getBoundingClientRect(); return { x: spor.skaerm ? spor.x : spor.slags === 'ud-h' ? q.right : spor.slags === 'ud-v' ? q.left : q.left + spor.dx, y: spor.slags === 'haeng' ? q.bottom : spor.slags === 'op-over' ? q.top : q.top + spor.dy }; };
     const saet = () => { const p = ved(), o = drift.getBoundingClientRect(); el.style.left = p.x - o.left + 'px'; el.style.top = p.y - o.top + 'px'; };
