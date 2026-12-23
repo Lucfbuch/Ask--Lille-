@@ -1,0 +1,1761 @@
+[
+ {
+  "art": "bog",
+  "aar": "1819-1897",
+  "fra": 1819.5,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Dampskibene mellem Fejø og Bandholm",
+   "en": "The steamships between Fejø and Bandholm",
+   "de": "Die Dampfschiffe zwischen Fejø und Bandholm"
+  },
+  "tekst": {
+   "da": "Om sejladsen fra 1819 til 1897.",
+   "en": "About the sailings from 1819 to 1897.",
+   "de": "Über den Schiffsverkehr von 1819 bis 1897."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "bog",
+  "aar": "1859",
+  "fra": 1859,
+  "tema": [
+   "gaard",
+   "kirke"
+  ],
+  "titel": {
+   "da": "Lolland-Falsters historie af P. Rhode",
+   "en": "The history of Lolland-Falster by P. Rhode",
+   "de": "Geschichte von Lolland-Falster von P. Rhode"
+  },
+  "tekst": {
+   "da": "Ældre bog om landsdelen. Askø er med.",
+   "en": "An old book about the region. Askø is in it.",
+   "de": "Ein altes Buch über die Region. Askø kommt darin vor."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1859-De-danske-oeers-lolland-falsters-historie-P-Rhode.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1897",
+  "fra": 1897,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Karen, en Askøpige",
+   "en": "Karen, a girl from Askø",
+   "de": "Karen, ein Mädchen von Askø"
+  },
+  "tekst": {
+   "da": "R.K. Nielsen fortæller om Karen, der blev født på Askø i 1897 og kom ud at tjene, helt til Canada. Fra årbogen 1969.",
+   "en": "R.K. Nielsen on Karen, born on Askø in 1897, who went into service as far away as Canada. From the 1969 yearbook.",
+   "de": "R.K. Nielsen über Karen, die 1897 auf Askø geboren wurde und bis nach Kanada in Stellung ging. Aus dem Jahrbuch 1969."
+  },
+  "kilde": "Slægtsforskernes Bibliotek",
+  "link": "https://slaegtsbibliotek.dk/911779.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1968",
+  "fra": 1968,
+  "tema": [
+   "faerge",
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Bådene fra Fejø",
+   "en": "The boats from Fejø",
+   "de": "Die Boote von Fejø"
+  },
+  "tekst": {
+   "da": "Chr. Nielsen om familiens bådebyggeri, der også byggede både til fiskere på Askø. Fra årbogen 1968.",
+   "en": "Chr. Nielsen on his family’s boatyard, which also built boats for fishermen on Askø. From the 1968 yearbook.",
+   "de": "Chr. Nielsen über die Bootswerft seiner Familie, die auch Boote für Fischer auf Askø baute. Aus dem Jahrbuch 1968."
+  },
+  "kilde": "Slægtsforskernes Bibliotek",
+  "link": "https://slaegtsbibliotek.dk/911778.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1931",
+  "fra": 1931,
+  "tema": [
+   "hverdag",
+   "gaard",
+   "kirke",
+   "storm"
+  ],
+  "titel": {
+   "da": "Træk af livet på Askø i svundne tider",
+   "en": "Life on Askø in times gone by",
+   "de": "Aus dem Leben auf Askø in alten Zeiten"
+  },
+  "tekst": {
+   "da": "Niels Stenfeldt om øens præster, tingbøger, marknavne og stormfloder.",
+   "en": "Niels Stenfeldt on the island’s vicars, court records, field names and storm floods.",
+   "de": "Niels Stenfeldt über Pastoren, Gerichtsbücher, Flurnamen und Sturmfluten der Insel."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/Traek-af-livet-paa-Askoe-i-svundne-tider.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1942",
+  "fra": 1942,
+  "tema": [
+   "gaard"
+  ],
+  "titel": {
+   "da": "Maribo og Fejø Birker af C.C. Haugner",
+   "en": "The districts of Maribo and Fejø by C.C. Haugner",
+   "de": "Die Gerichtsbezirke Maribo und Fejø von C.C. Haugner"
+  },
+  "tekst": {
+   "da": "Om de birker, som Askø hørte til.",
+   "en": "About the old court districts Askø belonged to.",
+   "de": "Über die alten Gerichtsbezirke, zu denen Askø gehörte."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1942-Maribo-og-Fejoe-Birker-C.-C.-Haugner.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "2023",
+  "fra": 2023,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Bogen om Askø-Lilleøs historie",
+   "en": "The book about the history of Askø and Lilleø",
+   "de": "Das Buch über die Geschichte von Askø und Lilleø"
+  },
+  "tekst": {
+   "da": "Bent Hansens bog om øerne. Museet viser indholdsfortegnelsen og tillæg.",
+   "en": "Bent Hansen’s book about the islands. The museum shows the contents and additions.",
+   "de": "Bent Hansens Buch über die Inseln. Das Museum zeigt Inhaltsverzeichnis und Nachträge."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-bogen.html"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "De danskes land af Achton Friis",
+   "en": "De danskes land by Achton Friis",
+   "de": "De danskes land von Achton Friis"
+  },
+  "tekst": {
+   "da": "Maleren og forfatteren rejste rundt i landet og skrev om det, han så.",
+   "en": "The painter and writer travelled around Denmark and wrote about what he saw.",
+   "de": "Der Maler und Schriftsteller reiste durch Dänemark und schrieb über das, was er sah."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/Achton-Friis-De-danskes-land.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Præsterne ved Askø Kirke",
+   "en": "The vicars of Askø Church",
+   "de": "Die Pastoren der Kirche von Askø"
+  },
+  "tekst": {
+   "da": "Liste over præsterne med kommentarer.",
+   "en": "A list of the vicars with notes.",
+   "de": "Liste der Pastoren mit Anmerkungen."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/praester-med-kommentarer.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "skole",
+   "kirke"
+  ],
+  "titel": {
+   "da": "Degne og skoleholdere",
+   "en": "Parish clerks and schoolmasters",
+   "de": "Küster und Schulhalter"
+  },
+  "tekst": {
+   "da": "Hvem der passede kirken og skolen gennem tiden.",
+   "en": "Who looked after the church and the school over the years.",
+   "de": "Wer sich im Lauf der Zeit um Kirche und Schule kümmerte."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Danmarks Kirker: Askø Kirke",
+   "en": "Danmarks Kirker: Askø Church",
+   "de": "Danmarks Kirker: Kirche von Askø"
+  },
+  "tekst": {
+   "da": "Nationalmuseets gennemgang af kirken og dens inventar.",
+   "en": "The National Museum’s description of the building and its furnishings.",
+   "de": "Beschreibung von Bau und Ausstattung durch das Nationalmuseum."
+  },
+  "kilde": "Nationalmuseet",
+  "link": "http://danmarkskirker.natmus.dk/uploads/tx_tcchurchsearch/Maribo_0896-0904.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "storm",
+   "plan"
+  ],
+  "titel": {
+   "da": "Inddæmningen af Askø Kirkevig",
+   "en": "The draining of the bay Kirkevig",
+   "de": "Die Trockenlegung der Bucht Kirkevig"
+  },
+  "tekst": {
+   "da": "Hvordan vigen midt på øen blev til marker.",
+   "en": "How the bay in the middle of the island became fields.",
+   "de": "Wie aus der Bucht mitten auf der Insel Felder wurden."
+  },
+  "kilde": "Det tabte land",
+  "link": "https://www.dettabteland.dk/lollandfalstermoen/kirkevig.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Smålandshavets færgeri",
+   "en": "The ferries of Smålandsfarvandet",
+   "de": "Die Fähren im Smålandsfarvandet"
+  },
+  "tekst": {
+   "da": "Om færgerne til øerne.",
+   "en": "About the ferries to the islands.",
+   "de": "Über die Fähren zu den Inseln."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1843",
+  "fra": 1843.8,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Dødsfald: Andreas Thustrup",
+   "en": "Death notice: Andreas Thustrup",
+   "de": "Todesanzeige: Andreas Thustrup"
+  },
+  "tekst": {
+   "da": "Avisen fra 30. oktober 1843.",
+   "en": "The newspaper of 30 October 1843.",
+   "de": "Die Zeitung vom 30. Oktober 1843."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1843-10-30-Doedsfald-Andreas-Thustrup.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1861",
+  "fra": 1861.1,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Øerne søger en læge",
+   "en": "The islands need a doctor",
+   "de": "Die Inseln suchen einen Arzt"
+  },
+  "tekst": {
+   "da": "Opslag om en distriktslæge til Askø, Femø og Fejø.",
+   "en": "Advert for a district doctor for Askø, Femø and Fejø.",
+   "de": "Stellenanzeige für einen Bezirksarzt auf Askø, Femø und Fejø."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1861-02-08-Distriktslaege.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1902",
+  "fra": 1902.7,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Gårdbrand hos Gert Jensen",
+   "en": "Fire at Gert Jensen’s farm",
+   "de": "Brand auf dem Hof von Gert Jensen"
+  },
+  "tekst": {
+   "da": "Fire længer brændte på et par timer. Der var ingen brandsprøjte på øen.",
+   "en": "Four wings burned down in a couple of hours. There was no fire engine on the island.",
+   "de": "Vier Flügel brannten in wenigen Stunden nieder. Auf der Insel gab es keine Feuerspritze."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1902-09-25-Brand.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1902",
+  "fra": 1902.8,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Tabet ved branden",
+   "en": "The losses from the fire",
+   "de": "Der Schaden nach dem Brand"
+  },
+  "tekst": {
+   "da": "Avisen vender tilbage til branden en måned senere.",
+   "en": "The newspaper returns to the fire a month later.",
+   "de": "Einen Monat später berichtet die Zeitung noch einmal."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1902-10-23-Tab-ved-brand.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1905",
+  "fra": 1905.5,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Askø søger en jordemoder",
+   "en": "Askø needs a midwife",
+   "de": "Askø sucht eine Hebamme"
+  },
+  "tekst": {
+   "da": "Løn, bolig og et stykke jord.",
+   "en": "A salary, a house and a plot of land.",
+   "de": "Lohn, Wohnung und ein Stück Land."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1905-07-07-Jordmoder.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1908",
+  "fra": 1908.8,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Askø Mølle brænder",
+   "en": "Askø Mill burns down",
+   "de": "Die Mühle von Askø brennt"
+  },
+  "tekst": {
+   "da": "Møllen brændte ned i oktober 1908.",
+   "en": "The mill burned down in October 1908.",
+   "de": "Die Mühle brannte im Oktober 1908 ab."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1908-10-09-Askoe-moelle-braendt.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1918",
+  "fra": 1918.6,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Brand på Askø",
+   "en": "Fire on Askø",
+   "de": "Brand auf Askø"
+  },
+  "tekst": {
+   "da": "Avisen fra 24. juli 1918.",
+   "en": "The newspaper of 24 July 1918.",
+   "de": "Die Zeitung vom 24. Juli 1918."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1918-07-24-Brand-paa-Askoe.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1938",
+  "fra": 1938.3,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "I livsfare på dæmningen",
+   "en": "In mortal danger on the causeway",
+   "de": "In Lebensgefahr auf dem Damm"
+  },
+  "tekst": {
+   "da": "En gårdejer og hans søn blev overrasket af vandet på vej hjem til Lilleø.",
+   "en": "A farmer and his son were caught by the water on their way home to Lilleø.",
+   "de": "Ein Bauer und sein Sohn wurden auf dem Heimweg nach Lilleø vom Wasser überrascht."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1938-04-05-I-livsfare-paa-daemningen-1.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1938",
+  "fra": 1938.9,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Da svinene druknede",
+   "en": "When the pigs drowned",
+   "de": "Als die Schweine ertranken"
+  },
+  "tekst": {
+   "da": "Vidner blev afhørt om den farlige dæmning.",
+   "en": "Witnesses were questioned about the dangerous causeway.",
+   "de": "Zeugen wurden zum gefährlichen Damm befragt."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1938-11-30-Da-Askoe-svinene-druknede.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1942",
+  "fra": 1942.9,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Vandbeholderen, der sprang",
+   "en": "The water tank that burst",
+   "de": "Der geplatzte Wasserbehälter"
+  },
+  "tekst": {
+   "da": "12.000 liter vand på et staldloft blev for meget.",
+   "en": "12,000 litres of water in a barn loft was too much.",
+   "de": "12.000 Liter Wasser auf einem Stallboden waren zu viel."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1942-11-17-Spraengt-vandbeholder.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1943",
+  "fra": 1943.9,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "En ny brandsprøjte",
+   "en": "A new fire engine",
+   "de": "Eine neue Feuerspritze"
+  },
+  "tekst": {
+   "da": "Avisen fra 13. november 1943.",
+   "en": "The newspaper of 13 November 1943.",
+   "de": "Die Zeitung vom 13. November 1943."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1943-11-13-Ny-brandsproejte.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1952",
+  "fra": 1952.7,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Storbranden i Askø By",
+   "en": "The great fire in Askø village",
+   "de": "Der Großbrand im Dorf Askø"
+  },
+  "tekst": {
+   "da": "Ilden bredte sig fra sognefogedens gård. Hjælpen kom med færgen.",
+   "en": "The fire spread from the parish bailiff’s farm. Help came by ferry.",
+   "de": "Das Feuer griff vom Hof des Dorfvogts um sich. Die Hilfe kam mit der Fähre."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1952-09-19-Askoe-haerget-af-brand.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1952",
+  "fra": 1952.71,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Sognefogedens gård",
+   "en": "The parish bailiff’s farm",
+   "de": "Der Hof des Dorfvogts"
+  },
+  "tekst": {
+   "da": "Et andet udklip om den samme brand.",
+   "en": "Another cutting about the same fire.",
+   "de": "Ein weiterer Ausschnitt über denselben Brand."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1952-09-19-Sognefogedens-gaard.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1958",
+  "fra": 1958.6,
+  "tema": [
+   "storm",
+   "plan"
+  ],
+  "titel": {
+   "da": "Øerne kan gøres landfaste",
+   "en": "The islands could be joined to the mainland",
+   "de": "Die Inseln könnten Festland werden"
+  },
+  "tekst": {
+   "da": "En plan om 28 km diger og 9.000 hektar nyt land.",
+   "en": "A plan for 28 km of dykes and 9,000 hectares of new land.",
+   "de": "Ein Plan für 28 km Deiche und 9.000 Hektar neues Land."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1962",
+  "fra": 1962.3,
+  "tema": [
+   "plan",
+   "faerge"
+  ],
+  "titel": {
+   "da": "En dæmning til Lolland?",
+   "en": "A causeway to Lolland?",
+   "de": "Ein Damm nach Lolland?"
+  },
+  "tekst": {
+   "da": "Øerne ville have en hurtigere vej til fastlandet.",
+   "en": "The islands wanted a faster way to the mainland.",
+   "de": "Die Inseln wollten einen schnelleren Weg zum Festland."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1963",
+  "fra": 1963.98,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Eksplosionen i elværket",
+   "en": "The explosion at the power station",
+   "de": "Die Explosion im Elektrizitätswerk"
+  },
+  "tekst": {
+   "da": "Et svinghjul røg gennem taget juleaften.",
+   "en": "A flywheel went through the roof on Christmas Eve.",
+   "de": "Ein Schwungrad flog an Heiligabend durch das Dach."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1966",
+  "fra": 1966.6,
+  "tema": [
+   "brand",
+   "butik"
+  ],
+  "titel": {
+   "da": "Brand i Askø Brugs",
+   "en": "Fire at the Askø co-op",
+   "de": "Brand im Konsum von Askø"
+  },
+  "tekst": {
+   "da": "Avisen fra 25. august 1966.",
+   "en": "The newspaper of 25 August 1966.",
+   "de": "Die Zeitung vom 25. August 1966."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1970",
+  "fra": 1970.3,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Brandsprøjter til øerne",
+   "en": "Fire engines for the islands",
+   "de": "Feuerspritzen für die Inseln"
+  },
+  "tekst": {
+   "da": "Avisen fra 2. april 1970.",
+   "en": "The newspaper of 2 April 1970.",
+   "de": "Die Zeitung vom 2. April 1970."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1977",
+  "fra": 1977.4,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Brandstationen på Askø",
+   "en": "The fire station on Askø",
+   "de": "Die Feuerwache auf Askø"
+  },
+  "tekst": {
+   "da": "Avisen fra 5. maj 1977.",
+   "en": "The newspaper of 5 May 1977.",
+   "de": "Die Zeitung vom 5. Mai 1977."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1983",
+  "fra": 1983.2,
+  "tema": [
+   "plan",
+   "faerge"
+  ],
+  "titel": {
+   "da": "Lænk øerne sammen",
+   "en": "Link the islands together",
+   "de": "Verbindet die Inseln"
+  },
+  "tekst": {
+   "da": "Dæmninger mellem Askø, Fejø og Femø skulle spare to færgeruter.",
+   "en": "Causeways between Askø, Fejø and Femø would save two ferry routes.",
+   "de": "Dämme zwischen Askø, Fejø und Femø sollten zwei Fährlinien einsparen."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1983",
+  "fra": 1983.9,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Vandet stiger igen",
+   "en": "The water rises again",
+   "de": "Das Wasser steigt wieder"
+  },
+  "tekst": {
+   "da": "Avisen om oversvømmelsen i november 1983.",
+   "en": "The newspaper on the flood in November 1983.",
+   "de": "Die Zeitung über die Überschwemmung im November 1983."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1989",
+  "fra": 1989.6,
+  "tema": [
+   "brand",
+   "storm"
+  ],
+  "titel": {
+   "da": "Ild i diget",
+   "en": "Fire in the dyke",
+   "de": "Feuer im Deich"
+  },
+  "tekst": {
+   "da": "Avisen fra 26. juli 1989.",
+   "en": "The newspaper of 26 July 1989.",
+   "de": "Die Zeitung vom 26. Juli 1989."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "avis",
+  "aar": "1993",
+  "fra": 1993.1,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Oversvømmelsen i 1993",
+   "en": "The flood of 1993",
+   "de": "Die Überschwemmung von 1993"
+  },
+  "tekst": {
+   "da": "Avisen fra 23. februar 1993.",
+   "en": "The newspaper of 23 February 1993.",
+   "de": "Die Zeitung vom 23. Februar 1993."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1872",
+  "fra": 1872.1,
+  "tema": [
+   "storm",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Familien Thustrup og stormfloden",
+   "en": "The Thustrup family and the storm flood",
+   "de": "Die Familie Thustrup und die Sturmflut"
+  },
+  "tekst": {
+   "da": "Eigil Bo Høgsted fortæller, hvordan én familie oplevede natten.",
+   "en": "Eigil Bo Høgsted tells how one family lived through the night.",
+   "de": "Eigil Bo Høgsted erzählt, wie eine Familie die Nacht erlebte."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1872",
+  "fra": 1872.2,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Stormfloden 1872",
+   "en": "The storm flood of 1872",
+   "de": "Die Sturmflut von 1872"
+  },
+  "tekst": {
+   "da": "Mie Lobedanz om natten, hvor øen blev delt i to.",
+   "en": "Mie Lobedanz on the night the island was split in two.",
+   "de": "Mie Lobedanz über die Nacht, in der die Insel geteilt wurde."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1906",
+  "fra": 1906.7,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Ellehammer på Lindholm",
+   "en": "Ellehammer on Lindholm",
+   "de": "Ellehammer auf Lindholm"
+  },
+  "tekst": {
+   "da": "Om flyvepioneren, der prøvede sin maskine på naboøen.",
+   "en": "About the aviation pioneer who tested his machine on the neighbouring island.",
+   "de": "Über den Flugpionier, der seine Maschine auf der Nachbarinsel erprobte."
+  },
+  "kilde": "Slægtsforskernes Bibliotek",
+  "link": "https://slaegtsbibliotek.dk/923484.pdf"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1950'erne",
+  "fra": 1950.5,
+  "tema": [
+   "hverdag",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Ø-historier fra Askø og Lilleø",
+   "en": "Island stories from Askø and Lilleø",
+   "de": "Inselgeschichten von Askø und Lilleø"
+  },
+  "tekst": {
+   "da": "Mie Lobedanz om sin barndom og folkene på øerne.",
+   "en": "Mie Lobedanz on her childhood and the people of the islands.",
+   "de": "Mie Lobedanz über ihre Kindheit und die Menschen auf den Inseln."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1813",
+  "fra": 1813,
+  "tema": [
+   "gaard",
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Krig, kreaturer og kærlighed",
+   "en": "War, cattle and love",
+   "de": "Krieg, Vieh und Liebe"
+  },
+  "tekst": {
+   "da": "Jens fra Toftegaard mangler en ko, og ude ved Fejø ligger et fremmed krigsskib.",
+   "en": "Jens from Toftegaard is missing a cow, and a foreign warship is lying off Fejø.",
+   "de": "Jens vom Hof Toftegaard fehlt eine Kuh, und vor Fejø liegt ein fremdes Kriegsschiff."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/krig-kreaturer-og-kaerlighed/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1847",
+  "fra": 1847,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Gadeuorden på Askø",
+   "en": "Disorder in the street on Askø",
+   "de": "Ruhestörung auf Askø"
+  },
+  "tekst": {
+   "da": "To ungkarle larmer i Askø By om natten og svarer sognefogeden frækt igen.",
+   "en": "Two bachelors make a racket in Askø village at night and give the parish bailiff a rude answer.",
+   "de": "Zwei Junggesellen lärmen nachts im Dorf Askø und geben dem Dorfvogt eine freche Antwort."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/gadeuorden-paa-askoe-i-1847/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1863",
+  "fra": 1863,
+  "tema": [
+   "hverdag",
+   "vinter"
+  ],
+  "titel": {
+   "da": "Der var en gang et posthus",
+   "en": "There once was a post office",
+   "de": "Es war einmal ein Postamt"
+  },
+  "tekst": {
+   "da": "Når havet er frosset til, bliver posten trukket hjem over isen på en slæde.",
+   "en": "When the sea is frozen, the post is pulled home across the ice on a sledge.",
+   "de": "Wenn das Meer zugefroren ist, wird die Post auf einem Schlitten über das Eis nach Hause gezogen."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/der-var-en-gang-et-posthus-paa-askoe/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1868",
+  "fra": 1868,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Trine Brusens brudefærd",
+   "en": "Trine Brusen’s wedding journey",
+   "de": "Trine Brusens Brautfahrt"
+  },
+  "tekst": {
+   "da": "Trine og Jens bliver gift og sejler hjem til Askø med en petroleumslampe i bryllupsgave.",
+   "en": "Trine and Jens get married and sail home to Askø with a paraffin lamp as a wedding present.",
+   "de": "Trine und Jens heiraten und segeln mit einer Petroleumlampe als Hochzeitsgeschenk heim nach Askø."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/trine-brusens-brudefaerd-i-1868/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1922",
+  "fra": 1922.9,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Fra almisse til aldersrente",
+   "en": "From alms to old-age pension",
+   "de": "Vom Almosen zur Altersrente"
+  },
+  "tekst": {
+   "da": "Fiskerkonen Sophie græder over aldersrenten, for hun synes, det er almisse.",
+   "en": "The fisherman's wife Sophie cries over the new old-age pension, because to her it is charity.",
+   "de": "Die Fischersfrau Sophie weint über die neue Altersrente, weil sie für sie ein Almosen ist."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/fra-almisse-til-aldersrente/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1936",
+  "fra": 1936,
+  "tema": [
+   "plan",
+   "gaard"
+  ],
+  "titel": {
+   "da": "De banede vejen på Lilleø",
+   "en": "They paved the way on Lilleø",
+   "de": "Sie bahnten den Weg auf Lilleø"
+  },
+  "tekst": {
+   "da": "Bønderne skal give jord til vejen, og en af dem flytter pælene igen og igen.",
+   "en": "The farmers must give land for the road, and one of them keeps moving the marker posts.",
+   "de": "Die Bauern sollen Land für die Straße abgeben, und einer von ihnen versetzt immer wieder die Pfähle."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/de-banede-vejen-paa-lilleoe/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1940'erne",
+  "fra": 1945,
+  "tema": [
+   "vinter",
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Hesten og klædeskabet",
+   "en": "The horse and the wardrobe",
+   "de": "Das Pferd und der Kleiderschrank"
+  },
+  "tekst": {
+   "da": "Villy henter et klædeskab i Bandholm og sover i det, mens hesten går hjem over isen.",
+   "en": "Villy collects a wardrobe in Bandholm and sleeps inside it while the horse walks home across the ice.",
+   "de": "Villy holt in Bandholm einen Kleiderschrank und schläft darin, während das Pferd über das Eis nach Hause geht."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/hesten-og-klaedeskabet/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1944",
+  "fra": 1944,
+  "tema": [
+   "hverdag",
+   "butik"
+  ],
+  "titel": {
+   "da": "Under jorden på Askø",
+   "en": "In hiding on Askø",
+   "de": "Untergetaucht auf Askø"
+  },
+  "tekst": {
+   "da": "En ung modstandsmand fra Ringsted gemmer sig hos sin svoger på mejeriet, til krigen er slut.",
+   "en": "A young resistance member from Ringsted hides with his brother-in-law at the dairy until the war ends.",
+   "de": "Ein junger Widerstandskämpfer aus Ringsted versteckt sich bis Kriegsende bei seinem Schwager in der Meierei."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/under-jorden-paa-askoe/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1950'erne",
+  "fra": 1953,
+  "tema": [
+   "hverdag",
+   "kirke"
+  ],
+  "titel": {
+   "da": "På Askø er jeg født",
+   "en": "I was born on Askø",
+   "de": "Auf Askø bin ich geboren"
+  },
+  "tekst": {
+   "da": "En tur rundt på kirkegården og tilbage til barndommens Askø.",
+   "en": "A walk around the churchyard and back to the Askø of her childhood.",
+   "de": "Ein Gang über den Friedhof und zurück in das Askø ihrer Kindheit."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/paa-askoe-er-jeg-foedt/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1950'erne",
+  "fra": 1953.1,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Da Askø slog Fejø",
+   "en": "When Askø beat Fejø",
+   "de": "Als Askø Fejø schlug"
+  },
+  "tekst": {
+   "da": "Askø vinder i håndbold på Fejø og må løbe til havnen, mens sten og æbler flyver efter dem.",
+   "en": "Askø win at handball on Fejø and have to run for the harbour with stones and apples flying after them.",
+   "de": "Askø gewinnt auf Fejø im Handball und muss zum Hafen rennen, während Steine und Äpfel hinterherfliegen."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/da-lillebror-askoe-slog-storebror-fejoe/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1962",
+  "fra": 1962.5,
+  "tema": [
+   "gaard"
+  ],
+  "titel": {
+   "da": "Rigtige æbler",
+   "en": "Real apples",
+   "de": "Richtige Äpfel"
+  },
+  "tekst": {
+   "da": "Mie er 15 år og arbejder i frugtplantagen på Vigmosegård på Lilleø.",
+   "en": "Mie is 15 and works in the orchard at Vigmosegård on Lilleø.",
+   "de": "Mie ist 15 und arbeitet in der Obstplantage von Vigmosegård auf Lilleø."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/rigtige-aebler/"
+ },
+ {
+  "art": "fortaelling",
+  "aar": "1969",
+  "fra": 1969,
+  "tema": [
+   "hverdag",
+   "vinter"
+  ],
+  "titel": {
+   "da": "Askøs læge kom sejlende",
+   "en": "Askø’s doctor came by boat",
+   "de": "Der Arzt kam mit dem Boot"
+  },
+  "tekst": {
+   "da": "Lægen bor på Fejø og har seks øer at passe, også når havet fryser til.",
+   "en": "The doctor lives on Fejø and has six islands to look after, even when the sea freezes over.",
+   "de": "Der Arzt wohnt auf Fejø und hat sechs Inseln zu versorgen, auch wenn das Meer zufriert."
+  },
+  "kilde": "Landsbyhistorier",
+  "link": "https://landsbyhistorier.dk/askoes-laege-kom-sejlende/"
+ },
+ {
+  "art": "film",
+  "aar": "2012",
+  "fra": 2012,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "TV2 Øst besøger Askø og Lilleø",
+   "en": "TV2 Øst visits Askø and Lilleø",
+   "de": "TV2 Øst besucht Askø und Lilleø"
+  },
+  "tekst": {
+   "da": "28 minutter med folk fra øerne.",
+   "en": "28 minutes with people from the islands.",
+   "de": "28 Minuten mit Menschen von den Inseln."
+  },
+  "kilde": "TV2 Øst",
+  "link": "https://www.tv2east.dk/o-liv/lilleo-og-asko"
+ },
+ {
+  "art": "film",
+  "aar": "2017",
+  "fra": 2017.01,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Kåre Johannessen om øernes historie, del 1",
+   "en": "Kåre Johannessen on the islands’ history, part 1",
+   "de": "Kåre Johannessen über die Geschichte der Inseln, Teil 1"
+  },
+  "tekst": {
+   "da": "Foredrag, 20 minutter.",
+   "en": "Lecture, 20 minutes.",
+   "de": "Vortrag, 20 Minuten."
+  },
+  "kilde": "YouTube",
+  "link": "https://www.youtube.com/watch?v=2YhMUjP_wTM&t=2441s"
+ },
+ {
+  "art": "film",
+  "aar": "2017",
+  "fra": 2017.02,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Kåre Johannessen om øernes historie, del 2",
+   "en": "Kåre Johannessen on the islands’ history, part 2",
+   "de": "Kåre Johannessen über die Geschichte der Inseln, Teil 2"
+  },
+  "tekst": {
+   "da": "Foredrag, 14 minutter.",
+   "en": "Lecture, 14 minutes.",
+   "de": "Vortrag, 14 Minuten."
+  },
+  "kilde": "YouTube",
+  "link": "https://www.youtube.com/watch?v=uGRbaYxvf4c&t=1664s"
+ },
+ {
+  "art": "film",
+  "aar": "2017",
+  "fra": 2017.03,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Kåre Johannessen om øernes historie, del 3",
+   "en": "Kåre Johannessen on the islands’ history, part 3",
+   "de": "Kåre Johannessen über die Geschichte der Inseln, Teil 3"
+  },
+  "tekst": {
+   "da": "Foredrag, 16 minutter.",
+   "en": "Lecture, 16 minutes.",
+   "de": "Vortrag, 16 Minuten."
+  },
+  "kilde": "YouTube",
+  "link": "https://www.youtube.com/watch?v=XtOiKb82uAM&t=1229s"
+ },
+ {
+  "art": "film",
+  "aar": "2017",
+  "fra": 2017.04,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Kåre Johannessen om øernes historie, del 4",
+   "en": "Kåre Johannessen on the islands’ history, part 4",
+   "de": "Kåre Johannessen über die Geschichte der Inseln, Teil 4"
+  },
+  "tekst": {
+   "da": "Foredrag, 14 minutter.",
+   "en": "Lecture, 14 minutes.",
+   "de": "Vortrag, 14 Minuten."
+  },
+  "kilde": "YouTube",
+  "link": "https://www.youtube.com/watch?v=BfvFrUcx4bk&t=2782s"
+ },
+ {
+  "art": "film",
+  "aar": "2014",
+  "fra": 2014,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Stenalderbopladsen på havbunden",
+   "en": "The Stone Age settlement on the seabed",
+   "de": "Die Steinzeitsiedlung am Meeresgrund"
+  },
+  "tekst": {
+   "da": "Film fra undersøgelserne ved Askø, hvor man også fandt en stammebåd.",
+   "en": "Film from the investigations off Askø, where a dugout canoe was found too.",
+   "de": "Film von den Untersuchungen vor Askø, bei denen auch ein Einbaum gefunden wurde."
+  },
+  "kilde": "Vikingeskibsmuseet",
+  "link": "https://www.vikingeskibsmuseet.dk/fagligt/marinarkaeologi/marinarkaeologiske-undersoegelser/stammebaad-ved-askoe"
+ },
+ {
+  "art": "rapport",
+  "aar": "1972",
+  "fra": 1972.6,
+  "tema": [
+   "plan",
+   "faerge",
+   "skole"
+  ],
+  "titel": {
+   "da": "Rapport fra Askø og Lilleø",
+   "en": "Report from Askø and Lilleø",
+   "de": "Bericht aus Askø und Lilleø"
+  },
+  "tekst": {
+   "da": "24 sider til finansudvalgets besøg: færge, skole, læge og strøm.",
+   "en": "24 pages for a visit by the Finance Committee: ferry, school, doctor and electricity.",
+   "de": "24 Seiten zum Besuch des Finanzausschusses: Fähre, Schule, Arzt und Strom."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1972-Rapport-fra-Askoe-Lilleoe.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2008",
+  "fra": 2008,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Udviklingsplan for tre øer",
+   "en": "Development plan for three islands",
+   "de": "Entwicklungsplan für drei Inseln"
+  },
+  "tekst": {
+   "da": "62 sider om fremtiden på Askø, Lilleø, Femø og Fejø.",
+   "en": "62 pages on the future of Askø, Lilleø, Femø and Fejø.",
+   "de": "62 Seiten über die Zukunft von Askø, Lilleø, Femø und Fejø."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/2008-02-3Oe-udviklingsplan-for-Askoe_Lilleoe-Femoe-og-Fejoe.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2015",
+  "fra": 2015,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Vision for Askø og Lilleø",
+   "en": "A vision for Askø and Lilleø",
+   "de": "Vision für Askø und Lilleø"
+  },
+  "tekst": {
+   "da": "Øernes egne ønsker for fremtiden.",
+   "en": "The islands’ own wishes for the future.",
+   "de": "Die Wünsche der Inseln für die Zukunft."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/2015-Vision-for-Askoe-Lilleoe.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2021",
+  "fra": 2021,
+  "tema": [
+   "plan",
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færger i fremtiden",
+   "en": "Ferries of the future",
+   "de": "Fähren der Zukunft"
+  },
+  "tekst": {
+   "da": "Rapport om øernes færger.",
+   "en": "A report on the island ferries.",
+   "de": "Ein Bericht über die Inselfähren."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/2021-Faerger-i-fremtiden.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2021",
+  "fra": 2021.1,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Æbleøernes turismestrategi",
+   "en": "Tourism strategy for the apple islands",
+   "de": "Tourismusstrategie der Apfelinseln"
+  },
+  "tekst": {
+   "da": "En fælles plan for æbleøerne.",
+   "en": "A joint plan for the apple islands.",
+   "de": "Ein gemeinsamer Plan für die Apfelinseln."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/2021-Aebleoeernes_faelles_Turismestrategi-2021.pdf"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Øernes historie kort fortalt",
+   "en": "A short history of the islands",
+   "de": "Kurze Geschichte der Inseln"
+  },
+  "tekst": {
+   "da": "Fra stenalderen og frem.",
+   "en": "From the Stone Age onwards.",
+   "de": "Von der Steinzeit an."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-oernes-historie.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Alt om stormfloderne",
+   "en": "All about the storm floods",
+   "de": "Alles über die Sturmfluten"
+  },
+  "tekst": {
+   "da": "1625, 1677, 1872, 1945 og 2006.",
+   "en": "1625, 1677, 1872, 1945 and 2006.",
+   "de": "1625, 1677, 1872, 1945 und 2006."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-stormfloder.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "storm",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Kirkevigen, der blev til marker",
+   "en": "The bay that became fields",
+   "de": "Die Bucht, die zu Feldern wurde"
+  },
+  "tekst": {
+   "da": "Dæmningen fra 1868 og manden, der mistede alt på den.",
+   "en": "The dam from 1868 and the man who lost everything on it.",
+   "de": "Der Damm von 1868 und der Mann, der dabei alles verlor."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-kirkevig.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "faerge"
+  ],
+  "titel": {
+   "da": "Færgens historie",
+   "en": "The history of the ferry",
+   "de": "Geschichte der Fähre"
+  },
+  "tekst": {
+   "da": "Dampskibene og færgerne fra 1869 og frem.",
+   "en": "The steamships and ferries from 1869 onwards.",
+   "de": "Dampfschiffe und Fähren seit 1869."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-faergen.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Kirkens historie",
+   "en": "The history of the church",
+   "de": "Geschichte der Kirche"
+  },
+  "tekst": {
+   "da": "Museets side om Askø Kirke.",
+   "en": "The museum’s page about Askø Church.",
+   "de": "Die Seite des Museums über die Kirche von Askø."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-kirken.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "skole"
+  ],
+  "titel": {
+   "da": "Skolens historie",
+   "en": "The history of the school",
+   "de": "Geschichte der Schule"
+  },
+  "tekst": {
+   "da": "Museets side om Askø Skole.",
+   "en": "The museum’s page about Askø School.",
+   "de": "Die Seite des Museums über die Schule von Askø."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-skolen.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "butik"
+  ],
+  "titel": {
+   "da": "Købmandens historie",
+   "en": "The history of the village shop",
+   "de": "Geschichte des Kaufmanns"
+  },
+  "tekst": {
+   "da": "Købmænd og brugs siden 1880’erne.",
+   "en": "Grocers and the co-op since the 1880s.",
+   "de": "Kaufleute und Konsum seit den 1880er Jahren."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-koebmanden.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "gaard"
+  ],
+  "titel": {
+   "da": "Slægterne på Askø og Lilleø",
+   "en": "The families of Askø and Lilleø",
+   "de": "Die Familien von Askø und Lilleø"
+  },
+  "tekst": {
+   "da": "Familier, der har boet på gårdene i flere hundrede år.",
+   "en": "Families who have lived on the farms for hundreds of years.",
+   "de": "Familien, die seit Jahrhunderten auf den Höfen leben."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Alle brandene",
+   "en": "All the fires",
+   "de": "Alle Brände"
+  },
+  "tekst": {
+   "da": "Fra 1676 og frem, med museets avisudklip.",
+   "en": "From 1676 onwards, with the museum’s newspaper cuttings.",
+   "de": "Von 1676 an, mit den Zeitungsausschnitten des Museums."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-brande.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Stort og småt fra avisen",
+   "en": "Big and small news",
+   "de": "Großes und Kleines aus der Zeitung"
+  },
+  "tekst": {
+   "da": "Flere avisartikler, valgt af museet.",
+   "en": "More newspaper articles, chosen by the museum.",
+   "de": "Weitere Zeitungsartikel, vom Museum ausgewählt."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-fra-avisen.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Sagn og folketro",
+   "en": "Legends and folk beliefs",
+   "de": "Sagen und Volksglaube"
+  },
+  "tekst": {
+   "da": "Henning Henningsen om sagn fra Femø, Fejø og Vejrø.",
+   "en": "Henning Henningsen on legends from Femø, Fejø and Vejrø.",
+   "de": "Henning Henningsen über Sagen von Femø, Fejø und Vejrø."
+  },
+  "kilde": "Lolland-Falsters Historiske Samfund",
+  "link": "https://lfhs.dk/wp-content/uploads/simple-file-list/Digitale-årbøger/1950-1959/1951.pdf"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Historiske kort",
+   "en": "Historical maps",
+   "de": "Historische Karten"
+  },
+  "tekst": {
+   "da": "Kort over øerne fra 1670 til 1964.",
+   "en": "Maps of the islands from 1670 to 1964.",
+   "de": "Karten der Inseln von 1670 bis 1964."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-kort.html"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag"
+  ],
+  "titel": {
+   "da": "Dronningens besøg",
+   "en": "The Queen’s visit",
+   "de": "Der Besuch der Königin"
+  },
+  "tekst": {
+   "da": "31. august 2022.",
+   "en": "31 August 2022.",
+   "de": "31. August 2022."
+  },
+  "kilde": "Folketidende",
+  "link": "https://folketidende.dk/artikel/dronningen-kom-helt-t%C3%A6t-p%C3%A5-historisk-%C3%B8-liv"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "faerge",
+   "kirke",
+   "skole",
+   "hverdag",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Museets billedarkiv",
+   "en": "The museum’s picture archive",
+   "de": "Das Bildarchiv des Museums"
+  },
+  "tekst": {
+   "da": "Mange flere gamle billeder.",
+   "en": "Many more old pictures.",
+   "de": "Viele weitere alte Bilder."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "museum",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Museets liste over kilder",
+   "en": "The museum’s list of sources",
+   "de": "Die Quellenliste des Museums"
+  },
+  "tekst": {
+   "da": "Årbøger, kirkebøger og arkiver til dig, der vil grave videre.",
+   "en": "Yearbooks, parish registers and archives if you want to dig deeper.",
+   "de": "Jahrbücher, Kirchenbücher und Archive zum Weiterforschen."
+  },
+  "kilde": "Askø Museum",
+  "link": "museum-kilder.html"
+ },
+ {
+  "art": "bog",
+  "aar": "",
+  "fra": null,
+  "tema": [
+   "hverdag",
+   "gaard",
+   "kirke",
+   "storm"
+  ],
+  "titel": {
+   "da": "Niels Stenfeldts bog om Askø",
+   "en": "Niels Stenfeldt’s book about Askø",
+   "de": "Niels Stenfeldts Buch über Askø"
+  },
+  "tekst": {
+   "da": "Hele bogen, 140 sider.",
+   "en": "The whole book, 140 pages.",
+   "de": "Das ganze Buch, 140 Seiten."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/Bog-om-Askoe-Steenfelt.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "1954",
+  "fra": 1954,
+  "tema": [
+   "plan",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Askø Sogn af Jens Tyge Møller",
+   "en": "The parish of Askø by Jens Tyge Møller",
+   "de": "Die Gemeinde Askø von Jens Tyge Møller"
+  },
+  "tekst": {
+   "da": "En geograf beskriver øerne, som de så ud i 1954. Fra Geografisk Tidsskrift.",
+   "en": "A geographer describes the islands as they were in 1954. From Geografisk Tidsskrift.",
+   "de": "Ein Geograf beschreibt die Inseln, wie sie 1954 aussahen. Aus Geografisk Tidsskrift."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "bog",
+  "aar": "1872",
+  "fra": 1872.15,
+  "tema": [
+   "storm"
+  ],
+  "titel": {
+   "da": "Stormfloden 13. november 1872",
+   "en": "The storm flood of 13 November 1872",
+   "de": "Die Sturmflut vom 13. November 1872"
+  },
+  "tekst": {
+   "da": "39 sider om katastrofen på øerne og på Lolland og Falster, samlet af Bent Hansen.",
+   "en": "39 pages on the disaster on the islands and on Lolland and Falster, compiled by Bent Hansen.",
+   "de": "39 Seiten über die Katastrophe auf den Inseln und auf Lolland und Falster, zusammengestellt von Bent Hansen."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/Stormflod-paa-Askoe-1872-v5.pdf"
+ },
+ {
+  "art": "bog",
+  "aar": "2021",
+  "fra": 2021.2,
+  "tema": [
+   "kirke"
+  ],
+  "titel": {
+   "da": "Brochure om Askø Kirke",
+   "en": "Brochure about Askø Church",
+   "de": "Broschüre über die Kirche von Askø"
+  },
+  "tekst": {
+   "da": "16 sider om kirken.",
+   "en": "16 pages about the church.",
+   "de": "16 Seiten über die Kirche."
+  },
+  "kilde": "Askø Museum"
+ },
+ {
+  "art": "rapport",
+  "aar": "2015",
+  "fra": 2015.4,
+  "tema": [
+   "plan"
+  ],
+  "titel": {
+   "da": "Forslag til ø-politik",
+   "en": "Proposal for an island policy",
+   "de": "Vorschlag für eine Inselpolitik"
+  },
+  "tekst": {
+   "da": "Om Askø, Lilleø, Fejø og Femø i Lolland Kommune.",
+   "en": "On Askø, Lilleø, Fejø and Femø in Lolland Municipality.",
+   "de": "Über Askø, Lilleø, Fejø und Femø in der Gemeinde Lolland."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/2015-Oe-politik-i-Lolland-Kommune-forslag.pdf"
+ },
+ {
+  "art": "rapport",
+  "aar": "2021",
+  "fra": 2021.6,
+  "tema": [
+   "faerge",
+   "plan"
+  ],
+  "titel": {
+   "da": "Havnerapport for 27 småøer",
+   "en": "Harbour report for 27 small islands",
+   "de": "Hafenbericht für 27 kleine Inseln"
+  },
+  "tekst": {
+   "da": "En gennemgang af de danske småøers havne.",
+   "en": "A review of the harbours on Denmark’s small islands.",
+   "de": "Ein Überblick über die Häfen der kleinen dänischen Inseln."
+  },
+  "kilde": "LAG Småøerne",
+  "link": "https://issuu.com/lag-smaaoerne/docs/_-havnen_labland_reduceret"
+ },
+ {
+  "art": "avis",
+  "aar": "1902",
+  "fra": 1902.71,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Mere om gårdbranden",
+   "en": "More about the farm fire",
+   "de": "Mehr über den Hofbrand"
+  },
+  "tekst": {
+   "da": "Avisen fra 26. september 1902.",
+   "en": "The newspaper of 26 September 1902.",
+   "de": "Die Zeitung vom 26. September 1902."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1902-09-26-Brand.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1952",
+  "fra": 1952.72,
+  "tema": [
+   "brand"
+  ],
+  "titel": {
+   "da": "Brandkatastrofen på Askø",
+   "en": "The fire disaster on Askø",
+   "de": "Die Brandkatastrophe auf Askø"
+  },
+  "tekst": {
+   "da": "Avisen fra 19. september 1952.",
+   "en": "The newspaper of 19 September 1952.",
+   "de": "Die Zeitung vom 19. September 1952."
+  },
+  "kilde": "Askø Museum",
+  "link": "dokumenter/museum/1952-09-19-Brandkatastrofe.pdf"
+ },
+ {
+  "art": "avis",
+  "aar": "1974",
+  "fra": 1974.3,
+  "tema": [
+   "brand",
+   "gaard"
+  ],
+  "titel": {
+   "da": "Udbygninger brændte ned",
+   "en": "Outbuildings burned down",
+   "de": "Nebengebäude abgebrannt"
+  },
+  "tekst": {
+   "da": "Avisen fra 27. april 1974.",
+   "en": "The newspaper of 27 April 1974.",
+   "de": "Die Zeitung vom 27. April 1974."
+  },
+  "kilde": "Askø Museum"
+ }
+]

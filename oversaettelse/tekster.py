@@ -79,10 +79,11 @@ FOOT["en"] = f'''<footer>
         <h2 class="foot-h">The vision for this site</h2>
         <p>Everyone should be able to find practical information about Askø and Lilleø, read about island life past and present, and see what is happening at the moment. That goes for residents, holiday home owners, sailors and visitors alike.</p>
         <p>This website is made in the spirit of the islands, voluntarily and not for profit, by <a class="foot-lucas" href="lucas.html">Lucas&nbsp;Fugleholm&nbsp;Buch</a>.</p>
+        <p>I have researched the content thoroughly and done my best to get it right, but I accept no liability for any errors.</p>
       </div>
       <div class="foot-fotos">
         <h2 class="foot-h">Photos</h2>
-        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk and Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
+        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk, Anders&nbsp;Knudsen&nbsp;(Folketidende) and Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Privacy and cookies</a>
     </div>
@@ -123,10 +124,11 @@ FOOT["de"] = f'''<footer>
         <h2 class="foot-h">Die Vision dieser Seite</h2>
         <p>Alle sollen leicht praktische Informationen zu Askø und Lilleø finden, über das Inselleben früher und heute lesen und sehen, was gerade los ist. Das gilt für Bewohner, Ferienhausbesitzer, Segler und Besucher.</p>
         <p>Diese Website wurde im Geist der Inseln, ehrenamtlich und ohne Gewinnabsicht, von <a class="foot-lucas" href="lucas.html">Lucas&nbsp;Fugleholm&nbsp;Buch</a> erstellt.</p>
+        <p>Ich habe die Inhalte gründlich recherchiert und nach bestem Wissen erstellt, übernehme aber keine Haftung für eventuelle Fehler.</p>
       </div>
       <div class="foot-fotos">
         <h2 class="foot-h">Fotos</h2>
-        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk und Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
+        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk, Anders&nbsp;Knudsen&nbsp;(Folketidende) und Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a>
     </div>
@@ -173,6 +175,10 @@ VV = [
  ('data-maal="shelter">Shelterpladsen · 2,3 km', 'data-maal="shelter">Shelter site · 2.3 km', 'data-maal="shelter">Shelterplatz · 2,3 km'),
  ('data-maal="gaardbutik">Gårdbutikken på Lilleø · 3,7 km', 'data-maal="gaardbutik">Farm shop on Lilleø · 3.7 km', 'data-maal="gaardbutik">Hofladen auf Lilleø · 3,7 km'),
  ('id="vv-stiknap">Vandrestier', 'id="vv-stiknap">Walking trails', 'id="vv-stiknap">Wanderwege'),
+ ('</svg>Offentlige toiletter</button>', '</svg>Public toilets</button>', '</svg>Öffentliche Toiletten</button>'),
+ ('<use href="#wc-tegn"/></svg><span>Havnehuset</span>', '<use href="#wc-tegn"/></svg><span>Harbour house</span>', '<use href="#wc-tegn"/></svg><span>Hafenhaus</span>'),
+ ('<use href="#wc-tegn"/></svg><span>Købmanden</span>', '<use href="#wc-tegn"/></svg><span>The grocery shop</span>', '<use href="#wc-tegn"/></svg><span>Kaufmannsladen</span>'),
+ ('<use href="#wc-tegn"/></svg><span>Kirken</span>', '<use href="#wc-tegn"/></svg><span>The church</span>', '<use href="#wc-tegn"/></svg><span>Kirche</span>'),
  ('· Gåruter og afstande fra Askø Havn', '· Walking routes and distances from Askø harbour', '· Fußwege und Entfernungen ab dem Hafen von Askø'),
  ('Kort: © <a', 'Map: © <a', 'Karte: © <a'),
  ("kirke:      {titel:'Askø Kirke', tekst:'Den lille kirke med den gotiske altertavle.'",

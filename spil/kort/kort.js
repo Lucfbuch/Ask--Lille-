@@ -58,6 +58,7 @@ const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !==
 { const fund = set.veje.map(v => [v, vejVed(v.p)]), ret = set.veje_ret.map(v => [v, vejVed(v.p)]); // slå alle op, før noget flyttes
   for (const [v, q] of fund) if (q && v.til) { // kun stykket mellem p og "til" får den belægning: del vejen i to dér
     const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0), i = naer(v.til), foran = naer(v.p) < i, rest = { ...q, overflade: v.overflade === 'asfalt' ? 'grus' : q.overflade, p: foran ? q.p.slice(i) : q.p.slice(0, i + 1) }; q.p = foran ? q.p.slice(0, i + 1) : q.p.slice(i); if (rest.p.length > 1) data.veje.push(rest); }
+  for (const f of fund) if (!f[0].til) f[1] = vejVed(f[0].p); // efter delingen kan punktet høre til det andet stykke
   for (const [v, q] of fund) if (q) { if (v.vaek) q.s = 'vaek'; else Object.assign(q, { overflade: v.overflade, bredde: v.bredde }); }
   for (const [v, q] of ret) if (q) { // skift stykket mellem de to punkter, der ligger nærmest den nye linjes ender
     const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0); let a = naer(v.ny[0]), b = naer(v.ny.at(-1)), l = v.ny; if (a > b) { [a, b] = [b, a]; l = l.slice().reverse(); } q.p = [...q.p.slice(0, a), ...l, ...q.p.slice(b + 1)]; } }
@@ -95,7 +96,7 @@ const TRAEER = (() => {
   const hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
   const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !set.traer.vaek.some(r => iPolygon(t[0], t[1], r)) && !set.traer.enkelt.some(q => Math.abs(q[0] - t[0]) + Math.abs(q[1] - t[1]) < 0.8) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
   // Rettet efter skråfotos: hvad der er fældet (vaek), hvilken slags træer der står et sted, og læhegn, som højdekortet har misset
-  { const NR = { loev: 0, birk: 0, pil: 0, figen: 0, busk: 1, slaaen: 1, poppel: 2, aeble: 3, frugt: 3, gran: 4, fyr: 4 }, bredde = (h, s) => s === 'poppel' ? 3.4 : s === 'birk' ? h * 0.46 : s === 'figen' ? h * 1.35 : s === 'pil' ? h * 0.85 : s === 'busk' || s === 'slaaen' ? Math.max(1.8, h * 0.95) : s === 'fyr' ? h * 0.4 : s === 'gran' ? h * 0.42 : Math.min(h * 0.72, 7.5);
+  { const NR = { loev: 0, birk: 0, pil: 0, figen: 0, busk: 1, slaaen: 1, poppel: 2, aeble: 3, frugt: 3, gran: 4, fyr: 5 }, bredde = (h, s) => s === 'poppel' ? 3.4 : s === 'birk' ? h * 0.46 : s === 'figen' ? h * 1.35 : s === 'pil' ? h * 0.85 : s === 'busk' || s === 'slaaen' ? Math.max(1.8, h * 0.95) : s === 'fyr' ? Math.min(h * 0.5, 7) : s === 'gran' ? h * 0.42 : Math.min(h * 0.72, 7.5);
     for (const q of set.traer.slags) for (const t of ud) if (t[3] >= 5 && iPolygon(t[0], t[1], q.r)) { t[4] = NR[q.slags]; if (q.slags === 'poppel') t[2] = Math.min(t[2], 4); if (q.slags === 'gran') t[2] = Math.min(t[2], t[3] * 0.48); }
     for (const [x, z, h, s] of set.traer.nye) if (paaLand(x, z)) ud.push([x, z, bredde(h, s), h, NR[s] ?? 0]);
     for (const q of set.traer.raekker) for (let i = 0, rest = 0; i < q.linje.length - 1; i++) { const a = q.linje[i], b = q.linje[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let d = rest; for (; d < L; d += q.afstand) { const h = q.hoejde * (0.86 + rnd() * 0.28), x = a[0] + (b[0] - a[0]) * d / L + rnd() * 0.8 - 0.4, z = a[1] + (b[1] - a[1]) * d / L + rnd() * 0.8 - 0.4; if (!iHus(x, z)) ud.push([x, z, bredde(h, q.slags) * (0.9 + rnd() * 0.2), h, NR[q.slags] ?? 0]); } rest = d - L; } }
@@ -164,8 +165,8 @@ const fastPlet = (g, x, y, r, a) => { const gr = g.createRadialGradient(x, y, 0,
 const laerredEl = document.getElementById('kort'), rod = laerredEl.dataset.rod || '';
 const lille = Math.min(innerWidth, innerHeight) < 600;
 const renderer = new THREE.WebGLRenderer({ canvas: laerredEl, antialias: true, preserveDrawingBuffer: location.search.includes('proeve'), powerPreference: 'high-performance' });
-// Tæthed: højst 5,5 mio. punkter i alt. I et stort vindue på en Retina-skærm er det antallet af punkter, der koster tid, ikke husene og træerne.
-const taethed = loft => Math.min(devicePixelRatio || 1, loft, Math.max(1, Math.sqrt(5.5e6 / (innerWidth * innerHeight))));
+// Tæthed: højst 4,4 mio. punkter i alt. I et stort vindue på en Retina-skærm er det antallet af punkter, der koster tid, ikke husene og træerne.
+const taethed = loft => Math.min(devicePixelRatio || 1, loft, Math.max(1, Math.sqrt(4.4e6 / (innerWidth * innerHeight))));
 let taethedLoft = lille ? 1.75 : 2; renderer.setPixelRatio(taethed(taethedLoft));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
 const kamera = new THREE.PerspectiveCamera(38, 1, 20, 90000); kamera.layers.enable(1);

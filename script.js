@@ -1051,6 +1051,23 @@ if (matchMedia('(min-width:821px)').matches) {
   document.querySelectorAll('.pris-guides .guide').forEach((g) => { g.open = true; });
 }
 
+// Historie: karrusel ved et årstal. Et klik på billedet eller pilen viser det næste; man kan også swipe.
+document.querySelectorAll('.aar-klik').forEach((f) => {
+  const bane = f.querySelector('.aar-bane');
+  const prikker = [...f.querySelectorAll('.aar-prikker i')];
+  const blidt = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const nu = () => Math.round(bane.scrollLeft / (bane.clientWidth + 12));
+  const naeste = () => {
+    const til = bane.children[(nu() + 1) % bane.children.length];
+    bane.scrollTo({ left: til.offsetLeft - bane.children[0].offsetLeft, behavior: blidt ? 'smooth' : 'auto' });
+  };
+  bane.querySelectorAll('img').forEach((b) => b.addEventListener('click', naeste));
+  f.querySelector('.aar-naeste').addEventListener('click', naeste);
+  bane.addEventListener('scroll', () => {
+    prikker.forEach((p, n) => p.classList.toggle('til', n === nu()));
+  }, { passive: true });
+});
+
 // Historie: skift mellem to billeder ved et årstal (knapperne og et swipe følges ad).
 document.querySelectorAll('.aar-skift').forEach((f) => {
   const bane = f.querySelector('.aar-bane');

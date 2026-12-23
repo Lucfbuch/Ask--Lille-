@@ -6,7 +6,7 @@ import { tilfaeldig } from './tekstur.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // Returnerer { gren, blade }: to net i enhedsstørrelse (roden i 0, højden ca. 1).
-// form: 'loev' (bred krone), 'poppel' (høj og smal), 'gran' (kegle) eller 'busk' (ingen stamme, til hegn)
+// form: 'loev' (bred krone), 'poppel' (høj og smal), 'gran' (kegle), 'fyr' (bar stamme med en rund, ujævn krone øverst) eller 'busk' (ingen stamme, til hegn)
 export function bygTrae(seed, form = 'loev', dybde = 2) {
   const rnd = tilfaeldig(seed), gp = [], gu = [], bp = [], bu = [], bn = [];
   const midte = V(0, form === 'poppel' ? 0.55 : 0.66, 0);
@@ -32,6 +32,8 @@ export function bygTrae(seed, form = 'loev', dybde = 2) {
   if (form === 'gran') { prisme(V(0, 0, 0), V(0, 0.92, 0), 0.03, 0.006); // etager af hængende grene, der bliver smallere opad
     for (let e = 0; e < 7; e++) { const y = 0.16 + e * 0.125, r = 0.3 * (1 - e / 7.6), n = e < 4 ? 6 : 4; for (let i = 0; i < n; i++) { const v = i / n * 6.283 + e * 0.7 + rnd() * 0.3, ud = V(Math.cos(v), 0, Math.sin(v)), t = V(-ud.z, 0, ud.x), top = V(0, y + 0.13, 0), a = top.clone().addScaledVector(t, r * 0.16), b = top.clone().addScaledVector(t, -r * 0.16), c = V(0, y - 0.05, 0).addScaledVector(ud, r * 1.35).addScaledVector(t, -r * 0.62), d = V(0, y - 0.05, 0).addScaledVector(ud, r * 1.35).addScaledVector(t, r * 0.62), q = ud.clone().add(V(0, 0.7, 0)).normalize();
       for (const [p, uu, vv] of [[a, 0.62, 0.95], [b, 0.38, 0.95], [c, 0.05, 0.12], [a, 0.62, 0.95], [c, 0.05, 0.12], [d, 0.95, 0.12]]) { bp.push(p.x, p.y, p.z); bu.push(uu, vv); bn.push(q.x, q.y, q.z); } } } }
+  else if (form === 'fyr') { const skaev = (rnd() - 0.5) * 0.08; prisme(V(0, 0, 0), V(skaev, 0.86, 0), 0.032, 0.012);
+    for (let i = 0; i < 13; i++) { const v = i * 2.4 + rnd() * 0.5, y = 0.5 + i / 12 * 0.38, r = 0.27 * Math.sin(Math.min(1, (y - 0.36) / 0.26) * 1.571) * (y > 0.8 ? 0.45 : 1), c = V(skaev + Math.cos(v) * r, y, Math.sin(v) * r); if (i % 3 === 0) prisme(V(skaev * 0.7, y - 0.12, 0), c, 0.012, 0.005); klump(c, 0.14 + rnd() * 0.05); } }
   else if (form === 'busk') { for (let i = 0; i < 6; i++) klump(V((rnd() - 0.5) * 0.7, 0.3 + rnd() * 0.45, (rnd() - 0.5) * 0.7), 0.36 + rnd() * 0.1); }
   else { gren(V(0, 0, 0), V((rnd() - 0.5) * 0.1, 1, (rnd() - 0.5) * 0.1).normalize(), form === 'poppel' ? 0.42 : 0.36, form === 'poppel' ? 0.028 : 0.04, dybde);
     for (let i = 0; i < (form === 'poppel' ? 7 : 5); i++) klump(V((rnd() - 0.5) * (form === 'poppel' ? 0.16 : 0.42), (form === 'poppel' ? 0.3 : 0.55) + rnd() * (form === 'poppel' ? 0.6 : 0.3), (rnd() - 0.5) * (form === 'poppel' ? 0.16 : 0.42)), 0.17 + rnd() * 0.06); } // fylder kronen ud

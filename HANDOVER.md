@@ -28,7 +28,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `oebo.html` | Alt for øboer, sommerhusbeboere og folk, der overvejer at flytte hertil: praktisk, beredskab, alle foreninger, hverdagen, færgesituationen. ALB og ASG står øverst ved siden af hinanden, resten i tre grupper under; skriv aldrig, at nogen er vigtigere |
 | `oe-liv.html` | **Kun en viderestilling** til `oebo.html` (slået sammen dec 2026). Også på en/ og de/ |
 | `historie.html` | Øernes historie |
-| `billedarkiv.html` | Gamle billeder efter årti og emne (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
+| `billedarkiv.html` | Museumsarkivet: gamle billeder, avisudklip, bøger, fortællinger, film og rapporter med søgning og ti emner (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
 | `kalender.html` | **"Kalender"** (dec 2026; før "Følg med" og "Aktiviteter"): automatisk kalender fra de åbne Facebook-grupper og Askø-Krukkens side (Krukkens åbningsdage skal med, andre steders almindelige åbningstider ikke) plus links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
 | `foreninger.html` | **Kun en viderestilling** til `oebo.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
@@ -59,7 +59,7 @@ Lucas vil **ikke selv skulle opdatere noget**. Derfor:
 - Havnetakster: link til https://lollandhavne.lolland.dk/lystbaadehavne (de laver en ny takstside hvert år). Havnefoged-kontakt: https://lollandhavne.lolland.dk/lystbaadehavne/askoe
 - Færgen: sejlplan https://lolland-ferry.teambooking.dk/timetable · booking https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK
 - Shelter: book via https://bookenshelter.dk/naturlandet/shelterplads/askoe/
-- Askø Museum: https://askoemuseum.dk/ (den gamle `askø-museum.dk` er udløbet, og **`askoe-museum.dk` er overtaget af en casinoside — link aldrig dertil**).
+- Askø Museum: https://askoemuseum.dk/ (skal ikke linkes, se afsnit 12; den gamle `askø-museum.dk` er udløbet, og **`askoe-museum.dk` er overtaget af en casinoside — link aldrig dertil**).
 - Askø-Krukken: åbningsdage slås op på https://www.facebook.com/Askoe.Krukken/
 
 ### Facebook-grupper og -sider (tjekket 19. dec 2026)
@@ -200,7 +200,18 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 - Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
 - Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.
 
-## 12. Billedarkivet (dec 2026)
+## 12. Museumsarkivet (dec 2026)
+
+- Navn, undermenu og tak (Lucas, 23/12-2026): Arkivet hedder nu Museumsarkivet, Historie har undermenu som Turist og Øbo, og nederst i arkivet står afsnittet `#tak` om Askø Museum og Bent Hansen. Det skal blive stående.
+- Lav ikke links til `askoemuseum.dk`: Lucas regner med at lukke den. Museet har sagt ja til, at vi lægger dets materiale hos os (Lucas, 23/12-2026).
+- Museets tekster: teksten ligger i `billedarkiv/museum/`, dokumenterne i `dokumenter/museum/` og de gamle kort i `images/museum/`. `python3 billedarkiv/museum.py` bygger de 12 sider `museum-*.html` (kun på dansk) og tager menu, footer og versionsnumre fra `billedarkiv.html`, så byg igen, når de ændres. Ret aldrig direkte i `museum-*.html`.
+- Museets ja dækker ikke det, andre har skrevet. Kort uden `link` i `ting.json` er derfor kun henvisninger ("Findes hos Askø Museum"): aviser efter 1955, Mie Lobedanz' fortællinger, Høgsteds bog, kirkens brochure m.m. Slægtstavlerne med nulevende personer og de fire dødsulykker er heller ikke lagt ud. Får vi lov, så læg filen i `dokumenter/museum/` og sæt `link` på.
+
+- Lucas valgte 23/12-2026 en sektion øverst på Historie med alle ti emner som små billeder og et søgefelt; de fører til Museumsarkivet, som stadig ligger på adressen `billedarkiv.html` (`?emne=storm`, `?q=mejeri`).
+- `billedarkiv/ting.json` er alt det, der ikke er billeder: avisudklip, bøger, fortællinger, film, rapporter og Askø Museums sider. Kun en titel og en linje med **vores egne ord** på da/en/de plus et link. Kopiér aldrig museets eller avisernes tekst eller filer herind uden et ja.
+- Dødsulykker og stamtavler med nulevende står ikke som egne kort; der linkes kun til museets oversigter.
+- `python3 billedarkiv/arkiv.py byg` bygger både arkivsiderne og de ti emner på `historie.html` (mellem EMNER-mærkerne) på alle tre sprog. Kør den efter hver ændring i listerne, og efter `oversaet.py`.
+- `skattejagt.js`, `spil/byg.py` og `aarstider/byg.py` bruger `billedarkiv.html`, så behold adressen, `#aar-1950` og `.ark-hoved h2`.
 
 - `billedarkiv.html` (også i `en/` og `de/`) viser kun de billeder, der står i `billedarkiv/billeder.json`. Læg **aldrig** et billede ind, før der er lov til det; skriv hvem der sagde ja i `--tilladelse`.
 - Når et arkiv siger ja: `python3 billedarkiv/arkiv.py tilfoej --data <mappe med data.json og zip> --kilde "Maribo" --tilladelse "..."`. Prøv først med `--proev`. Scriptet henter billederne, sorterer dem efter årti og emne, skriver kreditering og bygger alle tre sprog. `fjern --numre 10,29` tager dem af igen.
@@ -355,7 +366,7 @@ Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem 
 ## Forsidens top på pc: luftfotoet (22. dec 2026)
 
 - På pc (fra 901 px) er de fem billeder i toppen skiftet ud med luftfotoet af begge øer. Teksten står i havet til venstre, øerne til højre, menuen er den samme lyse bjælke. Lucas valgte det blandt mange skitser (project-files `pc-top-luftfoto/`, nr. 6). Telefon og tablet (til og med 900 px) er uændret. CSS-blokken "Forsidens top på pc" står sidst i styles.css.
-- Billedet (`images/front-oer-pc.webp/.jpg`) laves af `forside-top/luftfoto_pc.py` ud fra `images/hero-luftfoto-oer.jpg`. Scriptet toner havet ud mod venstre i billedets egne kantfarver, men holder Askø og havnen skarpe. Farvelisten `KV` i scriptet og `--kv` i styles.css SKAL være ens, ellers ses en kant.
+- Billedet (`images/front-oer-pc.webp/.jpg`) og `front-oer-pc-xl.webp` (3200 px, hentes kun på store, skarpe skærme) laves af `forside-top/luftfoto_pc.py` ud fra Folketidendes større udgave af fotoet, der ligger i projektets filer (`luftfoto-kvalitet/kilde/luftfoto-stor.jpg`, ikke i repoet, da den ellers ville ligge offentligt). `images/hero-luftfoto-oer.jpg` bruges kun til at regne masken. Scriptet laver også telefonens `front-oer`. Scriptet toner havet ud mod venstre i billedets egne kantfarver, men holder Askø og havnen skarpe. Farvelisten `KV` i scriptet og `--kv` i styles.css SKAL være ens, ellers ses en kant.
 - Havet tegnes videre til venstre (og til højre på meget brede skærme) med gradienter. Fotoet vises højst 2200 px bredt. Tjek altid 1280x650, 1385x740 (Lucas' MacBook), 1920x1000 og 3440 px.
 - Det blå lag bag teksten er havblå med `mix-blend-mode:multiply` i 48 %. Lucas ville se mest muligt af det oprindelige billede, så gør det ikke mørkere. Kontrasten er målt lige omkring bogstaverne (mindst 4,5:1, overskriften mindst 3:1) på dansk, engelsk og tysk. Flyttes teksten eller fotoet, skal den måles igen.
 - Den lille etiket ("Smålandshavet") må ikke stå i den lyse himmel. De to tomme felter i `.h-mag-grid` holder den nede i det mørke vand, også når teksten er længere på engelsk og tysk.
@@ -398,3 +409,10 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Toppen (23. dec 2026, Lucas syntes siderne var for zoomet ind): fra 861 px står navnet på en mørkegrøn flade til venstre og billedet til højre helt ud til kanten, så næsten hele billedet ses. På telefon ligger navnet oven på et lavt billede. Overskrift og indledning har samme størrelse som de andre undersider. Gør dem ikke større igen.
 - For alle andre foreninger gælder reglen stadig: ingen bestyrelsesnavne, priser eller datoer, men link til deres egen side.
 - Beboerforeningens pdf'er (vedtægter, referater, beretninger, regnskab) er kopieret fra den gamle side til `dokumenter/alb/` den 22. dec 2026. `gammel` i json-filen er kun kilden, de kom fra.
+
+## Frugtavl og Landbrug på Øbo (23. dec 2026)
+
+- `#frugtavl` og `#landbrug` på `oebo.html` (da/en/de) er Lucas' ønske: frugtavlere og landmænd er også øboere. I "På denne side" står Frugtavl til venstre og Landbrug til højre på samme linje. `hop-r--fuld` gør, at underteksterne også vises på lave pc-skærme, selv om listen har otte punkter.
+- Siderne rettes i hånden på alle tre sprog. Nævn ingen gårde eller personer ved navn uden et ja, og hæng ikke kommunen ud i teksten om roerne.
+- Kilder: lex.dk (Askø og Lilleø), VisitDenmark om Lilleø-vinen, Folketidende 10/8-2023 (afgrøder på Askø, kornhøsten på færgen) og 27/11-2024 (roerne er opgivet, frø dyrkes stadig).
+- Mejetærskeren (`images/mejetaersker.webp`) er Lisa Birgitte Mulvads billede fra Facebook-gruppen Askø & Lilleø. Lucas valgte 23/12-2026 at bruge det; fotografen er ikke spurgt. Kommer der et nej, så sæt `mosaik-hest-gaard` tilbage som det store billede. Der er ikke længere roer på Askø, så brug ikke roeoptageren.
