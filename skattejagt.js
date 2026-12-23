@@ -48,7 +48,7 @@
       nummer: n => `Gave ${n} af 5`,
       titel: 'Du har fundet en julegave',
       ord: 'I gaven står der',
-      regler: 'Der er gemt fem gaver rundt omkring på hele siden, også på undersiderne. Hver gave har en bid af en sætning. Find alle fem, sæt dem sammen, og send sætningen til Lucas på',
+      regler: 'Der er gemt fem gaver rundt omkring på hele siden, også på undersiderne. Hver gave har en bid af en sætning. Find alle fem, sæt dem sammen, og send <strong>hele sætningen</strong> til Lucas på',
       praemie: 'Den første, der sender den, vinder 200 kr. til at handle for hos købmanden på Askø. Sidste frist er søndag 3. januar 2027.',
       luk: 'Luk'
     },
@@ -57,7 +57,7 @@
       nummer: n => `Present ${n} of 5`,
       titel: 'You found a Christmas present',
       ord: 'This present says',
-      regler: 'Five presents are hidden around the whole site, on the subpages too. Each one holds a piece of a sentence. Find all five, put them together and send the sentence to Lucas at',
+      regler: 'Five presents are hidden around the whole site, on the subpages too. Each one holds a piece of a sentence. Find all five, put them together and send <strong>the whole sentence</strong> to Lucas at',
       praemie: 'The first person to send it wins 200 kroner to spend at the grocery shop on Askø. The deadline is Sunday 3 January 2027. The sentence is in Danish, so send it as it is.',
       luk: 'Close'
     },
@@ -66,7 +66,7 @@
       nummer: n => `Geschenk ${n} von 5`,
       titel: 'Du hast ein Weihnachtsgeschenk gefunden',
       ord: 'In diesem Geschenk steht',
-      regler: 'Auf der ganzen Website sind fünf Geschenke versteckt, auch auf den Unterseiten. In jedem steckt ein Stück von einem Satz. Finde alle fünf, setz sie zusammen und schick den Satz an Lucas:',
+      regler: 'Auf der ganzen Website sind fünf Geschenke versteckt, auch auf den Unterseiten. In jedem steckt ein Stück von einem Satz. Finde alle fünf, setz sie zusammen und schick <strong>den ganzen Satz</strong> an Lucas:',
       praemie: 'Wer ihn als Erster schickt, gewinnt 200 Kronen für den Einkauf im Kaufmannsladen auf Askø. Einsendeschluss ist Sonntag, der 3. Januar 2027. Der Satz ist dänisch, schick ihn einfach so, wie er ist.',
       luk: 'Schließen'
     }
@@ -94,6 +94,7 @@
 .sj-ord{font-family:'Source Serif 4',Georgia,serif;font-size:36px;line-height:1.1;font-weight:600;color:#2F5A3D;margin:0 0 20px;text-align:center;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
 .sj-ind p.sj-t{font-size:16px;line-height:1.55;color:#3A4A4E;margin:0 0 10px}
 .sj-ind p.sj-t:last-child{margin-bottom:0}
+.sj-ind p.sj-t strong{font-weight:700;color:#1B2A2E}
 .sj-ind a.sj-mail{color:#2F5A3D;font-weight:600;white-space:nowrap}
 @media(max-width:480px){.sj-top{padding:20px 22px 18px}.sj-top svg{width:42px;height:44px;margin-bottom:10px}.sj-ord{margin-bottom:16px}.sj-ind{padding:20px 22px 24px}.sj-top h2{font-size:22px}.sj-ord{font-size:31px}}
 `;
