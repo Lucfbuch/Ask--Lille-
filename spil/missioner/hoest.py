@@ -1,0 +1,21 @@
+# Missionen "Høsten" i Askør og Lilleørs univers: kør den gule mejetærsker og høst marken. Selve missionen er hoest.js.
+M = dict(
+    v_js=1, v_css=None, v_billeder=1,
+    ikon='hoest/aks',
+    tid=120,
+    da=dict(titel='Høsten', beskr='En lille mission med Askør og Lilleør. Kør den gule mejetærsker, og høst kornmarken på Askø.',
+            ind='Kornet er modent. Kør mejetærskeren, og høst så meget af marken, du kan nå på to minutter.',
+            regler=[('hoest/regel-hoest', 'Høst kornet'), ('hoest/regel-vogn', 'Læs af i vognen'), ('hoest/regel-dyr', 'Dyrene løber selv')],
+            hvem='Hvem skal køre mejetærskeren?', pc='Mejetærskeren kører hen mod musen. Du kan også bruge piletasterne.', mobil='Hold fingeren dér, hvor mejetærskeren skal køre hen.',
+            point='Høstet', tid='Tid tilbage'),
+    en=dict(titel='The harvest', beskr='A little mission with Askør and Lilleør. Drive the yellow combine and harvest the wheat field on Askø.',
+            ind='The wheat is ripe. Drive the combine and harvest as much of the field as you can in two minutes.',
+            regler=[('hoest/regel-hoest', 'Harvest the wheat'), ('hoest/regel-vogn', 'Unload into the trailer'), ('hoest/regel-dyr', 'The animals run off')],
+            hvem='Who should drive the combine?', pc='The combine drives towards the mouse. You can also use the arrow keys.', mobil='Hold your finger where the combine should go.',
+            point='Harvested', tid='Time left'),
+    de=dict(titel='Die Ernte', beskr='Eine kleine Mission mit Askør und Lilleør. Fahr den gelben Mähdrescher und ernte das Kornfeld auf Askø.',
+            ind='Das Korn ist reif. Fahr den Mähdrescher und ernte in zwei Minuten so viel vom Feld, wie du schaffst.',
+            regler=[('hoest/regel-hoest', 'Korn ernten'), ('hoest/regel-vogn', 'In den Wagen laden'), ('hoest/regel-dyr', 'Die Tiere laufen weg')],
+            hvem='Wer soll den Mähdrescher fahren?', pc='Der Mähdrescher fährt zur Maus. Du kannst auch die Pfeiltasten nehmen.', mobil='Halt den Finger dorthin, wo der Mähdrescher hinfahren soll.',
+            point='Geerntet', tid='Verbleibende Zeit'),
+)
