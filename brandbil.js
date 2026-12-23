@@ -86,6 +86,7 @@
   const hjMaal = () => { const s = clamp(Math.min(S.W, S.H) * .00036, .14, .2); return [S.W - 470 * s, S.H + 70 * s, s]; }, hjStd = () => { const [x, y, s] = hjMaal(); return [x - 40 * s, y - 900 * s]; };
 
   // ---------- Første del: brandbilen kører selv, og man vælger vej i krydsene
+  const DEL2 = ['mark', 'bil', 'kanon', 'halm', 'skur']; // billederne til slukningen hentes, mens man læser startskærmen og kører
   const zoom = () => Math.max(S.W / BW, S.H / BH, clamp(Math.min(S.W, S.H) / 560, .72, 1.05));
   const bilSted = () => sted(bil.k, bil.fra, bil.s);
   function udveje(knude, uden) { return naboer[knude].filter(n => !uden.includes(n.k.i)); }
@@ -206,11 +207,18 @@
       g.greb = g.glad > 0 && g.stor ? null : [paaRoer(.16, .012), paaRoer(-.02, .012)]; g.haeld = (sproejt ? .1 : .04) + clamp(-vinkel - .3, -.3, .6) * -.07 + (sproejt && !rolig ? Math.sin(S.ur * 46) * .006 : 0); }
     if (!tilbage && fase === 'sluk') { fase = 'faerdig'; faseT = 0; sproejt = false; S.lyd('stor'); mig().jubel(true, 1.6); anden().jubel(true, 1.6); anden().vink = 2; S.boble(t.godt, hjStd, 2); }
   }
+  // Marken og det, der brænder, ligger stille. De tegnes én gang i skærmens størrelse og kun om, når skærmen eller stedet skifter.
+  const grund = document.createElement('canvas'); let grundNoegle = '';
+  function laegGrund(L, sb, navn) {
+    const noegle = [S.W, S.H, S.dpr, navn].join(); if (noegle === grundNoegle) return; grundNoegle = noegle; grund.width = S.ler.width; grund.height = S.ler.height;
+    const c = grund.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.imageSmoothingQuality = 'medium';
+    c.drawImage(B.mark, (S.W - 1400 * sb) / 2, L.hy - 962 * HOR * sb, 1400 * sb, 962 * sb); c.drawImage(B[navn], L.ox, L.oy, L.ow, L.g.h * L.os);
+  }
   function tegn2(c) {
     const W = S.W, H = S.H, L = plads(), sb = Math.max(W / 1400, (H - L.hy) / (962 * (1 - HOR)), L.hy / (962 * HOR)), g = L.g, navn = maalet.slags;
-    c.drawImage(B.mark, (W - 1400 * sb) / 2, L.hy - 962 * HOR * sb, 1400 * sb, 962 * sb);
+    laegGrund(L, sb, navn); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(grund, 0, 0); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     // det, der brænder, med sod, der kommer frem, jo længere det brænder
-    c.drawImage(B[navn], L.ox, L.oy, L.ow, g.h * L.os); c.globalAlpha = sod; c.drawImage(sodTegning(navn), L.ox, L.oy, L.ow, g.h * L.os); c.globalAlpha = 1;
+    c.globalAlpha = sod; c.drawImage(sodTegning(navn), L.ox, L.oy, L.ow, g.h * L.os); c.globalAlpha = 1;
     tegnRoeg(c);
     for (const p of pletter) { if (p.ude) continue; const [x, y] = pletSted(L, p); baal(c, x, y, L.ow * .2 * p.st * (.32 + .68 * p.h), S.ur + p.f, p.f); }
     // brandbilen med gnomen i lugen og kanonen
@@ -297,7 +305,7 @@
     if (fase === 'alarm' || fase === 'koer' || fase === 'skift') {
       if (fase === 'alarm') { if (Math.floor(faseT / .12) !== Math.floor((faseT - dt) / .12) && faseT < 2.4) tone(1568, 0, .1, .025); if (faseT > 3.1) { fase = 'koer'; faseT = 0; } }
       if (fase === 'koer') trin1(dt);
-      if (fase === 'skift' && faseT > .9) startSluk();
+      if (fase === 'skift' && faseT > .9 && S.har(DEL2)) startSluk();
       if (fase !== 'sluk') {
         const [x, y, v] = bilSted(); let dv = v - bil.vis; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); bil.vis += dv * Math.min(1, dt * 6); mig().haeld = clamp(dv * Math.cos(bil.vis) * 1.6 + (bil.bak ? -.12 : 0), -.38, .38); mig().kig = [clamp(Math.cos(bil.vis), -1, 1) * .8, clamp(-Math.sin(bil.vis), -1, .6) * -.6]; // gnomen i lugen læner sig i svingene
         mig().hold = fase === 'koer' && bil.v > 7 && !bil.bak; anden().peg = fase === 'alarm' && faseT > .35 && faseT < 2.2 ? [S.W * .5, S.H * .46] : null; // holder på æblet i fart; hjælperen peger på røgen
@@ -335,5 +343,5 @@
   window.__brand = { get s() { return { fase, faseT, bil, kryds, pletter, tid, graenser, aebler, maalet, plads: fase === 'sluk' ? plads() : null }; }, vaelg, pletSted };
   S.fig.a.toej = S.fig.l.toej = 'brand'; S.fig.a.led = S.fig.l.led = true; // levende led (prøve): albuer, vægt og rigtige bevægelser
   // brandjakke (spil-faelles.js, TOEJ)
-  S.koer(['brandbil/station', 'brandbil/station-port', 'brandbil/station-bil', 'brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur']);
+  S.koer(['brandbil/station', 'brandbil/station-port', 'brandbil/station-bil', 'brandbil/by', 'brandbil/bil-oppe'], DEL2.map(n => 'brandbil/' + n));
 })();

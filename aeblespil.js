@@ -308,9 +308,11 @@
   const AEBLER = [20, 40], FAKTA = { da: ['I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.', 'Lex, Askø'], en: ['In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.', 'Lex, Askø'], de: ['1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.', 'Lex, Askø'] }[document.documentElement.lang] || [];
   const MELODI = { bpm: 112, mel: 'e5 g5 a5 g5 e5 d5 c5 . d5 e5 g5 e5 d5 . . - e5 g5 a5 c6 a5 g5 e5 . d5 e5 d5 c5 c5 . . -', bas: 'c3 . g3 . c3 . g3 . f3 . c3 . g3 . g2 . c3 . g3 . a2 . e3 . f3 . g3 . c3 . . .' };
   const musik = Mission.musik(() => ac, () => stille || pause || tilstand !== 'spil');
+  let hentet = false, venter = null; // trykker man på Start, før billederne er hentet, går spillet i gang, så snart de er der
   function start(hvem) {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (ac && ac.state === 'suspended') ac.resume();
+    if (!hentet) { venter = hvem; boks.classList.add('venter'); return; }
     if (Mission.til) musik.start(MELODI);
     const to = hvem === 'begge'; valgt = hvem;
     spillere = to ? [askoer, lilleoer] : [hvem === 'l' ? lilleoer : askoer]; hjaelper = to ? null : hvem === 'l' ? askoer : lilleoer;
@@ -467,10 +469,12 @@
     ur += dt; const m = Math.max(1, Math.ceil(dt / .009)); for (let i = 0; i < m; i++) trin(dt / m);
     tegn();
   }
+  Mission.forbered(boks, start);
   hent.then(() => {
     Mission.klar(boks, start); maal();
     if (Mission.til) { const e = { da: ['Styr med musen eller piletasterne.', 'Træk med fingeren.'], en: ['Use the mouse or the arrow keys.', 'Drag with your finger.'], de: ['Steuere mit der Maus oder den Pfeiltasten.', 'Zieh mit dem Finger.'] }[document.documentElement.lang]; if (e) { $('.spil-pc').textContent = e[0]; $('.spil-mobil').textContent = e[1]; } } new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== W || Math.round(b.height) !== H) { maal(); tegn(); } }).observe(boks);
     new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) saetPause(true); }).observe(boks);
     boks.classList.add('klar'); sidst = performance.now(); requestAnimationFrame(loekke);
+    hentet = true; if (venter) { boks.classList.remove('venter'); start(venter); }
   }).catch(() => boks.classList.add('fejl'));
 })();

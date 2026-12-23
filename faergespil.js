@@ -154,7 +154,7 @@
     fart = lerp(fart, maalFart, Math.min(1, dt * 3)); const v = V * fart; off += v * dt; dyster = lerp(dyster, fase === 'boss' ? 1 : 0, Math.min(1, dt * 1.2)); dyrTrin(dt, v);
     if (spil) {
       if (fase !== 'havn' && fase !== 'tabt') { minutter += dt * (fase === 'boss' ? MIN_BOSS : MIN) * (f.drej > 0 ? 0 : 1); if (minutter >= MAKS) tab(); }
-      if (fase === 'sejl') { spawn(dt); if (faseT > VEJ) { fase = 'boss'; faseT = 0; ting = ting.filter(q => q.x < W * .8); boss = { x: W + FW, y: lerp(yMin, yMax, .45), t: 0, hp: HP, ramt: 0, arm: 0, kast: 1, til: 0, maal: lerp(yMin, yMax, .4), nr: 0, ord: 0 }; kasseVent = 3; elBoss.hidden = false; elLiv.style.width = '100%'; S.boble(null); S.lyd('boss'); } }
+      if (fase === 'sejl') { spawn(dt); if (faseT > VEJ && S.har(['boss', 'havn'])) { fase = 'boss'; faseT = 0; ting = ting.filter(q => q.x < W * .8); boss = { x: W + FW, y: lerp(yMin, yMax, .45), t: 0, hp: HP, ramt: 0, arm: 0, kast: 1, til: 0, maal: lerp(yMin, yMax, .4), nr: 0, ord: 0 }; kasseVent = 3; elBoss.hidden = false; elLiv.style.width = '100%'; S.boble(null); S.lyd('boss'); } }
       else if (fase === 'boss') { if (boss.t > 2.6) spawn(dt); if (boss.t < 1.5 && boss.t + dt >= 1.5) S.boble(t.bossInd, () => [boss.x - FW * .1, boss.y - FW * 1.1 * sk(boss.y)], 1.7); if (!boss.sagt && boss.t > 4) { boss.sagt = 1; S.boble(t.kastnu, hos(kapt()), 1.6); } bossTrin(dt); kastTrin(dt); }
       else if (fase === 'hjem') { if (faseT > 2.4) { fase = 'havn'; faseT = 0; f.til = havnY(); } }
       else if (fase === 'havn') { havn = Math.min(1, havn + dt / 3.6); f.til = havnY(); f.frem = lerp(f.frem, 1, Math.min(1, dt * .9)); if (havn >= 1 && !f.fremme) { f.fremme = 1; S.lyd('horn'); S.boble(t.ankommet, hos(kapt()), 2.2); S.fig.a.jubel(true, 1.4); S.fig.l.jubel(true, 1.4); } if (faseT > 6) faerdig(); }
@@ -291,5 +291,5 @@ gl_FragColor=vec4(c,1.);}`;
   addEventListener('keydown', e => { const k = tast(e); if (S.tilstand === 'spil' && !S.pause && !e.metaKey && !e.ctrlKey && ['ArrowUp', 'ArrowDown', 'w', 's'].includes(k)) { taster.add(k); e.preventDefault(); } });
   addEventListener('keyup', e => { const k = tast(e); if (taster.delete(k) && !taster.size) { f.til = f.y + f.v * .08; ptr = null; } }); addEventListener('blur', () => taster.clear());
 
-  S.koer(['hav/faerge', 'hav/faerge-for', 'hav/boss', 'hav/marsvin', 'hav/svane', 'hav/omkoersel', 'hav/boeje-roed', 'hav/boeje-groen', 'hav/sejlbaad', 'hav/kasse', 'hav/sag', 'hav/havn', 'roed', 'groen']);
+  S.koer(['hav/faerge', 'hav/faerge-for', 'hav/marsvin', 'hav/svane', 'hav/omkoersel', 'hav/boeje-roed', 'hav/boeje-groen', 'hav/sejlbaad', 'hav/kasse', 'hav/sag', 'roed', 'groen'], ['hav/boss', 'hav/havn']);
 })();

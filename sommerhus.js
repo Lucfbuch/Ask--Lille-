@@ -227,5 +227,5 @@
   }
 
   // Først det slidte hus. Resten hentes bagefter, mens man læser startskærmen
-  S.koer(FOERST.map(n => 'sommerhus/' + n)).then(() => { hent(SENERE.map(n => 'sommerhus/' + n), S.boks.dataset.v || 1).catch(() => {}); for (const n of SENERE) B[n].addEventListener('load', () => { snavset = true; }); });
+  S.koer(FOERST.map(n => 'sommerhus/' + n)).then(() => { hent(SENERE.map(n => 'sommerhus/' + n), S.boks.dataset.v || 1).catch(() => {}); for (const n of SENERE) B[n].addEventListener('load', () => { if (lagene().some(q => q[0] === n)) snavset = true; }); });
 })();
