@@ -139,6 +139,8 @@ document.querySelectorAll('.u-valg button').forEach(k => k.addEventListener('cli
 
 function klar(k) {
   kort = k; kort.efterHvertBillede(flyt); krop.classList.add('klar'); visLyd();
+  // Kan enheden slet ikke følge med i 3D, og er man ikke fløjet ned endnu, vises kortet som billede i stedet.
+  kort.forSloev = () => { if (hvem || kort.flad) return; kort.pause(true); import('./flad.js').then(m => klar(m.fladtKort())).catch(() => kort.pause(false)); };
   if (q.has('proeve')) window.proeveUnivers = { begynd, vaelg: id => vaelg(STEDER.find(s => s.id === id || s.sted === id)), aabn: id => aabn(MISSIONER.find(s => s.id === id)), hele, landet: () => { hvem = hvem || 'a'; krop.classList.add('i-gang'); kort.landStraks(landet); }, giv: (id, n) => { aebler[id] = n; visPrik(MISSIONER.find(s => s.id === id)); visLinje(); }, flyt, STEDER, visCert };
 }
 // Kortet bygges efter første billede, så "Henter kortet" når at stå der.

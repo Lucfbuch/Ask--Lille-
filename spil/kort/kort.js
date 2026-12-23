@@ -177,6 +177,8 @@ function byg(stil) {
   // vand
   const vand = new Water(new THREE.CircleGeometry(60000, 48), { textureWidth: lille ? 512 : 1024, textureHeight: lille ? 512 : 1024, waterNormals: T.boelgeNormaler(S.vand.boelge), sunDirection: solRetning.clone(), sunColor: S.vand.sol, waterColor: S.vand.farve, distortionScale: S.vand.krus, fog: true });
   vand.rotation.x = -Math.PI / 2; vand.material.uniforms.size.value = S.vand.str; vand.material.fragmentShader = vand.material.fragmentShader.replace('float reflectance = 0.02 + 0.98 *', `float reflectance = ${S.vand.spejl.toFixed(3)} + ${(1 - S.vand.spejl).toFixed(3)} *`); scene.add(vand); levende.vand = vand;
+  // På langsomme skærme tegnes spejlbilledet i vandet kun hver anden gang (se maal længere nede). Det ses ikke, men sparer næsten en hel tegning.
+  { const spejl = vand.onBeforeRender; let nr = 0; vand.onBeforeRender = function (...a) { if (spejlHver > 1 && nr++ % spejlHver) return; spejl.apply(this, a); }; }
 
   // lavt vand langs kysten
   const KX = -420, KZ = -110, KS = 6600, px = 2048, tilPx = p => [(p[0] - KX + KS / 2) / KS * px, (p[1] - KZ + KS / 2) / KS * px];
@@ -437,14 +439,16 @@ function tegn(nu) {
 }
 
 // Kan enheden ikke følge med, bliver billedet tegnet med færre punkter, og spejlingen i vandet kun hver anden gang.
-const TRIN = lille ? [1.75, 1.3, 1, 0.8] : [2, 1.5, 1.1, 0.85]; let trin = 0, maalt = [], spejlHver = 1;
+const TRIN = lille ? [1.75, 1.3, 1, 0.8] : [2, 1.5, 1.1, 0.85]; let trin = 0, maalt = 0, maaltTid = 0, spejlHver = 1;
 function maal(dt) {
-  if (tur || location.search.includes('proeve')) return; maalt.push(dt); if (maalt.length < 45) return;
-  const snit = maalt.reduce((a, b) => a + b) / maalt.length; maalt = [];
-  if (snit > 0.036 && trin < TRIN.length - 1) { trin++; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, TRIN[trin])); if (trin >= 2) spejlHver = 2; tilpas(); }
+  if (tur || location.search.includes('proeve')) return; maalt++; maaltTid += dt; if (maalt < 45 && maaltTid < 2.5) return;
+  const snit = maaltTid / maalt; maalt = 0; maaltTid = 0;
+  // Er den meget langsom, går den straks til laveste trin. Hjælper det heller ikke, får siden besked, så den kan vise kortet som billede i stedet.
+  if (snit > 0.036 && trin < TRIN.length - 1) { trin = snit > 0.1 ? TRIN.length - 1 : trin + 1; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, TRIN[trin])); if (trin >= 2) spejlHver = 2; tilpas(); }
+  else if (snit > 0.14 && kort.forSloev) { const f = kort.forSloev; kort.forSloev = null; f(); }
 }
 let sidst = 0;
-function loekke(nu) { if (!frosset && !pauset && !document.hidden) { const dt = (nu - sidst) / 1000; S._dt = Math.min(0.1, dt); sidst = nu; if (dt < 0.5) maal(dt); tegn(nu); } else sidst = nu; requestAnimationFrame(loekke); }
+function loekke(nu) { if (!frosset && !pauset && !document.hidden) { const dt = (nu - sidst) / 1000; S._dt = Math.min(0.1, dt); sidst = nu; maal(Math.min(dt, 0.5)); tegn(nu); } else sidst = nu; requestAnimationFrame(loekke); }
 
 addEventListener('resize', () => { if (!S) return; tilpas(); bygSkylag(); if (tur) return; if (!flyv && kort.hjemme) stilKamera(slut.pos, MIDTE); });
 
