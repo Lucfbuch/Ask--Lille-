@@ -8,24 +8,29 @@ const SpilFaelles = (() => {
   const hent = (navne, v = 1) => Promise.all(navne.map(n => new Promise((ok, nej) => { const i = B[n.split('/').pop()] = new Image(); i.onload = ok; i.onerror = nej; i.src = rod + n + '.webp?v=' + v; })));
 
   // ---------- Askør og Lilleør fra livet og op
+  // Tøj til en mission: krop og arme malet om (kilde: project-files spilunivers/kilde/toej/) og en hat. Missionen henter 'toej/askoer-<navn>' og 'toej/lilleoer-<navn>' og sætter S.fig.a.toej = S.fig.l.toej = '<navn>'.
+  const TOEJ = { brand: {"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"hat":[0,468,380,192,170,30,446],"skulder":["#34405c","#1c2334"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"hat":[0,416,380,192,100,8,436],"skulder":["#34405c","#1c2334"]}} };
   const fjeder = (o, n, maal, stiv, daemp, dt) => { const v = n + 'v'; o[v] = (o[v] || 0) + ((maal - o[n]) * stiv - (o[v] || 0) * daemp) * dt; o[n] += o[v] * dt; };
   const formOeje = p => { const q = new Path2D(), n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; q.moveTo(...m(p[n - 1], p[0])); for (let i = 0; i < n; i++) q.quadraticCurveTo(...p[i], ...m(p[i], p[(i + 1) % n])); return q; };
   for (const R of Object.values(RIG)) { R.form = R.ojne.map(formOeje); R.ramme = R.ojne.map(p => { const x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }); }
   function figur(navn) {
     const R = RIG[navn], ark = navn === 'a' ? 'askoer' : 'lilleoer';
-    const g = { navn, tid: r(0, 9), hoved: 0, blad: 0, flet: 0, hop: 0, hopv: 0, ix: 0, iy: 0, luk: 0, mund: 0, blink: r(1, 4), lukker: 0, glad: 0, stor: false, oer: 0, kast: 0, kig: [0, 0], vink: 0, ben: false }; // ben: tegn også benene (oversigten)
+    const g = { navn, tid: r(0, 9), hoved: 0, blad: 0, flet: 0, hop: 0, hopv: 0, ix: 0, iy: 0, luk: 0, mund: 0, blink: r(1, 4), lukker: 0, glad: 0, stor: false, oer: 0, kast: 0, kig: [0, 0], vink: 0, ben: false, toej: null, snak: 0, gysT: 0, laen: 0, haeld: 0, klem: 0, greb: null, haand: [[...R.haand], [2 * R.akse - R.haand[0], R.haand[1]]], sted: null }; // ben: tegn også benene (oversigten)
     let c;
-    const lag = n => { const [x, y, w, h, X, Y] = R.lag[n]; c.drawImage(B[ark], x, y, w, h, X, Y, w * 2, h * 2); };
+    const paa = () => g.toej && B[ark + '-' + g.toej] && TOEJ[g.toej][navn];
+    const lag = n => { const t = paa(); if (t && t[n]) return c.drawImage(B[ark + '-' + g.toej], ...t[n].slice(0, 4), t[n][4], t[n][5], t[n][2], t[n][3]); const [x, y, w, h, X, Y] = R.lag[n]; c.drawImage(B[ark], x, y, w, h, X, Y, w * 2, h * 2); };
+    const hat = () => { const t = paa(); if (t && t.hat) c.drawImage(B[ark + '-' + g.toej], ...t.hat.slice(0, 4), t.hat[4], t.hat[5], t.hat[6], t.hat[6] * t.hat[3] / t.hat[2]); };
     const om = (x, y, rot, f) => { c.save(); c.translate(x, y); c.rotate(rot); c.translate(-x, -y); f(); c.restore(); };
-    function arm(mx, my, spejl) {
+    function arm(mx, my, spejl, lang) {
       const [sx, sy] = R.skulder, [hx, hy] = R.haand, k0 = Math.atan2(hy - sy, hx - sx), l0 = Math.hypot(hx - sx, hy - sy), sp = 2 * R.akse + (navn === 'a' ? 20 : 4);
       const x = spejl ? sp - mx : mx, k1 = Math.atan2(my - sy, x - sx), l1 = Math.hypot(x - sx, my - sy);
       c.save(); if (spejl) { c.translate(sp, 0); c.scale(-1, 1); }
-      c.translate(sx, sy); c.rotate(k1); c.scale(clamp(l1 / l0, .72, 1.08), 1); c.rotate(-k0); c.translate(-sx, -sy); lag('arm'); c.restore();
+      const t = paa(); if (t && t.skulder) { const q = c.createRadialGradient(sx - 10, sy + 18, 4, sx - 2, sy + 32, 40); q.addColorStop(0, t.skulder[0]); q.addColorStop(1, t.skulder[1]); c.fillStyle = q; c.beginPath(); c.arc(sx - 2, sy + 32, 38, 0, 7); c.fill(); }
+      c.translate(sx, sy); c.rotate(k1); c.scale(clamp(l1 / l0, lang ? .5 : .72, lang ? 1.3 : 1.08), 1); c.rotate(-k0); c.translate(-sx, -sy); lag('arm'); c.restore();
     }
     function ansigt() {
       R.ojne.forEach((p, i) => {
-        const [x0, y0, x1, y1] = R.ramme[i], ir = R.iris[i][2], cx = (x0 + x1) / 2 + g.ix * (x1 - x0) * .20, cy = (y0 + y1) / 2 + 1 + g.iy * (y1 - y0) * .17;
+        const [x0, y0, x1, y1] = R.ramme[i], ir = R.iris[i][2] * (g.gysT > 0 ? .76 : 1), cx = (x0 + x1) / 2 + g.ix * (x1 - x0) * .20, cy = (y0 + y1) / 2 + 1 + g.iy * (y1 - y0) * .17;
         c.save(); c.clip(R.form[i]);
         if (g.oer > 0) { // helt ør: øjnene kører rundt
           c.strokeStyle = '#3a1d10'; c.lineWidth = 5; c.beginPath(); const mx = (x0 + x1) / 2, my = (y0 + y1) / 2; for (let k = 0; k < 34; k++) { const v = k * .42 + g.tid * 9 * (i ? 1 : -1), l = k * .72; c.lineTo(mx + Math.cos(v) * l, my + Math.sin(v) * l); } c.stroke(); c.restore(); return;
@@ -47,28 +52,45 @@ const SpilFaelles = (() => {
       }
     }
     g.jubel = (stor = false, t = .7) => { g.glad = t; g.stor = stor; if (!rolig && !g.hop) g.hopv = stor ? 900 : 560; };
+    g.gys = (t = .7) => { g.gysT = t; if (!rolig && !g.hop) g.hopv = 430; }; // et lille sæt: store øjne og åben mund
     g.trin = dt => {
-      g.tid += dt; g.oer = Math.max(0, g.oer - dt); g.glad = Math.max(0, g.glad - dt); g.kast = Math.max(0, g.kast - dt / .34); g.vink = Math.max(0, g.vink - dt); g.lukker = Math.max(0, g.lukker - dt);
+      g.tid += dt; g.oer = Math.max(0, g.oer - dt); g.glad = Math.max(0, g.glad - dt); g.kast = Math.max(0, g.kast - dt / .34); g.vink = Math.max(0, g.vink - dt); g.lukker = Math.max(0, g.lukker - dt); g.snak = Math.max(0, g.snak - dt); g.gysT = Math.max(0, g.gysT - dt);
       if ((g.blink -= dt) < 0) { g.blink = Math.random() < .2 ? .22 : r(1.8, 5); g.lukker = .15; }
-      if (g.hop > 0 || g.hopv > 0) { g.hop += g.hopv * dt; g.hopv -= 4200 * dt; if (g.hop <= 0) g.hop = g.hopv = 0; }
-      const rok = g.oer > 0 ? Math.sin(g.tid * 5) * .22 : g.kig[0] * .06;
+      if (g.hop > 0 || g.hopv > 0) { g.hop += g.hopv * dt; g.hopv -= 4200 * dt; if (g.hop <= 0) { g.klemv = Math.min(g.klemv || 0, g.hopv * .0017); g.hop = g.hopv = 0; } }
+      fjeder(g, 'klem', 0, 300, 14, dt); fjeder(g, 'laen', g.haeld + g.ix * .025 + (rolig ? 0 : Math.sin(g.tid * .9) * .013 + Math.sin(g.tid * .53 + 1) * .009), 60, 9, dt);
+      const rok = g.oer > 0 ? Math.sin(g.tid * 5) * .22 : g.kig[0] * .09 + (rolig ? 0 : Math.sin(g.tid * .7) * .024) - (g.gysT > 0 ? .09 : 0);
       fjeder(g, 'hoved', rok, 120, 11, dt); fjeder(g, 'blad', Math.sin(g.tid * 1.9) * .06 - g.hopv * .0003, 150, 7, dt); fjeder(g, 'flet', -g.hoved * .8 - g.hopv * .0002, 90, 6.5, dt);
-      g.luk = lerp(g.luk, g.lukker > 0 ? 1 : 0, Math.min(1, dt * 38)); g.mund = lerp(g.mund, g.glad > 0 ? Math.min(1, g.glad * 3) : g.oer > 0 ? .5 : 0, Math.min(1, dt * 15));
+      g.luk = lerp(g.luk, g.lukker > 0 ? 1 : 0, Math.min(1, dt * 38)); g.mund = lerp(g.mund, g.glad > 0 ? Math.min(1, g.glad * 3) : g.oer > 0 ? .5 : g.gysT > 0 ? .7 : g.snak > 0 ? (rolig ? .28 : .1 + .5 * Math.max(0, Math.sin(g.tid * 14)) * (.55 + .45 * Math.sin(g.tid * 4.7))) : 0, Math.min(1, dt * (g.snak > 0 ? 24 : 15)));
+      haender(dt);
       const k = Math.min(1, dt * 10); g.ix = lerp(g.ix, g.kig[0], k); g.iy = lerp(g.iy, g.kig[1], k);
     };
+    // Hænderne. g.greb = [[x, y] eller null, [x, y] eller null] på skærmen får dem til at række derhen (først den arm, der sidder til højre i billedet)
+    function haender(dt) {
+      const [hx, hy] = R.haand, side = 2 * R.akse - hx, op = g.kast > 0 ? Math.sin(Math.min(1, (1 - g.kast) * 1.5) * Math.PI) : g.glad > 0 && g.stor ? 1 : 0, stor = g.glad > 0 && g.stor;
+      const sving = rolig ? 0 : Math.sin(g.tid * 1.5) * 9, loeft = Math.min(60, Math.abs(g.hopv) * .05) + (g.gysT > 0 ? 150 : 0), ud = (g.laenv || 0) * 260;
+      const maal = [[lerp(hx, hx + 150, op) + sving - ud + (g.gysT > 0 ? 60 : 0), lerp(hy, 380, op) - loeft], [(stor ? side - 150 : side) + sving - ud - (g.gysT > 0 ? 60 : 0), (stor ? 380 : hy) - loeft]];
+      g.rakt = [false, false];
+      if (g.greb && g.sted) g.greb.forEach((p, i) => { if (!p) return; const [x, y, s] = g.sted, dx = (p[0] - x) / s, dy = (p[1] - y) / s + g.hop, co = Math.cos(-g.laen), si = Math.sin(-g.laen); maal[i] = [R.akse + dx * co - dy * si, R.hofte + dx * si + dy * co]; g.rakt[i] = true; });
+      maal.forEach((m, i) => { const h = g.haand[i], o = g['hf' + i] || (g['hf' + i] = { x: h[0], y: h[1] }); if (g.kast > 0 || rolig) { o.x = m[0]; o.y = m[1]; o.xv = o.yv = 0; } else { fjeder(o, 'x', m[0], 170, 15, dt); fjeder(o, 'y', m[1], 170, 15, dt); } h[0] = o.x; h[1] = o.y; });
+    }
     // x, y er livet; s er skalaen fra tegningens mål
-    g.tegn = (cc, x, y, s) => {
-      c = cc; c.save(); c.translate(x, y - g.hop * s); c.scale(s, s); c.translate(-R.akse, -R.hofte);
-      const aand = Math.sin(g.tid * 2.1) * 2.2, [hx, hy] = R.haand, side = 2 * R.akse - hx;
-      const vinker = g.vink > 0; if (vinker) om(...R.vinkled, (navn === 'a' ? 1 : -1) * (Math.sin(g.tid * 9) * .12 + .02), () => lag('vink'));
-      c.save(); c.translate(0, -aand);
-      om(...R.hals, g.hoved + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); });
-      c.restore(); if (g.ben) { lag('benV'); lag('benH'); } lag('krop');
-      if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n));
-      const op = g.kast > 0 ? Math.sin(Math.min(1, (1 - g.kast) * 1.5) * Math.PI) : g.glad > 0 && g.stor ? 1 : 0;
-      if (!(vinker && navn === 'l')) arm(lerp(hx, hx + 150, op), lerp(hy, 380, op), false);
-      if (!(vinker && navn === 'a')) arm(g.glad > 0 && g.stor ? side - 150 : side, g.glad > 0 && g.stor ? 380 : hy, true);
-      c.restore();
+    // del: 'krop' tegner alt undtagen armene, 'arme' kun armene (når noget skal ligge imellem, fx det, hænderne holder om)
+    g.tegn = (cc, x, y, s, del) => {
+      g.sted = [x, y, s]; g.tegnet = g.tid;
+      c = cc; c.save(); c.translate(x, y - g.hop * s); c.scale(s * (1 - g.klem * .5), s * (1 + g.klem));
+      if (g.ben) { c.translate(0, R.saal - R.hofte); c.rotate(g.laen * .5); c.translate(0, R.hofte - R.saal); } else c.rotate(g.laen); // læner sig fra livet, eller fra sålerne når benene er med
+      c.translate(-R.akse, -R.hofte);
+      const aand = rolig ? 0 : Math.sin(g.tid * 2.1) * 4.5;
+      const vinker = g.vink > 0; if (del !== 'arme') { if (vinker) om(...R.vinkled, (navn === 'a' ? 1 : -1) * (Math.sin(g.tid * 9) * .12 + .02), () => lag('vink'));
+      c.save(); c.translate(g.ix * 7, -aand + g.iy * 4);
+      om(...R.hals, g.hoved + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); hat(); });
+      c.restore(); if (g.ben) { lag('benV'); lag('benH'); }
+      c.save(); c.translate(R.akse, R.hofte); c.scale(1 + aand * .0012, 1 + aand / (R.hofte - R.hals[1])); c.translate(-R.akse, -R.hofte); lag('krop'); c.restore(); // kroppen ånder
+      if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n)); }
+      c.save(); c.translate(0, -aand * .8); if (del !== 'krop') {
+      if (!(vinker && navn === 'l')) arm(g.haand[0][0], g.haand[0][1], false, g.rakt && g.rakt[0]);
+      if (!(vinker && navn === 'a')) arm(g.haand[1][0], g.haand[1][1], true, g.rakt && g.rakt[1]); }
+      c.restore(); c.restore();
     };
     return g;
   }
@@ -100,7 +122,7 @@ const SpilFaelles = (() => {
     S.tilStart = () => { S.tilstand = 'start'; S.boble(null); hud.hidden = slutP.hidden = true; startP.hidden = false; boks.classList.remove('koerer'); sp.forfra(); fokus($('.spil-valg button,.spil-startknap')); };
     // taleboble: sted() giver spidsen i billedet
     const bob = $('.spil-boble'); let bobTid = 0, bobSted = null;
-    S.boble = (tekst, sted, tid = 2.2) => { bob.hidden = !tekst; if (!tekst) { bobTid = 0; return; } bob.textContent = tekst; bobSted = sted; bobTid = tid; bob.classList.remove('ny'); void bob.offsetWidth; bob.classList.add('ny'); bobFlyt(); };
+    S.boble = (tekst, sted, tid = 2.2) => { bob.hidden = !tekst; if (!tekst) { bobTid = 0; return; } bob.textContent = tekst; bobSted = sted; bobTid = tid; bob.classList.remove('ny'); void bob.offsetWidth; bob.classList.add('ny'); bobFlyt(); const [tx, ty] = sted(); let hvem = null, bedst = 1e9; for (const f of [S.fig.a, S.fig.l]) { if (!f.sted || f.tid - f.tegnet > .4) continue; const d = Math.hypot(f.sted[0] - tx, f.sted[1] - 520 * f.sted[2] - ty); if (d < bedst) { bedst = d; hvem = f; } } if (hvem && bedst < 80 + 800 * hvem.sted[2]) hvem.snak = Math.min(tid, .7 + tekst.length * .045); };
     const bobFlyt = () => { const [x, y] = bobSted(), b = bob.offsetWidth, bx = clamp(x - b * .3, 10, S.W - b - 10), by = Math.max(boks.querySelector('.hav-boss:not([hidden])') && bx + b > S.W * .4 ? (S.W < 700 ? 156 : 142) : 64, y - bob.offsetHeight - 14); bob.style.transform = `translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`; bob.style.setProperty('--spids', clamp(x - bx, 18, b - 18).toFixed(1) + 'px'); };
     S.taler = () => bobTid > 0;
     boks.querySelectorAll('.spil-valg button').forEach(k => { k.onclick = () => S.start(k.dataset.hvem); });

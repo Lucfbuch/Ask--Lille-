@@ -118,7 +118,7 @@
     bil.v = oensket > bil.v ? Math.min(oensket, bil.v + 9 * dt) : Math.max(oensket, bil.v - 22 * dt); bil.s += bil.v * dt;
     if (stop <= .3 && bil.v < 1.5) {
       bil.v = 0;
-      if (bil.forkert || (!ud.length && bil.til !== maalet.stop)) { bil.bak = true; bil.hold = .9; bil.bip = 0; bil.forkert = false; S.lyd('bump'); sig(ud.length || bil.s < k.len - 8 ? t.forkert : t.blind, 2.6); anden().kig = [0, -.6]; }
+      if (bil.forkert || (!ud.length && bil.til !== maalet.stop)) { bil.bak = true; bil.hold = .9; bil.bip = 0; bil.forkert = false; S.lyd('bump'); sig(ud.length || bil.s < k.len - 8 ? t.forkert : t.blind, 2.6); anden().kig = [0, -.6]; anden().gys(.8); }
       else if (bil.til === maalet.stop) { fase = 'skift'; faseT = 0; S.boble(null); S.lyd('find'); }
     }
     if (bil.s >= k.len && bil.til !== maalet.stop) { // gennem knuden
@@ -145,6 +145,7 @@
     // brandbilen: 24 tegninger rundt, den nærmeste vælges
     const n = ((Math.round(bil.vis / (Math.PI / 12)) % 24) + 24) % 24, cw = 132, ch = 120, s = 2.6 * KM / (176 / 10.4 * .75) * Z, [tx, ty] = sk([ix, iy]);
     c.drawImage(B['bil-oppe'], n % 6 * cw, Math.floor(n / 6) * ch, cw, ch, tx - cw * s / 2, ty - ch * s / 2 - 8.7 * s, cw * s, ch * s);
+    if (S.tilstand !== 'start' || Mission.til) mig().tegn(c, tx - Math.cos(bil.vis) * 6 * s, ty - 27 * s + Math.sin(bil.vis) * 3 * s, .052 * s);
     if (fase !== 'hvile' && Math.floor(S.ur * 5) % 2 === 0 && !rolig) { const g = c.createRadialGradient(tx, ty - 26 * s, 0, tx, ty - 26 * s, 34 * s); g.addColorStop(0, 'rgba(90,170,255,.75)'); g.addColorStop(1, 'rgba(90,170,255,0)'); c.fillStyle = g; c.fillRect(tx - 40 * s, ty - 66 * s, 80 * s, 80 * s); }
     // er røgen uden for billedet, viser en lille røgsky i kanten, hvilken vej det er
     if (il && fase === 'koer') {
@@ -191,7 +192,7 @@
     for (const p of pletter) {
       if (p.ude) continue; const [x, y] = pletSted(L, p), fh = L.ow * .2 * p.st * (.32 + .68 * p.h), d = Math.hypot(sigte[0] - x, sigte[1] - (y - fh * .35)); p.ramt -= dt;
       if (rammer && d < R * 1.3) { p.h -= dt * (1 - .45 * d / (R * 1.3)) / (3 * p.st); p.ramt = .35; p.lav = Math.min(p.lav, p.h); if (Math.random() < dt * 14) puf(x + r(-fh, fh) * .3, y - fh * .4, r(-10, 14), r(-70, -40), r(5, 9) * L.os * 1.6, r(.5, .9), true); }
-      else if (p.ramt <= 0 && p.h < 1) { p.h = Math.min(1, p.h + dt / 7); if (p.h > .97 && p.lav < .5 && !blusSagt) { blusSagt = true; sig(t.blus, 2.8, false); } }
+      else if (p.ramt <= 0 && p.h < 1) { p.h = Math.min(1, p.h + dt / 7); if (p.h > .97 && p.lav < .5 && !blusSagt) { blusSagt = true; sig(t.blus, 2.8, false); mig().gys(.7); } }
       if (p.h <= 0) { p.ude = true; sus(.6, .06); S.lyd('find'); for (let i = 0; i < 9; i++) puf(x + r(-14, 14), y - r(0, 20), r(-18, 22), r(-80, -34), r(6, 12) * L.os * 1.6, r(.7, 1.3), true); elTal.textContent = pletter.filter(q => !q.ude).length; elPoint.classList.remove('plus'); void elPoint.offsetWidth; elPoint.classList.add('plus'); mig().jubel(false, .5); continue; }
       hede += p.h; tilbage++;
       if (Math.random() < dt * (rolig ? 2 : 5) * p.h) puf(x + r(-6, 6), y - fh * .9, r(4, 16), r(-58, -36), r(7, 12) * L.os * 1.7, r(1.6, 2.6), false);
@@ -201,6 +202,8 @@
     for (const d of draaber) { d.liv -= dt; d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 620 * dt; } draaber = draaber.filter(d => d.liv > 0);
     styrke(vandG, sproejt ? .05 : 0); styrke(ildG, .05 * hede / pletter.length * (.7 + .3 * Math.sin(S.ur * 23)));
     mig().kig = [clamp((sigte[0] - L.bx - L.tw * .5) / 200, -1, 1), clamp((sigte[1] - L.by) / 200, -1, .6)]; anden().kig = [-.7, -.5];
+    { const g = mig(), d = bilP(L, BIL.drej), kw = 216 * L.bs * 1.45, ry = sproejt && !rolig ? Math.sin(S.ur * 46) * kw * .006 : 0, co = Math.cos(vinkel), si = Math.sin(vinkel), paaRoer = (a, n) => [d[0] + co * a * kw - si * n * kw + ry, d[1] + si * a * kw + co * n * kw + ry];
+      g.greb = g.glad > 0 && g.stor ? null : [paaRoer(.16, .012), paaRoer(-.02, .012)]; g.haeld = (sproejt ? .1 : .04) + clamp(-vinkel - .3, -.3, .6) * -.07 + (sproejt && !rolig ? Math.sin(S.ur * 46) * .006 : 0); }
     if (!tilbage && fase === 'sluk') { fase = 'faerdig'; faseT = 0; sproejt = false; S.lyd('stor'); mig().jubel(true, 1.6); anden().jubel(true, 1.6); anden().vink = 2; S.boble(t.godt, hjStd, 2); }
   }
   function tegn2(c) {
@@ -213,7 +216,7 @@
     // brandbilen med gnomen i lugen og kanonen
     c.drawImage(B.bil, L.bx, L.by, L.tw, L.tw * BIL.h / BIL.w);
     if (!rolig && Math.floor(S.ur * 4) % 2 === 0) for (const q of BIL.blink) { const [x, y] = bilP(L, q), rr = 46 * L.bs, gl = c.createRadialGradient(x, y, 0, x, y, rr); gl.addColorStop(0, 'rgba(110,180,255,.7)'); gl.addColorStop(1, 'rgba(110,180,255,0)'); c.fillStyle = gl; c.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
-    const lu = bilP(L, BIL.luge), fs = .37 * L.tw / 885; mig().tegn(c, lu[0], lu[1] + 16 * L.bs, fs);
+    const lu = bilP(L, BIL.luge), fs = .37 * L.tw / 885; mig().tegn(c, lu[0], lu[1] + 16 * L.bs, fs, 'krop');
     const b = bane(L), d = bilP(L, BIL.drej), kw = 216 * L.bs * 1.45;
     // vandet: en bue i tre lag og dråber, der sprøjter
     if (straale[1] > straale[0]) {
@@ -224,12 +227,13 @@
       c.fillStyle = '#dff1fd'; for (const q of draaber) { c.globalAlpha = Math.min(1, q.liv * 4); c.beginPath(); c.arc(q.x, q.y, 2.6 * u, 0, 7); c.fill(); } c.globalAlpha = 1;
     }
     c.save(); c.translate(d[0], d[1]); c.rotate(vinkel); c.drawImage(B.kanon, -kw / 2, -kw / 2, kw, kw); c.restore();
+    mig().tegn(c, lu[0], lu[1] + 16 * L.bs, fs, 'arme'); // hænderne ligger oven på strålerøret
   }
 
   // ---------- Fælles forløb
   function saetAebler(n) { aebler = n; [...elAebler.children].forEach((e, i) => { e.className = i < n ? '' : 'vaek'; }); }
   function forfra() {
-    fase = 'hvile'; maalet = null; kryds = null; roeg = []; draaber = []; pletter = []; sproejt = false; tid = 0; S.ler.style.cursor = '';
+    fase = 'hvile'; maalet = null; kryds = null; roeg = []; draaber = []; pletter = []; sproejt = false; tid = 0; S.ler.style.cursor = ''; for (const g of [S.fig.a, S.fig.l]) { g.greb = null; g.haeld = 0; }
     const g = NET.g, k = naboer[g].find(n => n.til === 2).k; bil = { k, fra: g, til: 2, s: 0, v: 0, vis: 0, doede: [], kom: -1 }; bil.vis = bilSted()[2];
     Z = zoom(); const n = NET.n[g]; kam = px(n[0], n[1] - 30); elAebler.hidden = true; saetAebler(3); styrke(vandG, 0); styrke(ildG, 0);
   }
@@ -252,7 +256,7 @@
       if (fase === 'koer') trin1(dt);
       if (fase === 'skift' && faseT > .9) startSluk();
       if (fase !== 'sluk') {
-        const [x, y, v] = bilSted(); let dv = v - bil.vis; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); bil.vis += dv * Math.min(1, dt * 6);
+        const [x, y, v] = bilSted(); let dv = v - bil.vis; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); bil.vis += dv * Math.min(1, dt * 6); mig().haeld = clamp(dv * Math.cos(bil.vis) * 1.6 + (bil.bak ? -.12 : 0), -.38, .38); mig().kig = [clamp(Math.cos(bil.vis), -1, 1) * .8, clamp(-Math.sin(bil.vis), -1, .6) * -.6]; // gnomen i lugen læner sig i svingene
         const p = px(x, y), frem = 16 * KM, m0 = px(maalet.x, maalet.y + 20), g = NET.n[NET.g], g0 = px(g[0], g[1] - 30);
         if (fase === 'alarm') { const u = rolig ? (faseT > 1.5 ? 1 : 0) : glid(clamp((faseT - 1.5) / 1.5, 0, 1)); kam = [lerp(m0[0], g0[0], u), lerp(m0[1], g0[1], u)]; }
         else { const k = Math.min(1, dt * 2.6), mx = p[0] + Math.cos(bil.vis) * frem * (bil.v / 15), my = p[1] - Math.sin(bil.vis) * frem * SIN * (bil.v / 15) - 12 * KM; kam = [lerp(kam[0], mx, k), lerp(kam[1], my, k)]; }
@@ -282,5 +286,6 @@
   S.ler.addEventListener('pointerup', slip); S.ler.addEventListener('pointercancel', slip);
 
   window.__brand = { get s() { return { fase, bil, kryds, pletter, tid, graenser, aebler, maalet, plads: fase === 'sluk' ? plads() : null }; }, vaelg, pletSted };
-  S.koer(['brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur']);
+  S.fig.a.toej = S.fig.l.toej = 'brand'; // brandjakke og hjelm (spil-faelles.js, TOEJ)
+  S.koer(['brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur', 'toej/askoer-brand', 'toej/lilleoer-brand']);
 })();
