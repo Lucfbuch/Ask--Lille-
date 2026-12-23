@@ -2455,3 +2455,15 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 #start{scroll-margin-top:70px}
 @media(prefers-reduced-motion:no-preference){html:has(.lucas-mere){scroll-behavior:smooth}}
 @media(max-width:620px){.lucas-mere{display:none}}
+
+/* Forsidens luftfoto er taget af Anders Knudsen, Folketidende. Navnet står ved billedet: nederst til højre under vejret på pc (til venstre ville det ramme knapperne, når teksten er lang),
+   under knapperne på telefon, og i billedteksten på tablet (der er billedet en del af collagen). */
+.h-foto{display:none}
+@media(max-width:620px){
+  .h-mag-tekst>.h-foto{display:block;grid-row:5;align-self:end;justify-self:end;margin:0 0 9px;font:400 13px/1 'Source Sans 3',system-ui,sans-serif;color:rgba(245,239,228,.78)}
+  .h-mag-tekst>.hero-actions{margin-bottom:34px}
+  .h-mag-tekst>.h-top{height:calc(77vw + 136px)}
+}
+@media(min-width:901px){
+  .h-forside .h-foto{display:block;position:absolute;right:24px;bottom:8px;margin:0;font:400 13px/1 'Source Sans 3',system-ui,sans-serif;color:rgba(255,255,255,.78)}
+}
