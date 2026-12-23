@@ -73,10 +73,10 @@ for fil in glob.glob(K + '/hele-oeen-land-alle-marker.json') + sorted(glob.glob(
         if t.get('vaek'): ud['ting'] = [q for q in ud['ting'] if math.hypot(q['p'][0] - t['p'][0], q['p'][1] - t['p'][1]) > 4]; continue
         if t.get('slags') != 'badebro' or L.get('moler_ny'): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': None if t.get('slags') in ('grusplads', 'asfaltplads', 'siv') else t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['radius'] * 2 if t.get('radius') else None) or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h') or t.get('hoejde'), 'linje': R1(t['linje']) if t.get('linje') else None, 'udlaeg': t.get('udlaeg'), 'antal': t.get('antal')}.items() if v is not None})
 # grus- og gårdspladser
-for fil in sorted(glob.glob(K + '/omraade-?-land*.json')):
+for fil in sorted(glob.glob(K + '/omraade-?-land*.json'), key=lambda f: ('rettelser' in f, f)):  # rettelserne til sidst, så de kan erstatte
     for t in json.load(open(fil)).get('pladser', []):
         if t.get('erstatter'): ud['ting'] = [q for q in ud['ting'] if not (q['slags'] == 'grusplads' and math.hypot(q['p'][0] - t['erstatter'][0], q['p'][1] - t['erstatter'][1]) < 1)]
-        ud['ting'].append({'slags': 'grusplads', 'p': [round(v, 1) for v in t['r'][0]], 'r': R1(t['r']), **({'farve': '#8f9192'} if t.get('overflade') in ('beton', 'asfalt', 'fliser') else {})})
+        ud['ting'].append({'slags': 'grusplads', 'p': [round(v, 1) for v in t['r'][0]], 'r': R1(t['r']), **({'farve': frisk(t['farve']) if t.get('farve') else '#8f9192'} if t.get('overflade') in ('beton', 'asfalt', 'fliser') else {})})
 # træer: hvad der er fældet, enkelte nye træer, læhegn og rækker, og hvor det er graner eller popler
 for fil in sorted(glob.glob(K + '/omraade-?-traeer.json')):
     L = json.load(open(fil)); T = ud['traer']
@@ -152,6 +152,7 @@ for t in ud['ting']:
     if t['slags'] == 'container' and t['p'] == [-616.9, -1422.3]: t['lukket'] = True
     if t['slags'] == 'bassin' and t.get('p') == [1130.5, 784.4]: t['farve'] = '#262b2e'  # sort drikkekar
     if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
+for nr in ('72', '73', '297'): ud['huse'].get(nr, {}).pop('terrasse', None)  # 72 og 73 har fået målte terrasser, og 297 har ingen
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
 for t in ud['ting']:
