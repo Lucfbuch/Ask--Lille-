@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/brandbil.html">
 <link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/brandbil.html">
 <link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/brandbil.html">
-<meta name="description" content="Alarmen går på Askø. Kør brandbilen efter røgen gennem byen, og sluk ilden med vandkanonen. En mission i Askør og Lilleørs univers.">
+<meta name="description" content="Alarmen går på Askø. Styr brandbilen gennem byen efter røgen, og red halmen, før gnisterne når den. En mission i Askør og Lilleørs univers.">
 <link rel="icon" href="images/favicon-96.png?v=2" sizes="96x96" type="image/png">
 <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Askø & Lilleø">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Brandbilen · Askø & Lilleø">
-<meta property="og:description" content="Alarmen går på Askø. Kør brandbilen efter røgen gennem byen, og sluk ilden med vandkanonen. En mission i Askør og Lilleørs univers.">
+<meta property="og:description" content="Alarmen går på Askø. Styr brandbilen gennem byen efter røgen, og red halmen, før gnisterne når den. En mission i Askør og Lilleørs univers.">
 <meta property="og:url" content="https://askoe-lilleoe.dk/brandbil.html">
 <meta property="og:image" content="https://askoe-lilleoe.dk/images/del/spil.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="styles.css?v=172">
 <link rel="stylesheet" href="aeblespil.css?v=2">
 <link rel="stylesheet" href="spil.css?v=9">
-<link rel="stylesheet" href="brandbil.css?v=1">
+<link rel="stylesheet" href="brandbil.css?v=2">
 <script src="mission.js?v=2"></script>
 </head>
 <body class="mag">
@@ -57,32 +57,32 @@
 </nav>
 
 <main>
-<div class="spil spil-brandbil" data-mission="brandbil" data-v="3" role="region" aria-label="Brandbilen">
+<div class="spil spil-brandbil" data-mission="brandbil" data-v="5" role="region" aria-label="Brandbilen">
   <canvas aria-hidden="true"></canvas>
   <canvas tabindex="-1" aria-label="Brandbilen"></canvas>
 
   <div class="spil-hud" hidden>
-    <div class="spil-point" role="img" aria-label="Flammer tilbage"><img src="images/spil/brandbil/flamme.webp?v=3" alt="" width="160" height="160"><b>0</b></div>
-    <button type="button" class="spil-lyd spil-skub" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <div class="spil-point" role="img" aria-label="Halmballer tilbage"><img src="images/spil/brandbil/balle.webp?v=5" alt="" width="160" height="160"><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="Tid tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
+    <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
-  <div class="brand-aebler" aria-hidden="true" hidden><i></i><i></i><i></i></div>
   <div class="spil-boble" aria-hidden="true" hidden></div>
 
   <div class="spil-panel spil-start">
     <h1>Brandbilen</h1>
-    <p>Alarmen går! Det brænder på en mark uden for byen. Jo hurtigere du er, jo flere æbler får du.</p>
+    <p>Alarmen går! Det brænder på en mark uden for byen, og vinden bærer gnisterne over på halmballerne ved siden af.</p>
     <ul class="spil-regler spil-tegnet">
-      <li><img src="images/spil/brandbil/regel1.webp?v=3" alt="">Kør efter røgen</li>
-      <li><img src="images/spil/brandbil/regel2.webp?v=3" alt="">Tryk på pilen i krydset</li>
-      <li><img src="images/spil/brandbil/regel3.webp?v=3" alt="">Sprøjt på flammerne</li>
+      <li><img src="images/spil/brandbil/regel1.webp?v=5" alt="">Styr selv efter røgen</li>
+      <li><img src="images/spil/brandbil/regel2.webp?v=5" alt="">Let på farten i svingene</li>
+      <li><img src="images/spil/brandbil/regel3.webp?v=5" alt="">Gør halmen våd, før gnisterne lander</li>
     </ul>
     <p class="spil-hvem">Hvem skal køre brandbilen?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Tryk på pilene med musen eller piletasterne. Hold musen nede for at sprøjte.</span><span class="spil-mobil">Tryk på pilene. Hold fingeren på flammerne for at sprøjte.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Bilen kører mod musen. Du kan også bruge piletasterne. Hold museknappen nede for at sprøjte (eller mellemrum).</span><span class="spil-mobil">Hold fingeren der, hvor bilen skal køre hen. Hold den på halmen for at sprøjte.</span></p>
     <a class="spil-alle" href="spil.html">Alle spil</a>
   </div>
 
@@ -147,7 +147,7 @@
 </footer>
 
 <script src="spil-faelles.js?v=10"></script>
-<script src="brandbil.js?v=5"></script>
+<script src="brandbil.js?v=7"></script>
 <script>Mission.til || document.write('<script src="script.js?v=100"><\/script>')</script>
 </body>
 </html>

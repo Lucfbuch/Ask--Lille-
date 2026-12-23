@@ -56,13 +56,13 @@
 </nav>
 
 <main>
-<div class="spil spil-hoest" data-mission="hoest" data-v="1" role="region" aria-label="Die Ernte">
+<div class="spil spil-hoest" data-mission="hoest" data-v="2" role="region" aria-label="Die Ernte">
   <canvas aria-hidden="true"></canvas>
   <canvas tabindex="-1" aria-label="Die Ernte"></canvas>
 
   <div class="spil-hud" hidden>
-    <div class="spil-point" role="img" aria-label="Geerntet"><img src="../images/spil/hoest/aks.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
-    <div class="spil-tid" role="img" aria-label="Verbleibende Zeit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>120</b></div>
+    <div class="spil-point" role="img" aria-label="Eingebrachtes Korn"><img src="../images/spil/hoest/aks.webp?v=2" alt="" width="160" height="160"><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="Verbleibende Zeit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
     <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Ton ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
@@ -70,18 +70,18 @@
 
   <div class="spil-panel spil-start">
     <h1>Die Ernte</h1>
-    <p>Das Korn ist reif. Fahr den Mähdrescher und ernte in zwei Minuten so viel vom Feld, wie du schaffst.</p>
+    <p>Das Korn ist reif, und der Regen ist unterwegs. Bring in einer Minute so viel Korn in den Wagen, wie du schaffst.</p>
     <ul class="spil-regler spil-tegnet">
-      <li><img src="../images/spil/hoest/regel-hoest.webp?v=1" alt="">Korn ernten</li>
-      <li><img src="../images/spil/hoest/regel-vogn.webp?v=1" alt="">In den Wagen laden</li>
-      <li><img src="../images/spil/hoest/regel-dyr.webp?v=1" alt="">Die Tiere laufen weg</li>
+      <li><img src="../images/spil/hoest/regel-hoest.webp?v=2" alt="">Gerade Bahnen fahren</li>
+      <li><img src="../images/spil/hoest/regel-vogn.webp?v=2" alt="">Tank in den Wagen leeren</li>
+      <li><img src="../images/spil/hoest/regel-regn.webp?v=2" alt="">Schneller sein als der Regen</li>
     </ul>
     <p class="spil-hvem">Wer soll den Mähdrescher fahren?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Der Mähdrescher fährt zur Maus. Du kannst auch die Pfeiltasten nehmen.</span><span class="spil-mobil">Halt den Finger dorthin, wo der Mähdrescher hinfahren soll.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Der Mähdrescher fährt zur Maus (oder nimm die Pfeiltasten). Fährst du gerade am Gemähten entlang, wird er schneller, und der Traktor leert den Tank beim Fahren. Sonst musst du stehen bleiben, während er leert: Halt die Maustaste gedrückt.</span><span class="spil-mobil">Halt den Finger dorthin, wo der Mähdrescher hinfahren soll. Fährst du gerade am Gemähten entlang, wird er schneller, und der Traktor leert den Tank beim Fahren. Sonst lass los und bleib stehen, während er leert.</span></p>
     <a class="spil-alle" href="spil.html">Alle Spiele</a>
   </div>
 
@@ -146,7 +146,7 @@
 </footer>
 
 <script src="../spil-faelles.js?v=10"></script>
-<script src="../hoest.js?v=3"></script>
+<script src="../hoest.js?v=5"></script>
 <script>Mission.til || document.write('<script src="../script.js?v=100"><\/script>')</script>
 </body>
 </html>

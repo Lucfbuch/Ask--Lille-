@@ -56,13 +56,13 @@
 </nav>
 
 <main>
-<div class="spil spil-hoest" data-mission="hoest" data-v="1" role="region" aria-label="The harvest">
+<div class="spil spil-hoest" data-mission="hoest" data-v="2" role="region" aria-label="The harvest">
   <canvas aria-hidden="true"></canvas>
   <canvas tabindex="-1" aria-label="The harvest"></canvas>
 
   <div class="spil-hud" hidden>
-    <div class="spil-point" role="img" aria-label="Harvested"><img src="../images/spil/hoest/aks.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
-    <div class="spil-tid" role="img" aria-label="Time left"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>120</b></div>
+    <div class="spil-point" role="img" aria-label="Wheat brought in"><img src="../images/spil/hoest/aks.webp?v=2" alt="" width="160" height="160"><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="Time left"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
     <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Paused"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
@@ -70,18 +70,18 @@
 
   <div class="spil-panel spil-start">
     <h1>The harvest</h1>
-    <p>The wheat is ripe. Drive the combine and harvest as much of the field as you can in two minutes.</p>
+    <p>The wheat is ripe and rain is on the way. Get as much wheat into the trailer as you can in one minute.</p>
     <ul class="spil-regler spil-tegnet">
-      <li><img src="../images/spil/hoest/regel-hoest.webp?v=1" alt="">Harvest the wheat</li>
-      <li><img src="../images/spil/hoest/regel-vogn.webp?v=1" alt="">Unload into the trailer</li>
-      <li><img src="../images/spil/hoest/regel-dyr.webp?v=1" alt="">The animals run off</li>
+      <li><img src="../images/spil/hoest/regel-hoest.webp?v=2" alt="">Drive straight rows</li>
+      <li><img src="../images/spil/hoest/regel-vogn.webp?v=2" alt="">Empty the tank into the trailer</li>
+      <li><img src="../images/spil/hoest/regel-regn.webp?v=2" alt="">Beat the rain</li>
     </ul>
     <p class="spil-hvem">Who should drive the combine?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">The combine drives towards the mouse. You can also use the arrow keys.</span><span class="spil-mobil">Hold your finger where the combine should go.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">The combine drives towards the mouse (or use the arrow keys). Drive straight along the part you have cut, and it speeds up and the tractor empties the tank on the go. Otherwise you have to stand still while it empties: hold the mouse button down.</span><span class="spil-mobil">Hold your finger where the combine should go. Drive straight along the part you have cut, and it speeds up and the tractor empties the tank on the go. Otherwise let go and stand still while it empties.</span></p>
     <a class="spil-alle" href="spil.html">All games</a>
   </div>
 
@@ -146,7 +146,7 @@
 </footer>
 
 <script src="../spil-faelles.js?v=10"></script>
-<script src="../hoest.js?v=3"></script>
+<script src="../hoest.js?v=5"></script>
 <script>Mission.til || document.write('<script src="../script.js?v=100"><\/script>')</script>
 </body>
 </html>
