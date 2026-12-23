@@ -6,7 +6,7 @@ import { bygTrae } from './natur.js';
 
 const TEGN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', NR = Object.fromEntries([...TEGN].map((c, i) => [c, i])), FELT = 128;
 export const kroneBredde = h => 2.3 * (1.1 + 0.27 * h);
-// Pakker traer.json ud til [x, z, kronens bredde, højde, slags], alt i meter. slags: 0 = løvtræ, 1 = busk eller hæk, 2 = poppel, 3 = æbletræ
+// Pakker traer.json ud til [x, z, kronens bredde, højde, slags], alt i meter. slags: 0 = løvtræ, 1 = busk eller hæk, 2 = poppel, 3 = æbletræ, 4 = gran
 export function pakUd(felter) {
   const ud = []; for (const [a, b, s] of felter) for (let i = 0; i < s.length; i += 4) { const n = NR[s[i]] << 18 | NR[s[i + 1]] << 12 | NR[s[i + 2]] << 6 | NR[s[i + 3]], h = n & 31; ud.push([a * FELT + (n >> 13 & 255) / 2, b * FELT + (n >> 5 & 255) / 2, kroneBredde(h), h, h < 4 ? 1 : 0]); }
   return ud;
@@ -20,16 +20,17 @@ export function bygSkov({ traeer, mat, S, F, lille, op, rnd }) {
   const gruppe = new THREE.Group(), felter = new Map(), dummy = new THREE.Object3D(), farve = new THREE.Color(), akse = new THREE.Vector3(0, 1, 0), RAD = lille ? 300 : 460;
   for (const t of traeer) { const n = Math.floor(t[0] / FELT) + ',' + Math.floor(t[1] / FELT); if (!felter.has(n)) felter.set(n, []); felter.get(n).push([...t, rnd(), rnd(), rnd()]); }
   const aebler = !S.aften && S.aebler !== false, bark = mat({ map: T.barkBillede(), color: 0x6e5a48 }), gloed = S.aften ? 0x000000 : S.gloed ?? 0x243a12;
-  const blad = seed => { const k = T.bladBillede(seed, seed === 26 && aebler); return { m: mat({ map: k, alphaTest: 0.5, side: THREE.DoubleSide, emissive: gloed }), dyb: new THREE.MeshDepthMaterial({ map: k, alphaTest: 0.5, side: THREE.DoubleSide }) }; };
-  const dybde = lille ? 1 : 2, SLAGS = [['loev', 21], ['loev', 22], ['loev', 23], ['busk', 24], ['poppel', 25], ['loev', 26]].map(([form, seed]) => ({ ...enhed(bygTrae(seed, form, form === 'poppel' ? dybde : Math.min(dybde, seed === 26 ? 1 : 2))), ...blad(seed), busk: form === 'busk' }));
-  const FJERN = [[enhed(bygTrae(31, 'busk')), SLAGS[3]], [enhed(bygTrae(32, 'busk')), SLAGS[5]]]; // set langt fra: almindelige træer og æbletræer
-  const slagsAf = t => t[4] === 1 ? 3 : t[4] === 2 ? 4 : t[4] === 3 ? 5 : Math.floor(t[5] * 3);
+  const bar = S.aarstid === 'vinter', blad = seed => { const nk = bar && seed !== 27 && seed !== 24, k = T.bladBillede(seed, seed === 26 && aebler, nk); return { m: mat({ map: k, alphaTest: nk ? 0.32 : 0.5, side: THREE.DoubleSide, emissive: gloed }), dyb: new THREE.MeshDepthMaterial({ map: k, alphaTest: nk ? 0.32 : 0.5, side: THREE.DoubleSide }) }; };
+  const dybde = lille ? 1 : 2, SLAGS = [['loev', 21], ['loev', 22], ['loev', 23], ['busk', 24], ['poppel', 25], ['loev', 26], ['gran', 27]].map(([form, seed]) => ({ ...enhed(bygTrae(seed, form, form === 'poppel' ? dybde : Math.min(dybde, seed === 26 ? 1 : 2))), ...blad(seed), busk: form === 'busk' }));
+  const FJERN = [[enhed(bygTrae(31, 'busk')), SLAGS[3]], [enhed(bygTrae(32, 'busk')), SLAGS[5]], [enhed(bygTrae(33, 'gran')), SLAGS[6]]]; // set langt fra: almindelige træer, æbletræer og graner; om vinteren er buskene for sig, så kun træerne er nøgne
+  if (bar) { FJERN[0][1] = SLAGS[0]; FJERN.push([enhed(bygTrae(34, 'busk')), SLAGS[3]]); }
+  const slagsAf = t => t[4] === 1 ? 3 : t[4] === 2 ? 4 : t[4] === 3 ? 5 : t[4] === 4 ? 6 : Math.floor(t[5] * 3);
   const net = (geo, m, liste, farvet) => { const n = new THREE.InstancedMesh(geo, m, liste.length);
     liste.forEach((t, i) => { dummy.position.set(t[0], 0.9, t[1]); dummy.quaternion.setFromAxisAngle(akse, t[5] * 6.283); const b = t[2] * (0.92 + t[6] * 0.2); dummy.scale.set(b, t[3] * op * (0.94 + t[7] * 0.12), b); dummy.updateMatrix(); n.setMatrixAt(i, dummy.matrix);
-      if (farvet) n.setColorAt(i, farve.setHex(t[4] === 2 ? F.poppel : t[4] === 3 && F.frugt ? F.frugt : F.trae[Math.floor(t[6] * 4)]).multiplyScalar(1.45 + t[7] * 0.3)); });
+      if (farvet) n.setColorAt(i, farve.setHex(t[4] === 2 ? F.poppel : t[4] === 3 && F.frugt ? F.frugt : t[4] === 4 ? (bar ? 0x587062 : S.aften ? 0x24463a : 0x2f6a3c) : F.trae[Math.floor(t[6] * 4)]).multiplyScalar(1.45 + t[7] * 0.3)); });
     n.layers.set(1); n.computeBoundingSphere(); return n; }; // lag 1: træerne tegnes ikke med i spejlbilledet i vandet
   const alle = [...felter].map(([n, liste]) => { const [a, b] = n.split(',').map(Number), f = { x: (a + 0.5) * FELT, z: (b + 0.5) * FELT, liste, naer: null, fjern: new THREE.Group(), er: false };
-    FJERN.forEach(([geo, s], i) => { const l = liste.filter(t => (t[4] === 3) === !!i); if (!l.length) return; const m = net(geo.blade, s.m, l, true); m.castShadow = true; m.customDepthMaterial = s.dyb; f.fjern.add(m); });
+    FJERN.forEach(([geo, s], i) => { const l = liste.filter(t => (t[4] === 3 ? 1 : t[4] === 4 ? 2 : t[4] === 1 && bar ? 3 : 0) === i); if (!l.length) return; const m = net(geo.blade, s.m, l, true); m.castShadow = true; m.customDepthMaterial = s.dyb; f.fjern.add(m); });
     gruppe.add(f.fjern); return f; });
   const bygNaer = f => { const g = new THREE.Group(); SLAGS.forEach((s, i) => { const l = f.liste.filter(t => slagsAf(t) === i); if (!l.length) return; g.add(net(s.blade, s.m, l, true)); if (!s.busk) g.add(net(s.gren, bark, l, false)); }); gruppe.add(g); return g; };
   return { gruppe, antal: traeer.length,

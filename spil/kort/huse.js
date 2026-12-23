@@ -2,6 +2,7 @@
 // Et hus, der ikke er set, får højde og materiale fra BBR, når det findes, og ellers et almindeligt udseende for området.
 import * as THREE from 'three';
 import * as T from './tekstur.js';
+import { bygFacade, bygSkilte, bygTerrasse, sideNavn } from './facader.js';
 
 const TAGNAVN = ['tegl', 'plade', 'straa', 'pap', 'tegl'], MURNAVN = ['puds', 'puds', 'tegl', 'trae'], Y0 = 0.9;
 const vaelg = (t, vaegt) => { let s = 0; for (let i = 0; i < vaegt.length; i++) { s += vaegt[i]; if (t < s) return i; } return 0; };
@@ -23,7 +24,8 @@ function laenger(h, iPolygon) {
   return ud.length ? ud : [{ u0: -a, u1: a, v0: -b, v1: b }];
 }
 
-export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstaenger = [] }) {
+export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader = {}, flagstaenger = [] }) {
+  const skilte = [];
   const spande = {}, spand = n => spande[n] || (spande[n] = new Samler()), skorstene = [], vinter = S.aarstid === 'vinter', hvid = new THREE.Color(0xe4eaf0), k1 = new THREE.Color(), k2 = new THREE.Color();
   // Rigtige farver følger lyset: lidt køligere om aftenen, og et tyndt lag sne på tagene om vinteren, så farven stadig kan anes.
   const toen = (c, tag) => { k1.setHex(hex(c)); if (vinter && tag) k1.lerp(hvid, 0.55); if (S.aften) k1.lerp(k2.setHex(0x3a4a68), 0.16).multiply(k2.setRGB(0.8, 0.75, 0.68)); return k1.getHex(); };
@@ -76,7 +78,9 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
     M.saet(murC, lys); TG.saet(tagC, lys);
     const side = (l0, w0, l1, w1, nl, nw, yA, yB, doer) => { const L = Math.hypot(l1 - l0, w1 - w0); if (L < 0.2) return;
       if (s.aaben && nl * ux - nw * uz > 0.8) { GL.saet(S.aften ? 0x14161c : 0x2a2826).firkant(p(l0 - nl * 0.5, w0 - nw * 0.5, Y0), p(l1 - nl * 0.5, w1 - nw * 0.5, Y0), p(l1 - nl * 0.5, w1 - nw * 0.5, yB), p(l0 - nl * 0.5, w0 - nw * 0.5, yA)); return; } // åbent maskinhus
-      M.firkant(p(l0, w0, Y0), p(l1, w1, Y0), p(l1, w1, yB), p(l0, w0, yA), [0, 0, L / 2.4, 1]); if (L < 2 || (lille && L < 3.2) || mur === 'staal' || mur === 'beton') return;
+      M.firkant(p(l0, w0, Y0), p(l1, w1, Y0), p(l1, w1, yB), p(l0, w0, yA), [0, 0, L / 2.4, 1]);
+      if (h.fac && !0) { const n = [nl * ux - nw * uz, nl * uz + nw * ux], f = h.fac[sideNavn(...n)], A0 = p(l0, w0, 0), B0 = p(l1, w1, 0); if (f) bygFacade({ f, a: [A0[0], A0[2]], b: [B0[0], B0[2]], n, Y0, OP, GL, S, toen, skilte, boks }); return; } // facaden er tegnet efter foto
+      if (L < 2 || (lille && L < 3.2) || mur === 'staal' || mur === 'beton') return;
       if (mur === 'glas' || (s.udestue && !foerste)) { const n = Math.max(1, Math.round(L / 1.1)); for (let i = 0; i < n; i++) { const e = (k, y) => p(l0 + (l1 - l0) * k + nl * 0.05, w0 + (w1 - w0) * k + nw * 0.05, y), h0 = Math.min(yA, yB) - 0.12; RU.saet(0xffffff).firkant(e((i + 0.04) / n, Y0 + 0.3), e((i + 0.96) / n, Y0 + 0.3), e((i + 0.96) / n, h0), e((i + 0.04) / n, h0)); } return; }
       const stort = stor || mur === 'plade', n = h.areal < 20 ? 0 : stort ? Math.floor(L / 6.5) : Math.max(1, Math.floor((L - 0.8) / 2.7)), dn = doer && n > 1 ? Math.floor(n * h.t[1]) : -1, dl = (l1 - l0) / L, dw = (w1 - w0) / L, gu = 0.05;
       for (let i = 0; i < n; i++) { const c = L * (i + 0.5) / n, bb = i === dn ? 0.5 : h.sommerhus && h.t[2] > 0.5 ? 0.85 : 0.58, y0 = Y0 + (i === dn ? 0.05 : 0.85) * OP, y1 = Math.min(Y0 + 2.05 * OP, Math.min(yA, yB) - 0.15), e = (x, y) => p(l0 + dl * (c + x) + nl * gu, w0 + dw * (c + x) + nw * gu, y);
@@ -93,7 +97,7 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
 
   for (const h of HUSE) {
     if (h.kirke) { bygKirke(); continue; }
-    const o = h.o, s = h.s || {}, m = h.m, stor = h.A > 260, lille = h.A < 32; h.areal = h.A;
+    const o = h.o, s = h.s || {}, m = h.m, stor = h.A > 260, lille = h.A < 32; h.areal = h.A; h.fac = facader[h.nr];
     let vf = h.sommerhus ? vaelg(h.t[0], [0.15, 0.15, 0.25, 0.45]) : stor ? vaelg(h.t[0], [0.55, 0.1, 0.35, 0]) : vaelg(h.t[0], [0.5, 0.25, 0.17, 0.08]);
     let tf = h.sommerhus ? vaelg(h.t[1], [0.1, 0.3, 0, 0.6]) : stor ? vaelg(h.t[1], [0.3, 0.6, 0, 0.1]) : vaelg(h.t[1], [0.55, 0.22, 0.13, 0.1]);
     let mur = h.sommerhus && vf === 2 ? 'trae' : MURNAVN[vf], fh = lille ? 2.1 : stor ? 3.6 : 2.4, rh = fh + (h.sommerhus ? Math.min(o.b * 0.45, 1.7) : Math.min(o.b * (stor ? 0.5 : 0.85), 4.6));
@@ -126,7 +130,8 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
       if (s.solceller) { const w = p(0, 1, 0)[2] > p(0, -1, 0)[2] ? 1 : -1, y = f => HV + (TOP - HV) * (1 - f) + 0.14, l = Math.min(A * 0.7, 5); GL.saet(0x1d2636).firkant(p(-l, w * B * 0.85, y(0.85)), p(l, w * B * 0.85, y(0.85)), p(l, w * B * 0.2, y(0.2)), p(-l, w * B * 0.2, y(0.2))); }
       const antal = s.skorsten ?? (!h.far && !h.sommerhus && !lille && h.A > 70 && !stor ? 1 : 0); for (let i = 0; i < antal; i++) { const l = antal > 1 ? (i ? 0.6 : -0.6) * A : (h.t[2] - 0.5) * A * 1.1, c = 0.3, y1 = TOP + 0.75 * OP, y2 = TOP - 0.6; GL.saet(vinter ? 0xa58478 : 0x9a5a48);
         const N = [[-c, -c], [c, -c], [c, c], [-c, c]]; for (let j = 0; j < 4; j++) { const P = N[j], Q = N[(j + 1) % 4]; GL.firkant(p(l + P[0], P[1], y2), p(l + Q[0], Q[1], y2), p(l + Q[0], Q[1], y1), p(l + P[0], P[1], y1)); } GL.firkant(...N.map(e => p(l + e[0], e[1], y1))); if (!h.sommerhus) skorstene.push(p(l, 0, y1)); } }
-    if (s.terrasse && !h.far) { const maal = { nord: [0, -1], syd: [0, 1], oest: [1, 0], vest: [-1, 0] }[s.terrasse] || [0, 1], m0 = p(0, 0, 0), y = Y0 + 0.28; // træterrasse på den side, fotoet viser, ellers mod syd
+    if (h.fac && h.fac.terrasse) bygTerrasse({ t: h.fac.terrasse, GL, Y0, OP, toen, boks });
+    else if (s.terrasse && !h.far) { const maal = { nord: [0, -1], syd: [0, 1], oest: [1, 0], vest: [-1, 0] }[s.terrasse] || [0, 1], m0 = p(0, 0, 0), y = Y0 + 0.28; // træterrasse på den side, fotoet viser, ellers mod syd
       const [u, w] = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(q => typeof s.terrasse === 'string' || q[1]).map(q => { const e = p(q[0], q[1], 0), d = [e[0] - m0[0], e[2] - m0[2]]; return [(d[0] * maal[0] + d[1] * maal[1]) / Math.hypot(...d), q]; }).sort((a, b) => b[0] - a[0])[0][1];
       GL.saet(toen(0xa08a6c, true)); if (w) { const l = O.A * 0.75; GL.firkant(p(-l, w * (O.B - 0.3), y), p(l, w * (O.B - 0.3), y), p(l, w * (O.B + 2.6), y), p(-l, w * (O.B + 2.6), y)); } else { const l = O.B * 0.85; GL.firkant(p(u * (O.A - 0.3), -l, y), p(u * (O.A - 0.3), l, y), p(u * (O.A + 2.8), l, y), p(u * (O.A + 2.8), -l, y)); } }
     if (s.flagstang && !flagstaenger.some(q => Math.hypot(q[0] - O.cx, q[1] - O.cz) < 45)) { const w = p(0, 1, 0)[2] > p(0, -1, 0)[2] ? 1 : -1, e = p(O.A * 0.6, w * (O.B + 7), 0); flagstang(e[0], e[2]); }
@@ -137,5 +142,6 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
     else if (slags === 'rude') { const b = T.rudeBillede(); m = mat({ map: b.farvet, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, ...o }); if (type) { m.emissiveMap = b.lys; m.emissive = new THREE.Color(0xffb060); m.emissiveIntensity = 3.2; } }
     else m = mat(slags === 'flag' ? o : { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, ...o });
     const net = spande[n].net(m); net.castShadow = slags !== 'rude'; net.receiveShadow = true; scene.add(net); }
+  bygSkilte({ skilte, scene, mat, S });
   return skorstene;
 }

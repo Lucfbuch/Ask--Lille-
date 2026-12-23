@@ -31,7 +31,7 @@ def hus(x):
         u['r'] = R1(r)
     return u
 
-ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'vand_vaek': [], 'moler': [], 'kyst': [], 'ting': []}; hvor = {}
+ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'vand_vaek': [], 'moler': [], 'kyst': [], 'ting': [], 'facader': {}, 'traer': {'vaek': [], 'nye': [], 'raekker': [], 'slags': []}}; hvor = {}
 for fil in sorted(glob.glob(K + '/omraade-?.json')):
     alle = json.load(open(fil)); ret = fil.replace('.json', '-rettelser.json')
     if os.path.exists(ret):
@@ -50,9 +50,9 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
             if 'nr' in x: ud['vaek'].append(x['nr'])
         elif 'nr' in x and not x.get('ny'): ud['huse'][str(x['nr'])] = hus(x)
         elif x.get('r'): h = hus(x); h.update({'del': x['del_af']} if x.get('del_af') is not None else {}); ud['nye'].append(h)
-for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')) + glob.glob(K + '/hele-oeen-land.json'):
+for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + glob.glob(K + '/hele-oeen-land.json') + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')):
     L = json.load(open(fil))
-    for m in L.get('marker', []): ud['marker'].append({k: v for k, v in {'p': m.get('p'), 'slags': m.get('slags'), 'retning': m.get('retning'), 'r': R1(m['r']) if m.get('r') else None}.items() if v is not None})
+    for m in L.get('marker', []): ud['marker'].append({k: v for k, v in {'p': m.get('p'), 'slags': m.get('slags') or m.get('afgroede'), 'retning': m.get('retning'), 'raekke': m.get('raekkeafstand'), 'r': R1(m['r']) if m.get('r') else None}.items() if v is not None})
     for v in L.get('veje', []): ud['veje'].append({k: w for k, w in {'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'vaek': v.get('vaek'), 'til': v.get('til')}.items() if w})
     for v in L.get('veje_ret', []): ud['veje_ret'].append({'p': v['p'], 'ny': R1(v['ny_p'])})
     for v in L.get('veje_ny', []): ud['veje_ny'].append({'c': v.get('c', 'service'), 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'p': R1(v['p'])})
@@ -64,12 +64,25 @@ for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + 
     for v in L.get('kyst', []): ud['kyst'].append(R1(v['r']))
     for t in L.get('ting', []):
         if t.get('vaek'): ud['ting'] = [q for q in ud['ting'] if math.hypot(q['p'][0] - t['p'][0], q['p'][1] - t['p'][1]) > 4]; continue
-        if t.get('slags') != 'badebro' or L.get('moler_ny'): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': None if t.get('slags') in ('grusplads', 'asfaltplads', 'siv') else t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['radius'] * 2 if t.get('radius') else None) or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h') or t.get('hoejde'), 'linje': R1(t['linje']) if t.get('linje') else None}.items() if v is not None})
+        if t.get('slags') != 'badebro' or L.get('moler_ny'): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': None if t.get('slags') in ('grusplads', 'asfaltplads', 'siv') else t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['radius'] * 2 if t.get('radius') else None) or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h') or t.get('hoejde'), 'linje': R1(t['linje']) if t.get('linje') else None, 'udlaeg': t.get('udlaeg'), 'antal': t.get('antal')}.items() if v is not None})
 # grus- og gårdspladser
 for fil in sorted(glob.glob(K + '/omraade-?-land*.json')):
     for t in json.load(open(fil)).get('pladser', []):
         if t.get('erstatter'): ud['ting'] = [q for q in ud['ting'] if not (q['slags'] == 'grusplads' and math.hypot(q['p'][0] - t['erstatter'][0], q['p'][1] - t['erstatter'][1]) < 1)]
         ud['ting'].append({'slags': 'grusplads', 'p': [round(v, 1) for v in t['r'][0]], 'r': R1(t['r']), **({'farve': '#8f9192'} if t.get('overflade') in ('beton', 'asfalt', 'fliser') else {})})
+# træer: hvad der er fældet, enkelte nye træer, læhegn og rækker, og hvor det er graner eller popler
+for fil in sorted(glob.glob(K + '/omraade-?-traeer.json')):
+    L = json.load(open(fil)); T = ud['traer']
+    T['vaek'] += [R1(r['r'] if isinstance(r, dict) else r) for r in L.get('vaek', [])]
+    T['nye'] += [[round(q[0], 1), round(q[1], 1), q[2], q[3] if len(q) > 3 else 'loev'] for q in L.get('nye', [])]
+    T['raekker'] += [{'linje': R1(q['linje']), 'hoejde': q['hoejde'], 'afstand': max(1.2, q['afstand']), 'slags': q.get('slags', 'loev')} for q in L.get('raekker', [])]
+    T['slags'] += [{'slags': q['slags'], 'r': R1(q['r'])} for q in L.get('slags', [])]
+# facader: hvor døre, vinduer, porte og skilte sidder på de huse, der er tegnet efter fotos fra jorden
+def fri(v):  # noter bliver i kilden
+    return {k: fri(w) for k, w in v.items() if k not in ('note', 'beklaedning', '_laes')} if isinstance(v, dict) else [fri(w) for w in v] if isinstance(v, list) else v
+for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
+    for nr, v in json.load(open(fil)).items():
+        if isinstance(v, dict): ud['facader'][nr] = {k: w for k, w in fri(v).items() if k in ('nord', 'syd', 'oest', 'vest', 'terrasse') and isinstance(w, dict)}
 def midt(r): return [sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r)]
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []

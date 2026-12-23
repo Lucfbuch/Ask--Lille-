@@ -51,7 +51,7 @@ function rektangel(r) {
 }
 // Det, der er set på skråfotos (set.json), lægges oven på kortdata: hvad der gror på markerne, vejenes bredde og belægning, nye veje og vandhuller.
 const SLAGS = { korn: 'farmland', jord: 'farmland', graes: 'meadow', plantage: 'orchard', brak: 'brak' };
-for (const m of set.marker) { const felt = { c: SLAGS[m.slags] || 'meadow', valg: m.slags === 'korn' ? 0 : m.slags === 'jord' ? 1 : undefined, v: m.retning == null ? undefined : (m.retning - 90) * Math.PI / 180 };
+for (const m of set.marker) { const felt = { c: SLAGS[m.slags] || 'meadow', valg: m.slags === 'korn' ? 0 : m.slags === 'jord' ? 1 : undefined, v: m.retning == null ? undefined : (m.retning - 90) * Math.PI / 180, raekke: m.raekke };
   if (m.r) data.arealer.push({ ...felt, r: m.r }); else { const a = data.arealer.filter(a => a.c !== 'residential' && iPolygon(m.p[0], m.p[1], a.r)).sort((x, y) => areal(x.r) - areal(y.r))[0]; if (a) Object.assign(a, felt); } }
 const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !== 'road') continue; for (let i = 0; i < q.p.length - 1; i++) { const a = q.p[i], c = q.p[i + 1], dx = c[0] - a[0], dz = c[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dz * t - p[1]); if (d < 25 && (!bedst || d < bedst.d)) bedst = { d, q }; } } return bedst && bedst.q; };
 { const fund = set.veje.map(v => [v, vejVed(v.p)]), ret = set.veje_ret.map(v => [v, vejVed(v.p)]); // slå alle op, før noget flyttes
@@ -92,24 +92,30 @@ const TRAEER = (() => {
   const iHus = (x, z) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + 2 && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + 2);
   const iPlantage = (x, z) => PL.some(({ r, k }) => x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, r)); // her står æbletræerne i rækker (længere nede)
   const hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
-  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
+  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !set.traer.vaek.some(r => iPolygon(t[0], t[1], r)) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
+  // Rettet efter skråfotos: hvad der er fældet (vaek), hvilken slags træer der står et sted, og læhegn, som højdekortet har misset
+  { const NR = { loev: 0, busk: 1, poppel: 2, aeble: 3, gran: 4 }, bredde = (h, s) => s === 'poppel' ? 3.4 : s === 'busk' ? Math.max(1.8, h * 0.95) : s === 'gran' ? h * 0.42 : Math.min(h * 0.72, 7.5);
+    for (const q of set.traer.slags) for (const t of ud) if (t[3] >= 5 && iPolygon(t[0], t[1], q.r)) { t[4] = NR[q.slags]; if (q.slags === 'poppel') t[2] = Math.min(t[2], 4); if (q.slags === 'gran') t[2] = Math.min(t[2], t[3] * 0.48); }
+    for (const [x, z, h, s] of set.traer.nye) if (paaLand(x, z)) ud.push([x, z, bredde(h, s), h, NR[s] ?? 0]);
+    for (const q of set.traer.raekker) for (let i = 0, rest = 0; i < q.linje.length - 1; i++) { const a = q.linje[i], b = q.linje[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let d = rest; for (; d < L; d += q.afstand) { const h = q.hoejde * (0.86 + rnd() * 0.28), x = a[0] + (b[0] - a[0]) * d / L + rnd() * 0.8 - 0.4, z = a[1] + (b[1] - a[1]) * d / L + rnd() * 0.8 - 0.4; if (!iHus(x, z)) ud.push([x, z, bredde(h, q.slags) * (0.9 + rnd() * 0.2), h, NR[q.slags] ?? 0]); } rest = d - L; } }
   // poplerne på Lilleø står tæt på begge sider af vejen fra dæmningen op til krydset
   { const v = vejVed([-608, -1250]); if (v) for (const t of ud) if (t[3] > 6 && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((t[0] - a[0]) * dx + (t[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - t[0], a[1] + dz * k - t[1]) < 9; })) { t[4] = 2; t[2] = Math.min(t[2], 4); } }
   const paaVej = (x, z) => data.veje.some(v => v.s === 'road' && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b || Math.min(a[0], b[0]) - 5 > x || Math.max(a[0], b[0]) + 5 < x || Math.min(a[1], b[1]) - 5 > z || Math.max(a[1], b[1]) + 5 < z) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z) < 4.5; }));
   // æbletræer i rækker i plantagerne (med en lysning omkring hulen)
   const hulen = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
+  const FELTER = data.arealer.filter(a => ['orchard', 'meadow', 'farmland', 'brak'].includes(a.c)).map(a => ({ a, k: kasse(a.r) })), oeverst = (x, z) => { for (let i = FELTER.length - 1; i >= 0; i--) { const { a, k } = FELTER[i]; if (x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, a.r)) return a; } }; // ligger to marker oven på hinanden, gælder den øverste
   for (const a of data.arealer) {
-    if (a.c !== 'orchard') continue; const o = rektangel(a.r), trin = 6.6, raekke = 8.4;
+    if (a.c !== 'orchard') continue; const o = rektangel(a.r), tyk = a.raekke && a.raekke < 7, trin = tyk ? 2.6 : 6.6, raekke = a.raekke || 8.4; // smalle rækker med små træer tæt på hinanden, hvor fotoet viser det
     if (a.figen) { for (let u = -o.a; u <= o.a; u += 8.5) for (let v = -o.b + 4; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !iHus(x, z)) { ud.push([x, z, 5.6 + rnd(), 3 + rnd() * 0.8, 0]); } } continue; } // figenplantagen bag Askø-Krukken: lave, brede træer i rækker
     // rækkerne går den vej, de gør på luftfotoet (a.v); ellers langs markens længste side
     const ux = a.v == null ? o.ux : Math.cos(a.v), uz = a.v == null ? o.uz : Math.sin(a.v), R = Math.hypot(o.a, o.b);
-    for (let v = -R; v <= R; v += raekke) for (let u = -R; u <= R; u += trin) { const x = o.cx + u * ux - v * uz + rnd() * 0.6, z = o.cz + u * uz + v * ux + rnd() * 0.6; if (iPolygon(x, z, a.r) && !iHus(x, z) && !paaVej(x, z) && !(hulen && Math.hypot((x - hulen[0]) / 1.2, z - hulen[1] - 5) < 29)) ud.push([x, z, 4.4 + rnd() * 1.1, 3.4 + rnd() * 0.9, 3]); }
+    for (let v = -R; v <= R; v += raekke) for (let u = -R; u <= R; u += trin) { const x = o.cx + u * ux - v * uz + rnd() * 0.6, z = o.cz + u * uz + v * ux + rnd() * 0.6; if (iPolygon(x, z, a.r) && oeverst(x, z) === a && !iHus(x, z) && !paaVej(x, z) && !(hulen && Math.hypot((x - hulen[0]) / 1.2, z - hulen[1] - 5) < 29)) ud.push(tyk ? [x, z, 2.5 + rnd() * 0.5, 2.7 + rnd() * 0.6, 3] : [x, z, 4.4 + rnd() * 1.1, 3.4 + rnd() * 0.9, 3]); }
   }
   if (hulen) ud.push(...huleTraeer(hulen));
   return ud;
 })();
-// Hestene går i folden nord for Gosmers gård (Østerhoved). Faste pladser: [x, z, retning]
-const HESTE = [[1146, 742, 0.6], [1153, 748, 2.4], [1168, 771, -0.5], [1131, 768, 3.6], [1187, 757, 1.2], [1158, 785, 5.2]];
+// Hestene går i de to folde ved Gosmers gård (Østerhoved). Faste pladser: [x, z, retning]
+const HESTE = [[1140, 868, 0.6], [1146, 873, 2.4], [1131, 893, -0.5], [1162, 889, 3.6], [1183, 752, 1.2], [1152, 903, 5.2], [1176, 757, 4]];
 
 const SURF = [860, 270]; // midten af det vand, surferne krydser på
 const FAERGERUTE = (data.veje.find(v => v.s === 'water') || { p: [[-694, 1501], [-2867, 751]] }).p.slice().reverse(); // fra havnen og ud
@@ -268,7 +274,7 @@ function byg(stil) {
   scene.add(moleKant.net(mat({ vertexColors: true, side: THREE.DoubleSide })));
 
   // Husene (se huse.js)
-  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
+  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
 
   if (S.billedbog) { // tynde streger om huse, kyst og marker
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(streger, 3)); scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x5c4a3a, transparent: true, opacity: 0.75 })));
