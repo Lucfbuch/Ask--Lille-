@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 4, 2  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 10, 6, 9  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 10, 6, 10  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 3  # univers.js og billederne univers*.webp på oversigten
 V_MISSION = 2  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
