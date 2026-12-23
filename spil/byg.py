@@ -51,6 +51,7 @@ def hoved(sprog, fil, titel, beskr, css, js, del_billede=None, mission=True):
     s = en(s, r'<a class="aktiv" href=', '<a href=')
     s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', r'\g<1>' + ''.join(f'\n<link rel="stylesheet" href="{p}{c}">' for c in css) + (f'\n<script src="{p}mission.js?v={V_MISSION}"></script>' if mission else ''))
     s = en(s, r'<script src="[^"]*billedarkiv\.js\?v=\d+"></script>\n?', ''.join(f'<script src="{p}{q}"></script>\n' for q in js))
+    s = re.sub(r'<script src="[^"]*arkivsoeg\.js\?v=\d+"></script>\n?', '', s)  # arkivets søgning hører kun til billedarkiv.html
     if mission:  # menuen, søgningen og årstiderne ses ikke inde i universet, så der hentes script.js ikke, og ellers først efter spillet
         m = re.search(r'<script src="([^"]*script\.js\?v=\d+)"></script>\n', s)
         s = s.replace(m[0], '').replace('</body>', f"<script>Mission.til || document.write('<script src=\"{m[1]}\"><\\/script>')</script>\n</body>")
@@ -306,7 +307,7 @@ def byg_mission(sprog, navn, M):
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
 # Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
-V_KORTJS, V_KORTCSS = 18, 8  # universkort.js og univers.css
+V_KORTJS, V_KORTCSS = 19, 8  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
                om='Askør og Lilleør er to æblegnomer. De bor i en hule under æbletræerne på Lilleø, og den er ved at falde sammen.',
