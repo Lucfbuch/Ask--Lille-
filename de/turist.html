@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Askø & Lilleø">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
-<link rel="stylesheet" href="../styles.css?v=164">
+<link rel="stylesheet" href="../styles.css?v=167">
 </head>
 <body class="mag">
 
@@ -458,6 +458,12 @@
         <g class="vv-pin" id="vv-p-legeplads"><circle cx="895.2" cy="994.2" r="9"/></g>
         <g class="vv-pin" id="vv-p-gaardbutik"><circle cx="352.4" cy="260.7" r="9"/></g>
       </svg>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wc-tegn" viewBox="0 0 24 24"><circle cx="6.4" cy="4.4" r="2.3"/><path d="M4.4 7.6h4a1.9 1.9 0 0 1 1.9 1.9v5.3H8.8V21.6H4V14.8H2.5V9.5a1.9 1.9 0 0 1 1.9-1.9z"/><circle cx="17.6" cy="4.4" r="2.3"/><path d="M16.3 7.6h2.6a1.4 1.4 0 0 1 1.35 1l2 7H20V21.6H15.2V15.6H12.95l2-7a1.4 1.4 0 0 1 1.35-1z"/><rect x="11.35" y="2.6" width="1.1" height="8.2" rx=".55"/></symbol></svg>
+      <ul class="vv-wcer" id="vv-wcer">
+        <li class="vv-wc vv-wc--havn" style="left:25.83%;top:88.86%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wc-tegn"/></svg><span>Hafenhaus</span></li>
+        <li class="vv-wc vv-wc--koebmand" style="left:45.06%;top:53.19%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wc-tegn"/></svg><span>Kaufmannsladen</span></li>
+        <li class="vv-wc vv-wc--kirke" style="left:42.86%;top:59.06%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wc-tegn"/></svg><span>Kirche</span></li>
+      </ul>
       <div class="vv-info" id="vv-info">
         <button class="vi-luk" type="button" aria-label="Schließen">&times;</button>
         <img id="vv-billede" src="" alt="" hidden>
@@ -471,7 +477,10 @@
       <button class="vv-knap" type="button" data-maal="shelter">Shelterplatz · 2,3 km</button>
       <button class="vv-knap" type="button" data-maal="legeplads">Spielplatz und Badesteg · 3,3 km</button>
       <button class="vv-knap" type="button" data-maal="gaardbutik">Hofladen auf Lilleø · 3,7 km</button>
-      <button class="vv-knap" type="button" id="vv-stiknap">Wanderwege</button>
+      <div class="vv-lag">
+        <button class="vv-knap" type="button" id="vv-wcknap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wc-tegn"/></svg>Öffentliche Toiletten</button>
+        <button class="vv-knap" type="button" aria-pressed="false" id="vv-stiknap">Wanderwege</button>
+      </div>
     </div>
     <p class="vv-kilde">Karte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Fußwege und Entfernungen ab dem Hafen von Askø</p>
   </div>
@@ -880,7 +889,7 @@
   document.querySelectorAll('.vv-knap[data-maal]').forEach(function(btn){
     btn.addEventListener('click', function(){
       nulstil();
-      visStier(false); // et mål og vandrestierne vises hver for sig
+      visStier(false); visToiletter(false); // et mål, vandrestierne og toiletterne vises hver for sig
       btn.classList.add('aktiv');
       var rute = document.getElementById('vv-r-' + btn.dataset.maal);
       rute.getBoundingClientRect(); // tving reflow, så tegningen starter forfra
@@ -888,6 +897,7 @@
       rute.style.transition = 'stroke-dashoffset 1.8s ease';
       rute.style.strokeDashoffset = '0';
       setTimeout(function(){
+        if(!btn.classList.contains('aktiv')) return; // der er valgt noget andet imens
         document.getElementById('vv-p-' + btn.dataset.maal).classList.add('vis');
         visInfo(btn.dataset.maal);
       }, 1600);
@@ -903,10 +913,18 @@
   info.querySelector('.vi-luk').addEventListener('click', function(){ info.classList.remove('vis'); });
   var stiknap = document.getElementById('vv-stiknap');
   var stier = document.getElementById('vv-stier');
-  function visStier(vis){ stier.classList.toggle('vis', vis); stiknap.classList.toggle('aktiv', vis); }
+  function visStier(vis){ stier.classList.toggle('vis', vis); stiknap.classList.toggle('aktiv', vis); stiknap.setAttribute('aria-pressed', vis); }
+  var wcknap = document.getElementById('vv-wcknap');
+  var wcer = document.getElementById('vv-wcer');
+  function visToiletter(vis){ wcer.classList.toggle('vis', vis); wcknap.classList.toggle('aktiv', vis); wcknap.setAttribute('aria-pressed', vis); }
+  wcknap.addEventListener('click', function(){
+    var vis = !wcer.classList.contains('vis');
+    if(vis){ nulstil(); visStier(false); } // tre symboler på kortet, ingen rute
+    visToiletter(vis);
+  });
   stiknap.addEventListener('click', function(){
     var vis = !stier.classList.contains('vis');
-    if(vis) nulstil(); // vandrestierne står alene, uden en valgt rute
+    if(vis){ nulstil(); visToiletter(false); } // vandrestierne står alene, uden en valgt rute
     visStier(vis);
   });
 })();
