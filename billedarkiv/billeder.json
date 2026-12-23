@@ -4,7 +4,7 @@
   "aar": "1820-1880",
   "fra": 1820,
   "tema": [
-   "land"
+   "gaard"
   ],
   "titel": {
    "da": "Kæmpen Huns Grav, en langdysse på Askø",
@@ -24,8 +24,8 @@
   "aar": "1885-1895",
   "fra": 1885,
   "tema": [
-   "folk",
-   "land"
+   "hverdag",
+   "gaard"
   ],
   "titel": {
    "da": "Gert Jørgensen og familien foran gården",
@@ -45,7 +45,7 @@
   "aar": "1900",
   "fra": 1900,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Vaskedag hos Gerhard Rasmussen",
@@ -91,8 +91,8 @@
   "aar": "1905-1915",
   "fra": 1905,
   "tema": [
-   "folk",
-   "land"
+   "hverdag",
+   "gaard"
   ],
   "titel": {
    "da": "Gert Jørgensen med hest og plov",
@@ -155,8 +155,7 @@
   "aar": "1915-1920",
   "fra": 1915,
   "tema": [
-   "land",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Børn sopper i gadekæret",
@@ -179,7 +178,7 @@
   "aar": "1922",
   "fra": 1922,
   "tema": [
-   "land"
+   "gaard"
   ],
   "titel": {
    "da": "Bondegård nord for gadekæret på Askø",
@@ -279,7 +278,7 @@
   "aar": "1922",
   "fra": 1922,
   "tema": [
-   "land"
+   "gaard"
   ],
   "titel": {
    "da": "Bag en bondegård på Lilleø",
@@ -299,7 +298,7 @@
   "aar": "1930-1940",
   "fra": 1930,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Thorvald Olsen, født på Askø i 1891",
@@ -322,7 +321,7 @@
   "aar": "1935-1940",
   "fra": 1935,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Gårdejer Sofus Petersens bil og mandskab",
@@ -346,7 +345,7 @@
   "fra": 1940,
   "tema": [
    "butik",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Gregers Rasmussen, bestyrer af Qvades afdeling på Askø",
@@ -414,7 +413,7 @@
   "aar": "1942",
   "fra": 1942,
   "tema": [
-   "land"
+   "hverdag"
   ],
   "titel": {
    "da": "Gadekæret og forsamlingshuset",
@@ -434,7 +433,7 @@
   "aar": "1942",
   "fra": 1942,
   "tema": [
-   "land"
+   "hverdag"
   ],
   "titel": {
    "da": "Huse ved gadekæret",
@@ -454,7 +453,7 @@
   "aar": "1946",
   "fra": 1946,
   "tema": [
-   "land"
+   "hverdag"
   ],
   "titel": {
    "da": "Askø Forsamlingshus",
@@ -474,7 +473,8 @@
   "aar": "1950",
   "fra": 1950,
   "tema": [
-   "land"
+   "storm",
+   "plan"
   ],
   "titel": {
    "da": "Dæmningen mellem Askø og Lilleø",
@@ -494,8 +494,7 @@
   "aar": "1955-1960",
   "fra": 1955,
   "tema": [
-   "skole",
-   "land"
+   "skole"
   ],
   "titel": {
    "da": "Gadekæret og skolen",
@@ -596,7 +595,7 @@
   "fra": 1955,
   "tema": [
    "skole",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Skolebørn foran skolen",
@@ -617,7 +616,7 @@
   "fra": 1955,
   "tema": [
    "skole",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Lærer og elev i klassen",
@@ -638,7 +637,7 @@
   "fra": 1955,
   "tema": [
    "skole",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Lærer og elever i klassen",
@@ -728,7 +727,7 @@
   "fra": 1959,
   "tema": [
    "kirke",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Konfirmation i Askø Kirke",
@@ -752,7 +751,7 @@
   "fra": 1959,
   "tema": [
    "kirke",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Tre konfirmander og præsten",
@@ -776,7 +775,7 @@
   "fra": 1959,
   "tema": [
    "skole",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Skolens elever og lærer Hansen Jacobsen",
@@ -824,7 +823,7 @@
   "fra": 1960,
   "tema": [
    "butik",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Verner Rasmussen, bestyrer af Qvades afdeling på Askø",
@@ -892,7 +891,7 @@
   "fra": 1965,
   "tema": [
    "faerge",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Aage Skov Jørgensen, kaptajn på færgen",
@@ -916,7 +915,7 @@
   "fra": 1967,
   "tema": [
    "kirke",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Søren Steen ordineres som præst til Askø",
@@ -1000,7 +999,7 @@
   "fra": 1971,
   "tema": [
    "kirke",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Ny præst: Tage Elkjær Petersen",
@@ -1023,7 +1022,7 @@
   "aar": "1972",
   "fra": 1972,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Telefoncentralen lukker, Ellen Pedersen ved omstillingsbordet",
@@ -1046,7 +1045,7 @@
   "aar": "1972",
   "fra": 1972,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Missionær Ethel Petersen",
@@ -1069,7 +1068,7 @@
   "aar": "1972",
   "fra": 1972,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Folketingsmedlem Niels Mathiesen lander på Askø",
@@ -1092,8 +1091,8 @@
   "aar": "1974",
   "fra": 1974,
   "tema": [
-   "land",
-   "folk"
+   "storm",
+   "plan"
   ],
   "titel": {
    "da": "Besigtigelse ved diget og pumpehuset",
@@ -1116,8 +1115,7 @@
   "aar": "1974",
   "fra": 1974,
   "tema": [
-   "land",
-   "folk"
+   "plan"
   ],
   "titel": {
    "da": "Hvor skal rensningsanlægget ligge?",
@@ -1164,7 +1162,7 @@
   "fra": 1975,
   "tema": [
    "kirke",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Sognepræst Bodil Margrethe Lang indsættes",
@@ -1188,7 +1186,7 @@
   "fra": 1975,
   "tema": [
    "kirke",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Præsteparret Lang flytter ind i præstegården",
@@ -1307,7 +1305,7 @@
   "tema": [
    "faerge",
    "vinter",
-   "luft"
+   "plan"
   ],
   "titel": {
    "da": "Askø Havn i isvinteren 1978/79",
@@ -1374,7 +1372,7 @@
   "fra": 1979,
   "tema": [
    "vinter",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Med slæde over isen fra Bandholm til Askø",
@@ -1398,7 +1396,7 @@
   "fra": 1979,
   "tema": [
    "vinter",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Til fods over isen fra Bandholm",
@@ -1419,7 +1417,7 @@
   "fra": 1983,
   "tema": [
    "butik",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Kø ved kassen hos købmanden",
@@ -1466,7 +1464,7 @@
   "fra": 1984,
   "tema": [
    "faerge",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Billettøren på færgen",
@@ -1487,7 +1485,7 @@
   "fra": 1984,
   "tema": [
    "faerge",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Billetsalg på færgen",
@@ -1577,7 +1575,7 @@
   "aar": "1984",
   "fra": 1984,
   "tema": [
-   "land"
+   "storm"
   ],
   "titel": {
    "da": "Dæmningen set fra bilen",
@@ -1598,7 +1596,7 @@
   "fra": 1984,
   "tema": [
    "faerge",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Ib Fisker ved havnehuset Bøvsen",
@@ -1622,7 +1620,7 @@
   "fra": 1984,
   "tema": [
    "faerge",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Hygge i havnehuset Bøvsen",
@@ -1685,7 +1683,7 @@
   "aar": "1990",
   "fra": 1990,
   "tema": [
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Arkivets folk på sommerudflugt til Askø",
@@ -1729,7 +1727,7 @@
   "fra": 2003,
   "tema": [
    "faerge",
-   "folk"
+   "hverdag"
   ],
   "titel": {
    "da": "Hunseby Beboerforening på tur med færgen",
