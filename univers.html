@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="chrome" content="nointentdetection">
+<title>Askør og Lilleørs univers · Askø & Lilleø</title>
+<link rel="alternate" hreflang="da" href="https://askoe-lilleoe.dk/univers.html">
+<link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/univers.html">
+<link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/univers.html">
+<link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/univers.html">
+<meta name="description" content="Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.">
+<link rel="icon" href="images/favicon-96.png?v=2" sizes="96x96" type="image/png">
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Askø & Lilleø">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="Askør og Lilleørs univers · Askø & Lilleø">
+<meta property="og:description" content="Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.">
+<meta property="og:url" content="https://askoe-lilleoe.dk/univers.html">
+<meta property="og:image" content="https://askoe-lilleoe.dk/images/del/spil.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Askø & Lilleø">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="univers.css?v=1">
+</head>
+<body class="univers">
+<canvas id="kort" data-rod="" role="img" aria-label="Kort over Askø og Lilleø"></canvas>
+<div id="hvid"></div>
+<div id="prikker"></div>
+
+<div class="u-top">
+  <a class="u-hjem" href="index.html">Askø &amp; Lilleø</a>
+  <div class="u-taeller" role="img" aria-label="0 æbler"><img src="images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
+  <button type="button" class="u-lyd" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</div>
+
+<main class="u-start">
+  <h1>Askør og Lilleørs univers</h1>
+  <p class="u-ind">Flyv ned til Askø og Lilleø, og besøg de otte steder.</p>
+  <p class="u-hvem">Hvem vil du være?</p>
+  <div class="u-valg">
+    <button type="button" data-hvem="a"><img src="images/maskot/askoer.webp?v=1" alt="" width="360" height="668"><span>Askør</span></button>
+    <button type="button" data-hvem="l"><img src="images/maskot/lilleoer.webp?v=1" alt="" width="340" height="628"><span>Lilleør</span></button>
+  </div>
+  <p class="u-lydnote">Der er lyd på. Du kan slå den fra oppe i hjørnet.</p>
+  <nav class="u-sprog" aria-label="Sprog / Language / Sprache"><a href="univers.html" lang="da" aria-current="true">Dansk</a><a href="en/univers.html" lang="en">English</a><a href="de/univers.html" lang="de">Deutsch</a></nav>
+</main>
+
+<p class="u-velkommen" aria-hidden="true">Velkommen til Askø og Lilleø</p>
+
+<div class="u-linje" hidden>
+  <div class="u-om" aria-live="polite"><strong class="u-sted" hidden></strong><span class="u-aebler" role="img" hidden></span><span class="u-tekst"></span></div>
+  <div class="u-knapper"><button type="button" class="u-gaa" hidden></button><button type="button" class="u-hele" hidden>Hele kortet</button></div>
+</div>
+
+<p class="u-kilde"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Kortdata © OpenStreetMap</a></p>
+<p class="u-venter" role="status">Henter kortet</p>
+<noscript><p class="u-uden">Kortet skal bruge JavaScript.</p></noscript>
+
+<script type="application/json" id="u-data">{"sprog":"da","t":{"ind":"Flyv ned til Askø og Lilleø, og besøg de otte steder.","hvem":"Hvem vil du være?","lydnote":"Der er lyd på. Du kan slå den fra oppe i hjørnet.","lydFra":"Slå lyden fra","lydTil":"Slå lyden til","venter":"Henter kortet","velkommen":"Velkommen til Askø og Lilleø","tryk":"Tryk på et æble på kortet.","status":"{n} af 8 steder besøgt","alle":"Du har været alle otte steder.","cert":"Se certifikatet","start":"Start","igen":"Prøv igen","hele":"Hele kortet","vidste":"Vidste du?","kilde":"Kilde","afTre":"{n} af 3 æbler","aebler":"{n} æbler","hjem":"Til forsiden","kortdata":"Kortdata","kortlabel":"Kort over Askø og Lilleø","fejl":"Kortet kunne ikke hentes. Prøv at åbne siden igen.","uden":"Kortet skal bruge JavaScript."},"steder":[{"id":"aebler","fil":"aeblespil","sted":"lilleoe-plantagerne","afstand":330,"vinkel":30,"navn":"Æbleplantagen","tekst":"Grib æblerne, før de rammer græsset."},{"id":"faerge","fil":"faergespil","sted":"havnen","afstand":520,"vinkel":30,"navn":"Havnen","tekst":"Sejl færgen til Bandholm, og pas på omkørslen til Kragenæs."},{"id":"vaettelys","fil":"vaettelysspil","sted":"stranden-ved-legepladsen","afstand":460,"vinkel":30,"navn":"Stranden","tekst":"Find vættelys og forstenede søpindsvin mellem stenene."},{"id":"koebmand","fil":"koebmand","sted":"koebmanden","afstand":300,"vinkel":36,"navn":"Købmanden","tekst":"Købmanden skal ned til færgen efter varer. Pas butikken imens."},{"id":"brandbil","fil":"brandbil","sted":"brandbilens-garage","afstand":300,"vinkel":36,"navn":"Brandbilen","tekst":"Alarmen går. Kør ud, og sluk ilden på marken."},{"id":"hoest","fil":"hoest","sted":"marken-lindholm-siden","afstand":700,"vinkel":30,"navn":"Marken","tekst":"Kornet er modent. Kør mejetærskeren, og høst marken."},{"id":"losseplads","fil":"losseplads","sted":"containerpladsen","afstand":420,"vinkel":32,"navn":"Lossepladsen","tekst":"Traileren er fuld. Få det hele i den rigtige container."},{"id":"sommerhus","fil":"sommerhus","sted":"roede-sommerhuse-paa-plaenen","afstand":520,"vinkel":32,"navn":"Sommerhusene","tekst":"Det gamle sommerhus bag diget er til salg. Gør det til dit eget."},{"sted":"kirken","afstand":320,"vinkel":34,"navn":"Kirken","fakta":"Inde i Askø Kirke er der malet et skib direkte på væggen. Det er fra engang mellem 1620 og 1750.","kilde":["Lex, Askø Kirke","https://lex.dk/Ask%C3%B8_Kirke"]},{"sted":"skolen","afstand":300,"vinkel":36,"navn":"Den gamle skole","fakta":"I 1950’erne gik børnene på Askø kun i skole hver anden dag, fordi de store og de små skiftedes.","kilde":["Mie Lobedanz","https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=28"]},{"sted":"museet","afstand":300,"vinkel":36,"navn":"Museet","fakta":"En af Danmarks ældste både blev fundet ved Askø i 2014. Den er omkring 6.500 år gammel.","kilde":["Vikingeskibsmuseet","https://www.vikingeskibsmuseet.dk/om-museet/nyheder-og-presse/pressemeddelelser/vikingeskibsmuseet-pressemeddelelser/pressemeddelelse-vikingeskibsmuseet-og-seas-nve-finder-6500-aar-gammel-baad"]},{"sted":"askoe-krukken","afstand":300,"vinkel":36,"navn":"Askø-Krukken"},{"sted":"daemningen","afstand":650,"vinkel":28,"navn":"Dæmningen","fakta":"Den første dæmning til Lilleø var lavet af så ujævne kampesten, at vognhjulene gik i stykker på den.","kilde":["Lex, Lilleø","https://lex.dk/Lille%C3%B8"]},{"sted":"mosteriet","afstand":330,"vinkel":32,"navn":"Mosteriet","fakta":"På Lilleø står der stadig træer med gamle danske æblesorter som Guldborg og Rød Ananas, som næsten ikke kan købes i butikkerne.","kilde":["Lex, Lilleø","https://lex.dk/Lille%C3%B8"]},{"sted":"lilleoe-gaardbutik","afstand":330,"vinkel":32,"navn":"Gårdbutikken","fakta":"Det lave vand omkring Lilleø beskytter vindruerne mod frost om foråret.","kilde":["Tim Atkin","https://timatkin.com/northern-whites-wine-in-a-cold-climate/"]},{"sted":"badebroen","afstand":420,"vinkel":30,"navn":"Badebroen"},{"sted":"legepladsen","afstand":420,"vinkel":30,"navn":"Legepladsen"}]}</script>
+<script src="certifikat.js?v=1"></script>
+<script src="universkort.js?v=1"></script>
+</body>
+</html>

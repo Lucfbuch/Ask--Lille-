@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="chrome" content="nointentdetection">
+<title>Die Welt von Askør und Lilleør · Askø & Lilleø</title>
+<link rel="alternate" hreflang="da" href="https://askoe-lilleoe.dk/univers.html">
+<link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/univers.html">
+<link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/univers.html">
+<link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/univers.html">
+<meta name="description" content="Flieg durch die Wolken hinunter nach Askø und Lilleø, tipp die Orte an und hilf Askør und Lilleør bei acht kleinen Missionen.">
+<link rel="icon" href="../images/favicon-96.png?v=2" sizes="96x96" type="image/png">
+<link rel="icon" href="../images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../images/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Askø & Lilleø">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Die Welt von Askør und Lilleør · Askø & Lilleø">
+<meta property="og:description" content="Flieg durch die Wolken hinunter nach Askø und Lilleø, tipp die Orte an und hilf Askør und Lilleør bei acht kleinen Missionen.">
+<meta property="og:url" content="https://askoe-lilleoe.dk/de/univers.html">
+<meta property="og:image" content="https://askoe-lilleoe.dk/images/del/spil.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Askø & Lilleø">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../fonts/fonts.css?v=2">
+<link rel="stylesheet" href="../univers.css?v=1">
+</head>
+<body class="univers">
+<canvas id="kort" data-rod="../" role="img" aria-label="Karte von Askø und Lilleø"></canvas>
+<div id="hvid"></div>
+<div id="prikker"></div>
+
+<div class="u-top">
+  <a class="u-hjem" href="./">Askø &amp; Lilleø</a>
+  <div class="u-taeller" role="img" aria-label="0 Äpfel"><img src="../images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
+  <button type="button" class="u-lyd" aria-pressed="false" aria-label="Ton ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</div>
+
+<main class="u-start">
+  <h1>Die Welt von Askør und Lilleør</h1>
+  <p class="u-ind">Flieg hinunter nach Askø und Lilleø und besuch die acht Orte.</p>
+  <p class="u-hvem">Wer möchtest du sein?</p>
+  <div class="u-valg">
+    <button type="button" data-hvem="a"><img src="../images/maskot/askoer.webp?v=1" alt="" width="360" height="668"><span>Askør</span></button>
+    <button type="button" data-hvem="l"><img src="../images/maskot/lilleoer.webp?v=1" alt="" width="340" height="628"><span>Lilleør</span></button>
+  </div>
+  <p class="u-lydnote">Der Ton ist an. Oben in der Ecke kannst du ihn ausschalten.</p>
+  <nav class="u-sprog" aria-label="Sprog / Language / Sprache"><a href="../univers.html" lang="da">Dansk</a><a href="../en/univers.html" lang="en">English</a><a href="univers.html" lang="de" aria-current="true">Deutsch</a></nav>
+</main>
+
+<p class="u-velkommen" aria-hidden="true">Willkommen auf Askø und Lilleø</p>
+
+<div class="u-linje" hidden>
+  <div class="u-om" aria-live="polite"><strong class="u-sted" hidden></strong><span class="u-aebler" role="img" hidden></span><span class="u-tekst"></span></div>
+  <div class="u-knapper"><button type="button" class="u-gaa" hidden></button><button type="button" class="u-hele" hidden>Die ganze Karte</button></div>
+</div>
+
+<p class="u-kilde"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Kartendaten © OpenStreetMap</a></p>
+<p class="u-venter" role="status">Die Karte wird geladen</p>
+<noscript><p class="u-uden">Die Karte braucht JavaScript.</p></noscript>
+
+<script type="application/json" id="u-data">{"sprog":"de","t":{"ind":"Flieg hinunter nach Askø und Lilleø und besuch die acht Orte.","hvem":"Wer möchtest du sein?","lydnote":"Der Ton ist an. Oben in der Ecke kannst du ihn ausschalten.","lydFra":"Ton ausschalten","lydTil":"Ton einschalten","venter":"Die Karte wird geladen","velkommen":"Willkommen auf Askø und Lilleø","tryk":"Tipp auf einen Apfel auf der Karte.","status":"{n} von 8 Orten besucht","alle":"Du warst an allen acht Orten.","cert":"Urkunde ansehen","start":"Start","igen":"Noch einmal","hele":"Die ganze Karte","vidste":"Schon gewusst?","kilde":"Quelle","afTre":"{n} von 3 Äpfeln","aebler":"{n} Äpfel","hjem":"Zur Startseite","kortdata":"Kartendaten","kortlabel":"Karte von Askø und Lilleø","fejl":"Die Karte konnte nicht geladen werden. Bitte öffne die Seite noch einmal.","uden":"Die Karte braucht JavaScript."},"steder":[{"id":"aebler","fil":"aeblespil","sted":"lilleoe-plantagerne","afstand":330,"vinkel":30,"navn":"Die Apfelplantage","tekst":"Fang die Äpfel, bevor sie ins Gras fallen."},{"id":"faerge","fil":"faergespil","sted":"havnen","afstand":520,"vinkel":30,"navn":"Der Hafen","tekst":"Fahr mit der Fähre nach Bandholm und meide die Umleitung nach Kragenæs."},{"id":"vaettelys","fil":"vaettelysspil","sted":"stranden-ved-legepladsen","afstand":460,"vinkel":30,"navn":"Der Strand","tekst":"Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen."},{"id":"koebmand","fil":"koebmand","sted":"koebmanden","afstand":300,"vinkel":36,"navn":"Der Inselladen","tekst":"Der Kaufmann holt Waren von der Fähre. Pass solange auf den Laden auf."},{"id":"brandbil","fil":"brandbil","sted":"brandbilens-garage","afstand":300,"vinkel":36,"navn":"Das Feuerwehrauto","tekst":"Alarm! Fahr los und lösch das Feuer auf dem Feld."},{"id":"hoest","fil":"hoest","sted":"marken-lindholm-siden","afstand":700,"vinkel":30,"navn":"Das Feld","tekst":"Das Korn ist reif. Fahr den Mähdrescher und ernte das Feld."},{"id":"losseplads","fil":"losseplads","sted":"containerpladsen","afstand":420,"vinkel":32,"navn":"Der Wertstoffhof","tekst":"Der Anhänger ist voll. Bring alles in den richtigen Container."},{"id":"sommerhus","fil":"sommerhus","sted":"roede-sommerhuse-paa-plaenen","afstand":520,"vinkel":32,"navn":"Die Sommerhäuser","tekst":"Das alte Sommerhaus hinter dem Deich steht zum Verkauf. Mach es zu deinem."},{"sted":"kirken","afstand":320,"vinkel":34,"navn":"Die Kirche","fakta":"In der Kirche von Askø ist ein Schiff direkt auf die Wand gemalt. Es stammt aus der Zeit zwischen 1620 und 1750.","kilde":["Lex, Askø Kirke","https://lex.dk/Ask%C3%B8_Kirke"]},{"sted":"skolen","afstand":300,"vinkel":36,"navn":"Die alte Schule","fakta":"In den 1950er-Jahren gingen die Kinder auf Askø nur jeden zweiten Tag zur Schule, weil die Großen und die Kleinen sich abwechselten.","kilde":["Mie Lobedanz","https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=28"]},{"sted":"museet","afstand":300,"vinkel":36,"navn":"Das Museum","fakta":"Eines der ältesten Boote Dänemarks wurde 2014 bei Askø gefunden. Es ist etwa 6.500 Jahre alt.","kilde":["Vikingeskibsmuseet","https://www.vikingeskibsmuseet.dk/om-museet/nyheder-og-presse/pressemeddelelser/vikingeskibsmuseet-pressemeddelelser/pressemeddelelse-vikingeskibsmuseet-og-seas-nve-finder-6500-aar-gammel-baad"]},{"sted":"askoe-krukken","afstand":300,"vinkel":36,"navn":"Askø-Krukken"},{"sted":"daemningen","afstand":650,"vinkel":28,"navn":"Der Damm","fakta":"Der erste Damm nach Lilleø bestand aus so unebenen Feldsteinen, dass die Wagenräder daran zerbrachen.","kilde":["Lex, Lilleø","https://lex.dk/Lille%C3%B8"]},{"sted":"mosteriet","afstand":330,"vinkel":32,"navn":"Die Mosterei","fakta":"Auf Lilleø stehen noch Bäume mit alten dänischen Apfelsorten wie Guldborg und Rød Ananas, die man kaum noch kaufen kann.","kilde":["Lex, Lilleø","https://lex.dk/Lille%C3%B8"]},{"sted":"lilleoe-gaardbutik","afstand":330,"vinkel":32,"navn":"Der Hofladen","fakta":"Das flache Wasser um Lilleø schützt die Weinreben im Frühling vor Frost.","kilde":["Tim Atkin","https://timatkin.com/northern-whites-wine-in-a-cold-climate/"]},{"sted":"badebroen","afstand":420,"vinkel":30,"navn":"Der Badesteg"},{"sted":"legepladsen","afstand":420,"vinkel":30,"navn":"Der Spielplatz"}]}</script>
+<script src="../certifikat.js?v=1"></script>
+<script src="../universkort.js?v=1"></script>
+</body>
+</html>

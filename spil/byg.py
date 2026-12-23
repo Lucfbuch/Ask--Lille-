@@ -298,6 +298,131 @@ def byg_mission(sprog, navn, M):
     fil.write_text(ind(s, main))
 
 
+# ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
+# Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
+V_KORTJS, V_KORTCSS = 1, 1  # universkort.js og univers.css
+KORT = {
+    'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
+               ind='Flyv ned til Askø og Lilleø, og besøg de otte steder.', hvem='Hvem vil du være?', lydnote='Der er lyd på. Du kan slå den fra oppe i hjørnet.',
+               lydFra='Slå lyden fra', lydTil='Slå lyden til', venter='Henter kortet', velkommen='Velkommen til Askø og Lilleø', tryk='Tryk på et æble på kortet.',
+               status='{n} af 8 steder besøgt', alle='Du har været alle otte steder.', cert='Se certifikatet', start='Start', igen='Prøv igen', hele='Hele kortet',
+               vidste='Vidste du?', kilde='Kilde', afTre='{n} af 3 æbler', aebler='{n} æbler', hjem='Til forsiden', kortdata='Kortdata', kortlabel='Kort over Askø og Lilleø',
+               fejl='Kortet kunne ikke hentes. Prøv at åbne siden igen.', uden='Kortet skal bruge JavaScript.'),
+    'en': dict(beskr='Fly down through the clouds to Askø and Lilleø, tap the places and help Askør and Lilleør with eight little missions.',
+               ind='Fly down to Askø and Lilleø and visit the eight places.', hvem='Who do you want to be?', lydnote='The sound is on. You can turn it off up in the corner.',
+               lydFra='Turn sound off', lydTil='Turn sound on', venter='Loading the map', velkommen='Welcome to Askø and Lilleø', tryk='Tap an apple on the map.',
+               status='{n} of 8 places visited', alle='You have been to all eight places.', cert='See the certificate', start='Start', igen='Try again', hele='The whole map',
+               vidste='Did you know?', kilde='Source', afTre='{n} of 3 apples', aebler='{n} apples', hjem='To the front page', kortdata='Map data', kortlabel='Map of Askø and Lilleø',
+               fejl='The map could not be loaded. Try opening the page again.', uden='The map needs JavaScript.'),
+    'de': dict(beskr='Flieg durch die Wolken hinunter nach Askø und Lilleø, tipp die Orte an und hilf Askør und Lilleør bei acht kleinen Missionen.',
+               ind='Flieg hinunter nach Askø und Lilleø und besuch die acht Orte.', hvem='Wer möchtest du sein?', lydnote='Der Ton ist an. Oben in der Ecke kannst du ihn ausschalten.',
+               lydFra='Ton ausschalten', lydTil='Ton einschalten', venter='Die Karte wird geladen', velkommen='Willkommen auf Askø und Lilleø', tryk='Tipp auf einen Apfel auf der Karte.',
+               status='{n} von 8 Orten besucht', alle='Du warst an allen acht Orten.', cert='Urkunde ansehen', start='Start', igen='Noch einmal', hele='Die ganze Karte',
+               vidste='Schon gewusst?', kilde='Quelle', afTre='{n} von 3 Äpfeln', aebler='{n} Äpfel', hjem='Zur Startseite', kortdata='Kartendaten', kortlabel='Karte von Askø und Lilleø',
+               fejl='Die Karte konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', uden='Die Karte braucht JavaScript.'),
+}
+# Steder med en mission: (mission, side, sted i spil/kort/data.json, afstand og vinkel for kameraet, navn og én linje på da, en, de)
+KORT_MISSIONER = [
+    ('aebler', 'aeblespil', 'lilleoe-plantagerne', 330, 30, ('Æbleplantagen', 'The apple orchard', 'Die Apfelplantage'),
+     ('Grib æblerne, før de rammer græsset.', 'Catch the apples before they hit the grass.', 'Fang die Äpfel, bevor sie ins Gras fallen.')),
+    ('faerge', 'faergespil', 'havnen', 520, 30, ('Havnen', 'The harbour', 'Der Hafen'),
+     ('Sejl færgen til Bandholm, og pas på omkørslen til Kragenæs.', 'Sail the ferry to Bandholm, and watch out for the detour to Kragenæs.', 'Fahr mit der Fähre nach Bandholm und meide die Umleitung nach Kragenæs.')),
+    ('vaettelys', 'vaettelysspil', 'stranden-ved-legepladsen', 460, 30, ('Stranden', 'The beach', 'Der Strand'),
+     ('Find vættelys og forstenede søpindsvin mellem stenene.', 'Find belemnites and fossil sea urchins among the stones.', 'Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen.')),
+    ('koebmand', 'koebmand', 'koebmanden', 300, 36, ('Købmanden', 'The island shop', 'Der Inselladen'),
+     ('Købmanden skal ned til færgen efter varer. Pas butikken imens.', 'The grocer has gone to the ferry to fetch goods. Mind the shop meanwhile.', 'Der Kaufmann holt Waren von der Fähre. Pass solange auf den Laden auf.')),
+    ('brandbil', 'brandbil', 'brandbilens-garage', 300, 36, ('Brandbilen', 'The fire engine', 'Das Feuerwehrauto'),
+     ('Alarmen går. Kør ud, og sluk ilden på marken.', 'The alarm goes off. Drive out and put out the fire in the field.', 'Alarm! Fahr los und lösch das Feuer auf dem Feld.')),
+    ('hoest', 'hoest', 'marken-lindholm-siden', 700, 30, ('Marken', 'The field', 'Das Feld'),
+     ('Kornet er modent. Kør mejetærskeren, og høst marken.', 'The wheat is ripe. Drive the combine and harvest the field.', 'Das Korn ist reif. Fahr den Mähdrescher und ernte das Feld.')),
+    ('losseplads', 'losseplads', 'containerpladsen', 420, 32, ('Lossepladsen', 'The tip', 'Der Wertstoffhof'),
+     ('Traileren er fuld. Få det hele i den rigtige container.', 'The trailer is full. Get everything into the right container.', 'Der Anhänger ist voll. Bring alles in den richtigen Container.')),
+    ('sommerhus', 'sommerhus', 'roede-sommerhuse-paa-plaenen', 520, 32, ('Sommerhusene', 'The summer houses', 'Die Sommerhäuser'),
+     ('Det gamle sommerhus bag diget er til salg. Gør det til dit eget.', 'The old summer house behind the dike is for sale. Make it your own.', 'Das alte Sommerhaus hinter dem Deich steht zum Verkauf. Mach es zu deinem.')),
+]
+# Steder uden mission: (sted, afstand, vinkel, navn på da, en, de, nummer på en godkendt "Vidste du?" i maskot.js eller None)
+KORT_STEDER = [
+    ('kirken', 320, 34, ('Kirken', 'The church', 'Die Kirche'), 11), ('skolen', 300, 36, ('Den gamle skole', 'The old school', 'Die alte Schule'), 18),
+    ('museet', 300, 36, ('Museet', 'The museum', 'Das Museum'), 6), ('askoe-krukken', 300, 36, ('Askø-Krukken', 'Askø-Krukken', 'Askø-Krukken'), None),
+    ('daemningen', 650, 28, ('Dæmningen', 'The causeway', 'Der Damm'), 3), ('mosteriet', 330, 32, ('Mosteriet', 'The juice press', 'Die Mosterei'), 9),
+    ('lilleoe-gaardbutik', 330, 32, ('Gårdbutikken', 'The farm shop', 'Der Hofladen'), 15), ('badebroen', 420, 30, ('Badebroen', 'The bathing jetty', 'Der Badesteg'), None),
+    ('legepladsen', 420, 30, ('Legepladsen', 'The playground', 'Der Spielplatz'), None),
+]
+
+
+def maskot_fakta():
+    """De "Vidste du?", Lucas har godkendt til siden, med kilder: {sprog: [(tekst, kildens navn, link), ...]}"""
+    m = (ROD / 'maskot.js').read_text()
+    links = [x.group(1) for x in re.finditer(r"^\s*\['(https?://[^']*)'", m[m.index('const KILDER = ['):m.index('const T = {')], re.M)]
+    ud = {}
+    for sprog in SPROG:
+        a = m.index('fakta: [', m.index(f'\n    {sprog}: {{ sig:'))
+        blok = m[a:re.compile(r'\n    [a-z]{2}: \{ sig:|\n  \};').search(m, a).start()]
+        f = re.findall(r"\['((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'", blok)
+        assert len(f) == len(links), (sprog, len(f), len(links))
+        ud[sprog] = [(t.replace("\\'", "'"), k, links[i]) for i, (t, k) in enumerate(f)]
+    return ud
+
+
+def byg_kort(sprog):
+    import json
+    t, i = KORT[sprog], list(SPROG).index(sprog)
+    navn = re.search(sprog + r": '([^']*)'", (ROD / 'mission.js').read_text().split('const NAVN = {')[1].split('}')[0]).group(1)  # universets navn står kun i mission.js
+    fil, p, s = hoved(sprog, 'univers', navn, t['beskr'], [f'univers.css?v={V_KORTCSS}'], [], del_billede='spil', mission=False)
+    s = en(s, r'<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">\n', '')
+    s = en(s, r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex">')
+    fakta = maskot_fakta()[sprog]
+    steder = [dict(id=m, fil=f, sted=st, afstand=a, vinkel=v, navn=n[i], tekst=tx[i]) for m, f, st, a, v, n, tx in KORT_MISSIONER]
+    for st, a, v, n, nr in KORT_STEDER:
+        d = dict(sted=st, afstand=a, vinkel=v, navn=n[i])
+        if nr is not None:
+            d.update(fakta=fakta[nr][0], kilde=[fakta[nr][1], fakta[nr][2]])
+        steder.append(d)
+    data = json.dumps(dict(sprog=sprog, t={k: v for k, v in t.items() if k != 'beskr'}, steder=steder), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    adr = lambda x: ('../' if sprog != 'da' else '') + ('' if x == 'da' else x + '/') + 'univers.html'
+    sprogvalg = ''.join(f'<a href="{"univers.html" if x == sprog else adr(x)}" lang="{x}"' + (' aria-current="true"' if x == sprog else '') + f'>{n}</a>' for x, n in (('da', 'Dansk'), ('en', 'English'), ('de', 'Deutsch')))
+    krop = f"""<body class="univers">
+<canvas id="kort" data-rod="{p}" role="img" aria-label="{t['kortlabel']}"></canvas>
+<div id="hvid"></div>
+<div id="prikker"></div>
+
+<div class="u-top">
+  <a class="u-hjem" href="{'index.html' if sprog == 'da' else './'}">Askø &amp; Lilleø</a>
+  <div class="u-taeller" role="img" aria-label="{t['aebler'].replace('{n}', '0')}"><img src="{p}images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
+  <button type="button" class="u-lyd" aria-pressed="false" aria-label="{t['lydFra']}">{LYD}</button>
+</div>
+
+<main class="u-start">
+  <h1>{navn}</h1>
+  <p class="u-ind">{t['ind']}</p>
+  <p class="u-hvem">{t['hvem']}</p>
+  <div class="u-valg">
+    <button type="button" data-hvem="a"><img src="{p}images/maskot/askoer.webp?v=1" alt="" width="360" height="668"><span>Askør</span></button>
+    <button type="button" data-hvem="l"><img src="{p}images/maskot/lilleoer.webp?v=1" alt="" width="340" height="628"><span>Lilleør</span></button>
+  </div>
+  <p class="u-lydnote">{t['lydnote']}</p>
+  <nav class="u-sprog" aria-label="Sprog / Language / Sprache">{sprogvalg}</nav>
+</main>
+
+<p class="u-velkommen" aria-hidden="true">{t['velkommen']}</p>
+
+<div class="u-linje" hidden>
+  <div class="u-om" aria-live="polite"><strong class="u-sted" hidden></strong><span class="u-aebler" role="img" hidden></span><span class="u-tekst"></span></div>
+  <div class="u-knapper"><button type="button" class="u-gaa" hidden></button><button type="button" class="u-hele" hidden>{t['hele']}</button></div>
+</div>
+
+<p class="u-kilde"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">{t['kortdata']} © OpenStreetMap</a></p>
+<p class="u-venter" role="status">{t['venter']}</p>
+<noscript><p class="u-uden">{t['uden']}</p></noscript>
+
+<script type="application/json" id="u-data">{data}</script>
+<script src="{p}certifikat.js?v=1"></script>
+<script src="{p}universkort.js?v={V_KORTJS}"></script>
+</body>"""
+    a, z = s.index('<body'), s.index('</body>') + 7
+    fil.write_text(s[:a] + krop + s[z:])
+
+
 MISSIONER = hent_missioner()
 for sprog in SPROG:
     byg(sprog)
@@ -306,4 +431,5 @@ for sprog in SPROG:
         byg_ny(sprog, navn)
     for navn, M in MISSIONER.items():
         byg_mission(sprog, navn, M)
-print(f'Byggede {12 + 3 * len(MISSIONER)} sider')
+    byg_kort(sprog)
+print(f'Byggede {15 + 3 * len(MISSIONER)} sider')

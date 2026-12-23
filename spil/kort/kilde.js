@@ -1,0 +1,147 @@
+// Askør og Lilleørs univers: det, man ser og trykker på oven på 3D-kortet (univers.html).
+// Startskærm, turen ned, stederne på kortet, linjen nederst, missionerne i en ramme oven på kortet, æblerne og certifikatet.
+// Selve kortet står i kort.js, lyden i lyd.js. Tekster, steder og missioner kommer fra siden (spil/byg.py skriver dem i #u-data).
+// Intet bliver gemt på enheden: figur, lyd og æbler huskes kun, så længe siden er åben.
+import { lyd } from './lyd.js';
+import data from './data.json';
+
+const D = JSON.parse(document.getElementById('u-data').textContent), T = D.t;
+const $ = s => document.querySelector(s);
+const el = (navn, kl, tekst) => { const e = document.createElement(navn); if (kl) e.className = kl; if (tekst != null) e.textContent = tekst; return e; };
+const fyld = (s, n) => s.replace('{n}', n);
+const krop = document.body, laerred = $('#kort'), rod = laerred.dataset.rod || '', prikLag = $('#prikker'), linje = $('.u-linje');
+const q = new URLSearchParams(location.search), time = new Date().getHours();
+krop.classList.toggle('grov', matchMedia('(pointer: coarse)').matches);
+if (q.has('proeve')) krop.classList.add('proeve'); // til afprøvning: ingen glidende overgange, så et stillbillede viser det færdige
+const rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const aften = q.has('aften') || (!q.has('dag') && (time >= 20 || time < 6));
+const AEBLE = '<svg viewBox="0 0 20 22" aria-hidden="true"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2Z"/></svg>';
+
+let kort = null, hvem = null, lydTil = true, valgt = null, ramme = null, fremme = false, certVist = false;
+const aebler = {}, STEDER = D.steder, MISSIONER = STEDER.filter(s => s.fil);
+const antal = () => MISSIONER.filter(s => aebler[s.id]).length, sum = () => MISSIONER.reduce((a, s) => a + (aebler[s.id] || 0), 0);
+
+// ---------- lydknappen ----------
+const lydKnap = $('.u-lyd');
+function visLyd() { lydKnap.setAttribute('aria-pressed', String(!lydTil)); lydKnap.setAttribute('aria-label', lydTil ? T.lydFra : T.lydTil); }
+lydKnap.addEventListener('click', () => { lydTil = !lydTil; visLyd(); lyd.saet(lydTil); });
+
+// ---------- prikkerne på kortet ----------
+// Steder med en mission er et æble. De andre er en lille prik. Ligger to æbler for tæt til en finger, står de som ét med et tal, og et tryk flyver tættere på.
+for (const s of STEDER) {
+  const sted = kortSted(s.sted); s.p = sted || [0, 0]; s.hoejde = 16;
+  const k = s.el_ = el('button', 'prik' + (s.fil ? ' mission' : '')); k.type = 'button';
+  k.innerHTML = (s.fil ? AEBLE + '<i class="pips"><b></b><b></b><b></b></i>' : '<i class="rund"></i>') + '<span></span>'; k.lastChild.textContent = s.navn;
+  k.addEventListener('click', () => vaelg(s)); prikLag.append(k);
+}
+function kortSted(id) { const s = data.steder.find(x => x.id === id); return s ? s.p : null; }
+const klynger = [0, 1, 2, 3].map(() => { const k = el('button', 'prik mission klynge'); k.type = 'button'; k.innerHTML = AEBLE + '<em></em>'; k.hidden = true; prikLag.append(k); const o = { el: k, medl: [] }; k.addEventListener('click', () => taettere(o.medl)); return o; });
+function visPrik(s) { const n = aebler[s.id] || 0; s.el_.dataset.aebler = n; s.el_.setAttribute('aria-label', s.navn + (n ? ', ' + fyld(T.afTre, n) : '')); }
+STEDER.forEach(visPrik);
+
+const P = { x: 0, y: 0, synlig: false };
+function flyt() {
+  if (!fremme) return;
+  for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P); s.x = P.x; s.y = P.y; s.syn = P.synlig; s.i = null; }
+  let n = 0; const taet = krop.classList.contains('grov') ? 46 : 38, optaget = [];
+  for (const s of MISSIONER) {
+    if (!s.syn || s.i) continue;
+    const g = MISSIONER.filter(o => o !== s && o.syn && !o.i && Math.hypot(o.x - s.x, o.y - s.y) < taet);
+    if (!g.length || n >= klynger.length || s === valgt || g.includes(valgt)) { optaget.push(s); continue; }
+    const k = klynger[n++], alle = [s, ...g]; alle.forEach(o => { o.i = k; });
+    const x = alle.reduce((a, o) => a + o.x, 0) / alle.length, y = alle.reduce((a, o) => a + o.y, 0) / alle.length;
+    if (k.medl.length !== alle.length || k.medl.some((o, i) => o !== alle[i])) { k.medl = alle; k.el.lastChild.textContent = alle.length; k.el.setAttribute('aria-label', alle.map(o => o.navn).join(', ')); }
+    k.el.hidden = false; k.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; optaget.push({ x, y });
+  }
+  for (let i = n; i < klynger.length; i++) klynger[i].el.hidden = true;
+  for (const s of STEDER) {
+    let vis = s.syn && !s.i;
+    if (vis && !s.fil && s !== valgt) { vis = optaget.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 30); if (vis) optaget.push(s); }
+    s.el_.classList.toggle('skjult', !vis); if (vis) s.el_.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
+  }
+  const ude = !kort.hjemme || kort.flyttet; if (ude !== erUde) { erUde = ude; visLinje(); }
+}
+let erUde = false;
+
+function vaelg(s) {
+  if (!fremme || ramme) return;
+  valgt = s; lyd.vaelg(); kort.flyvTil(s.p[0], s.p[1], s.afstand, s.vinkel, 1500); visLinje();
+}
+function taettere(medl) {
+  if (!fremme || ramme || !medl.length) return; let mindst = 1e9; const x = medl.reduce((a, o) => a + o.p[0], 0) / medl.length, z = medl.reduce((a, o) => a + o.p[1], 0) / medl.length;
+  for (const a of medl) for (const b of medl) if (a !== b) mindst = Math.min(mindst, Math.hypot(a.x - b.x, a.y - b.y));
+  valgt = null; lyd.klik(); kort.flyvTil(x, z, Math.max(260, Math.min(kort.afstand * Math.max(mindst, 4) / 120, kort.afstand * 0.6)), 36, 1400); visLinje();
+}
+function hele() { if (!fremme || ramme) return; valgt = null; kort.hele(1500); visLinje(); }
+
+// ---------- linjen nederst ----------
+const lSted = $('.u-sted'), lTekst = $('.u-tekst'), lAebler = $('.u-aebler'), lGaa = $('.u-gaa'), lHele = $('.u-hele');
+function visLinje() {
+  const n = antal(); krop.classList.toggle('har-valgt', !!valgt);
+  STEDER.forEach(s => s.el_.classList.toggle('aktiv', s === valgt));
+  lSted.textContent = valgt ? valgt.navn : ''; lSted.hidden = !valgt; lTekst.textContent = ''; lAebler.hidden = true; lAebler.textContent = ''; lGaa.hidden = true; lGaa.onclick = null;
+  if (!valgt) {
+    if (n === MISSIONER.length) { lTekst.textContent = T.alle; lGaa.hidden = false; lGaa.textContent = T.cert; lGaa.onclick = visCert; }
+    else lTekst.textContent = n ? fyld(T.status, n) : T.tryk;
+  } else if (valgt.fil) {
+    const a = aebler[valgt.id] || 0; lTekst.textContent = valgt.tekst; lGaa.hidden = false; lGaa.textContent = a ? T.igen : T.start; const s = valgt; lGaa.onclick = () => aabn(s);
+    if (a) { lAebler.hidden = false; lAebler.setAttribute('aria-label', fyld(T.afTre, a)); for (let i = 0; i < 3; i++) { const b = el('span', i < a ? '' : 'tom'); b.innerHTML = AEBLE; lAebler.append(b); } }
+  } else if (valgt.fakta) {
+    lTekst.append(el('b', '', T.vidste), ' ' + valgt.fakta + ' ');
+    if (valgt.kilde) { const k = el('span', 'u-kildelink', T.kilde + ': '), a = el('a', '', valgt.kilde[0]); a.href = valgt.kilde[1]; a.target = '_blank'; a.rel = 'noopener'; k.append(a); lTekst.append(k); }
+  }
+  lHele.hidden = !valgt && !erUde;
+  const t = $('.u-taeller'); t.querySelector('b').textContent = sum(); t.setAttribute('aria-label', fyld(T.aebler, sum()));
+}
+lHele.addEventListener('click', hele);
+addEventListener('keydown', e => { if (e.key === 'Escape' && fremme && !ramme && !document.querySelector('.cert') && (valgt || erUde)) hele(); });
+
+// ---------- missionerne ----------
+// Missionen åbner i en ramme, der dækker hele skærmen, mens kameraet dykker ned mod stedet. Kortet holder pause, til den lukker igen.
+function aabn(s) {
+  if (ramme || !fremme) return; lyd.klik();
+  const r = ramme = el('iframe', 'u-ramme'); r.allow = 'autoplay'; r.title = s.navn; r.src = `${s.fil}.html?univers&hvem=${hvem}&lyd=${lydTil ? 1 : 0}`;
+  r.sted = s; r.foer = aebler[s.id] || 0; krop.classList.add('dykker'); krop.append(r); kort.laas(true);
+  kort.flyvTil(s.p[0], s.p[1], s.afstand * 0.42, s.vinkel + 6, rolig ? 1 : 900, () => { r.dyk = true; visRamme(r); });
+  r.ur = setTimeout(() => { r.klar = true; visRamme(r); }, 7000); // vis den alligevel, hvis missionen ikke melder sig
+}
+function visRamme(r) {
+  if (ramme !== r || !r.klar || !r.dyk || r.vist) return; r.vist = true; clearTimeout(r.ur); r.classList.add('vist'); lyd.duk(true);
+  setTimeout(() => { if (ramme === r) kort.pause(true); }, 600); try { r.focus(); } catch (e) { /* ikke vigtigt */ }
+}
+function luk() {
+  const r = ramme; if (!r) return; ramme = null; clearTimeout(r.ur); const s = r.sted, ny = (aebler[s.id] || 0) - r.foer;
+  kort.pause(false); kort.laas(false); lyd.duk(false); r.classList.remove('vist'); krop.classList.remove('dykker'); setTimeout(() => r.remove(), 500);
+  valgt = s; kort.flyvTil(s.p[0], s.p[1], s.afstand, s.vinkel, 1400); visPrik(s); visLinje();
+  if (ny > 0) { lyd.aebler(aebler[s.id]); const t = $('.u-taeller'); t.classList.remove('ny'); void t.offsetWidth; t.classList.add('ny'); s.el_.classList.remove('ny'); void s.el_.offsetWidth; s.el_.classList.add('ny'); }
+  if (antal() === MISSIONER.length && !certVist) setTimeout(visCert, 1700); else setTimeout(() => { if (!ramme && !lGaa.hidden) lGaa.focus({ preventScroll: true }); }, 100);
+}
+addEventListener('message', e => {
+  if (!ramme || e.source !== ramme.contentWindow || (e.origin !== location.origin && location.origin !== 'null') || !e.data || e.data.univers !== 1) return;
+  const d = e.data;
+  if (d.type === 'klar') { ramme.klar = true; visRamme(ramme); }
+  if (d.type === 'resultat' && d.mission === ramme.sted.id) aebler[d.mission] = Math.max(aebler[d.mission] || 0, Math.max(1, Math.min(3, d.aebler | 0)));
+  if (d.type === 'lyd') { lydTil = !!d.til; visLyd(); lyd.saet(lydTil); }
+  if (d.type === 'luk') luk();
+});
+function visCert() { certVist = true; if (typeof UniversCertifikat !== 'undefined') UniversCertifikat.vis({ hvem, aebler: sum(), sprog: D.sprog }); } // certifikat.js hentes af siden
+
+// ---------- start ----------
+function landet() { fremme = true; krop.classList.remove('rolig-ind'); krop.classList.add('fremme'); linje.hidden = false; visLinje(); lyd.hav(); }
+function begynd(h) {
+  if (hvem || !kort) return; hvem = h; krop.dataset.hvem = h; krop.classList.add('i-gang'); lyd.start(lydTil);
+  if (rolig || kort.flad) { krop.classList.add('rolig-ind'); setTimeout(() => kort.landStraks(landet), 900); } // en rolig overgang i stedet for flyveturen
+  else { lyd.vind(11); kort.flyvNed(landet); }
+}
+document.querySelectorAll('.u-valg button').forEach(k => k.addEventListener('click', () => begynd(k.dataset.hvem)));
+
+function klar(k) {
+  kort = k; kort.efterHvertBillede(flyt); krop.classList.add('klar'); visLyd();
+  if (q.has('proeve')) window.proeveUnivers = { begynd, vaelg: id => vaelg(STEDER.find(s => s.id === id || s.sted === id)), aabn: id => aabn(MISSIONER.find(s => s.id === id)), hele, landet: () => { hvem = hvem || 'a'; krop.classList.add('i-gang'); kort.landStraks(landet); }, giv: (id, n) => { aebler[id] = n; visPrik(MISSIONER.find(s => s.id === id)); visLinje(); }, flyt, STEDER, visCert };
+}
+// Kortet bygges efter første billede, så "Henter kortet" når at stå der.
+requestAnimationFrame(() => setTimeout(() => {
+  import('./kort.js').then(m => { m.kort.start(aften ? 4 : 5); klar(m.kort); })
+    .catch(fejl => { console.warn('Kortet kunne ikke tegnes i 3D:', fejl); import('./flad.js').then(m => klar(m.fladtKort(D, aften))).catch(() => { $('.u-venter').textContent = T.fejl; }); });
+}, 30));
+addEventListener('pagehide', () => lyd.stop());
