@@ -1,0 +1,7 @@
+/* Købmanden (koebmand.html, en/ og de/). Resten af udseendet kommer fra aeblespil.css og spil.css */
+.spil-koebmand{background:#ece8dd}
+.spil-koebmand .spil-tegnet{gap:26px}
+.spil-koebmand .spil-tegnet img{height:74px}
+.spil-koebmand .spil-tegnet li{max-width:132px}
+@media(max-width:620px){.spil-koebmand .spil-tegnet{gap:14px}.spil-koebmand .spil-tegnet img{height:60px}}
+@media(max-height:640px){.spil-koebmand .spil-tegnet img{height:46px}}
