@@ -48,10 +48,10 @@
   ];
   const SKADER = VARER.filter(v => v.slags === 'skade'), RAEKKE = ['kurv', 'tag', 'garderobe', 'gulv', 'pejs', 'doer', 'rent']; // rækkefølgen, et tryk prøves i: de små først
   const ejer = v => v.id === 'egen' || har.has(v.id), fremme = v => !v.efter || har.has(v.efter), varm = () => har.has('pejs'), mangler = () => SKADER.filter(v => !har.has(v.id)).length;
-  const S = lav({ start, trin, tegn, maal, forfra });
+  const S = lav({ start, trin, tegn, maal, forfra, varmSenere: true }); // varmSenere: hulen har ingen startskærm, så de varme billeder pakkes ud ét ad gangen, mens man ser sig om
   S.saetPause = () => { S.pause = false; }; // hulen har ingen tid, så den holder aldrig pause
   let sc = 1, ox = 0, oy = 0, pan = 0, panMaks = 0, valgt = null, valgtTid = 0, fokus = null, flyv = [], glimt = {}, ark = 'askoer', traek = null;
-  let vaek = {}, skift = 1, stoev = [], draaber = [], draabeT = 0, kuldeT = 4; const masker = {};
+  const VARME = []; let vaek = {}, skift = 1, stoev = [], draaber = [], draabeT = 0, kuldeT = 4; const masker = {};
   const mig = () => S.fig[S.hvem], ven = () => S.fig[S.hvem === 'a' ? 'l' : 'a'];
   const sx = x => ox + x * sc, sy = y => oy + y * sc;
 
@@ -169,7 +169,7 @@
     if (valgt && (valgtTid -= dt) <= 0) valgt = null;
     for (const k in glimt) if ((glimt[k] -= dt * 1.6) <= 0) delete glimt[k];
     for (const k in vaek) if ((vaek[k] -= dt * 1.5) <= 0) delete vaek[k];
-    if (skift < 1) skift = Math.min(1, skift + dt * .7);
+    if (skift < 1 && S.har(VARME)) skift = Math.min(1, skift + dt * .7); // bliver koldt, til de varme billeder er hentet
     for (const f of flyv) f.t += dt * 1.9; flyv = flyv.filter(f => f.t < 1);
     for (const p of stoev) { p.t += dt * 1.25; if (p.t > 0) { p.x += p.vx * dt; p.y += p.vy * dt; } } stoev = stoev.filter(p => p.t < 1);
     // det drypper fra loftet ned i spanden, så længe taget er utæt
@@ -215,17 +215,25 @@
     c.shadowColor = 'rgba(20,10,5,.5)'; c.shadowBlur = 10 * sc; c.shadowOffsetX = 5 * sc; c.shadowOffsetY = 5 * sc; c.drawImage(kilde, ...rekt, -bred / 2, 2 * sc, bred, rekt[3] * skala); c.restore();
   }
   // Rummet i varmt lys (ild i pejsen) eller koldt: grundbilledet, de skader, der ikke er lavet, og de ting, man kan købe eller har købt.
-  function rum(c, v, a) {
+  // Når intet er på vej til at skifte, lægges rummet ned som ét færdigt billede, der kun tegnes om, når det har ændret sig. fast: 'bag' tegner det, der ligger stille,
+  // 'for' kun det, der pulserer: ting, man kan købe, og dem, der ligger oven på dem.
+  const faerdigt = document.createElement('canvas'); let bagNoegle = '';
+  function fastRum(c, v) {
+    const noegle = [v, ox, oy, sc, S.W, S.H, S.dpr, [...har].join()].join('|');
+    if (noegle !== bagNoegle) { const k = faerdigt, b = k.getContext('2d'); k.width = S.ler.width; k.height = S.ler.height; b.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); b.imageSmoothingQuality = 'medium'; rum(b, v, 1, 'bag'); bagNoegle = noegle; }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(faerdigt, 0, 0); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); rum(c, v, 1, 'for');
+  }
+  function rum(c, v, a, fast) {
     const b = B[v ? 'bund' : 'bund-kold'], e = v ? '-varm' : '-kold'; if (!b || !b.naturalWidth) return;
-    c.save(); c.globalAlpha = a; c.drawImage(b, ox, oy, MAAL.w * sc, MAAL.h * sc);
+    c.save(); if (fast !== 'for') { c.globalAlpha = a; c.drawImage(b, ox, oy, MAAL.w * sc, MAAL.h * sc);
     { const bund = sy(MAAL.h); if (bund < S.H) { const n = b.naturalHeight, k = b.naturalWidth / MAAL.w; c.drawImage(b, 0, n - 46 * k, b.naturalWidth, 46 * k, ox, bund - 1, MAAL.w * sc, S.H - bund + 1); } } // gulvet fortsætter ned under billedet
-    for (const s of SKADER) { const u = har.has(s.id) ? (vaek[s.id] || 0) : 1, f = MAAL.skader[s.id][v ? 'varm' : 'kold'], im = B[s.id + e]; if (u <= 0 || !f || !im || !im.naturalWidth) continue; c.globalAlpha = a * u; c.drawImage(im, sx(f[0]), sy(f[1]), (f[2] - f[0]) * sc, (f[3] - f[1]) * sc); }
-    for (const w of VARER) if (w.slags === 'ting' && w.id !== 'lys' && fremme(w)) { const f = (v ? MAAL.ting : MAAL.tingk)[w.id], im = B[w.id + (v ? '' : '-kold')], ej = ejer(w); if (!f || !im || !im.naturalWidth) continue; c.globalAlpha = a * (ej ? 1 : (valgt === w ? .62 : .3) + (rolig ? 0 : .06 * Math.sin(S.ur * 2.4))); c.drawImage(im, sx(f[0]), sy(f[1]), (f[2] - f[0]) * sc, (f[3] - f[1]) * sc); }
+    for (const s of SKADER) { const u = har.has(s.id) ? (vaek[s.id] || 0) : 1, f = MAAL.skader[s.id][v ? 'varm' : 'kold'], im = B[s.id + e]; if (u <= 0 || !f || !im || !im.naturalWidth) continue; c.globalAlpha = a * u; c.drawImage(im, sx(f[0]), sy(f[1]), (f[2] - f[0]) * sc, (f[3] - f[1]) * sc); } }
+    let stille = true; for (const w of VARER) if (w.slags === 'ting' && w.id !== 'lys' && fremme(w)) { const f = (v ? MAAL.ting : MAAL.tingk)[w.id], im = B[w.id + (v ? '' : '-kold')], ej = ejer(w); if (!ej) stille = false; if (fast === (stille ? 'for' : 'bag')) continue; if (!f || !im || !im.naturalWidth) continue; c.globalAlpha = a * (ej ? 1 : (valgt === w ? .62 : .3) + (rolig ? 0 : .06 * Math.sin(S.ur * 2.4))); c.drawImage(im, sx(f[0]), sy(f[1]), (f[2] - f[0]) * sc, (f[3] - f[1]) * sc); }
     c.restore();
   }
   function tegn(c) {
-    const v = varm();
-    if (v && skift < 1) { rum(c, false, 1); rum(c, true, skift * skift * (3 - 2 * skift)); } else rum(c, v, 1);
+    const v = varm(), lys = v && B.bund.naturalWidth > 0; // lys: de varme billeder er hentet
+    if (lys && skift < 1) { rum(c, false, 1); rum(c, true, skift * skift * (3 - 2 * skift)); } else if (Object.keys(vaek).length) rum(c, lys, 1); else fastRum(c, lys);
     if (fremme(VARER.find(w => w.id === 'lys'))) lyskaede(c, har.has('lys'));
     if (har.has('garderobe')) for (const w of VARER) if (w.slags === 'toej') toejPaaKnage(c, w);
     // vandet: en stribe, der løber ned ad væggen, og dråber fra loftet ned i spanden
@@ -256,11 +264,12 @@
     if (panMaks > 4) for (const [kant, ret] of [[pan > 8, -1], [pan < panMaks - 8, 1]]) if (kant) { const x = ret < 0 ? 16 : S.W - 16, y = S.H * .44, d = rolig ? 0 : Math.sin(S.ur * 3) * 3 * ret; c.save(); c.strokeStyle = 'rgba(251,248,241,.85)'; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - 6 * ret + d, y - 12); c.lineTo(x + 5 * ret + d, y); c.lineTo(x - 6 * ret + d, y + 12); c.stroke(); c.restore(); }
   }
 
-  // Der hentes kun de billeder, der kan blive brug for: er pejsen lavet, er alt i varmt lys.
-  const billeder = ['hule/bund', 'roed'], kold = !varm();
+  // Først hentes kun de billeder, der kan blive brug for: er pejsen lavet, er alt i varmt lys.
+  const kold = !varm(), billeder = ['roed'], varme = ['hule/bund']; // varme: de samme ting i varmt lys. Er pejsen kold, hentes de, når man står i hulen
   if (kold) billeder.push('hule/bund-kold');
-  for (const s of SKADER) if (!har.has(s.id)) { if (s.id !== 'pejs') billeder.push(`hule/${s.id}-varm`); if (kold) billeder.push(`hule/${s.id}-kold`); }
-  for (const n of ['taeppe', 'stol', 'billede']) { billeder.push('hule/' + n); if (kold) billeder.push(`hule/${n}-kold`); }
+  for (const s of SKADER) if (!har.has(s.id)) { if (s.id !== 'pejs') varme.push(`hule/${s.id}-varm`); if (kold) billeder.push(`hule/${s.id}-kold`); }
+  for (const n of ['taeppe', 'stol', 'billede']) { varme.push('hule/' + n); if (kold) billeder.push(`hule/${n}-kold`); }
   if (q.has('proeve')) window.huleProeve = { har, VARER, tryk: id => tryk(VARER.find(v => v.id === id)), ramt: (x, y) => { const v = ramt(x, y); return v && (v.id || v); }, sted: id => { const m = MAAL.maerke[id] ? mk(id) : midt(VARER.find(v => v.id === id)); return [sx(m[0]), sy(m[1])]; }, ae: () => ae, giv: n => { ae = n; taeller(); } };
-  S.koer(billeder).then(() => { if (Mission.til && S.tilstand === 'start' && S.boks.classList.contains('klar')) S.start(Mission.hvem); });
+  if (kold) VARME.push(...varme.map(n => n.slice(5))); else billeder.push(...varme);
+  S.koer(billeder, kold ? varme : []).then(() => { if (Mission.til && S.tilstand === 'start' && S.boks.classList.contains('klar')) S.start(Mission.hvem); });
 })();

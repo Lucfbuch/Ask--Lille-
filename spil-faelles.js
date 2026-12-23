@@ -7,6 +7,9 @@ const SpilFaelles = (() => {
   const B = {}, NYT = { askoer: 2, lilleoer: 2 }; // billeder, der er lavet om siden første udgave (næserne, 23. dec 2026)
   const hent = (navne, v = 1) => Promise.all(navne.map(n => new Promise((ok, nej) => { const i = B[n.split('/').pop()] = new Image(); i.onload = ok; i.onerror = nej; i.src = rod + n + '.webp?v=' + (NYT[n] || v); })));
 
+  // Billeder, der først skal bruges senere i missionen. De hentes, når startskærmen står der. Går det galt, prøves der én gang til, og ellers bliver billedet tomt.
+  const hentSenere = (navne, v) => Promise.all(navne.map(n => hent([n], v).catch(() => hent([n], v)).catch(() => { const k = document.createElement('canvas'); k.width = k.height = 1; B[n.split('/').pop()] = k; })));
+
   // ---------- Askør og Lilleør fra livet og op
   // Tøj til en mission: krop og arme malet om (kilde: project-files spilunivers/kilde/toej/). Aldrig hat eller hjelm: de beholder æblet på hovedet (Lucas, 23. dec 2026). Missionen henter 'toej/askoer-<navn>' og 'toej/lilleoer-<navn>' og sætter S.fig.a.toej = S.fig.l.toej = '<navn>'.
   const V_TOEJ = 2; // tæl op, når billederne i images/spil/toej/ ændres
@@ -232,8 +235,10 @@ const SpilFaelles = (() => {
     S.lyd = n => lyde[n](); S.tone = tone; // S.tone(hz, start, længde, styrke, bølge, slut-hz): en missions egne lyde
     const mus = Mission.musik(() => ac, () => stille || S.pause || S.tilstand !== 'spil'); // sp.melodi: se mission.js
     S.saetPause = p => { if (p && S.tilstand !== 'spil') return; S.pause = p; pauseP.hidden = !p; if (p) fokus($('.spil-videre')); };
+    let hentet = false, venter = null; // trykker man på Start, før billederne er hentet, går missionen i gang, så snart de er der
     S.start = hvem => {
       if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume();
+      if (!hentet) { venter = hvem; boks.classList.add('venter'); return; }
       S.hvem = hvem; S.tilstand = 'spil'; if (sp.melodi) mus.start(sp.melodi); startP.hidden = slutP.hidden = true; hud.hidden = false; boks.classList.add('koerer'); S.saetPause(false); boks.scrollIntoView({ block: 'end', behavior: 'instant' }); ler.focus({ preventScroll: true }); sp.start();
     };
     // ekstra = { aebler: 1-3, kilde: [navn, adresse] } giver æbler og "Vidste du?" med kilde og melder resultatet til kortet
@@ -255,18 +260,25 @@ const SpilFaelles = (() => {
     S.punkt = e => { const b = boks.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     const maal = () => { const b = boks.getBoundingClientRect(), gW = S.W, gH = S.H; S.W = Math.round(b.width); S.H = Math.round(b.height); S.dpr = Math.min(2, devicePixelRatio || 1); ler.width = S.W * S.dpr; ler.height = S.H * S.dpr; sp.maal(gW, gH); };
     let sidst = 0, ses = true;
+    // Et billede pakkes først ud, når det tegnes, og et stort billede kan få telefonen til at hakke. Derfor tegnes billederne usynligt ét ad gangen på startskærmen.
+    let varme = [], varmNr = 0;
+    const varm = () => { if (++varmNr % 5) return; const i = B[varme.shift()], c = ler.getContext('2d'); if (!i || !(i.naturalWidth || i.width)) return; c.setTransform(1, 0, 0, 1, 0, 0); c.save(); c.beginPath(); c.rect(0, 0, 1, 1); c.clip(); c.globalAlpha = .01; c.imageSmoothingQuality = 'medium'; c.drawImage(i, 0, 0); c.restore(); };
     const loekke = n => {
       requestAnimationFrame(loekke); const dt = Math.min(.05, (n - sidst) / 1000); sidst = n; if (!ses || S.pause || document.hidden) return;
       S.ur += dt; if (bobTid > 0) { bobTid -= dt; if (bobTid <= 0) bob.hidden = true; else bobFlyt(); }
-      S.fig.a.trin(dt); S.fig.l.trin(dt); sp.trin(dt); const c = ler.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.W, S.H); c.imageSmoothingQuality = 'medium'; sp.tegn(c);
+      if (varme.length && (S.tilstand === 'start' || sp.varmSenere)) varm(); S.fig.a.trin(dt); S.fig.l.trin(dt); sp.trin(dt); const c = ler.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.W, S.H); c.imageSmoothingQuality = 'medium'; sp.tegn(c);
     };
     // Tøj købt i hulen følger med ind i missionen (kortet sender ?toej=<navn>). Kun den valgte figur har det på, og en mission med sit eget tøj går forud.
     { const valgt = new URLSearchParams(location.search).get('toej'); if (Mission.til && TOEJ[valgt]) S.fig[Mission.hvem].toej = valgt; }
     const toejArk = () => [...new Set([S.fig.a.toej, S.fig.l.toej].filter(n => TOEJ[n]))].flatMap(n => ['toej/askoer-' + n, 'toej/lilleoer-' + n]);
-    S.koer = navne => Promise.all([hent(['askoer', 'lilleoer']), hent(navne, boks.dataset.v || 1), hent(toejArk(), V_TOEJ)]).then(() => { // data-v er v_billeder fra missionens .py
+    S.senere = navne => hentSenere(navne, boks.dataset.v || 1);
+    S.har = navne => navne.every(n => { const i = B[n]; return !!i && (i.complete ? i.naturalWidth > 0 : i instanceof HTMLCanvasElement); });
+    // senere: billeder, der først bruges et stykke inde i missionen. Spørg med S.har(['navn']), før de bliver brugt
+    S.koer = (navne, senere = []) => { Mission.forbered(boks, S.start); return Promise.all([hent(['askoer', 'lilleoer']), hent(navne, boks.dataset.v || 1), hent(toejArk(), V_TOEJ)]).then(() => { // data-v er v_billeder fra missionens .py
       maal(); sp.forfra(); new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== S.W || Math.round(b.height) !== S.H) maal(); }).observe(boks);
       new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) S.saetPause(true); }).observe(boks); boks.classList.add('klar'); Mission.klar(boks, S.start); sidst = performance.now(); requestAnimationFrame(loekke);
-    }).catch(e => { console.error(e); boks.classList.add('fejl'); });
+      varme = navne.map(n => n.split('/').pop()); S.senere(senere).then(() => { if (sp.varmSenere) varme.push(...senere.map(n => n.split('/').pop())); }); hentet = true; if (venter) { boks.classList.remove('venter'); S.start(venter); }
+    }).catch(e => { console.error(e); boks.classList.add('fejl'); }); };
     return S;
   }
   return { lav, figur, RIG, TOEJ, hent, B, clamp, lerp, glid, r, valg, rolig, sprog };

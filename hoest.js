@@ -86,13 +86,29 @@
     const py = FY + FH; c.fillStyle = moenster(c, B.graes, clamp(w / 60, .7, 1.6) * 256 / B.graes.width); c.fillRect(0, py, W, H - py);
     const bane = Math.max(26, w * .62); c.fillStyle = 'rgba(255,255,220,.07)'; for (let x = -H; x < W + H; x += bane * 2) { c.beginPath(); c.moveTo(x, py); c.lineTo(x + bane, py); c.lineTo(x + bane - (H - py) * .5, H); c.lineTo(x - (H - py) * .5, H); c.fill(); }
     g = c.createLinearGradient(0, py, 0, py + 12); g.addColorStop(0, 'rgba(40,60,20,.38)'); g.addColorStop(1, 'rgba(40,60,20,0)'); c.fillStyle = g; c.fillRect(0, py, W, 12);
+    ren.width = k.width; ren.height = k.height; ren.getContext('2d').drawImage(k, 0, 0); helMark = true;
   }
+  // Marken (halm, kornets side og kornets top) lægges ned i baggrundens lærred. Kun pletten, hvor der lige er skåret eller drysset halm, lægges om.
+  // ren er baggrunden uden korn. felter er i skærmens mål.
+  const ren = document.createElement('canvas'); let felter = [], helMark = true;
+  function laegMark() {
+    if (!helMark && !felter.length) return; const d = S.dpr, k = S.bag, c = k.getContext('2d');
+    for (const [x0, y0, x1, y1] of helMark ? [[0, 0, W, H]] : felter) {
+      const a = Math.max(0, Math.floor(x0 * d) - 1), b = Math.max(0, Math.floor(y0 * d) - 1), bw = Math.min(k.width, Math.ceil(x1 * d) + 1) - a, bh = Math.min(k.height, Math.ceil(y1 * d) + 1) - b; if (bw <= 0 || bh <= 0) continue;
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(a, b, bw, bh); c.clip(); c.drawImage(ren, 0, 0); c.setTransform(d, 0, 0, d, 0, 0); c.imageSmoothingQuality = 'medium';
+      c.drawImage(halmC, 0, FY, FW, FH); c.drawImage(kornS, 0, FY, FW, FH); c.drawImage(kornT, 0, FY - hh, FW, FH); c.restore();
+    }
+    felter = []; helMark = false;
+  }
+  const plet = (x, y, rr) => felter.push([x - rr, FY + (y - rr) * K - hh, x + rr, FY + (y + rr) * K + hh]); // et felt om et punkt på marken
   function nytGitter() {
     kol = Math.max(12, Math.round(Math.sqrt(2700 * gw / gh))); rk = Math.max(12, Math.round(2700 / kol)); celler = new Uint8Array(kol * rk); skaaret = 0; antal = 0;
     // omkring vognen er der høstet i forvejen, så man kan se, hvor man læsser af. Det tæller ikke med
     for (let j = 0; j < rk; j++) for (let i = 0; i < kol; i++) { const x = (i + .5) / kol * gw, y = (j + .5) / rk * gh; if (y > gh - 1.05 * w && x > ux - 1.5 * w && x < ux + 2.5 * w) celler[j * kol + i] = 2; else antal++; }
   }
+  let markMaal = ''; // sat, når marken er bygget og ikke rørt endnu
   function bygKorn() {
+    const maalNu = [W, H, S.dpr, skaaret, kol, rk].join(); if (markMaal === maalNu) return; markMaal = skaaret ? '' : maalNu; helMark = true;
     dq = Math.min(S.dpr, Math.sqrt(2.6e6 / (FW * FH))); const bw = Math.ceil(FW * dq), bh = Math.ceil(FH * dq), ps = 8 * u * TEX / B.korn.width;
     const ny = () => { const k = document.createElement('canvas'); k.width = bw; k.height = bh; return k; };
     kornT = ny(); kornS = ny(); halmC = ny();
@@ -102,8 +118,9 @@
   }
   // Skærebordet er et aflangt felt foran mejetærskeren. Kornet under det forsvinder, og cellerne tælles
   function skaer(cx, cy, a) {
-    const hl = 1.35 * u, hb = 3.3 * u;
+    const hl = 1.35 * u, hb = 3.3 * u; markMaal = '';
     for (const k of [kornT, kornS]) { const c = k.getContext('2d'); c.setTransform(dq, 0, 0, dq * K, 0, 0); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.translate(cx, cy); c.rotate(a); c.fillRect(-hl, -hb, hl * 2, hb * 2); }
+    plet(cx, cy, Math.hypot(hl, hb));
     const co = Math.cos(a), si = Math.sin(a), rr = Math.hypot(hl, hb), cw = gw / kol, ch = gh / rk, i0 = Math.max(0, Math.floor((cx - rr) / cw)), i1 = Math.min(kol - 1, Math.floor((cx + rr) / cw)), j0 = Math.max(0, Math.floor((cy - rr) / ch)), j1 = Math.min(rk - 1, Math.floor((cy + rr) / ch)); let ny = 0;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { if (celler[j * kol + i]) continue; const dx = (i + .5) * cw - cx, dy = (j + .5) * ch - cy; if (Math.abs(dx * co + dy * si) <= hl + cw * .5 && Math.abs(-dx * si + dy * co) <= hb + cw * .3) { celler[j * kol + i] = 1; ny++; } }
     return ny;
@@ -171,7 +188,7 @@
         if (Math.abs(snur) > 2.4 * TAU && !sagt.oer) { sagt.oer = 1; S.fig[foerer()].oer = 2.4; S.lyd('oer'); sig(t.oer, true, 2.6); }
       }
       const p = pct(); if (p >= 50 && !sagt.halv) { sagt.halv = 1; sig(t.halv); } if (p >= 88 && p < 100 && !sagt.snart) { sagt.snart = sig(t.snart) ? 1 : 0; }
-      if (!faerge && TID - tid > 9) { faerge = { x: -.12 }; S.lyd('horn'); } if (faerge && faerge.x > .3 && !sagt.faerge) sagt.faerge = sig(t.faerge) ? 1 : 0;
+      if (!faerge && TID - tid > 9 && S.har(['faerge'])) { faerge = { x: -.12 }; S.lyd('horn'); } if (faerge && faerge.x > .3 && !sagt.faerge) sagt.faerge = sig(t.faerge) ? 1 : 0;
       if (p >= 100 || tid <= 0) { tid = Math.max(0, tid); S.tilstand = 'slutter'; efter = p >= 100 ? 1.4 : 2.3; if (p < 100) { uvejr = 1; lyn = 1; torden(1); } S.lyd(p >= 100 ? 'stor' : 'slut'); S.fig.a.jubel(true, 1.4); S.fig.l.jubel(true, 1.4); }
     } else if (S.tilstand === 'slutter') { m.v = lerp(m.v, 0, Math.min(1, dt * 6)); if ((efter -= dt) < 0) faerdig(); }
     if (faerge) faerge.x += dt / 70; lyn = Math.max(0, lyn - dt * 2.6);
@@ -193,7 +210,7 @@
     sporL += m.v * dt; if (sporL < .32 * u) return; sporL = 0;
     const c = halmC.getContext('2d'), fx = Math.cos(m.a), fy = Math.sin(m.a); c.setTransform(dq, 0, 0, dq * K, 0, 0);
     for (const si of [-1.55, 1.55]) { c.fillStyle = 'rgba(96,70,26,.16)'; c.beginPath(); c.arc(m.x + .9 * u * fx + fy * si * u, m.y + .9 * u * fy - fx * si * u, .42 * u, 0, 7); c.fill(); }
-    const bx = m.x - 4.3 * u * fx, by = m.y - 4.3 * u * fy; for (let i = 0; i < 3; i++) { const a = r(0, 3.2), x = bx + r(-.9, .9) * u, y = by + r(-.9, .9) * u; c.fillStyle = valg(['rgba(246,226,160,.62)', 'rgba(232,206,134,.58)', 'rgba(206,176,104,.5)']); c.beginPath(); c.ellipse(x, y, r(.5, 1.0) * u, r(.14, .24) * u, a, 0, 7); c.fill(); }
+    const bx = m.x - 4.3 * u * fx, by = m.y - 4.3 * u * fy; plet(m.x + .9 * u * fx, m.y + .9 * u * fy, 2.2 * u); plet(bx, by, 2.4 * u); for (let i = 0; i < 3; i++) { const a = r(0, 3.2), x = bx + r(-.9, .9) * u, y = by + r(-.9, .9) * u; c.fillStyle = valg(['rgba(246,226,160,.62)', 'rgba(232,206,134,.58)', 'rgba(206,176,104,.5)']); c.beginPath(); c.ellipse(x, y, r(.5, 1.0) * u, r(.14, .24) * u, a, 0, 7); c.fill(); }
     if (!rolig) for (let i = 0; i < 2; i++) stoev.push({ x: sx(bx) + r(-1, 1) * u, y: sy(by) - 1.6 * u, vx: -fx * r(.5, 2) * u + r(-1, 1) * u, vy: -r(1, 3) * u, t: 0, liv: r(.6, 1.1), s: r(.5, 1.1) });
   }
   // Mejetærskeren kører selv det sidste stykke hen til vognen, svinger sneglen ud og tømmer tanken
@@ -216,7 +233,7 @@
   // et punkt på mejetærskeren (frem, til venstre, op, i meter) på skærmen
   const paa = (f, v, op) => { const co = Math.cos(m.a), si = Math.sin(m.a); return [sx(m.x + (f * co + v * si) * u), sy(m.y + (f * si - v * co) * u) - op * u * CZ]; };
   function tegnMej(c) {
-    const x = sx(m.x), y = sy(m.y), toemmer = m.laes && m.laes.fase === 'toem', ryst = !rolig && S.tilstand === 'spil' && !S.pause && m.v > 2 ? Math.sin(S.ur * 34) * u * .03 : 0;
+    const x = sx(m.x), y = sy(m.y), toemmer = m.laes && m.laes.fase === 'toem' && S.har(['mejtoem']), ryst = !rolig && S.tilstand === 'spil' && !S.pause && m.v > 2 ? Math.sin(S.ur * 34) * u * .03 : 0;
     if (toemmer) c.drawImage(B.mejtoem, x - 10.2 * u, y + .2615 * u - 10.2 * u, 20.4 * u, 20.4 * u);
     else { const i = ((Math.round(-m.a / TAU * 32) % 32) + 32) % 32; c.drawImage(B.mej, (i % 8) * 256, (i >> 3) * 256, 256, 256, x - 6.8 * u, y - .964 * u - 6.8 * u + ryst, 13.6 * u, 13.6 * u); }
     // kornet i tanken vokser, til den er fuld
@@ -252,8 +269,7 @@
   function tegn(c) {
     // færgen sejler forbi ude ved Lindholm
     if (faerge && faerge.x < 1.15) { const fh = clamp(BH * .3, 26, 54), fb = fh * B.faerge.width / B.faerge.height, x = faerge.x * W, y = hz + (BH - hz) * .46; c.drawImage(B.faerge, x - fb / 2, y - fh * .94, fb, fh); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - fb * .5, y - 1); c.lineTo(x - fb * 1.25, y); c.stroke(); }
-    if (!kornT) return;
-    c.drawImage(halmC, 0, FY, FW, FH); c.drawImage(kornS, 0, FY, FW, FH); c.drawImage(kornT, 0, FY - hh, FW, FH);
+    if (!kornT) return; laegMark();
     // her læsser man af: en ring på jorden, og små pile, når tanken er fuld
     if (S.tilstand === 'spil' && !m.laes && vogn.fase === 'her' && (fuld || tank > TANK * .5)) {
       const x = sx(ux), y = sy(uy), p = rolig ? .5 : (S.ur * 1.2) % 1; c.lineWidth = fuld ? 3 : 2;
@@ -297,5 +313,5 @@
   const TAST = { ArrowLeft: 'v', ArrowRight: 'h', ArrowUp: 'o', ArrowDown: 'n', a: 'v', d: 'h', w: 'o', s: 'n' };
   addEventListener('keydown', e => { const q = TAST[e.key]; if (!q || S.tilstand !== 'spil' || e.metaKey || e.ctrlKey || e.altKey) return; taster.add(q); e.preventDefault(); });
   addEventListener('keyup', e => { const q = TAST[e.key]; if (q) taster.delete(q); }); addEventListener('blur', () => taster.clear());
-  S.koer(['hoest/mej', 'hoest/mejtoem', 'hoest/vogn', 'hoest/vognkorn', 'hoest/dyr', 'hoest/korn', 'hoest/stub', 'hoest/graes', 'hoest/siv', 'hoest/oe', 'hoest/faerge']);
+  S.koer(['hoest/mej', 'hoest/vogn', 'hoest/vognkorn', 'hoest/dyr', 'hoest/korn', 'hoest/stub', 'hoest/graes', 'hoest/siv', 'hoest/oe'], ['hoest/mejtoem', 'hoest/faerge']);
 })();

@@ -21,9 +21,9 @@ const Mission = (() => {
     else if (type === 'luk') location.href = 'univers.html';
   }
 
-  // Kaldes, når missionen er hentet. start(hvem) sætter missionen i gang.
-  function klar(b, start) {
-    boks = b; navn = b.dataset.mission || '';
+  // Kaldes, så snart missionens kode kører: panelet får universets knapper med det samme, også mens billederne hentes. start(hvem) sætter missionen i gang.
+  function forbered(b, start) {
+    if (boks) return; boks = b; navn = b.dataset.mission || '';
     if (til) {
       const valg = b.querySelector('.spil-valg'), sp = b.querySelector('.spil-hvem');
       if (valg) { const k = el('button', 'spil-knap spil-startknap', t.start); k.type = 'button'; k.onclick = () => start(hvem); valg.replaceWith(k); if (sp) sp.remove(); }
@@ -32,9 +32,10 @@ const Mission = (() => {
       // på slutskærmen er vejen tilbage til kortet det vigtigste
       const slut = b.querySelector('.spil-slut'), igen = slut && slut.querySelector('.spil-igen'), kort = slut && slut.querySelector('.spil-tilkort');
       if (igen && kort) { igen.textContent = t.igen; igen.classList.add('lys'); kort.className = 'spil-knap spil-tilkort'; igen.after(kort); const lev = slut.querySelector('.spil-raekke'); if (lev && kort.parentNode !== lev) lev.append(kort); }
-      send('klar');
     }
   }
+  // Kaldes, når missionen er hentet
+  function klar(b, start) { forbered(b, start); send('klar'); }
 
   // Slutskærmen: 1 til 3 æbler og en "Vidste du?" med kilde. kilde = [navn, adresse].
   function slut({ aebler, fakta, kilde }) {
@@ -76,5 +77,5 @@ const Mission = (() => {
     };
   }
 
-  return { til, hvem, lyd: q.get('lyd') !== '0', sprog, navn: NAVN[sprog] || NAVN.da, tekst: t, klar, slut, send, musik };
+  return { til, hvem, lyd: q.get('lyd') !== '0', sprog, navn: NAVN[sprog] || NAVN.da, tekst: t, forbered, klar, slut, send, musik };
 })();

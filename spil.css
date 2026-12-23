@@ -79,6 +79,9 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 @media(max-height:640px){.vaet-tegning{display:none}.spil-hav .spil-regler img{height:34px}.spil-alle{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span,.uni-stor{transition:none}}
 @media print{.uni{display:none}}
+/* Der er trykket på Start, før billederne er hentet: missionen går selv i gang om lidt */
+.spil.venter .spil-start .spil-knap{opacity:.7;cursor:progress}
+
 /* Universet: en mission åbnet fra kortet (mission.js sætter i-univers på html) fylder hele rammen uden menu og bund */
 html.i-univers,html.i-univers body{height:100%;margin:0;padding:0;overflow:hidden;background:#16303D}
 html.i-univers body>:not(main){display:none!important}

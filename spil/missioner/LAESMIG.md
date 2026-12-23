@@ -51,7 +51,7 @@ Det får man fra `S`: `S.W`, `S.H`, `S.ur`, `S.tilstand` (`start`, `spil`, `slut
 
 - **Tryk og taster** lytter missionen selv på: `S.ler.addEventListener('pointerdown', e => { const [x, y] = S.punkt(e); ... })` og `addEventListener('keydown', ...)`. Tjek `S.tilstand === 'spil' && !S.pause` først. Alt skal kunne klares med én finger og med tastaturet.
 - **Lyde**: de faste hedder `find`, `stor`, `bump`, `kast`, `ram`, `tik`, `sten`, `slut`. Egne lyde laves med `S.tone(hz, start, længde, styrke, bølge, slutHz)`, fx `S.tone(1320, 0, .5, .05)` for et ding. De følger selv lydknappen.
-- **Billeder**: `S.koer([...])` henter dem med `?v=` fra `v_billeder`. Billeder, der først skal bruges senere, kan hentes i baggrunden med `SpilFaelles.hent([...], S.boks.dataset.v)`; de ligger så i `B` under filnavnet.
+- **Billeder**: `S.koer([...])` henter dem med `?v=` fra `v_billeder`. Billeder, der først skal bruges senere, gives som liste nummer to: `S.koer([...], ['navn/senere'])`. De hentes efter startskærmen og ligger så i `B` under filnavnet; spørg med `S.har(['senere'])`, før de bruges.
 - **Tekst i billedet**: `S.boble` er den eneste tekstboble. Lucas bryder sig ikke om tekstbokse, så brug den sparsomt, og tegn hellere det, der skal siges, som billeder på lærredet.
 
 Missionen slutter med:
