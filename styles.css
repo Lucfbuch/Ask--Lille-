@@ -1035,13 +1035,33 @@ section:has(>.gren)>.wrap{position:relative;z-index:1}
 #vv-stiknap{border-style:dashed;display:inline-flex;align-items:center;gap:9px}
 #vv-stiknap::before{content:"";width:22px;height:0;border-top:2.5px dashed currentColor;flex-shrink:0}
 #vv-stiknap.aktiv{border-style:solid}
-@media(min-width:901px){:is(#vejviser,#kort) #vv-stiknap{margin-top:10px}}
+@media(min-width:901px){:is(#vejviser,#kort) .vv-lag{margin-top:10px}}
+
+/* ===== Vejviser: "Offentlige toiletter" er også et lag: tre blå toiletskilte på kortet, ingen rute ===== */
+.vv-lag{display:flex;flex-wrap:wrap;gap:10px}
+#vv-wcknap{display:inline-flex;align-items:center;gap:9px}
+#vv-wcknap svg{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+.vv-wcer{position:absolute;inset:0;margin:0;padding:0;list-style:none;visibility:hidden;pointer-events:none}
+.vv-wcer.vis{visibility:visible}
+.vv-wc{--s:34px;--p:7px;position:absolute;width:var(--s);height:var(--s);margin:0;transform:translate(-50%,calc(-100% - var(--p)));opacity:0}
+.vv-wcer.vis .vv-wc{opacity:1;transition:opacity .3s ease}
+.vv-wcer.vis .vv-wc:nth-child(2){transition-delay:.12s}
+.vv-wcer.vis .vv-wc:nth-child(3){transition-delay:.24s}
+.vv-wc svg{position:relative;display:block;box-sizing:border-box;width:100%;height:100%;padding:6px;border-radius:7px;background:var(--hav);border:2px solid #fff;fill:#fff;box-shadow:0 2px 8px rgba(20,51,60,.35)}
+.vv-wc::after{content:"";position:absolute;left:50%;top:calc(100% - 2px);margin-left:-7px;border:7px solid transparent;border-top:9px solid var(--hav);border-bottom:0}
+.vv-wc span{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);background:#fff;color:var(--hav);font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;padding:4px 9px;border-radius:5px;box-shadow:0 2px 8px rgba(20,51,60,.2)}
+/* Kirken ligger lige under købmanden: skiltet hænger nedad, så de to ikke dækker hinanden */
+.vv-wc--kirke{transform:translate(-50%,var(--p))}
+.vv-wc--kirke::after{top:auto;bottom:calc(100% - 2px);border:7px solid transparent;border-bottom:9px solid var(--hav);border-top:0}
+@media(max-width:620px){.vv-wc{--s:30px}.vv-wc span{font-size:14px;padding:3px 8px}}
+@media(prefers-reduced-motion:reduce){.vv-wcer.vis .vv-wc{transition:none}}
 
 /* ===== Vejviser på mobil: målene i én vandret række lige under kortet, så kort og knapper ses samtidig ===== */
 @media(max-width:900px){
   .vv-knapper{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:-24px;margin-right:-24px;padding:2px 24px 4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
   .vv-knapper::-webkit-scrollbar{display:none}
   .vv-knap{flex-shrink:0;scroll-snap-align:start;white-space:nowrap}
+  .vv-lag{display:contents}
   .vv-kort{max-height:56svh;width:min(100%,calc(56svh * 1258 / 1463));margin-left:auto;margin-right:auto}
 }
 
