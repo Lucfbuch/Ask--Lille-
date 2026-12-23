@@ -2413,3 +2413,23 @@ section:has(>.wrap>.bogreol) .gren{display:none}
   .h-sub .hop-r:has(a:nth-child(7)) a{padding-top:10px;padding-bottom:10px}
   .h-sub .hop-r:has(a:nth-child(7)) a::after{top:15px}
 }
+
+/* Siden om Lucas: sådan startede det (opslaget fra juli og plads til det næste) */
+.lucas-start{padding:56px 0 84px;border-top:1px solid rgba(120,90,50,.18)}
+.mag .lucas-start h2{font-size:34px;margin:0 0 10px;max-width:none}
+.lucas-start-ind{font-size:18px;line-height:1.6;color:#3A4A4E;max-width:62ch;margin-bottom:34px}
+.lucas-opslag{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.lucas-opslag figure,.lucas-flise{margin:0 0 18px;aspect-ratio:16/9;overflow:hidden;background:#E8E0D0}
+.lucas-opslag img{display:block;width:100%;height:100%;object-fit:cover}
+.lucas-flise{display:flex;align-items:center;justify-content:center;background:#21352B;color:#F5EFE4;position:relative}
+.lucas-flise span{font-family:'Fraunces','Source Serif 4',Georgia,serif;font-size:clamp(26px,3vw,40px);font-style:italic;text-align:center;padding:0 20px}
+.lucas-dato{font-size:15px;color:#3A4A4E;margin-bottom:6px}
+.lucas-dato b{font-weight:600;color:#3F6A4C;margin-right:10px}
+.mag .lucas-opslag h3{font-family:'Source Serif 4',Georgia,serif;font-size:24px;line-height:1.25;margin:0 0 10px}
+.lucas-opslag article p,.lucas-opslag blockquote p{font-size:17.5px;line-height:1.6;color:#3A4A4E}
+.lucas-opslag blockquote{margin:0;padding-left:16px;border-left:2px solid #3F6A4C}
+.lucas-opslag .lucas-kilde{font-size:14px;margin-top:10px}
+.lucas-opslag .lucas-dato{font-size:15px}
+.lucas-se{margin-top:10px}
+.lucas-se a{font-weight:600;color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:4px}
+@media(max-width:760px){.lucas-start{padding:40px 0 56px}.mag .lucas-start h2{font-size:27px}.lucas-opslag{grid-template-columns:1fr;gap:40px}}
