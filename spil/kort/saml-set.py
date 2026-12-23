@@ -152,6 +152,8 @@ for t in ud['ting']:
     if t['slags'] == 'container' and t['p'] == [-616.9, -1422.3]: t['lukket'] = True
     if t['slags'] == 'bassin' and t.get('p') == [1130.5, 784.4]: t['farve'] = '#262b2e'  # sort drikkekar
     if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
+for v in ud['veje_ny']:
+    if v['p'][0] == [-40.5, -122.5]: v['p'][0] = [-37.5, -124.6]  # indkørslen begynder midt på vejen, ikke i hækken
 for nr in ('72', '73', '297'): ud['huse'].get(nr, {}).pop('terrasse', None)  # 72 og 73 har fået målte terrasser, og 297 har ingen
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
