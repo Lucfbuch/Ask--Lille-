@@ -85,7 +85,7 @@ const SpilFaelles = (() => {
         [0, 1].forEach(i => { const op = Math.max(0, i ? -si : si), sd = i ? -1 : 1; M.f[i] = [co * sd * ret * 12 * u * (i ? -1 : 1), op * (52 + 30 * loeb) * u, op * .2 * ret * sd * u];
           const sv = (i ? si : -si) * u; M.h[i] = [lerp(rx + 8, 96, loeb) + sv * 16, lerp(ry - 24 - Math.max(0, sv) * 78, 196 - sv * 74, loeb)]; });
       }
-      if (g.hold) { const sdr = 1; M.h[sdr] = [-26, -338]; M.aab[sdr] = 1; M.rh += .03; } // den ene hånd holder på æblet
+      if (g.hold) { const sdr = 1; M.h[sdr] = [-8, -392]; M.aab[sdr] = 1; M.rh += .03; } // den ene hånd holder på æblet
       if (g.vink > 0) { const i = navn === 'l' ? 0 : 1; M.h[i] = [132 + Math.sin(t * 9.5) * 44, -196 - Math.abs(Math.sin(t * 9.5)) * 14]; M.aab[i] = 1; M.rk += (i ? .03 : -.03); M.rh += (i ? -.04 : .04) + Math.sin(t * 9.5) * .012; M.px += i ? 8 : -8; }
       if (g.kast > 0) { const u = 1 - g.kast, op = u < .3 ? -glid(u / .3) * .5 : Math.sin(Math.min(1, (u - .3) * 1.9) * Math.PI); M.h[0] = [lerp(rx, 170, Math.max(0, op)) - Math.min(0, op) * 60, lerp(ry, -170, Math.max(0, op)) - Math.min(0, op) * -40]; M.rk += op * .07; M.aab[0] = op > .5 ? 1 : 0; M.h[1] = [rx + 40 * Math.abs(op), ry - 50 * Math.abs(op)]; }
       if (g.gysT > 0) { M.rk -= .07; M.py -= 12; M.h[0] = [122, -92]; M.h[1] = [112, -120]; M.aab = [1, 1]; M.f[1] = [14, 34, .22]; M.rh -= .04; }
@@ -112,13 +112,13 @@ const SpilFaelles = (() => {
       [0, 1].forEach(i => { const h = P.h[i], f = P.f[i]; h.id = 'h' + i; f.id = 'f' + i; const hk = klip || g.gysT > 0 ? 300 : 190, hd = klip || g.gysT > 0 ? 19 : 15; fj(h, 0, M.h[i][0], hk, hd); fj(h, 1, M.h[i][1], hk, hd); fj(f, 0, M.f[i][0], 380, 26); fj(f, 1, M.f[i][1], 380, 26); fj(f, 2, M.f[i][2], 300, 22); P.aab[i] = M.aab[i]; });
     }
     // En arm som en bøjelig slange: billedet skæres i skiver langs armen og lægges ud ad en bane skulder-albue-hånd med rund albue
-    function armLed(i, T) {
+    function armLed(i, T, kun) { // kun: 'for' tegner kun hånden og ærmets kant (når resten af armen ligger bag hovedet)
       const { sx, sy, arm, sp, k0, H } = L, spejl = i === 1, sk = T(spejl ? sp - sx : sx, sy), S0 = [spejl ? sp - sk[0] : sk[0], sk[1]];
       let hx, hy; const gr = g.greb && g.sted && g.greb[i];
       if (gr) { const [x, y, s] = g.sted, dx = (gr[0] - x) / s, dy = (gr[1] - y) / s + g.hop, co = Math.cos(-g.laen), si = Math.sin(-g.laen), fx = R.akse + dx * co - dy * si, fy = R.hofte + dx * si + dy * co; const o = g['gr' + i] || (g['gr' + i] = { x: fx, y: fy }); o.x = lerp(o.x, fx, .5); o.y = lerp(o.y, fy, .5); hx = spejl ? sp - o.x : o.x; hy = o.y; }
       else { g['gr' + i] = null; hx = S0[0] + P.h[i][0]; hy = S0[1] + P.h[i][1]; }
       // skulderen følger hånden lidt op
-      const loeft = clamp((S0[1] - hy) / arm, 0, 1) * 16, S = [S0[0], S0[1] - loeft]; let dx = hx - S[0], dy = hy - S[1], d = Math.hypot(dx, dy) || 1; const maxl = arm * (gr ? 1.3 : 1.1);
+      const loeft = clamp((S0[1] - hy) / arm, 0, 1) * 16, S = [S0[0], S0[1] - loeft]; let dx = hx - S[0], dy = hy - S[1], d = Math.hypot(dx, dy) || 1; const maxl = arm * (gr || g.hold && i === 1 ? 1.3 : 1.1);
       if (d > maxl) { dx *= maxl / d; dy *= maxl / d; d = maxl; }
       const str = Math.max(1, d / arm), l1 = L.over * str, l2 = (arm - L.over) * str, dd = clamp(d, Math.abs(l1 - l2) + 2, l1 + l2), a = (l1 * l1 - l2 * l2 + dd * dd) / (2 * dd), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), ux = dx / d, uy = dy / d;
       const E1 = [S[0] + ux * a - uy * h, S[1] + uy * a + ux * h], E2 = [S[0] + ux * a + uy * h, S[1] + uy * a - ux * h], sc = e => e[0] * .5 + e[1]; // albuen vil udad og nedad
@@ -130,9 +130,10 @@ const SpilFaelles = (() => {
       const paa = u => { const s2 = u / arm * tot; let k = 1; while (k < pk.length - 1 && ln[k] < s2) k++; const a0 = pk[k - 1], b0 = pk[k], q = (s2 - ln[k - 1]) / (ln[k] - ln[k - 1] || 1); return [lerp(a0[0], b0[0], q), lerp(a0[1], b0[1], q), Math.atan2(b0[1] - a0[1], b0[0] - a0[0])]; };
       const cr = Math.cos(k0), sr = Math.sin(k0), aaben = P.aab[i] > .5, slut = aaben ? H.aerme : .74, N = 13;
       c.save(); if (spejl) { c.translate(sp, 0); c.scale(-1, 1); }
-      if (aaben) { const [wx, wy, wv] = paa(arm * (H.aerme - .05)); c.save(); c.translate(wx, wy); c.rotate(wv - H.ret * (H.spejl ? -1 : 1) + (H.spejl ? Math.PI : 0)); if (H.spejl) c.scale(-1, 1); c.rotate(0); c.translate(-H.led[0], -H.led[1]); c.beginPath(); H.form.forEach((q, k) => k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.clip(); const [x, y, w, hh, X, Y] = R.lag.vink; c.drawImage(B[ark], x, y, w, hh, X, Y, w * 2, hh * 2); c.restore(); }
+      if (aaben && kun !== 'bag') { const [wx, wy, wv] = paa(arm * (H.aerme - .05)); c.save(); c.translate(wx, wy); c.rotate(wv - H.ret * (H.spejl ? -1 : 1) + (H.spejl ? Math.PI : 0)); if (H.spejl) c.scale(-1, 1); c.rotate(0); c.translate(-H.led[0], -H.led[1]); c.beginPath(); H.form.forEach((q, k) => k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.clip(); const [x, y, w, hh, X, Y] = R.lag.vink; c.drawImage(B[ark], x, y, w, hh, X, Y, w * 2, hh * 2); c.restore(); }
       let forrige = null;
       for (let k = 0; k <= N; k++) {
+        if (kun === 'for' && k < N - 1) { forrige = paa(k / N * slut * arm)[2]; continue; }
         const u0 = k / N * slut * arm, u1 = (k + 1) / N * slut * arm, sidste = k === N, um = sidste ? u0 : (u0 + u1) / 2, [x, y, v] = paa(Math.min(um, arm * (aaben ? H.aerme : 1)));
         const dv = forrige === null ? 0 : Math.abs(Math.atan2(Math.sin(v - forrige), Math.cos(v - forrige))), ov = 2 + 70 * dv; forrige = v;
         c.save(); c.translate(x, y); c.rotate(v); c.scale(str, 1); c.beginPath();
@@ -153,9 +154,11 @@ const SpilFaelles = (() => {
     function tegnLed(del) {
       const aand = rolig ? 0 : Math.sin(g.tid * 2.1) * 4.5, bx = R.akse + P.px, by = R.hofte + P.py, co = Math.cos(P.rk), si = Math.sin(P.rk), kx = 1 + P.sq, ky = 1 - P.sq * 1.4;
       const T = (x, y) => { const dx = (x - R.akse) * kx, dy = (y - R.hofte) * ky; return [bx + dx * co - dy * si, by + dx * si + dy * co]; };
+      const holdBag = g.hold && !del && !(g.greb && g.greb[1]) && !klip && g.gysT <= 0 && P.h[1][1] < -250; // holder på æblet: armen går bag om hovedet, kun hånden ligger foran
       const ind = f => { c.save(); c.translate(bx, by); c.rotate(P.rk); c.scale(kx, ky); c.translate(-R.akse, -R.hofte); f(); c.restore(); };
       if (del !== 'arme') {
         if (g.ben) { benLed(0); benLed(1); }
+        if (holdBag) { c.save(); c.translate(0, -aand * .8); armLed(1, T, 'bag'); c.restore(); }
         ind(() => {
           c.save(); c.translate(g.ix * 7, -aand + g.iy * 4);
           om(...R.hals, g.hoved + P.rh + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); });
@@ -164,7 +167,7 @@ const SpilFaelles = (() => {
           if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 - P.rk * .8 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n));
         });
       }
-      if (del !== 'krop') { c.save(); c.translate(0, -aand * .8); armLed(0, T); armLed(1, T); c.restore(); }
+      if (del !== 'krop') { c.save(); c.translate(0, -aand * .8); armLed(0, T); armLed(1, T, holdBag ? 'for' : undefined); c.restore(); }
     }
     g.jubel = (stor = false, t = .7) => { g.glad = t; g.stor = stor; if (g.led) { if (!klip || klip.n !== 'jubel' || stor && !klip.stor || !g.hop && klip.t > .5) g.spil('jubel', { stor, sat: g.hop > 0 }); return; } if (!rolig && !g.hop) g.hopv = stor ? 900 : 560; };
     g.gys = (t = .7) => { g.gysT = t; if (!rolig && !g.hop) g.hopv = 430; }; // et lille sæt: store øjne og åben mund
@@ -223,7 +226,7 @@ const SpilFaelles = (() => {
   // ---------- Rammen om et spil: paneler, pause, mål og uret
   function lav(sp) {
     const boks = document.querySelector('.spil'), $ = q => boks.querySelector(q), [bag, ler] = boks.querySelectorAll('canvas');
-    const S = { boks, $, bag, ler, W: 0, H: 0, dpr: 1, ur: 0, tilstand: 'start', pause: false, hvem: 'a', fig: { a: figur('a'), l: figur('l') } };
+    const S = { boks, $, bag, ler, W: 0, H: 0, dpr: 1, ur: 0, tilstand: 'start', pause: false, hvem: 'a', fig: { a: figur('a'), l: figur('l') } }; S.fig.a.led = S.fig.l.led = true; // levende led i alle missioner (dec 2026)
     const t = { da: ['Slå lyden til', 'Slå lyden fra'], en: ['Turn sound on', 'Turn sound off'], de: ['Ton einschalten', 'Ton ausschalten'] }[sprog] || ['', ''], hud = $('.spil-hud'), startP = $('.spil-start'), slutP = $('.spil-slut'), pauseP = $('.spil-pause'), lydK = $('.spil-lyd');
     const fokus = el => el.focus({ preventScroll: true, focusVisible: false });
     S.lyd = n => lyde[n](); S.tone = tone; // S.tone(hz, start, længde, styrke, bølge, slut-hz): en missions egne lyde
