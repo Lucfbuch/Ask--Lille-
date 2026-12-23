@@ -95,3 +95,20 @@ button.spil-alle{border:0;background:none;cursor:pointer}
 @media(max-width:620px){.spil-aebler img{width:48px;height:48px}.spil-panel p.spil-vidste{font-size:15px;margin-top:10px;padding-top:10px}.spil-regler.spil-tegnet{gap:10px}.spil-regler.spil-tegnet img{height:46px}}
 @media(max-height:640px){.spil-aebler{margin:6px 0 0}.spil-aebler img{width:42px;height:42px}.spil-startknap{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.spil-aebler img{animation:none!important}}
+/* Overskrifter i panelerne må fylde hele bredden. Liggende telefon i universet: start- og slutskærmen skal kunne være der */
+.spil-panel :is(h1,h2){max-width:none}
+@media(max-height:480px){
+html.i-univers .spil-panel{top:8px;padding:10px 20px 12px;width:min(600px,calc(100% - 24px));max-height:calc(100% - 16px);overflow-y:auto}
+html.i-univers .spil-panel :is(h1,h2){font-size:24px}
+html.i-univers .spil-panel p{font-size:15px;margin-top:2px}
+html.i-univers .spil-regler.spil-tegnet{margin-top:6px;gap:26px}
+html.i-univers .spil-regler.spil-tegnet li{flex-direction:row;align-items:center;gap:8px;max-width:170px;text-align:left;font-size:14px}
+html.i-univers .spil-regler.spil-tegnet img{height:34px}
+html.i-univers .spil-startknap{margin-top:8px;min-height:46px}
+html.i-univers .spil-panel p.spil-smaa{margin-top:6px;font-size:14px}
+html.i-univers .spil-alle,html.i-univers .spil-tilkort{margin-top:2px;padding:3px 4px}
+html.i-univers .spil-aebler img{width:34px;height:34px}
+html.i-univers .spil-panel p.spil-vidste{margin-top:6px;padding-top:6px;font-size:14px}
+html.i-univers .spil-vidste b,html.i-univers .spil-kilde{display:inline;margin:0}html.i-univers .spil-kilde{margin-left:.35em}
+html.i-univers .spil-raekke{margin-top:8px}
+html.i-univers .spil-raekke .spil-knap{min-height:44px;padding:8px 18px}}

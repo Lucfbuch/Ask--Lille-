@@ -12,9 +12,9 @@
 .sh-side .sh-dok{left:auto;top:0;width:var(--dok,330px);height:auto;padding:16px 16px 18px;gap:12px;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
 .sh-side.koerer .spil-hud{right:calc(var(--dok,330px) + 16px)}
 /* Slutskærmen lægger sig, hvor panelet var, så man stadig kan se sit hus */
-.spil-sommerhus .spil-slut{left:0;top:auto;bottom:0;transform:none;width:100%;min-height:var(--dok,300px);padding:18px 20px 18px;border-radius:0;box-shadow:0 -3px 16px rgba(20,41,20,.22);animation:sh-ind .3s ease-out;z-index:2;display:flex;flex-direction:column;justify-content:center}
-.spil-sommerhus .spil-slut[hidden]{display:none}
-.sh-side .spil-slut{left:auto;right:0;top:0;width:var(--dok,330px);min-height:0;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
+.spil.spil-sommerhus .spil-slut{left:0;top:auto;bottom:0;transform:none;width:100%;min-height:var(--dok,300px);padding:18px 20px 18px;border-radius:0;box-shadow:0 -3px 16px rgba(20,41,20,.22);animation:sh-ind .3s ease-out;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.spil.spil-sommerhus .spil-slut[hidden]{display:none}
+.spil.sh-side .spil-slut{left:auto;right:0;top:0;width:var(--dok,330px);min-height:0;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
 @keyframes sh-ind{from{opacity:0}to{opacity:1}}
 .sh-faner{display:flex;justify-content:space-between;gap:4px}
 .sh-fane{position:relative;flex:0 1 46px;aspect-ratio:1;min-width:0;padding:0;border:2px solid #D9CDB4;border-radius:50%;background:#EFE6D3;color:#21352B;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}
@@ -39,5 +39,5 @@
 @media(max-height:460px){.sh-side .sh-dok{padding:10px 12px;gap:7px}.sh-side .sh-valg{gap:6px 8px}.sh-brik{font-size:12.5px;gap:2px}.sh-titel{font-size:18px}.sh-hoved{min-height:32px}.sh-fane{flex-basis:36px}}
 @media(prefers-reduced-motion:reduce){.sh-fane,.sh-bil{transition:none}}
 /* Lave skærme: slutskærmen strammes, så knapperne kan være der */
-@media(max-height:600px){.spil-sommerhus .spil-slut{padding:10px 16px 12px;overflow-y:auto;max-height:100%}.spil-sommerhus .spil-slut h2{font-size:23px}.spil-sommerhus .spil-slut p{font-size:15.5px}.spil-sommerhus .spil-aebler{margin:5px 0 2px}.spil-sommerhus .spil-aebler img{width:38px;height:38px}
-.spil-sommerhus .spil-panel p.spil-vidste{margin-top:7px;padding-top:7px;font-size:14.5px;line-height:1.3}.spil-sommerhus .spil-slut .spil-raekke{margin-top:9px;gap:8px}.spil-sommerhus .spil-slut .spil-knap{min-height:42px;padding:7px 16px;font-size:16px}}
+@media(max-height:600px){.spil.spil-sommerhus .spil-slut{padding:10px 16px 12px;overflow-y:auto;max-height:100%}.spil.spil-sommerhus .spil-slut h2{font-size:23px}.spil.spil-sommerhus .spil-slut p{font-size:15.5px}.spil-sommerhus .spil-aebler{margin:5px 0 2px}.spil-sommerhus .spil-aebler img{width:38px;height:38px}
+.spil-sommerhus .spil-panel p.spil-vidste{margin-top:7px;padding-top:7px;font-size:14.5px;line-height:1.3}.spil.spil-sommerhus .spil-slut .spil-raekke{margin-top:9px;gap:8px}.spil.spil-sommerhus .spil-slut .spil-knap{min-height:42px;padding:7px 16px;font-size:16px}}
