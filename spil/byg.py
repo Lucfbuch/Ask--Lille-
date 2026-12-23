@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 2, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 3, 5, 4  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 4, 5, 4  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 2  # univers.js og billederne univers*.webp på oversigten
 V_MISSION = 1  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
@@ -259,7 +259,7 @@ def byg_mission(sprog, navn, M):
     regler = f'\n    <ul class="spil-regler spil-tegnet">{regler}\n    </ul>' if regler else ''
     tid = f'\n    <div class="spil-tid" role="img" aria-label="{t["tid"]}">{UR}<b>{M["tid"]}</b></div>' if M.get('tid') else ''
     main = f'''<main>
-<div class="spil spil-{navn}" data-mission="{navn}" role="region" aria-label="{t['titel']}">
+<div class="spil spil-{navn}" data-mission="{navn}" data-v="{M.get("v_billeder", 1)}" role="region" aria-label="{t['titel']}">
   <canvas aria-hidden="true"></canvas>
   <canvas tabindex="-1" aria-label="{t['titel']}"></canvas>
 

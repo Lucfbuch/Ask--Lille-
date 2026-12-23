@@ -5,7 +5,7 @@ const SpilFaelles = (() => {
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k, glid = x => x * x * (3 - 2 * x), r = (a, b) => a + Math.random() * (b - a), valg = l => l[Math.floor(Math.random() * l.length)];
   const rolig = matchMedia('(prefers-reduced-motion:reduce)').matches, sprog = document.documentElement.lang, rod = document.currentScript.src.replace(/spil-faelles\.js.*/, 'images/spil/');
   const B = {};
-  const hent = navne => Promise.all(navne.map(n => new Promise((ok, nej) => { const i = B[n.split('/').pop()] = new Image(); i.onload = ok; i.onerror = nej; i.src = rod + n + '.webp?v=1'; })));
+  const hent = (navne, v = 1) => Promise.all(navne.map(n => new Promise((ok, nej) => { const i = B[n.split('/').pop()] = new Image(); i.onload = ok; i.onerror = nej; i.src = rod + n + '.webp?v=' + v; })));
 
   // ---------- Askør og Lilleør fra livet og op
   const fjeder = (o, n, maal, stiv, daemp, dt) => { const v = n + 'v'; o[v] = (o[v] || 0) + ((maal - o[n]) * stiv - (o[v] || 0) * daemp) * dt; o[n] += o[v] * dt; };
@@ -88,7 +88,7 @@ const SpilFaelles = (() => {
     const S = { boks, $, bag, ler, W: 0, H: 0, dpr: 1, ur: 0, tilstand: 'start', pause: false, hvem: 'a', fig: { a: figur('a'), l: figur('l') } };
     const t = { da: ['Slå lyden til', 'Slå lyden fra'], en: ['Turn sound on', 'Turn sound off'], de: ['Ton einschalten', 'Ton ausschalten'] }[sprog] || ['', ''], hud = $('.spil-hud'), startP = $('.spil-start'), slutP = $('.spil-slut'), pauseP = $('.spil-pause'), lydK = $('.spil-lyd');
     const fokus = el => el.focus({ preventScroll: true, focusVisible: false });
-    S.lyd = n => lyde[n]();
+    S.lyd = n => lyde[n](); S.tone = tone; // S.tone(hz, start, længde, styrke, bølge, slut-hz): en missions egne lyde
     const mus = Mission.musik(() => ac, () => stille || S.pause || S.tilstand !== 'spil'); // sp.melodi: se mission.js
     S.saetPause = p => { if (p && S.tilstand !== 'spil') return; S.pause = p; pauseP.hidden = !p; if (p) fokus($('.spil-videre')); };
     S.start = hvem => {
@@ -118,7 +118,7 @@ const SpilFaelles = (() => {
       S.ur += dt; if (bobTid > 0) { bobTid -= dt; if (bobTid <= 0) bob.hidden = true; else bobFlyt(); }
       S.fig.a.trin(dt); S.fig.l.trin(dt); sp.trin(dt); const c = ler.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.W, S.H); c.imageSmoothingQuality = 'medium'; sp.tegn(c);
     };
-    S.koer = navne => hent(['askoer', 'lilleoer', ...navne]).then(() => {
+    S.koer = navne => Promise.all([hent(['askoer', 'lilleoer']), hent(navne, boks.dataset.v || 1)]).then(() => { // data-v er v_billeder fra missionens .py
       maal(); sp.forfra(); new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== S.W || Math.round(b.height) !== S.H) maal(); }).observe(boks);
       new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) S.saetPause(true); }).observe(boks); boks.classList.add('klar'); Mission.klar(boks, S.start); sidst = performance.now(); requestAnimationFrame(loekke);
     }).catch(e => { console.error(e); boks.classList.add('fejl'); });
