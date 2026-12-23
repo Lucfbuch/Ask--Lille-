@@ -6,17 +6,17 @@
   const T = {
     da: {
       slut: n => n === 1 ? '1 kunde' : n ? `${n} kunder` : 'Lukketid', tekst: n => `Købmanden er tilbage fra færgen. ` + (n ? `Du nåede ${n === 1 ? 'én kunde' : n + ' kunder'}.` : 'Kunderne kommer igen i morgen.'),
-      tom: 'Den er tom. Tryk på kassen med varer.', makker: 'Hej! Jeg skal også handle.', hest: 'Hesten bliver ude ved døren.', travlt: 'Uhh, sikke mange kunder. Jeg bliver helt ør!',
+      tom: 'Den er tom. Tryk på kassen med varer.', makker: 'Hej! Jeg skal også handle.', hest: 'Hesten bliver ude ved døren.', travlt: 'Uhh, sikke mange kunder. Jeg bliver helt ør!', fortryd: 'Hov, nu vil kunden have noget andet!', faerge: 'Færgen har lagt til. Nu har kunderne travlt!', gik: 'Øv, den kunde kunne ikke vente.',
       fakta: ['Siden 2010 har frivillige øboere passet købmanden på Askø.', 'I 1920 åbnede Askø Brugsforening samme sted, som købmanden ligger i dag.']
     },
     en: {
       slut: n => n === 1 ? '1 customer' : n ? `${n} customers` : 'Closing time', tekst: n => `The grocer is back from the ferry. ` + (n ? `You served ${n === 1 ? 'one customer' : n + ' customers'}.` : 'The customers will be back tomorrow.'),
-      tom: 'It is empty. Tap the crate of goods.', makker: 'Hi! I need some shopping too.', hest: 'The horse waits at the door.', travlt: 'So many customers. My head is spinning!',
+      tom: 'It is empty. Tap the crate of goods.', makker: 'Hi! I need some shopping too.', hest: 'The horse waits at the door.', travlt: 'So many customers. My head is spinning!', fortryd: 'Oh, the customer changed their mind!', faerge: 'The ferry is in. Now the customers are in a hurry!', gik: 'Oh no, that customer could not wait.',
       fakta: ['Volunteers from the island have run the shop on Askø since 2010.', 'In 1920 the island’s co-op opened where the shop stands today.']
     },
     de: {
       slut: n => n === 1 ? '1 Kunde' : n ? `${n} Kunden` : 'Ladenschluss', tekst: n => `Der Kaufmann ist von der Fähre zurück. ` + (n ? `Du hast ${n === 1 ? 'einen Kunden' : n + ' Kunden'} bedient.` : 'Die Kunden kommen morgen wieder.'),
-      tom: 'Das Fach ist leer. Tipp auf die Kiste mit Waren.', makker: 'Hallo! Ich möchte auch einkaufen.', hest: 'Das Pferd bleibt an der Tür.', travlt: 'So viele Kunden. Mir ist ganz schwindelig!',
+      tom: 'Das Fach ist leer. Tipp auf die Kiste mit Waren.', makker: 'Hallo! Ich möchte auch einkaufen.', hest: 'Das Pferd bleibt an der Tür.', travlt: 'So viele Kunden. Mir ist ganz schwindelig!', fortryd: 'Huch, der Kunde möchte etwas anderes!', faerge: 'Die Fähre hat angelegt. Jetzt haben es die Kunden eilig!', gik: 'Schade, der Kunde konnte nicht warten.',
       fakta: ['Seit 2010 führen Freiwillige von der Insel den Laden auf Askø.', '1920 eröffnete der Inselkonsum dort, wo heute der Laden steht.']
     }
   }, t = T[sprog] || T.da;
@@ -29,12 +29,15 @@
   const A = {"v_broed":{"ark":"varer","r":[0,0,106,69],"ppm":400.0,"fod":[53.0,65.0]},"v_most":{"ark":"varer","r":[108,0,52,138],"ppm":400.0,"fod":[26.0,133.0]},"v_maelk":{"ark":"varer","r":[162,0,62,122],"ppm":400.0,"fod":[31.0,115.0]},"v_aeg":{"ark":"varer","r":[226,0,124,66],"ppm":400.0,"fod":[62.0,58.0]},"v_is":{"ark":"varer","r":[352,0,54,121],"ppm":400.0,"fod":[27.0,119.0]},"v_avis":{"ark":"varer","r":[408,0,106,135],"ppm":400.0,"fod":[53.0,135.0]},"v_kaffe":{"ark":"varer","r":[516,0,70,114],"ppm":400.0,"fod":[35.0,110.0]},"v_gulerod":{"ark":"varer","r":[588,0,78,165],"ppm":400.0,"fod":[39.0,164.0]},"hylde_b":{"ark":"butik","r":[0,0,793,500],"ppm":400.0,"c3":[140.0,430.5],"c4":[380.0,430.5],"c5":[620.0,430.5],"c0":[140.0,237.3],"c1":[380.0,237.3],"c2":[620.0,237.3]},"hylde_h":{"ark":"butik","r":[795,0,553,692],"ppm":400.0,"c4":[140.0,622.6],"c5":[380.0,622.6],"c2":[140.0,429.5],"c3":[380.0,429.5],"c0":[140.0,236.3],"c1":[380.0,236.3]},"doer":{"ark":"butik","r":[1350,0,468,685],"ppm":300.0,"vh":[31.0,536.6],"hh":[421.0,536.6],"top":[226.0,29.5]},"doerblad":{"ark":"butik","r":[0,694,194,654],"ppm":300.0,"vh":[1.0,505.6],"top":[1.0,-1.5]},"vindue":{"ark":"butik","r":[196,694,611,354],"ppm":300.0,"bund":[301.0,299.8]},"fryser":{"ark":"butik","r":[809,694,387,313],"ppm":300.0,"fod":[191.0,300.8],"top":[191.0,68.9],"a":[110.0,61.3],"b":[191.0,61.3],"c":[272.0,61.3]},"varekasse":{"ark":"butik","r":[1198,694,267,166],"ppm":300.0,"fod":[129.5,152.6],"top":[129.5,5.1]},"montre":{"ark":"butik","r":[1467,694,296,191],"ppm":400.0,"fod":[140.0,164.0],"a":[64.0,146.8],"b":[140.0,142.6],"c":[216.0,146.8],"top":[140.0,21.0]},"kasse":{"ark":"butik","r":[1765,694,232,193],"ppm":400.0,"fod":[114.0,160.0],"top":[114.0,-4.9]},"hest_hoved":{"ark":"dyr","r":[0,0,465,287],"ppm":300.0,"hals":[416.9,171.0],"fod":[135.0,284.5],"mule":[36.3,186.6],"top":[163.2,3.7]},"svane_krop":{"ark":"dyr","r":[467,0,225,134],"ppm":300.0,"hals":[33.0,86.4],"fod":[77.5,87.5],"top":[21.9,-161.7]},"svane_hoved":{"ark":"dyr","r":[694,0,121,257],"ppm":300.0,"hals":[106.0,244.4],"fod":[150.5,245.5],"top":[94.9,-3.7]},"hare_krop":{"ark":"dyr","r":[817,0,131,145],"ppm":300.0,"hals":[73.0,3.2],"fod":[73.0,107.5],"top":[73.0,-167.8]},"hare_hoved":{"ark":"dyr","r":[950,0,102,201],"ppm":300.0,"hals":[60.0,186.2],"fod":[60.0,290.5],"top":[60.0,15.2]},"fasan_krop":{"ark":"dyr","r":[1054,0,244,178],"ppm":300.0,"hals":[18.0,83.9],"fod":[66.5,170.5],"top":[12.6,17.9]},"fasan_hoved":{"ark":"dyr","r":[1300,0,78,84],"ppm":300.0,"hals":[54.0,73.9],"fod":[102.5,160.5],"top":[48.6,7.9]},"disk":{"ark":"disk","r":[0,0,960,250],"ppm":200.0,"top":[480.0,22.1],"bag":[480.0,1.4],"forkant":[480.0,45.4],"gulv":[480.0,230.6]}};
   // 2 æbler fra 6 kunder og 3 æbler fra 10 (spilbiblen)
   const TID = 120, TO = 6, TRE = 10, FULD = 3;
+  // De sidste MYLDER sekunder har færgen lagt til: kunderne kommer hurtigere ind og ud, og de venter kun en vis tid (stregen i ønskeboblen).
+  // Tålmodigheden følger spilleren (snit), så små børn også kan nå det. Højst FORTRYD kunder skifter mening undervejs.
+  const MYLDER = 35, FORTRYD = 3;
   const VARER = ['broed', 'most', 'maelk', 'aeg', 'is', 'avis', 'kaffe', 'gulerod'];
   const BRED = { broed: .2, most: .16, maelk: .17, aeg: .16, is: .2, avis: .15, kaffe: .18, gulerod: .17 }, STR = { aeg: .9, avis: .88, most: 1.08, maelk: 1.08, kaffe: 1.08 }; // afstand mellem varer af samme slags på hylden (meter)
   const DYR = { hare: { h: .95, lag: ['krop', 'hoved'] }, fasan: { h: .56, lag: ['krop', 'hoved'], paaDisk: true }, svane: { h: .9, lag: ['krop', 'hoved'] }, hest: { h: .95, lag: ['hoved'] }, gnom: { h: .78 } };
 
   let W = 0, H = 0, m = 100, hoej = true, L = {}, pladser = [], forgrund = null;
-  let tid = TID, point = 0, kunde = null, nr = 0, pauseTid = 0, flyv = [], paaDisk = [], doer = 0, ding = 0, vip = 0, stille = 0, hintSlot = null, sidsteTal = 0, efter = 0, sidsteBoble = -9, sagt = {}, mark = -1, tast = false, sidsteType = '', faktaNr = Math.floor(Math.random() * 2);
+  let tid = TID, point = 0, kunde = null, nr = 0, pauseTid = 0, flyv = [], paaDisk = [], doer = 0, ding = 0, vip = 0, stille = 0, hintSlot = null, sidsteTal = 0, efter = 0, sidsteBoble = -9, sagt = {}, mark = -1, tast = false, sidsteType = '', travl = false, fortrudt = 0, snit = 3.5, faktaNr = Math.floor(Math.random() * 2);
   const S = lav({ start, trin, tegn, maal, forfra, melodi: MELODI }), elPoint = S.$('.spil-point b'), elTid = S.$('.spil-tid b');
   const makker = () => S.hvem === 'a' ? 'l' : 'a';
 
@@ -118,10 +121,10 @@
     nr++;
     let type = nr === 1 ? 'hare' : nr === 2 ? 'fasan' : nr === 3 ? 'gnom' : nr === 4 ? 'svane' : nr === 5 ? 'hest' : valg(['hare', 'fasan', 'svane', 'hest', 'gnom', 'hare', 'fasan', 'svane', 'hest'].filter(x => x !== sidsteType));
     sidsteType = type;
-    const antal = nr <= 2 ? 1 : nr <= 5 ? (nr === 4 ? 1 : 2) : valg([2, 2, 3, 3, 1]), fri = VARER.slice(), oe = [];
+    const antal = nr <= 2 ? 1 : nr <= 5 ? (nr === 4 ? 1 : 2) : valg(snit < 2.4 ? [2, 3, 3, 3] : snit > 5 ? [1, 1, 2] : [2, 2, 3, 1]), fri = VARER.slice(), oe = [];
     // de første kunder vil have noget, der er på lager, så man lærer det i ro
     for (let i = 0; i < antal; i++) { let kand = fri; if (nr <= 2) kand = fri.filter(v => plads(v).antal > 0); if (nr === 3 && i === 0) { const tomme = fri.filter(v => plads(v).antal === 0); if (tomme.length) kand = tomme; } const v = valg(kand.length ? kand : fri); fri.splice(fri.indexOf(v), 1); oe.push({ v, faaet: false }); }
-    kunde = { type, fase: 'ind', t: 0, oe, ryst: 0, glad: 0, bob: r(0, 6) };
+    kunde = { type, fase: 'ind', t: 0, oe, ryst: 0, glad: 0, bob: r(0, 6), brugt: 0, fortryd: 0, kanFortryde: antal > 1 && fortrudt < FORTRYD && snit <= 5 && (nr === 6 || nr > 6 && Math.random() < .4) };
     stille = 0; hintSlot = null;
     if (type === 'gnom' && !sagt.makker) { sagt.makker = 1; sig(t.makker, 'kunde', true); }
     else if (type === 'hest' && !sagt.hest) { sagt.hest = 1; sig(t.hest, 'mig'); }
@@ -163,9 +166,15 @@
     // to små bobler ned mod kunden
     const rx = clamp(tx - cx, -b * .3, b * .3);
     for (const [f, rr] of [[.62, st * .1], [.86, st * .065]]) { c.beginPath(); c.arc(lerp(rx * .6, rx, f), h / 2 * f + st * .34 * f + rr, rr, 0, 7); c.fillStyle = '#FBF8F1'; c.fill(); c.stroke(); }
+    if (k.taal != null && k.fase === 'venter') { // tålmodigheden: en streg nederst i boblen, der bliver kortere og skifter farve
+      // i den høje boble på en telefon står stregen lodret i venstre side, så den ikke gemmer sig bag de små bobler
+      const v = clamp(k.taal / k.taal0, 0, 1), bw = (lod ? h : b) * .56, by = lod ? -b / 2 + st * .2 : h / 2 - st * .17, linje = u => { c.beginPath(); if (lod) { c.moveTo(by, bw / 2); c.lineTo(by, bw / 2 - bw * u); } else { c.moveTo(-bw / 2, by); c.lineTo(-bw / 2 + bw * u, by); } c.stroke(); };
+      c.lineCap = 'round'; c.lineWidth = Math.max(4, st * .075); c.strokeStyle = 'rgba(33,53,43,.14)'; linje(1); c.strokeStyle = v > .5 ? '#3F6A2C' : v > .25 ? '#D98E1F' : '#B33A2B'; linje(v);
+    }
     k.oe.forEach((o, i) => {
       const q = (i - (n - 1) / 2) * st, x = lod ? 0 : q, y = lod ? q : 0, d = A['v_' + o.v], sk = st * .8 / Math.max(d.r[2], d.r[3] * .95) * d.ppm;
-      c.globalAlpha = o.faaet ? .3 : 1; del(c, 'v_' + o.v, x, y + st * .4 - (st * .8 - d.r[3] * sk / d.ppm) / 2, sk); c.globalAlpha = 1;
+      const pop = o.ny ? 1 + Math.sin(Math.min(1, (.6 - o.ny) / .35) * Math.PI) * .35 : 1; // et nyt ønske popper op
+      c.globalAlpha = o.faaet ? .3 : 1; del(c, 'v_' + o.v, x, y + st * .4 * pop - (st * .8 - d.r[3] * sk / d.ppm) / 2, sk * pop); c.globalAlpha = 1;
       if (o.faaet) { c.strokeStyle = '#3F6A2C'; c.lineWidth = st * .09; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - st * .2, y + st * .02); c.lineTo(x - st * .05, y + st * .2); c.lineTo(x + st * .24, y - st * .2); c.stroke(); }
     });
     c.restore();
@@ -186,11 +195,23 @@
     const o = kunde && kunde.fase === 'venter' && kunde.oe.find(o => o.v === p.v && !o.faaet), ting = { v: p.v, spot, t: 0 }; paaDisk.push(ting);
     if (o) {
       o.faaet = true; S.lyd('find');
-      if (kunde.oe.every(o => o.faaet)) { kunde.fase = 'glad'; kunde.t = 0; kunde.glad = .9; ding = 1; point++; elPoint.textContent = point; elPoint.parentNode.classList.remove('plus'); void elPoint.offsetWidth; elPoint.parentNode.classList.add('plus'); S.lyd('stor'); S.fig[S.hvem].jubel(false, .7); }
+      if (kunde.kanFortryde && !kunde.oe.every(o => o.faaet)) { kunde.kanFortryde = false; kunde.fortryd = .55; } // om lidt fortryder kunden et af de andre ønsker
+      if (kunde.oe.every(o => o.faaet)) { snit = lerp(snit, kunde.brugt / kunde.oe.length, .5); kunde.fase = 'glad'; kunde.t = 0; kunde.glad = .9; ding = 1; point++; elPoint.textContent = point; elPoint.parentNode.classList.remove('plus'); void elPoint.offsetWidth; elPoint.parentNode.classList.add('plus'); S.lyd('stor'); S.fig[S.hvem].jubel(false, .7); }
     } else {
       // forkert vare: kunden ryster på hovedet, og varen hopper tilbage
       if (kunde) kunde.ryst = .7; S.lyd('bump'); ting.forkert = .32;
     }
+  }
+  // Kunden skifter mening: et ønske, der ikke er opfyldt eller på vej, bliver til en anden vare
+  function fortryd(k) {
+    const kan = k.oe.filter(o => !o.faaet && !flyv.some(f => f.tilDisk && f.v === o.v)), nye = VARER.filter(v => !k.oe.some(o => o.v === v)); if (!kan.length || !nye.length) return;
+    const o = valg(kan); o.v = valg(nye); o.ny = .6; k.ryst = .6; fortrudt++; stille = 0; if (k.taal != null) k.taal = Math.min(k.taal0, k.taal + 3); S.tone(520, 0, .12, .06, 'triangle', 400); S.tone(400, .16, .2, .06, 'triangle', 300);
+    if (!sagt.fortryd) { sagt.fortryd = 1; sig(t.fortryd, 'mig', true); }
+  }
+  // Kunden nåede ikke at vente: går uden varer, og det, der ligger på disken, ryger tilbage på hylden
+  function gik(k) {
+    k.fase = 'ud'; k.t = 0; k.ryst = .8; k.taal = null; S.lyd('bump'); for (const q of paaDisk.filter(q => !q.forkert)) tilbage(q);
+    if (!sagt.gik) { sagt.gik = 1; sig(t.gik, 'mig', true); }
   }
   function tilbage(ting) {
     const p = plads(ting.v), j = Math.min(FULD - 1, p.antal); paaDisk = paaDisk.filter(q => q !== ting);
@@ -224,10 +245,11 @@
     } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === S.ler) { e.preventDefault(); tast = true; if (mark < 0) mark = 0; else ml[mark].tryk(); }
   });
 
+  if (/[?&]proeve\b/.test(location.search)) window.kbProeve = { oensker: () => kunde && kunde.fase === 'venter' ? kunde.oe.filter(o => !o.faaet).map(o => o.v) : [], sted: v => { const b = plads(v).boks; return [b[0] + b[2] / 2, b[1] + b[3] / 2]; }, antal: v => plads(v).antal, kasse: () => [L.vboks[0] + L.vboks[2] / 2, L.vboks[1] + L.vboks[3] / 2], tid: v => v == null ? tid : (tid = v), point: () => point, fortrudt: () => fortrudt, nr: () => nr, taal: () => kunde && kunde.taal, snit: () => snit }; // til prøvespilleren
   function nulstil() { flyv = []; paaDisk = []; kunde = null; nr = 0; doer = 0; ding = 0; vip = 0; stille = 0; hintSlot = null; mark = -1; sidsteType = ''; for (const p of pladser) { p.antal = FULD; p.fylder = 0; p.blink = 0; } }
   function forfra() { nulstil(); }
   function start() {
-    nulstil(); tid = TID; point = 0; sidsteTal = 0; sagt = {}; sidsteBoble = -9; efter = 0; elPoint.textContent = 0; pauseTid = .5;
+    nulstil(); tid = TID; point = 0; sidsteTal = 0; sagt = {}; travl = false; fortrudt = 0; snit = 3.5; sidsteBoble = -9; efter = 0; elPoint.textContent = 0; pauseTid = .5;
     // et par fag er næsten tomme fra start, så man kommer til at fylde op
     const lave = VARER.slice().sort(() => Math.random() - .5); plads(lave[0]).antal = 0; plads(lave[1]).antal = 1; plads(lave[2]).antal = 1; plads(lave[3]).antal = 2;
   }
@@ -239,14 +261,18 @@
     for (const p of pladser) p.blink = Math.max(0, p.blink - dt);
     ding = Math.max(0, ding - dt / .7); vip = Math.max(0, vip - dt / .5);
     const k = kunde;
-    doer = lerp(doer, k && (k.fase === 'ind' && k.t < .9 || k.fase === 'ud' && k.t > .15 || k.type === 'hest') ? 1 : 0, Math.min(1, dt * 7));
+    doer = lerp(doer, travl && spil || k && (k.fase === 'ind' && k.t < .9 || k.fase === 'ud' && k.t > .15 || k.type === 'hest') ? 1 : 0, Math.min(1, dt * 7));
     if (k) {
-      k.t += dt; k.ryst = Math.max(0, k.ryst - dt); k.glad = Math.max(0, k.glad - dt);
+      k.t += dt * (travl && k.fase !== 'venter' ? 1.6 : 1); k.ryst = Math.max(0, k.ryst - dt); k.glad = Math.max(0, k.glad - dt); for (const o of k.oe) if (o.ny) o.ny = Math.max(0, o.ny - dt);
+      if (k.fase === 'venter' && spil) {
+        k.brugt += dt; if (k.fortryd > 0 && (k.fortryd -= dt) <= 0) fortryd(k);
+        if (travl) { if (k.taal == null) k.taal = k.taal0 = 6 + k.oe.filter(o => !o.faaet).length * Math.max(3.5, snit * 2.2); k.taal -= dt; if (k.taal < 3 && k.ryst <= 0 && !rolig) k.ryst = .25; if (k.taal <= 0) gik(k); }
+      }
       if (k.fase === 'ind' && k.t > 1.1) { k.fase = 'venter'; k.t = 0; if (k.type !== 'gnom') S.lyd('tik'); }
       else if (k.fase === 'glad' && k.t > .75) {
         // kunden tager sine varer og går
         k.fase = 'ud'; k.t = 0; for (const q of paaDisk.filter(q => !q.forkert)) { const sp = q.spot; flyv.push({ v: q.v, fra: () => diskSted(sp), til: () => { const [x, y] = kundeSted(); return [x, y - .3 * m, 0]; }, t: 0, tid: .3, hoejde: .2, svind: true }); } paaDisk = paaDisk.filter(q => q.forkert);
-      } else if (k.fase === 'ud' && k.t > .95) { kunde = null; pauseTid = .25; }
+      } else if (k.fase === 'ud' && k.t > .95) { kunde = null; pauseTid = travl ? .08 : .25; }
       else if (k.fase === 'venter' && spil) {
         stille += dt;
         // hjælp, hvis der ikke sker noget: det rigtige fag blinker, eller kassen vipper, hvis faget er tomt
@@ -254,6 +280,7 @@
       }
     } else if (spil && (pauseTid -= dt) <= 0) nyKunde();
     if (spil) {
+      if (!travl && tid <= MYLDER) { travl = true; sig(t.faerge, 'mig', true); S.fig[S.hvem].gys(.6); S.tone(156, 0, .7, .07, 'sawtooth', 152); S.tone(156, .85, 1.1, .07, 'sawtooth', 150); } // færgens horn
       tid -= dt; const s = Math.max(0, Math.ceil(tid));
       if (s !== sidsteTal) { elTid.textContent = s; elTid.parentNode.classList.toggle('knap', s <= 10 && s > 0); if (s <= 5 && s > 0) S.lyd('tik'); sidsteTal = s; }
       if (tid <= 0) { tid = 0; S.tilstand = 'slutter'; efter = 1.3; S.lyd('slut'); if (kunde && kunde.fase !== 'ud' && kunde.fase !== 'glad') { kunde.fase = 'ud'; kunde.t = 0; } }

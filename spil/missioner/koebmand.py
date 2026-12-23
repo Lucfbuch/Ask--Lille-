@@ -1,6 +1,6 @@
 """Købmanden: tekster og det, siden bygges med. Se LAESMIG.md. Selve missionen ligger i koebmand.js."""
 M = dict(
-    v_js=1, v_css=1, v_billeder=1,
+    v_js=2, v_css=1, v_billeder=1,
     ikon='koebmand/ikon',
     tid=120,
     da=dict(titel='Købmanden', beskr='En mission med Askør og Lilleør. Pas købmandens butik på Askø, og giv øens dyr de varer, de kommer efter.',
