@@ -60,24 +60,25 @@ export function stenBillede() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
 
-// Mure. Ét fag = ét vindue; mønsteret gentages vandret. Returnerer farvebillede og et billede af, hvor ruderne lyser.
-export function murBillede(slags, farve, seed) {
-  const rnd = tilfaeldig(seed), B = 128, H = 128;
-  const farvet = laerred(B, H, (g) => {
-    g.fillStyle = hex(farve); g.fillRect(0, 0, B, H);
-    if (slags === 'trae') { for (let x = 0; x < B; x += 8) { g.fillStyle = rgba(0x000000, 0.10 + rnd() * 0.12); g.fillRect(x, 0, 1.5, H); } }
-    else if (slags === 'tegl') { for (let y = 0; y < H; y += 8) for (let x = (y / 8 % 2) * 8; x < B; x += 16) { g.fillStyle = rgba(rnd() < 0.5 ? 0x000000 : 0xffffff, 0.05 + rnd() * 0.08); g.fillRect(x, y, 15, 7); } }
-    else { for (let i = 0; i < 260; i++) { g.fillStyle = rgba(rnd() < 0.5 ? 0x000000 : 0xffffff, 0.02 + rnd() * 0.04); g.fillRect(rnd() * B, rnd() * H, 2 + rnd() * 8, 1 + rnd() * 3); } }
-    if (slags === 'bindingsvaerk') { g.fillStyle = '#2e2620'; g.fillRect(0, 0, 7, H); g.fillRect(0, 0, B, 7); g.fillRect(0, 58, B, 6); g.fillRect(60, 0, 6, H); g.save(); g.translate(8, 64); g.rotate(-0.72); g.fillRect(0, 0, 80, 5); g.restore(); }
-    g.fillStyle = rgba(0x1a1410, 0.55); g.fillRect(0, H - 12, B, 12); // sokkel
-    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0.20)'); gr.addColorStop(0.18, 'rgba(0,0,0,0)'); gr.addColorStop(0.7, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.28)'); g.fillStyle = gr; g.fillRect(0, 0, B, H); // skygge under tagudhæng og ved jorden
-    // vinduet
-    const vx = 40, vy = 34, vb = 48, vh = 52; g.fillStyle = slags === 'trae' ? '#f4f0e6' : (slags === 'bindingsvaerk' ? '#2e2620' : '#f6f2e8'); g.fillRect(vx - 4, vy - 4, vb + 8, vh + 8);
-    const gl = g.createLinearGradient(0, vy, 0, vy + vh); gl.addColorStop(0, '#5d7688'); gl.addColorStop(1, '#27323c'); g.fillStyle = gl; g.fillRect(vx, vy, vb, vh);
-    g.fillStyle = slags === 'bindingsvaerk' ? '#e9e2d2' : '#f6f2e8'; g.fillRect(vx + vb / 2 - 2, vy, 4, vh); g.fillRect(vx, vy + vh / 2 - 2, vb, 4);
-  });
-  const lys = laerred(B, H, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, B, H); const gl = g.createLinearGradient(0, 34, 0, 86); gl.addColorStop(0, '#fff'); gl.addColorStop(1, '#c9c9c9'); g.fillStyle = gl; g.fillRect(40, 34, 48, 52); g.fillStyle = '#000'; g.fillRect(62, 34, 4, 52); g.fillRect(40, 58, 48, 4); });
-  return { farvet: somTekstur(farvet, true), lys: somTekstur(lys, true) };
+// Mure uden vinduer og uden farve: farven lægges på hus for hus. Øverst er der skygge fra taget, nederst en sokkel.
+export function murFlade(slags) {
+  const rnd = tilfaeldig(300 + slags.length), B = 128, H = 128;
+  return somTekstur(laerred(B, H, (g) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, B, H);
+    if (slags === 'trae') for (let x = 0; x < B; x += 8) { g.fillStyle = rgba(0x000000, 0.10 + rnd() * 0.14); g.fillRect(x, 0, 1.5, H); g.fillStyle = rgba(0x000000, rnd() * 0.05); g.fillRect(x, 0, 8, H); }
+    else if (slags === 'plade') for (let x = 0; x < B; x += 16) { g.fillStyle = rgba(0x000000, 0.13); g.fillRect(x, 0, 3, H); g.fillStyle = rgba(0x000000, 0.05); g.fillRect(x + 3, 0, 5, H); }
+    else if (slags === 'tegl') for (let y = 0; y < H; y += 8) for (let x = (y / 8 % 2) * 8 - 8; x < B; x += 16) { g.fillStyle = rgba(0x000000, 0.02 + rnd() * 0.13); g.fillRect(x, y, 15, 7); }
+    else for (let i = 0; i < 260; i++) { g.fillStyle = rgba(0x000000, 0.01 + rnd() * 0.035); g.fillRect(rnd() * B, rnd() * H, 2 + rnd() * 8, 1 + rnd() * 3); }
+    if (slags === 'bindingsvaerk') { g.fillStyle = '#2e2620'; g.fillRect(0, 0, 8, H); g.fillRect(0, 0, B, 8); g.fillRect(0, 58, B, 6); g.fillRect(62, 0, 7, H); }
+    g.fillStyle = rgba(0x1a1410, 0.42); g.fillRect(0, H - 11, B, 11);
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0.22)'); gr.addColorStop(0.2, 'rgba(0,0,0,0)'); gr.addColorStop(0.75, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); g.fillStyle = gr; g.fillRect(0, 0, B, H);
+  }), true);
+}
+// Ét vindue med karm og sprosser, og et billede af, hvor det lyser om aftenen.
+export function rudeBillede() {
+  const N = 64, tegn = (karm, glas) => laerred(N, N, g => { g.fillStyle = karm; g.fillRect(0, 0, N, N); g.fillStyle = glas(g); g.fillRect(6, 6, N - 12, N - 12); g.fillStyle = karm; g.fillRect(N / 2 - 2.5, 0, 5, N); g.fillRect(0, 26, N, 4); });
+  const f = tegn('#f6f2e8', g => { const gl = g.createLinearGradient(0, 0, 0, N); gl.addColorStop(0, '#6a8496'); gl.addColorStop(1, '#27323c'); return gl; }), l = tegn('#000', () => '#fff');
+  return { farvet: somTekstur(f), lys: somTekstur(l) };
 }
 export function tagBillede(slags, farve, seed) {
   const rnd = tilfaeldig(seed), N = 128;
@@ -114,11 +115,11 @@ export function malLand(o) {
       g.restore();
       g.strokeStyle = rgba(0x1e2a12, o.billedbog ? 0.10 : 0.16); g.lineWidth = 1.6 * k; flade(g, a.r); g.stroke(); // markskel
     });
-    for (const s of o.skov) { g.fillStyle = rgba(F.trae[2], 0.75); flade(g, s.r); g.fill(); }
+    for (const s of o.skov) { g.fillStyle = s.c === 'forest' ? rgba(F.trae[2], 0.7) : s.c === 'scrub' ? rgba(F.trae[2], 0.3) : hex(F.eng); flade(g, s.r); g.fill(); }
     moenster(grov, px / 256 / 2.2, o.billedbog ? 0.16 : 0.28, 'soft-light'); moenster(fin, 2, 0.22, 'soft-light');
     // sand langs kysten, med vådt sand yderst
     g.lineJoin = g.lineCap = 'round';
-    for (const r of o.land) { g.save(); flade(g, r); g.clip(); for (const [b, a] of [[44, 0.22], [30, 0.4], [18, 0.85]]) { g.strokeStyle = rgba(F.sand, a); g.lineWidth = b * k; flade(g, r); g.stroke(); } g.strokeStyle = rgba(F.sand, 0.9, 0.82); g.lineWidth = 5 * k; flade(g, r); g.stroke(); g.restore(); }
+    for (const r of o.land) { g.save(); flade(g, r); g.clip(); for (const [b, a] of [[34, 0.2], [23, 0.4], [13, 0.85]]) { g.strokeStyle = rgba(F.sand, a); g.lineWidth = b * k; flade(g, r); g.stroke(); } g.strokeStyle = rgba(F.sand, 0.9, 0.82); g.lineWidth = 5 * k; flade(g, r); g.stroke(); g.restore(); }
     // veje: mørk rabat under, så selve vejen, og to hjulspor på markvejene
     for (const v of o.veje) { if (v.s !== 'road') continue; const stor = v.c === 'unclassified' || v.c === 'residential', mellem = v.c === 'service' || v.c === 'unknown', b = stor ? 6.2 : mellem ? 4.2 : v.c === 'track' ? 3.6 : 2.2;
       g.strokeStyle = rgba(0x20280f, 0.22); g.lineWidth = (b + 3.5) * k; sti(g, v.p); g.stroke();
@@ -127,7 +128,8 @@ export function malLand(o) {
       else if (stor) { g.strokeStyle = 'rgba(0,0,0,0.07)'; g.lineWidth = 1.2 * k; sti(g, v.p); g.stroke(); } }
     // mørkere, hvor huse og træer møder jorden
     if (!o.billedbog) { g.fillStyle = 'rgba(12,18,8,0.5)'; g.shadowColor = 'rgba(12,18,8,0.75)'; g.shadowBlur = 6 * k; for (const h of o.huse) { flade(g, h.r); g.fill(); } g.shadowBlur = 0; g.shadowColor = 'transparent'; }
-    for (const t of o.traeer) { const x = X(t[0]), z = Z(t[1]), r = t[2] * (t[4] === 1 ? 1.5 : 1.9) * k; const gr = g.createRadialGradient(x, z, 0, x, z, r); gr.addColorStop(0, `rgba(14,24,10,${o.billedbog ? 0.2 : 0.42})`); gr.addColorStop(1, 'rgba(14,24,10,0)'); g.fillStyle = gr; g.fillRect(x - r, z - r, r * 2, r * 2); }
+const plet = laerred(64, 64, p => { const gr = p.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, `rgba(14,24,10,${o.billedbog ? 0.2 : 0.38})`); gr.addColorStop(0.5, `rgba(14,24,10,${o.billedbog ? 0.12 : 0.24})`); gr.addColorStop(1, 'rgba(14,24,10,0)'); p.fillStyle = gr; p.fillRect(0, 0, 64, 64); });
+    for (const t of o.traeer) { const r = t[2] * 0.72 * k; g.drawImage(plet, X(t[0]) - r, Z(t[1]) - r, r * 2, r * 2); }
   });
   const t = somTekstur(c); t.anisotropy = 16; return t;
 }
