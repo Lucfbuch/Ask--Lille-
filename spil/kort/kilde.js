@@ -33,6 +33,14 @@ const lydKnap = $('.u-lyd');
 function visLyd() { lydKnap.setAttribute('aria-pressed', String(!lydTil)); lydKnap.setAttribute('aria-label', lydTil ? T.lydFra : T.lydTil); }
 lydKnap.addEventListener('click', () => { lydTil = !lydTil; visLyd(); lyd.saet(lydTil); });
 
+// ---------- drej kortet: to knapper til mus (med fingre drejer man med to fingre) ----------
+document.querySelectorAll('.u-drej button').forEach(k => {
+  const v = k.classList.contains('u-dv') ? -1 : 1, kan = () => kort && kort.drej && fremme && !ramme, stop = () => { if (kort && kort.drej) kort.drej(0); };
+  k.addEventListener('pointerdown', e => { if (!kan()) return; k.setPointerCapture(e.pointerId); kort.drej(v); });
+  k.addEventListener('pointerup', stop); k.addEventListener('pointercancel', stop); k.addEventListener('lostpointercapture', stop);
+  k.addEventListener('click', e => { if (e.detail === 0 && kan()) { kort.drej(v); setTimeout(stop, 420); } }); // med tastaturet: et lille stykke pr. tryk
+});
+
 // ---------- prikkerne på kortet ----------
 // Steder med en mission er et æble. De andre er en lille prik. Ligger to æbler for tæt til en finger, står de som ét med et tal, og et tryk flyver tættere på.
 for (const s of STEDER) {
@@ -73,9 +81,9 @@ function flyt() {
     if (vis && !s.fil && s !== valgt) { vis = optaget.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 30); if (vis) optaget.push(s); }
     s.el_.classList.toggle('skjult', !vis); s.el_.classList.toggle('kant', vis && s.kant); s.el_.classList.toggle('kant-h', vis && s.kant && s.x > innerWidth / 2); if (vis) s.el_.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
   }
-  const ude = !kort.hjemme || kort.flyttet; if (ude !== erUde) { erUde = ude; visLinje(); }
+  const ude = !kort.hjemme || kort.flyttet; if (ude !== erUde || !!kort.selv !== selv) { erUde = ude; selv = !!kort.selv; visLinje(); }
 }
-let erUde = false;
+let erUde = false, selv = false;
 
 function vaelg(s) {
   if (!fremme || ramme) return;
@@ -96,7 +104,7 @@ function visLinje() {
   lSted.textContent = valgt ? valgt.navn : ''; lSted.hidden = !valgt; lTekst.textContent = ''; lAebler.hidden = true; lAebler.textContent = ''; lGaa.hidden = true; lGaa.onclick = null;
   if (!valgt) {
     if (n === MISSIONER.length) { lTekst.textContent = T.alle; lGaa.hidden = false; lGaa.textContent = T.cert; lGaa.onclick = visCert; }
-    else lTekst.textContent = n ? fyld(T.status, n) : T.tryk;
+    else lTekst.textContent = n ? fyld(T.status, n) : T.tryk + (kort && !kort.flad && !kort.selv ? ' ' + (krop.classList.contains('grov') ? T.flyvFinger : T.flyvMus) : ''); // hvordan man flyver, står der, til man har prøvet det
   } else if (valgt.hule) {
     lTekst.textContent = valgt.tekst; lGaa.hidden = false; lGaa.textContent = T.gaaInd; const s = valgt; lGaa.onclick = () => aabn(s);
   } else if (valgt.fil) {
@@ -196,7 +204,7 @@ function begynd(h) {
 document.querySelectorAll('.u-valg button').forEach(k => k.addEventListener('click', () => begynd(k.dataset.hvem)));
 
 function klar(k) {
-  kort = k; kort.efterHvertBillede(flyt); krop.classList.add('klar'); visLyd();
+  kort = k; kort.efterHvertBillede(flyt); if (kort.kend) for (const s of STEDER) kort.kend(s.p); krop.classList.add('klar'); visLyd();
   // Kan enheden slet ikke følge med i 3D, og er man ikke fløjet ned endnu, vises kortet som billede i stedet.
   kort.forSloev = () => { if (hvem || kort.flad) return; kort.pause(true); import('./flad.js').then(m => klar(m.fladtKort(aarstid))).catch(() => kort.pause(false)); };
   if (q.has('proeve')) window.proeveUnivers = { begynd, vaelg: id => vaelg(STEDER.find(s => s.id === id || s.sted === id)), aabn: id => aabn(MISSIONER.find(s => s.id === id)), hele, landet: () => { hvem = hvem || 'a'; krop.classList.add('i-gang'); kort.landStraks(landet); }, historie: id => historie(STEDER.find(s => s.sted === id)), giv: (id, n) => { aebler[id] = n; visPrik(MISSIONER.find(s => s.id === id)); visLinje(); }, flyt, STEDER, visCert };
