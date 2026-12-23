@@ -353,6 +353,8 @@ SIDER_NY["historie.html"] = [
  ('Et band spiller i aftensol på en scene pyntet med store, malede æbleblomster', 'A band playing in the evening sun on a stage decorated with large painted apple blossoms', 'Eine Band spielt in der Abendsonne auf einer Bühne mit großen gemalten Apfelblüten'),
  ('Kongeligt besøg', 'A royal visit', 'Königlicher Besuch'),
  ('Den 31. august kommer dronning Margrethe på besøg på Askø.', 'On 31 August Queen Margrethe visits Askø.', 'Am 31. August besucht Königin Margrethe Askø.'),
+ ('Dronning Margrethe bøjer sig frem og giver hånd til børn med flag på Askø Havn', 'Queen Margrethe leans forward to shake hands with children holding flags at Askø harbour', 'Königin Margrethe beugt sich vor und gibt Kindern mit Fahnen im Hafen von Askø die Hand'),
+ ('Dronningen hilser på børnene på Askø Havn den 31. august 2022.', 'The Queen greets the children at Askø harbour on 31 August 2022.', 'Die Königin begrüßt die Kinder im Hafen von Askø am 31. August 2022.'),
  ('I dag', 'Today', 'Heute'),
  ('Øerne i dag', 'The islands today', 'Die Inseln heute'),
  ('Beboerforeningen, købmanden og de frivillige holder liv i de to små øer. Færgen sejler i dag fra Kragenæs, og æbletræerne blomstrer stadig hvert forår.', "The residents' association, the island shop and the volunteers keep the two small islands alive. The ferry now sails from Kragenæs, and the apple trees still blossom every spring.", 'Der Bewohnerverein, der Kaufmannsladen und die Freiwilligen halten die zwei kleinen Inseln am Leben. Die Fähre fährt heute ab Kragenæs, und die Apfelbäume blühen noch immer jedes Frühjahr.'),
