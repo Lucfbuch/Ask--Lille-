@@ -107,7 +107,7 @@
 .sj-top{position:relative;background:#F1F5EE;padding:30px 30px 26px;text-align:center;border-bottom:1px solid rgba(20,51,60,.1)}
 .sj-top svg{display:block;width:54px;height:57px;margin:0 auto 14px}
 .sj-nr{font-size:14px;font-weight:650;color:#3F6A4C;margin:0 0 6px}
-.sj-top h2{font-family:'Source Sans 3',system-ui,sans-serif;font-size:25px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#1B2A2E;margin:0}
+.sj-boks .sj-top h2{max-width:none;padding:0;font-family:'Source Sans 3',system-ui,sans-serif;font-size:25px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#1B2A2E;margin:0;text-align:center}
 .sj-luk{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#4A5A5E;font-size:26px;line-height:1;cursor:pointer}
 .sj-luk:hover{background:rgba(20,51,60,.08)}
 .sj-ind{padding:24px 30px 28px}
@@ -120,7 +120,7 @@
 .sj-laes-h{font-size:19px;font-weight:700;letter-spacing:.02em;color:#1B2A2E;margin:0 0 6px}
 .sj-ind p.sj-slut{font-size:14.5px;color:#4A5A5E;margin-top:14px}
 .sj-ind a.sj-mail{color:#2F5A3D;font-weight:600;white-space:nowrap}
-@media(max-width:480px){.sj-top{padding:20px 22px 18px}.sj-top svg{width:42px;height:44px;margin-bottom:10px}.sj-ord{margin-bottom:16px}.sj-ind{padding:20px 22px 24px}.sj-top h2{font-size:22px}.sj-ord{font-size:31px}}
+@media(max-width:480px){.sj-top{padding:20px 22px 18px}.sj-top svg{width:42px;height:44px;margin-bottom:10px}.sj-ord{margin-bottom:16px}.sj-ind{padding:20px 22px 24px}.sj-boks .sj-top h2{font-size:22px}.sj-ord{font-size:31px}}
 `;
   document.head.appendChild(css);
 
