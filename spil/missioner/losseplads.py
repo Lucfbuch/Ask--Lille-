@@ -1,9 +1,9 @@
 # Lossepladsen: missionens tekster og det, siden bygges med. Se LAESMIG.md. Billederne er tegnet i Blender; kilden ligger i projektmappen under spilunivers/kilde/losseplads/.
 # Missionen tegnes med spilmotoren Phaser (spil/motor/phaser.min.js), som losseplads.js selv henter.
 M = dict(
-    v_js=2, v_css=1, v_billeder=2,
+    v_js=3, v_css=1, v_billeder=2,
     ikon='losseplads/ikon',
-    tid=120,
+    tid=60,
     da=dict(titel='Lossepladsen', beskr='En mission med Askør og Lilleør. Kast affaldet i de rigtige containere på containerpladsen på Askø, før den sure mand bliver for sur.',
             ind='Traileren er fuld, og det hele skal kastes i den rigtige container. Den sure mand går rundt og holder øje.',
             regler=[('losseplads/regel1', 'Kast tingen i den rigtige container'), ('losseplads/regel2', 'Fejl gør ham sur'), ('losseplads/regel3', 'Helt sur? Så tager han et billede')],

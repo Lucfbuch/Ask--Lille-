@@ -10,7 +10,7 @@
 (() => {
   const { lav, figur, B, clamp, lerp, glid, r, valg, rolig, sprog } = SpilFaelles;
   const MOTOR = new URL('spil/motor/phaser.min.js?v=4.3.0', document.currentScript.src).href;
-  const TID = 120, ANTAL = 21, SKAB = 20, LAES = 7, GRAENSER = [9, 16]; // rigtige, der giver 2 og 3 æbler
+  const TID = 60, ANTAL = 12, SKAB = 20, LAES = 4, GRAENSER = [6, 10]; // rigtige, der giver 2 og 3 æbler
   const GRUPPER = ['pap', 'glas', 'metal', 'trae', 'have']; // rækkefølgen i containere.webp
   // fire ting pr. gruppe, i samme rækkefølge som felterne i ting.webp (5 x 4 felter). Nr. 20 er skabet (skab.webp), som kommer til sidst
   const TING = ['papkasse', 'fladpap', 'aeggebakke', 'paproer', 'groenflaske', 'klarflaske', 'oelflaske', 'syltetoej', 'cykelhjul', 'gryde', 'roer', 'spand', 'braedder', 'palle', 'stol', 'traekasse', 'grene', 'loev', 'blomster', 'gran', 'skab'];
@@ -68,7 +68,7 @@
     hoej: [[[-.95, .85], [0, .85], [.95, .85], [-.95, .25], [.2, .25]], [[-.6, 1], [.6, 1], [0, .6], [-.95, .1], [.95, .1]], [[-.95, 1], [0, 1], [.95, 1], [-.92, .62], [.12, .62]]], // på telefonen er der en bane fri i den ene side til manden
     bred: [[[-.92, .5], [-.46, .5], [0, .5], [.46, .5], [.92, .5]], [[-.92, .95], [-.46, .25], [0, .95], [.46, .25], [.92, .95]], [[-.55, 1], [0, 1], [.55, 1], [-.95, .55], [.95, .55]]]
   };
-  const BUE = [1, .66, .48], VIND = [0, 1.1, 1.7]; // hvor meget af buen man ser, og hvor meget det blæser, i hvert læs
+  const BUE = [1, .66, .48], VIND = [0, 1.1, 1.7], MFART = [4.8, 5.4, 6]; // hvor meget af buen man ser, og hvor meget det blæser, i hvert læs
 
   const S = lav({ start, trin, tegn, maal, forfra, melodi: MELODI }), elPoint = S.$('.spil-point b'), elTid = S.$('.spil-tid b'), ler = S.ler;
   const model = { a: figur('a'), l: figur('l') }; // den forskrækkede udgave i opslaget
@@ -95,7 +95,9 @@
     mand.til = null; mand.skaeld = mand.gys = 0; mand.vent = 6; S.fig.a.ben = S.fig.l.ben = false; S.fig.a.greb = S.fig.l.greb = null; if (L) { opstil(true); mandHjem(true); }
   }
   function start() {
-    forfra(); koe = TING.map((_, i) => i).filter(i => i !== SKAB); for (let i = koe.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[koe[i], koe[j]] = [koe[j], koe[i]]; } koe.push(SKAB);
+    forfra(); const bland = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }, rest = [];
+    koe = []; for (let g = 0; g < 5; g++) { const q = bland([0, 1, 2, 3].map(i => g * 4 + i)); koe.push(q[0], q[1]); if (g !== 3) rest.push(q[2], q[3]); } // to fra hver gruppe, én ekstra, og skabet (træ) til sidst
+    koe.push(bland(rest)[0]); bland(koe); koe.length = ANTAL - 1; koe.push(SKAB);
     nr = friske = 0; rigtige = fotos = 0; tid = TID; sidsteTal = 0; vent = .5; tipVent = 0; sidsteTip = -9; foerste = true; dyttet = false; sidstSkab = false; slutVent = 0; maalet = { az: 0, p: .6 }; elPoint.textContent = 0; elTid.textContent = TID; elTid.parentNode.classList.remove('knap');
     S.boble(t.klar, hosSpiller, 4);
   }
@@ -216,7 +218,7 @@
     for (const o of retur) { const k = glid(Math.min(1, o.t)); ting(o, lerp(o.fra[0], L.p0[0], k), lerp(o.fra[1], L.p0[1], k), lerp(o.fra[2], L.p0[2], k) + Math.sin(k * Math.PI) * 3.2); }
     // den sure mand
     const m = mand, [x, y, px] = proj(m.X, m.Y, 0), s = px * MANDH / M2.hoej, raab = scene && scene.t < 2.2, foto = scene && scene.t > 1.5 && scene.t < 5.7, glad = S.tilstand === 'slut' && slutAebler >= 2, bag = m.glor > 0 && !scene;
-    const sv = Math.sin(S.ur * 9.5) * m.gang, hopY = m.gys > 0 ? Math.sin((1 - m.gys / .7) * Math.PI) * px * .45 * a : 0, rst = a && (raab || brum > 0) ? Math.sin(S.ur * 46) * (raab ? 3 : 2.2 * brum) * s : 0;
+    const sv = Math.sin(S.ur * (9.5 + 5.5 * (m.travl || 0))) * m.gang, hopY = m.gys > 0 ? Math.sin((1 - m.gys / .7) * Math.PI) * px * .45 * a : 0, rst = a && (raab || brum > 0) ? Math.sin(S.ur * 46) * (raab ? 3 : 2.2 * brum) * s : 0;
     G.md.setPosition(x + rst, y - hopY).setScale(s).setDepth(dyb(m.Y) + .3); G.mdSk.setPosition(x, y).setScale(px * 2.3 / 128, px * .5 / 64);
     G.benV.setRotation(sv * .34); G.benH.setRotation(-sv * .34); const bob = Math.abs(sv) * 7 + Math.sin(S.ur * 1.7) * 1.5;
     G.krop.setVisible(!bag && !foto).setY(M2.kropY + bob); G.foto.setVisible(!bag && !!foto).setY(M2.kropY + bob); G.ryg.setVisible(bag).setY(M2.rygY + bob);
@@ -358,11 +360,11 @@
       if (m.skaeld > 0) { if ((m.skaeld -= dt) <= 0 && m.til && m.til.o) { if (affald.includes(m.til.o)) tilbage(m.til.o); m.til = null; } }
       else {
         if (m.til && m.til.o && !affald.includes(m.til.o)) m.til = null;
-        if ((!m.til || !m.til.o) && affald.length) m.til = { o: affald[0] };
+        if ((!m.til || !m.til.o) && affald.length) m.til = { o: affald.reduce((a, b) => Math.hypot(b.x - m.X, b.y - m.Y) < Math.hypot(a.x - m.X, a.y - m.Y) ? b : a) };
         if (!m.til) { const [hx, hy] = mandHjem(); if ((m.vent -= dt) <= 0) { m.side = -m.side; m.vent = mandPlads(m.side)[1] <= mandPlads(-m.side)[1] + 200 ? r(9, 15) : r(4.5, 6.5); m.til = { hjem: true }; } else if (Math.hypot(hx - m.X, hy - m.Y) > .2) m.til = { hjem: true }; }
         if (m.til) {
-          const o = m.til.o, [tx, ty] = o ? [o.x + (m.X < o.x ? -.95 : .95), o.y - .1] : mandHjem(), dx = tx - m.X, dy = ty - m.Y, d = Math.hypot(dx, dy), v = 2.5 * (1 + .4 * sur) * dt;
-          if (d <= Math.max(.12, v)) { m.X = tx; m.Y = ty; if (o) { m.skaeld = .9; S.lyd('bump'); surere(o.ramt ? .06 : .2, 'jord', o.id, gruppe(o.id)); } else m.til = null; }
+          const o = m.til.o, [tx, ty] = o ? [o.x + (m.X < o.x ? -.95 : .95), o.y - .1] : mandHjem(), dx = tx - m.X, dy = ty - m.Y, d = Math.hypot(dx, dy), v = (o ? MFART[laes] * (1 + .3 * sur) : 2.6) * dt; m.travl = lerp(m.travl || 0, o ? 1 : 0, Math.min(1, dt * 8));
+          if (d <= Math.max(.12, v)) { m.X = tx; m.Y = ty; if (o) { m.skaeld = .7; S.lyd('bump'); surere(o.ramt ? .06 : .2, 'jord', o.id, gruppe(o.id)); } else m.til = null; }
           else { m.X += dx / d * v; m.Y += dy / d * v; m.ret = Math.sign(dx); gaar = 1; }
         }
       }
@@ -400,10 +402,12 @@
     if (fej.t >= 0) { const q = [clamp((L.oe.x - L.spiller.x) / 200, -1, 1), -1]; p.kig = h.kig = q; }
     else if (spiller_) { const o = fly[fly.length - 1], [sx, sy] = o ? proj(o.x, o.y, o.z) : nu ? [nu.x, nu.y] : [S.W / 2, S.H * .4]; p.kig = [clamp((sx - L.spiller.x) / 160, -1, 1), clamp((sy - (L.spiller.y - 500 * L.spiller.s)) / 160, -1, 1)]; h.kig = [clamp((sx - L.hjaelper.x) / 300, -1, 1), clamp((sy - L.hjaelper.y) / 300, -1, 0)]; }
     blade = blade.filter(q => (q.t += dt) < q.l); for (const q of blade) { q.x += q.vx * dt; q.y += q.vy * dt + Math.sin(q.t * 5 + q.f) * 14 * dt; }
-    if (spiller_ && !scene) {
+    if (spiller_) {
       tid -= dt; const s = Math.max(0, Math.ceil(tid)); if (s !== sidsteTal) { elTid.textContent = s; elTid.parentNode.classList.toggle('knap', s <= 10 && s > 0); if (s <= 5 && s > 0) S.lyd('tik'); sidsteTal = s; }
-      if (tid <= 20 && !dyttet) { dyttet = true; for (const q of [0, .26]) { S.tone(392, q, .2, .05, 'square'); S.tone(494, q, .2, .04, 'square'); } S.boble(t.koe, hosHjaelper, 2.4); }
+      if (tid <= 15 && !dyttet) { dyttet = true; for (const q of [0, .26]) { S.tone(392, q, .2, .05, 'square'); S.tone(494, q, .2, .04, 'square'); } S.boble(t.koe, hosHjaelper, 2.4); }
       if (tid <= 0) { faerdig(); synk(dt); return; }
+    }
+    if (spiller_ && !scene) {
       if (vind && !rolig && Math.random() < dt * 5 * Math.abs(vind)) blade.push({ x: vind > 0 ? -12 : S.W + 12, y: r(L.yH + 50, S.H * .78), vx: Math.sign(vind) * r(90, 190) * Math.abs(vind), vy: r(-8, 22), t: 0, l: r(3, 6), f: r(0, 6), s: r(3, 5.5), c: valg(['#d9a03a', '#8fae4a', '#c9853a']) });
       if (tipVent > 0 && (tipVent -= dt) <= 0 && !S.taler()) { S.boble(t.tip[tipNr], hosHjaelper, 2); sidsteTip = S.ur; }
       if (besked && (besked.vent -= dt) <= 0) { if (!S.taler()) { S.boble(besked.tekst, hosHjaelper, 3); besked = null; } else besked.vent = .4; }
