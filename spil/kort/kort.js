@@ -252,7 +252,9 @@ function byg(stil) {
   // øerne: strand, land, marker
   const mat = (o) => new THREE.MeshLambertMaterial(o);
   const kant = new Samler().saet(F.sand);
-  for (const r of LAND) skraaning(kant, r, p => iHavn(p[0], p[1]) ? 0.8 : 9, 1.0, -0.8);
+  // diget mod sydøst har ingen strand, kun en smal stenkant lige ned i vandet (set på fotos)
+  const DIGE = [[480, 1098], [560, 1068], [705, 1013], [791, 981], [834, 965]], vedDige = (x, z) => DIGE.some((a, i) => { const b = DIGE[i + 1]; if (!b) return false; const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t) < 14; });
+  for (const r of LAND) skraaning(kant, r, p => iHavn(p[0], p[1]) ? 0.8 : vedDige(p[0], p[1]) ? 3 : 9, 1.0, -0.8);
   // dæmningen: veje, der går over vand, får en stensætning under sig
   for (const v of VEJE) { if (v.s !== 'road' || !v.p.some(p => !paaLand(p[0], p[1]))) continue; kant.saet(F.sand, 0.86); for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1]; if (paaLand(a[0], a[1]) && paaLand(b[0], b[1])) continue; const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d; const P = (p, k, y) => [p[0] + nx * k, y, p[1] + nz * k]; kant.firkant(P(a, 5, 1.1), P(b, 5, 1.1), P(b, -5, 1.1), P(a, -5, 1.1)); kant.firkant(P(a, 5, 1.1), P(b, 5, 1.1), P(b, 11, -0.7), P(a, 11, -0.7)); kant.firkant(P(a, -5, 1.1), P(b, -5, 1.1), P(b, -11, -0.7), P(a, -11, -0.7)); } }
   const kantNet = kant.net(mat({ vertexColors: true, side: THREE.DoubleSide })); kantNet.receiveShadow = true; scene.add(kantNet);
@@ -261,7 +263,7 @@ function byg(stil) {
   const jord = T.malLand({ px: lille ? 2048 : 4096, x0: TX0, z0: TZ0, str: TS, land: LAND, arealer: data.arealer, skov: data.skov, veje: VEJE, huse: HUSE, traeer: TRAEER, strand: set.strand, F, billedbog: S.billedbog, rektangel });
   const landGeo = saml(LAND.map(r => flade(r, 1.0))); { const lp = landGeo.attributes.position, lu = landGeo.attributes.uv; for (let i = 0; i < lp.count; i++) lu.setXY(i, (lp.getX(i) - TX0) / TS, 1 - (lp.getZ(i) - TZ0) / TS); }
   const landNet = new THREE.Mesh(landGeo, mat({ map: jord })); landNet.receiveShadow = true; scene.add(landNet);
-  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(S.aften ? 0x2f4644 : 0xffffff), S.aften ? 0.88 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
+  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(S.aften ? 0x2f4644 : 0x9fb5ae), S.aften ? 0.88 : 0.5), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
 
   // veje, stier og moler
   const vej = new Samler();
