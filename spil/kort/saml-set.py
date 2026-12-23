@@ -51,8 +51,11 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
             if 'nr' in x: ud['vaek'].append(x['nr'])
         elif 'nr' in x and not x.get('ny'): ud['huse'][str(x['nr'])] = hus(x)
         elif x.get('r'): h = hus(x); h.update({'del': x['del_af']} if x.get('del_af') is not None else {}); ud['nye'].append(h)
-for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + glob.glob(K + '/hele-oeen-land.json') + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')):
+for fil in glob.glob(K + '/hele-oeen-land-alle-marker.json') + sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')):
     L = json.load(open(fil))
+    for q in L.get('hegn', []):
+        m = (q.get('linje') or q.get('p') or [[-200, 800]]); m = m[len(m) // 2]
+        if not (-450 < m[0] < -60 and 680 < m[1] < 1000): ud['traer']['raekker'].append({'linje': R1(q.get('linje') or q['p']), 'hoejde': q.get('hoejde') or 5, 'afstand': max(2.5, q.get('afstand') or 4), 'slags': q.get('slags') if q.get('slags') in ('loev', 'busk', 'poppel', 'gran') else 'loev'})
     for m in L.get('marker', []): ud['marker'].append({k: v for k, v in {'p': m.get('p'), 'slags': m.get('slags') or m.get('afgroede'), 'retning': m.get('retning'), 'raekke': m.get('raekkeafstand'), 'r': R1(m['r']) if m.get('r') else None}.items() if v is not None})
     for v in L.get('veje', []): ud['veje'].append({k: w for k, w in {'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'vaek': v.get('vaek'), 'til': v.get('til')}.items() if w})
     for v in L.get('veje_ret', []): ud['veje_ret'].append({'p': v['p'], 'ny': R1(v['ny_p'])})
