@@ -1041,3 +1041,17 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
 if (matchMedia('(min-width:821px)').matches) {
   document.querySelectorAll('.pris-guides .guide').forEach((g) => { g.open = true; });
 }
+
+// Historie: skift mellem to billeder ved et årstal (knapperne og et swipe følges ad).
+document.querySelectorAll('.aar-skift').forEach((f) => {
+  const bane = f.querySelector('.aar-bane');
+  const knapper = [...f.querySelectorAll('.aar-valg button')];
+  const blidt = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  knapper.forEach((k, i) => k.addEventListener('click', () => {
+    bane.scrollTo({ left: bane.children[i].offsetLeft - bane.offsetLeft, behavior: blidt ? 'smooth' : 'auto' });
+  }));
+  bane.addEventListener('scroll', () => {
+    const i = Math.round(bane.scrollLeft / (bane.clientWidth + 12));
+    knapper.forEach((k, n) => k.setAttribute('aria-pressed', n === i ? 'true' : 'false'));
+  }, { passive: true });
+});
