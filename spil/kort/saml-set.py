@@ -139,6 +139,8 @@ for t in ud['ting']:
         if t['slags'] == 'grusplads': # jordpladsen går helt ud under bunkerne mod vandet
             t['farve'] = '#a98a74' if len(t['r']) > 8 else '#5f5148'
             if len(t['r']) > 8: t['r'] = [[-1132, 108], [-1118, 110]] + t['r'][1:12] + [[-1105, 159], [-1112, 163], [-1124, 166], [-1133, 162], [-1139, 148], [-1138, 128], [-1136, 114]]
+# to stykker af hovedvejen har ingen måling i kortdata, men er asfalt på fotos: ned til havnen og svinget midt i byen
+ud['veje'] += [{'p': [-790.0, 880.0], 'overflade': 'asfalt', 'bredde': 4.6}, {'p': [-76.0, -2.0], 'overflade': 'asfalt', 'bredde': 4.8}]
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
 for t in ud['ting']:

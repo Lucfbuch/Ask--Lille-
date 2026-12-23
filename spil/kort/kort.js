@@ -280,7 +280,7 @@ function byg(stil) {
   scene.add(moleKant.net(mat({ vertexColors: true, side: THREE.DoubleSide })));
 
   // Husene (se huse.js)
-  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, saerlige: set.saerlige, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
+  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, saerlige: set.saerlige, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p).concat(HUSE.map(h => h.s && h.s.flagstang).filter(Array.isArray)) });
 
   if (S.billedbog) { // tynde streger om huse, kyst og marker
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(streger, 3)); scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x5c4a3a, transparent: true, opacity: 0.75 })));
