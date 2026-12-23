@@ -292,6 +292,18 @@ Intet af det her er live endnu. Lucas vil se universet køre, før noget kommer 
 - **Renovér et sommerhus** (`sommerhus.js`): huset er 32 lag fra samme kamera (`hus.py` tegner dem, `pak.py` beskærer, pakker og skriver lagenes plads ind i linjen `const DATA` i `sommerhus.js`). Vægge og dør er hvide billeder, som farves i browseren, så en ny farve kun er en farvekode i `VAEG` eller `DOER`. Et nyt valg er et nyt lag i `hus.py` (i `PLAN`), et navn i `GRUPPER` og en tekst på da/en/de. Man kan ikke tabe og der er ingen tid: 1 æble for at blive færdig, 2 for mindst 4 af de 7 slags, 3 for alle 7.
 - Missionernes egne lyde laves med `S.tone(...)`. Start- og slutskærmen strammes selv på en liggende telefon i universet (nederst i `spil.css`).
 
+### Kortet (`univers.html`)
+
+- Siden bygges af `spil/byg.py` (`byg_kort`) på dansk, engelsk og tysk. Den har ingen menu og ingen sidefod, og den har `noindex`, til universet går live. Tekster, de otte missioners pladser og de små steder med "Vidste du?" står i `KORT`, `KORT_MISSIONER` og `KORT_STEDER` i `byg.py`. Fakta hentes fra de godkendte i `maskot.js`.
+- Selve kortet er three.js, pakket til én fil: `universkort.js`. Kilden ligger i `spil/kort/`: `kort.js` (scenen, kameraet, turen ned), `kilde.js` (alt, man trykker på: æbler, linjen nederst, rammen til missionerne, certifikatet), `stilarter.js` (farver og lys: Højsommer om dagen, Blå time fra kl. 20 til 6), `tekstur.js`, `natur.js`, `film.js`, `lyd.js` (bølger, måger og vind, lavet i browseren) og `flad.js` (reserven). Byg med `cd spil/kort && npm install && sh byg.sh`. Ret aldrig i `universkort.js`.
+- Kortdata (`spil/kort/data.json`) laves af `python3 data.py data.json` ud fra stedsdatabasen i projektmappen (`spilunivers/stedsdatabase/`). Kun steder på listen `BRUGT` kommer med, og kun med id og plads, så ingen navne eller noter fra databasen ender på siden.
+- **Reserven.** Kan browseren ikke tegne 3D, eller er enheden alt for langsom (målt, før man flyver ned), vises kortet som et billede (`images/spil/kort/flad.webp` og `flad-hoej.webp`) med de samme steder at trykke på. Billederne og stedernes pladser laves af `node spil/kort/flad-billeder.js` (kræver en lokal server på port 8765 og Playwright) og skal laves om, når kortet ændrer udseende. `?fladt` tvinger reserven frem.
+- Til afprøvning: `?proeve` (stopper animationer og giver `window.proeve` og `window.proeveUnivers`), `?dag` og `?aften`. I en browser uden grafikkort skal Chromium startes med `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
+- Har man slået "mindre bevægelse" til, flyver man ikke ned. Kortet toner bare frem.
+- Linjen nederst (`.u-linje`) er med vilje en anelse gennemsigtig. En helt dækkende bjælke oven på lærredet gav et fladt bånd øverst på kortet i Chromium uden grafikkort.
+- `certifikat.js` lægger ikke `UniversCertifikat` på `window` (det er en `const`), så kortet spørger med `typeof`.
+- Ikke lavet endnu: kortet følger ikke sidens årstid (altid højsommer), og `spil.html` peger ikke på kortet.
+
 ## Leje af den gamle skole (PDF)
 
 Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem i `oversaettelse/skole_pdf.py`, og kør `python3 oversaettelse/skole_pdf.py`, så bygges dansk, engelsk og tysk på én gang.
