@@ -221,7 +221,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   let x0 = 0, y0 = 0, w = 1, h = 1, dpr = 1, CW = 1, CH = 1, knap = 0;
   function maal() {
     const a = luft.getBoundingClientRect(), b = foto.getBoundingClientRect();
-    CW = a.width; CH = a.height; x0 = b.left - a.left; y0 = b.top - a.top; w = b.width; h = b.height;
+    CW = a.width; CH = a.height; x0 = b.left - a.left; y0 = b.top - a.top; h = b.height; w = lille ? b.width : h * 2200 / 1521;   // pc-fotoet har lidt ekstra vand til højre; ruten regnes i det gamle udsnit
+   
     dpr = Math.min(devicePixelRatio || 1, 2); if (CW * CH * dpr * dpr > 4.6e6) dpr = Math.sqrt(4.6e6 / (CW * CH));
     lag.width = Math.round(CW * dpr); lag.height = Math.round(CH * dpr);
     r.setPixelRatio(dpr); r.setSize(CW, CH);
