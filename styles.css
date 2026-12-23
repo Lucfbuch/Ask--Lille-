@@ -2479,15 +2479,16 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .gnom-spil{position:absolute;inset:0;margin:0;pointer-events:none}
 .gnom-spil>*{pointer-events:auto}
 .gnom-spil img{position:absolute;right:10px;top:-98px;width:126px;filter:drop-shadow(0 4px 6px rgba(8,20,25,.3))}
-.gnom-boble{left:14px;top:44px;bottom:auto;transform-origin:100% 0}
-.gnom-boble::before{left:auto;right:22px;bottom:auto;top:-6px}
-/* Smal pc: kortet er smalt og teksten høj, så boblen viser kun sidste sætning */
-@media(min-width:981px) and (max-width:1100px){.gnom-boble b{display:none}.gnom-boble{top:38px;padding:7px 12px 8px}}
+/* Pc: boblen står over hovederne på dem, med spidsen ned mod dem */
+.gnom-boble{left:auto;right:0;top:auto;bottom:calc(100% + 108px);max-width:240px;text-wrap:nowrap;transform-origin:70% 100%}
+.gnom-boble::before{left:auto;right:66px;top:auto;bottom:-6px}
+/* Boblen rækker højere op end afsnittet (som klipper): flyt 28 px luft fra afsnittet over til dette, så afstanden er den samme */
+@media(min-width:981px){.s6-ankomst{padding-bottom:48px}.s6-opl{padding-top:48px!important}}
 /* Tablet og telefon: kortet ligger under det store billede, så rækken får luft over sig, og boblen står i luften ved siden af dem */
 @media(max-width:980px){
   .s6-opl-grid>.m6-stor{margin-bottom:84px}
   .gnom-spil img{right:auto;left:12px;top:-86px;width:110px}
-  .gnom-boble{left:132px;top:-70px;transform-origin:0 80%}
+  .gnom-boble{left:132px;right:auto;top:-70px;bottom:auto;max-width:150px;text-wrap:balance;transform-origin:0 80%}
   .gnom-boble::before{left:-6px;right:auto;top:auto;bottom:14px}
 }
 @media(max-width:620px){
