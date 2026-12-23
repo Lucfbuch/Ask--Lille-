@@ -20,7 +20,7 @@ RETTET_P = {'pumpehuset': [423.1, 1103.8]}
 
 ud = []
 for s in json.loads(kilde.read_text())['steder']:
-    d = dict(id=s['id'], navn=s['navn'], tekst=s['tekst'], kilder=[[k['navn'], k['link']] for k in s.get('kilder', []) if k.get('link')])
+    d = dict(id=s['id'], navn=s['navn'], tekst=s['tekst'], kilder=[[k['navn'], k.get('link')] for k in s.get('kilder', [])])  # uden link: bogen eller avisen nævnes kun
     if s.get('aar'):
         d['aar'] = s['aar']
     p = RETTET_P.get(s['id']) or s.get('p') or EKSTRA_P.get(s['id'])
