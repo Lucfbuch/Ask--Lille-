@@ -2,7 +2,7 @@
 """Bygger billedgallerierne foraar/sommer/efteraar/vinter.html på da, en og de.
 
 Billederne står i aarstider/billeder.json og ligger i images/aarstider/ som
-<fil>.webp (stor) og <fil>-s.webp (lille). Læg kun billeder ind, vi har lov til at bruge.
+<fil>.webp (stor), <fil>-s.webp (lille) og <fil>-m.webp (ca. 800 px bred, til telefoner). Læg kun billeder ind, vi har lov til at bruge.
 Menu, footer og versionsnumre tages fra billedarkiv.html, så byg igen, hvis de ændres:
     python3 aarstider/byg.py
 """
@@ -53,8 +53,8 @@ def byg(sprog, nr):
     for i, b in enumerate(BILLEDER[side]):
         alt = html.escape(b[sprog])
         ivrig = 'fetchpriority="high"' if i == 0 else '' if i < 3 else 'loading="lazy"'
-        fig += (f'    <a href="{p}images/aarstider/{b["fil"]}.webp" style="--r:{b["b"] / b["h"]:.3f}"><img src="{p}images/aarstider/{b["fil"]}-s.webp" '
-                f'width="{b["b"]}" height="{b["h"]}" alt="{alt}" {ivrig} decoding="async"></a>\n')
+        fig += (f'    <a href="{p}images/aarstider/{b["fil"]}.webp" style="--r:{b["b"] / b["h"]:.3f}"><picture style="display:contents"><source media="(max-width:620px)" srcset="{p}images/aarstider/{b["fil"]}-m.webp" type="image/webp"><img src="{p}images/aarstider/{b["fil"]}-s.webp" '
+                f'width="{b["b"]}" height="{b["h"]}" alt="{alt}" {ivrig} decoding="async"></picture></a>\n')
     n2 = (nr + 1) % 4
     pil = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
     main = f'''<main>
