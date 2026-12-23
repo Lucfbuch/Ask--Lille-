@@ -48,6 +48,21 @@ for h in HB:
     m=h.get('bbr_match') or {}; ramt+=1
     bedst[1]['m']={k:v for k,v in {'fh':h['facadehoejde_m'],'rh':h['ryghoejde_m'],'tag':m.get('tag'),'vaeg':m.get('ydervaeg'),'sted':h.get('sted')}.items() if v}
 print('bygninger med højde:',ramt,'af',len(HB),file=sys.stderr)
+# Farver og tage, der er set hus for hus på skråfotos (huse-set.json): vf = vægfarve (0 hvid, 1 gul, 2 rød, 3 mørk),
+# sl = slags mur (puds, tegl, trae, bindingsvaerk), tf = tag (0 røde tegl, 1 grå plader, 2 strå, 3 sort, 4 falmede tegl).
+import os
+sat=0
+for e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'huse-set.json'))):
+    b=next((b for b in out['bygninger'] if inde(e['p'][0],e['p'][1],b['r'])),None)
+    if not b: b=next((b for b in out['bygninger'] if math.hypot(sum(q[0] for q in b['r'])/len(b['r'])-e['p'][0],sum(q[1] for q in b['r'])/len(b['r'])-e['p'][1])<1.5),None) # grundrids i vinkel: midten ligger udenfor
+    if not b: print('huse-set: intet grundrids ved',e['p'],file=sys.stderr); continue
+    m=b.setdefault('m',{'fh':2.6,'rh':5.2}); sat+=1
+    for k in ('vf','sl','tf'):
+        if k in e: m[k]=e[k]
+    if 'sted' in e:
+        if e['sted']: m['sted']=e['sted']
+        else: m.pop('sted',None)
+print('huse sat efter skråfotos:',sat,file=sys.stderr)
 v=[]
 for f in load('veje'):
     cs=[c for c in f['geometry']['coordinates'] if inb(c)]
@@ -72,6 +87,11 @@ st=json.load(open(K+'steder.json'))['steder']
 # Kun de steder, kortet bruger, og kun id og plads. Navne og noter fra stedsdatabasen kommer ikke med ud på siden.
 BRUGT='askoe-by koebmanden kirken skolen museet askoe-krukken brandbilens-garage havnen faergelejet sommerhusomraadet legepladsen badebroen vejen-med-poplerne daemningen lilleoe-gaardbutik mosteriet lilleoe-plantagerne marken-lindholm-siden oesterhoved containerpladsen saelstenen risbaekstenen stranden-ved-legepladsen roede-sommerhuse-paa-plaenen gadekaeret mejeriet'.split()
 out['steder']=[{'id':s['id'],'p':P([s['lon'],s['lat']])} for s in st if s.get('lat') and s['id'] in BRUGT]
+# Skolen: nålen i stedsdatabasen står ud for nabohuset. Prikken flyttes til det gule murstenshus, som er sat i huse-set.json.
+for s in out['steder']:
+    if s['id']=='skolen':
+        b=next((b for b in out['bygninger'] if b.get('m',{}).get('sted')=='skolen'),None)
+        if b: s['p']=[round(sum(q[0] for q in b['r'])/len(b['r']),1), round(sum(q[1] for q in b['r'])/len(b['r']),1)]
 mangler=[i for i in BRUGT if i not in [s['id'] for s in out['steder']]]
 if mangler: print('mangler i steder.json:',mangler,file=sys.stderr)
 json.dump(out,open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':'))

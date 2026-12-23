@@ -54,7 +54,7 @@ const erSommerhus = r => { const [x0, x1, z0, z1] = kasse(r); return Math.hypot(
 const SOMMERHUS = BEBYGGET.filter(erSommerhus), LANDSBY = BEBYGGET.filter(r => !erSommerhus(r));
 const HUSE = data.bygninger.map((b, i) => {
   const o = rektangel(b.r), A = areal(b.r), rnd = tilfaeldig(1000 + i);
-  return { r: b.r, o, A, fyld: A / o.A, kirke: b.c === 'church', m: b.m, sommerhus: SOMMERHUS.some(r => iPolygon(o.cx, o.cz, r)), t: [rnd(), rnd(), rnd(), rnd()] };
+  return { r: b.r, o, A, fyld: A / o.A, kirke: b.c === 'church', tank: b.c === 'slurry_tank', m: b.m, sommerhus: SOMMERHUS.some(r => iPolygon(o.cx, o.cz, r)), t: [rnd(), rnd(), rnd(), rnd()] };
 });
 
 // Træer: [x, z, bredde, højde, slags] hvor slags 0 = løvtræ, 1 = hegn, 2 = poppel, 3 = æbletræ
@@ -237,7 +237,7 @@ function byg(stil) {
   // Husene: 552 grundrids med mure, vinduer, tegl- eller stråtag og skorsten. Hvert slags mur og tag har sit eget mønster.
   const spande = {}, spand = n => spande[n] || (spande[n] = new Samler()), streger = [], skorstene = [];
   const vaelg = (t, vaegt) => { let s = 0; for (let i = 0; i < vaegt.length; i++) { s += vaegt[i]; if (t < s) return i; } return 0; };
-  const MUR = ['puds', 'puds', 'tegl', 'trae'], TAG = ['tegl', 'plade', 'straa', 'plade'];
+  const MUR = ['puds', 'puds', 'tegl', 'trae'], TAG = ['tegl', 'plade', 'straa', 'plade', 'tegl']; // tag nr. 4 er gamle, falmede tagsten
   for (const h of HUSE) {
     const o = h.o, stor = h.A > 260;
     let vf = h.sommerhus ? vaelg(h.t[0], [0.15, 0.15, 0.25, 0.45]) : stor ? vaelg(h.t[0], [0.55, 0.1, 0.35, 0]) : vaelg(h.t[0], [0.5, 0.25, 0.17, 0.08]);
@@ -252,12 +252,15 @@ function byg(stil) {
       if (/Bindingsværk/.test(vg)) { vf = h.t[0] < 0.6 ? 0 : 1; slags = 'bindingsvaerk'; } else if (/Træ/.test(vg)) { vf = 3; slags = 'trae'; } else if (/Letbeton/.test(vg)) { vf = 0; slags = 'puds'; } else if (/Mursten/.test(vg)) { vf = vaelg(h.t[0], [0.45, 0.25, 0.3, 0]); slags = MUR[vf]; } else if (/Metal|Fibercement/.test(vg)) { vf = 3; slags = 'trae'; }
       const kendt = { skolen: [1, 'tegl', 0], 'askoe-krukken': [1, 'puds', 3], museet: [1, 'puds', tf], koebmanden: [0, 'puds', tf], 'brandbilens-garage': [0, 'puds', tf] }[m.sted]; // det, Lucas har bekræftet
       if (kendt) { vf = kendt[0]; slags = kendt[1]; tf = kendt[2]; }
+      // Det, der kan ses på skråfotos, hus for hus (huse-set.json), går forud for alt andet.
+      if (m.vf != null) vf = m.vf; if (m.sl) slags = m.sl; if (m.tf != null) tf = m.tf;
     }
+    if (h.tank) { vf = 3; slags = 'puds'; tf = 1; hv = 2.4 * hx; rejs = 0.1; } // gylletanken er rund og flad, ikke et hus
     const taendt = S.aften && h.A > 40 && h.t[3] < (h.sommerhus ? 0.25 : 0.72), lys = 0.93 + h.t[2] * 0.12, y0 = 0.9;
     const mur = spand(`mur|${slags}|${vf}|${taendt ? 1 : 0}`).saet(0xffffff, lys), tag = spand(`tag|${TAG[tf]}|${tf}`).saet(0xffffff, lys);
     const hj = (u, v, y) => [o.cx + u * o.ux + v * o.vx, y, o.cz + u * o.uz + v * o.vz];
     const vaeg = (A, B, laengde) => { const fag = h.A < 35 || laengde < 2.6 ? 0 : Math.max(1, Math.round(laengde / 3.6)); mur.firkant([A[0], y0, A[2]], [B[0], y0, B[2]], [B[0], hv, B[2]], [A[0], hv, A[2]], fag ? [0, 0, fag, 1] : [0, 0, 0.2, 1]); };
-    if (h.fyld > 0.7) {
+    if (h.fyld > 0.7 && !h.tank) {
       const a = o.a, b = o.b, ud = 0.45, t0 = hv - ud * rejs / b, top = hv + rejs, skraa = Math.hypot(b + ud, top - t0);
       vaeg(hj(-a, -b, 0), hj(a, -b, 0), 2 * a); vaeg(hj(a, b, 0), hj(-a, b, 0), 2 * a);
       for (const e of [-a, a]) { vaeg(hj(e, -b, 0), hj(e, b, 0), 2 * b); mur.tri(hj(e, -b, hv), hj(e, b, hv), hj(e, 0, top), [0, 0.12], [0.2, 0.12], [0.1, 0.3]); }
