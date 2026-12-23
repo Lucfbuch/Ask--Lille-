@@ -42,8 +42,10 @@ STEDER.forEach(visPrik);
 const P = { x: 0, y: 0, synlig: false };
 function flyt() {
   if (!fremme) return;
-  for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P); s.x = P.x; s.y = P.y; s.syn = P.synlig; s.i = null; }
-  let n = 0; const taet = krop.classList.contains('grov') ? 46 : 38, optaget = [];
+  for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P, s.sted); s.x = P.x; s.y = P.y; s.syn = P.synlig; s.i = null; }
+  // På det flade billede kan man ikke flyve tættere på, så æbler, der ligger oven i hinanden, skubbes lidt fra hinanden i stedet for at blive til ét.
+  if (kort.flad) for (let i = 0; i < 6; i++) for (const a of MISSIONER) for (const b of MISSIONER) { if (a === b) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; if (d < 44) { const k = (44 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; } }
+  let n = 0; const taet = kort.flad ? 0 : krop.classList.contains('grov') ? 46 : 38, optaget = [];
   for (const s of MISSIONER) {
     if (!s.syn || s.i) continue;
     const g = MISSIONER.filter(o => o !== s && o.syn && !o.i && Math.hypot(o.x - s.x, o.y - s.y) < taet);
@@ -141,7 +143,8 @@ function klar(k) {
 }
 // Kortet bygges efter første billede, så "Henter kortet" når at stå der.
 requestAnimationFrame(() => setTimeout(() => {
-  import('./kort.js').then(m => { m.kort.start(aften ? 4 : 5); klar(m.kort); })
-    .catch(fejl => { console.warn('Kortet kunne ikke tegnes i 3D:', fejl); import('./flad.js').then(m => klar(m.fladtKort(D, aften))).catch(() => { $('.u-venter').textContent = T.fejl; }); });
+  (q.has('fladt') ? Promise.reject(new Error('bedt om det flade kort')) : import('./kort.js').then(m => { m.kort.start(aften ? 4 : 5); return m.kort; }))
+    .catch(fejl => { console.warn('Kortet vises som billede:', fejl); return import('./flad.js').then(m => m.fladtKort()); })
+    .then(klar).catch(fejl => { console.warn(fejl); $('.u-venter').textContent = T.fejl; });
 }, 30));
 addEventListener('pagehide', () => lyd.stop());
