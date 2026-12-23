@@ -83,7 +83,7 @@ FOOT["en"] = f'''<footer>
       </div>
       <div class="foot-fotos">
         <h2 class="foot-h">Photos</h2>
-        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk and Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
+        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk, Anders&nbsp;Knudsen&nbsp;(Folketidende) and Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Privacy and cookies</a>
     </div>
@@ -128,7 +128,7 @@ FOOT["de"] = f'''<footer>
       </div>
       <div class="foot-fotos">
         <h2 class="foot-h">Fotos</h2>
-        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk und Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
+        <p>Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle, Jens&nbsp;Falk, Anders&nbsp;Knudsen&nbsp;(Folketidende) und Lucas&nbsp;Fugleholm&nbsp;Buch.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a>
     </div>
