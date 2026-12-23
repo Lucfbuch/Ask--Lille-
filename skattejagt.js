@@ -52,6 +52,7 @@
       nummer: n => `Gave ${n} af 5`,
       titel: 'Du har fundet en julegave',
       ord: 'I gaven står der',
+      laes: 'LÆS!',
       regler: 'Der er gemt <strong>fem gaver</strong> rundt omkring på hele siden, også på undersiderne. Hver gave har en bid af en sætning. Find alle fem, sæt dem sammen, og send <strong>hele sætningen</strong> til Lucas på',
       praemie: 'Den første, der sender den, vinder 200 kr. til at handle for hos købmanden på Askø. Sidste frist er søndag 3. januar 2027.',
       slut: 'Når der er fundet en vinder, står det her i gaverne.',
@@ -65,6 +66,7 @@
       nummer: n => `Present ${n} of 5`,
       titel: 'You found a Christmas present',
       ord: 'This present says',
+      laes: 'READ THIS!',
       regler: '<strong>Five presents</strong> are hidden around the whole site, on the subpages too. Each one holds a piece of a sentence. Find all five, put them together and send <strong>the whole sentence</strong> to Lucas at',
       praemie: 'The first person to send it wins 200 kroner to spend at the grocery shop on Askø. The deadline is Sunday 3 January 2027. The sentence is in Danish, so send it as it is.',
       slut: 'When a winner has been found, it will say so here in the presents.',
@@ -78,6 +80,7 @@
       nummer: n => `Geschenk ${n} von 5`,
       titel: 'Du hast ein Weihnachtsgeschenk gefunden',
       ord: 'In diesem Geschenk steht',
+      laes: 'BITTE LESEN!',
       regler: 'Auf der ganzen Website sind <strong>fünf Geschenke</strong> versteckt, auch auf den Unterseiten. In jedem steckt ein Stück von einem Satz. Finde alle fünf, setz sie zusammen und schick <strong>den ganzen Satz</strong> an Lucas:',
       praemie: 'Wer ihn als Erster schickt, gewinnt 200 Kronen für den Einkauf im Kaufmannsladen auf Askø. Einsendeschluss ist Sonntag, der 3. Januar 2027. Der Satz ist dänisch, schick ihn einfach so, wie er ist.',
       slut: 'Sobald es einen Gewinner gibt, steht es hier in den Geschenken.',
@@ -111,7 +114,9 @@
 .sj-ind p.sj-t{font-size:16px;line-height:1.55;color:#3A4A4E;margin:0 0 10px}
 .sj-ind p.sj-t:last-child{margin-bottom:0}
 .sj-ind p.sj-t strong{font-weight:700;color:#1B2A2E}
-.sj-ind p.sj-slut{font-size:14.5px;color:#4A5A5E;margin-top:16px;padding-top:14px;border-top:1px solid rgba(20,51,60,.14)}
+.sj-laes{background:#F1F5EE;border-radius:12px;padding:16px 18px 18px}
+.sj-laes-h{font-size:19px;font-weight:700;letter-spacing:.02em;color:#1B2A2E;margin:0 0 6px}
+.sj-ind p.sj-slut{font-size:14.5px;color:#4A5A5E;margin-top:14px}
 .sj-ind a.sj-mail{color:#2F5A3D;font-weight:600;white-space:nowrap}
 @media(max-width:480px){.sj-top{padding:20px 22px 18px}.sj-top svg{width:42px;height:44px;margin-bottom:10px}.sj-ord{margin-bottom:16px}.sj-ind{padding:20px 22px 24px}.sj-top h2{font-size:22px}.sj-ord{font-size:31px}}
 `;
@@ -137,7 +142,7 @@
       ? `${top}<h2 id="sj-titel">${T.vTitel}</h2></div><div class="sj-ind"><p class="sj-t">${T.vTekst}</p><p class="sj-t sj-vnavn"></p></div>`
       : `${top}<p class="sj-nr">${T.nummer([1, 2, 4, 3, 5][nr])}</p><h2 id="sj-titel">${T.titel}</h2></div>
 <div class="sj-ind"><p class="sj-ordl">${T.ord}</p><p class="sj-ord"></p>
-<p class="sj-t">${T.regler} <a class="sj-mail" href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a>.</p><p class="sj-t">${T.praemie}</p><p class="sj-t sj-slut">${T.slut}</p></div>`;
+<div class="sj-laes"><p class="sj-laes-h">${T.laes}</p><p class="sj-t">${T.regler} <a class="sj-mail" href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a>.</p><p class="sj-t">${T.praemie}</p></div><p class="sj-t sj-slut">${T.slut}</p></div>`;
     const vn = boks.querySelector('.sj-vnavn');
     if (vn) { if (typeof VINDER === 'string') vn.textContent = T.vNavn(VINDER); else vn.remove(); }
     const o = boks.querySelector('.sj-ord');
