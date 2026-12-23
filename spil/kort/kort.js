@@ -2,7 +2,7 @@
 // Alt tegnes ud fra data.json (kyst, grundrids, veje, marker, plantager, hegn og steder i meter), som data.py laver.
 // x = øst, z = syd, y = op. Farver og lys står i stilarter.js. Det, man trykker på og læser, står i kilde.js.
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { lavStyring } from './styring.js';
 import { Water } from 'three/addons/objects/Water.js';
 import { STILARTER, medAarstid, HULE } from './stilarter.js';
 import * as T from './tekstur.js';
@@ -132,8 +132,7 @@ const renderer = new THREE.WebGLRenderer({ canvas: laerredEl, antialias: true, p
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lille ? 1.75 : 2));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 const kamera = new THREE.PerspectiveCamera(38, 1, 20, 90000); kamera.layers.enable(1);
-const styr = new OrbitControls(kamera, laerredEl);
-styr.enableDamping = true; styr.dampingFactor = 0.08; styr.enablePan = false; styr.maxPolarAngle = THREE.MathUtils.degToRad(84); styr.minPolarAngle = 0.05; styr.rotateSpeed = 0.5; styr.zoomSpeed = 0.8;
+const styr = lavStyring(kamera, laerredEl, (az, el) => retning(az, el)); // fri flyvning: træk, zoom, drej (se styring.js)
 const OEMIDTE = new THREE.Vector3(120, 0, -60), MIDTE = OEMIDTE.clone();
 
 const solSkygge = new THREE.Vector3();
@@ -475,7 +474,8 @@ function byg(stil) {
         for (const x of [-7.9, -5.4]) { const b = cyl(g, 0xdcc06a, 1.15, 2.1, x, 3.3, 0); b.rotation.x = Math.PI / 2; }
         g.scale.setScalar(k * 2.2); scene.add(g); levende.traktor = g; const TUR1 = L / 11; // sekunder for én vej
         levende.liv.push(t => { const f = (t % (TUR1 * 2)) / TUR1, frem2 = f < 1, u = frem2 ? f : 2 - f; let m = Math.min(L - 0.01, blød(u) * L), i = 0; // sagte i gang og sagte ned, før den vender
-          while (i < led.length - 1 && m > led[i]) m -= led[i++]; const a = rute[i], b = rute[i + 1], q = m / led[i]; g.position.set(a[0] + (b[0] - a[0]) * q, 0.95 + Math.sin(t * 9) * 0.05, a[1] + (b[1] - a[1]) * q);
+          while (i < led.length - 1 && m > led[i]) m -= led[i++]; const a = rute[i], b = rute[i + 1], q = m / led[i]; g.position.set(a[0] + (b[0] - a[0]) * q, 0, a[1] + (b[1] - a[1]) * q);
+          const stor = 1 + 1.2 * blød(Math.min(1, Math.max(0, (kamera.position.distanceTo(g.position) - 140) / 500))); g.scale.setScalar(k * stor); g.position.y = (0.95 + Math.sin(t * 9) * 0.05) * stor / 2.2; // stor på afstand, så den kan ses, og i rigtig størrelse tæt på
           const maalV = -Math.atan2(b[1] - a[1], b[0] - a[0]) + (frem2 ? 0 : Math.PI); let dv = maalV - g.rotation.y; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); g.rotation.y += dv * Math.min(1, (S._dt || 0.016) * 3.5 + (frosset ? 1 : 0)); });
       }
       // dragen over skolens plæne (kun om dagen)
@@ -538,7 +538,7 @@ function tilpas() {
   slut.pos.copy(retning(slut.az, slut.el)).multiplyScalar(slut.afstand).add(MIDTE);
   slut.startY = slut.pos.y + slut.afstand * 1.25; slut.lagY = slut.pos.y + slut.afstand * 0.62; slut.lagTyk = slut.afstand * 0.22;
   if (scene) scene.fog.density = Math.max(S.dis.styrke * 0.34 / slut.afstand, 0.000045);
-  styr.maxDistance = slut.afstand * 1.25; styr.minDistance = 260;
+  styr.maxDistance = slut.afstand * 1.25; styr.minDistance = 75;
 }
 function stilKamera(pos, maal) { kamera.position.copy(pos); styr.target.copy(maal); kamera.lookAt(maal); }
 
@@ -570,7 +570,7 @@ function tegn(nu) {
   const t = nu / 1000;
   if (tur) { const u = (nu - tur.t0) / 1000 / TUR; if (u >= 1) landet(); else turTil(u); }
   else if (flyv) { const u = Math.min(1, (nu - flyv.t0) / flyv.tid), e = blød(u); kamera.position.lerpVectors(flyv.fra, flyv.til, e); styr.target.lerpVectors(flyv.maalFra, flyv.maal, e); kamera.lookAt(styr.target); if (u >= 1) { const f = flyv.saa; flyv = null; if (f) f(); } }
-  else if (!frosset) styr.update();
+  else if (!frosset) styr.update(S._dt || 0.016);
   kamera.near = Math.max(8, kamera.position.distanceTo(styr.target) * 0.02); kamera.updateProjectionMatrix();
   levende.vand.material.uniforms.time.value = t * 0.5;
   levende.himmel.position.copy(kamera.position);
@@ -614,8 +614,19 @@ export const kort = {
   get afstand() { return kamera.position.distanceTo(styr.target); },
   get flyttet() { return !tur && !flyv && kamera.position.distanceTo(slut.pos) > slut.afstand * 0.06; },
   laas(til) { styr.enabled = !til && !tur; },
+  drej(v) { styr.drej(v); }, selv: false, kend(p) { LANDNET.push(p[0], p[1]); }, // kend = et sted på havet, man også må flyve hen til
+  // knapperne, der drejer kortet; selv = man har selv flyttet kortet
   spor(id) { const f = levende.spor && levende.spor[id]; if (f) f(); }, // missionen har sat et spor på kortet
 };
 
+// Når man selv tager fat i kortet, er man ikke længere hjemme ved hele kortet. En flyvning til et sted må afbrydes, men ikke dykket ned i en mission.
+styr.brugt = () => { kort.hjemme = false; kort.selv = true; };
+// Land i et net på 40 m (og alle steder med en prik, også dem på havet). Sigtepunktet holdes i nærheden, så man ikke ender ude på åbent vand.
+const LANDNET = []; for (let z = -1840; z < 1920; z += 40) for (let x = -3280; x < 1700; x += 40) if (data.land.some(l => iPolygon(x, z, l[0]))) LANDNET.push(x, z);
+for (const q of data.steder) if (q.p) LANDNET.push(q.p[0], q.p[1]);
+styr.land = (x, z) => { let m = 1e18, j = 0; for (let i = 0; i < LANDNET.length; i += 2) { const dx = LANDNET[i] - x, dz = LANDNET[i + 1] - z, d = dx * dx + dz * dz; if (d < m) { m = d; j = i; } } return [LANDNET[j], LANDNET[j + 1], Math.sqrt(m)]; };
+styr.afbryd = () => { if (tur) return false; if (flyv) { if (flyv.saa) return false; flyv = null; } return true; };
+styr.dobbelt = (x, z, az, el, afstand) => { if (tur || flyv) return; kort.hjemme = false; kort.selv = true; const maal = new THREE.Vector3(x, 0, z), a = Math.max(styr.minDistance, afstand * 0.42); flyv = { t0: performance.now(), tid: 620, fra: kamera.position.clone(), til: retning(az, Math.max(el, a < 400 ? 24 : el)).multiplyScalar(a).add(maal), maalFra: styr.target.clone(), maal }; };
+
 // Til afprøvning: stop uret og tegn et bestemt øjeblik (u = hvor langt turen ned er, 0-1; null = fremme).
-window.proeve = { get scene() { return scene; }, get levende() { return levende; }, kort, frys(u, tid = 20) { frosset = true; S._dt = 0; if (u == null) { if (tur) landet(); } else { tur = { t0: 0 }; styr.enabled = false; turTil(u); tur = null; } const gemt = tur; tegn(tid * 1000); tur = gemt; }, tegn(tid = 20) { frosset = true; S._dt = 0; const f = flyv; if (f) { kamera.position.copy(f.til); styr.target.copy(f.maal); kamera.lookAt(f.maal); flyv = null; if (f.saa) f.saa(); } tegn(tid * 1000); }, fri() { frosset = false; } };
+window.proeve = { styr, get scene() { return scene; }, get levende() { return levende; }, kort, frys(u, tid = 20) { frosset = true; S._dt = 0; if (u == null) { if (tur) landet(); } else { tur = { t0: 0 }; styr.enabled = false; turTil(u); tur = null; } const gemt = tur; tegn(tid * 1000); tur = gemt; }, tegn(tid = 20) { frosset = true; S._dt = 0; const f = flyv; if (f) { kamera.position.copy(f.til); styr.target.copy(f.maal); kamera.lookAt(f.maal); flyv = null; if (f.saa) f.saa(); } tegn(tid * 1000); }, fri() { frosset = false; } };

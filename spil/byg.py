@@ -144,6 +144,7 @@ NYE = {
                    pc='Klick an, was du findest. Mit einem Klick schiebst du auch Steine weg.', mobil='Tipp an, was du findest. So schiebst du auch Steine weg.', point='Punkte', tid='Verbleibende Zeit'),
     },
 }
+DREJ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 14.6a7.2 7.2 0 1 0 1.5-7.4L3.8 10"/><path d="M3.6 5.2V10h4.8"/></svg>'  # pil, der drejer mod venstre; spejles til højre i univers.css
 LYD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
 UR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg>'
 
@@ -300,23 +301,23 @@ def byg_mission(sprog, navn, M):
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
 # Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
-V_KORTJS, V_KORTCSS = 6, 3  # universkort.js og univers.css
+V_KORTJS, V_KORTCSS = 7, 4  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
                ind='Flyv ned til Askø og Lilleø, og besøg de otte steder.', hvem='Hvem vil du være?', lydnote='Der er lyd på. Du kan slå den fra oppe i hjørnet.',
-               lydFra='Slå lyden fra', lydTil='Slå lyden til', venter='Henter kortet', velkommen='Velkommen til Askø og Lilleø', tryk='Tryk på et æble eller en rød prik på kortet.',
+               lydFra='Slå lyden fra', lydTil='Slå lyden til', venter='Henter kortet', velkommen='Velkommen til Askø og Lilleø', tryk='Tryk på et æble eller en rød prik på kortet.', flyvMus='Træk i kortet for at flyve rundt, og rul for at komme tættere på.', flyvFinger='Træk i kortet for at flyve rundt. Spred to fingre for at komme tættere på.', drejV='Drej kortet mod venstre', drejH='Drej kortet mod højre',
                status='{n} af 8 steder besøgt', alle='Du har været alle otte steder.', cert='Se certifikatet', start='Start', igen='Prøv igen', hele='Hele kortet', historie='Læs historien', kilder='Kilder', dengang='Dengang', idag='I dag', luk='Luk', forrige='Forrige billede', naeste='Næste billede', billedeAf='Billede {n} af {m}', foto='Foto', gaaInd='Gå ind', hule='Hulen', huleTekst='Her bor Askør og Lilleør. Æblerne kan bruges på tøj og ting til hulen.',
                vidste='Vidste du?', kilde='Kilde', afTre='{n} af 3 æbler', aebler='{n} æbler', hjem='Til forsiden', kortdata='Kortdata', kortlabel='Kort over Askø og Lilleø',
                fejl='Kortet kunne ikke hentes. Prøv at åbne siden igen.', uden='Kortet skal bruge JavaScript.'),
     'en': dict(beskr='Fly down through the clouds to Askø and Lilleø, tap the places and help Askør and Lilleør with eight little missions.',
                ind='Fly down to Askø and Lilleø and visit the eight places.', hvem='Who do you want to be?', lydnote='The sound is on. You can turn it off up in the corner.',
-               lydFra='Turn sound off', lydTil='Turn sound on', venter='Loading the map', velkommen='Welcome to Askø and Lilleø', tryk='Tap an apple or a red dot on the map.',
+               lydFra='Turn sound off', lydTil='Turn sound on', venter='Loading the map', velkommen='Welcome to Askø and Lilleø', tryk='Tap an apple or a red dot on the map.', flyvMus='Drag the map to fly around, and scroll to get closer.', flyvFinger='Drag the map to fly around. Spread two fingers to get closer.', drejV='Turn the map to the left', drejH='Turn the map to the right',
                status='{n} of 8 places visited', alle='You have been to all eight places.', cert='See the certificate', start='Start', igen='Try again', hele='The whole map', historie='Read the story', kilder='Sources', dengang='Then', idag='Today', luk='Close', forrige='Previous picture', naeste='Next picture', billedeAf='Picture {n} of {m}', foto='Photo', gaaInd='Go in', hule='The burrow', huleTekst='Askør and Lilleør live here. Spend your apples on clothes and things for the burrow.',
                vidste='Did you know?', kilde='Source', afTre='{n} of 3 apples', aebler='{n} apples', hjem='To the front page', kortdata='Map data', kortlabel='Map of Askø and Lilleø',
                fejl='The map could not be loaded. Try opening the page again.', uden='The map needs JavaScript.'),
     'de': dict(beskr='Flieg durch die Wolken hinunter nach Askø und Lilleø, tipp die Orte an und hilf Askør und Lilleør bei acht kleinen Missionen.',
                ind='Flieg hinunter nach Askø und Lilleø und besuch die acht Orte.', hvem='Wer möchtest du sein?', lydnote='Der Ton ist an. Oben in der Ecke kannst du ihn ausschalten.',
-               lydFra='Ton ausschalten', lydTil='Ton einschalten', venter='Die Karte wird geladen', velkommen='Willkommen auf Askø und Lilleø', tryk='Tipp auf einen Apfel oder einen roten Punkt auf der Karte.',
+               lydFra='Ton ausschalten', lydTil='Ton einschalten', venter='Die Karte wird geladen', velkommen='Willkommen auf Askø und Lilleø', tryk='Tipp auf einen Apfel oder einen roten Punkt auf der Karte.', flyvMus='Zieh an der Karte, um herumzufliegen, und scroll, um näher heranzukommen.', flyvFinger='Zieh an der Karte, um herumzufliegen. Spreiz zwei Finger, um näher heranzukommen.', drejV='Karte nach links drehen', drejH='Karte nach rechts drehen',
                status='{n} von 8 Orten besucht', alle='Du warst an allen acht Orten.', cert='Urkunde ansehen', start='Start', igen='Noch einmal', hele='Die ganze Karte', historie='Die Geschichte lesen', kilder='Quellen', dengang='Damals', idag='Heute', luk='Schließen', forrige='Voriges Bild', naeste='Nächstes Bild', billedeAf='Bild {n} von {m}', foto='Foto', gaaInd='Hineingehen', hule='Die Höhle', huleTekst='Hier wohnen Askør und Lilleør. Gib deine Äpfel für Kleidung und Sachen für die Höhle aus.',
                vidste='Schon gewusst?', kilde='Quelle', afTre='{n} von 3 Äpfeln', aebler='{n} Äpfel', hjem='Zur Startseite', kortdata='Kartendaten', kortlabel='Karte von Askø und Lilleø',
                fejl='Die Karte konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', uden='Die Karte braucht JavaScript.'),
@@ -412,6 +413,7 @@ def byg_kort(sprog):
   <div class="u-taeller" role="img" aria-label="{t['aebler'].replace('{n}', '0')}"><img src="{p}images/spil/roed.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
   <button type="button" class="u-lyd" aria-pressed="false" aria-label="{t['lydFra']}">{LYD}</button>
 </div>
+<div class="u-drej"><button type="button" class="u-dv" aria-label="{t['drejV']}">{DREJ}</button><button type="button" class="u-dh" aria-label="{t['drejH']}">{DREJ}</button></div>
 
 <main class="u-start">
   <h1>{navn}</h1>
