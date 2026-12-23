@@ -2529,7 +2529,15 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .aar-bane::-webkit-scrollbar{display:none}
 .aar-dia{flex:0 0 100%;scroll-snap-align:start}
 .aar-dia img{border-radius:4px;box-shadow:0 6px 16px rgba(60,40,20,.10)}
-.aar-skift--ens .aar-dia img{aspect-ratio:3/2;object-fit:cover}
+/* Karrusel ved et årstal: klik på billedet (eller swipe) for at se det næste */
+.aar-klik{position:relative}
+.aar-klik .aar-dia img{aspect-ratio:3/2;object-fit:cover;cursor:pointer}
+.aar-naeste{position:absolute;right:10px;top:0;margin-top:calc(min(100%,420px)/3 - 20px);width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(251,248,241,.92);color:var(--blaek);box-shadow:0 2px 8px rgba(0,0,0,.22);cursor:pointer}
+.aar-naeste:hover{background:#fff}
+.aar-naeste:focus-visible{outline:2px solid var(--aeble);outline-offset:2px}
+.aar-prikker{position:absolute;left:0;right:0;top:0;margin-top:calc(min(100%,420px)*2/3 - 18px);display:flex;justify-content:center;gap:7px;pointer-events:none}
+.aar-prikker i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.45)}
+.aar-prikker i.til{background:#fff}
 /* Foreningssiderne var for zoomet ind (23. dec 2026): overskrift og indledning har nu samme størrelse som de andre undersider.
    På pc står navnet på en grøn flade til venstre og billedet til højre helt ud til kanten, så man ser næsten hele billedet.
    På telefon er billedet lavere, så det ikke fylder den halve skærm. */
