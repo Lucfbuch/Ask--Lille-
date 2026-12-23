@@ -63,6 +63,8 @@ body[data-stil="4"] #hvid{background:#8a87b6}
 /* startskærmen: tekst og de to figurer direkte på himlen over skyerne */
 .u-start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:70px 20px max(20px,env(safe-area-inset-bottom));text-align:center;color:var(--groen);opacity:0;transition:opacity .7s;z-index:4;pointer-events:none}
 .u-start::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 58% at 50% 52%,rgba(255,255,255,.82),rgba(255,255,255,.5) 55%,rgba(255,255,255,0) 100%)}
+/* på en telefon fylder teksten næsten hele højden, så lyset skal nå helt ned til linjerne om lyd og sprog, også når skyerne er mørke om aftenen */
+@media(max-aspect-ratio:3/4){.u-start::before{background:radial-gradient(ellipse 105% 62% at 50% 50%,rgba(255,255,255,.84),rgba(255,255,255,.66) 62%,rgba(255,255,255,0) 100%)}}
 .klar .u-start{opacity:1;pointer-events:auto}
 .i-gang .u-start{opacity:0;pointer-events:none;transition-duration:.5s}
 .u-start h1{font:600 clamp(34px,6.2vw,64px)/1.05 var(--serif);letter-spacing:-.01em;text-wrap:balance;max-width:16em}
