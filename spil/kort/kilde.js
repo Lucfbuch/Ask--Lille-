@@ -67,7 +67,8 @@ STEDER.forEach(visPrik);
 const P = { x: 0, y: 0, synlig: false };
 function flyt() { if (kompas && kort && !kort.flad) kompas.style.setProperty('--n', (-kort.syn).toFixed(1) + 'deg');
   if (!fremme) return;
-  for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P, s.sted); s.x = P.x; s.y = P.y; s.syn = P.synlig; s.i = null; s.kant = false; }
+  for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P, s.sted); s.x = P.x; s.y = P.y; s.syn = P.synlig && !(!kort.flad && P.y < 64 && (P.x > innerWidth - 150 || P.x < 190)); s.i = null; s.kant = false; }
+  // (Øverst i hjørnerne sidder navnet, æbletælleren og lydknappen. Dér viger æbler og prikker, så intet ligger oven i hinanden.)
   // Steder med en historie, der ligger uden for hele kortet (Lindholm), står i kanten med navnet på, så man kan finde derud.
   if (!erUde) { const cx = innerWidth / 2, cy = innerHeight / 2, hx = cx - 26, op = cy - 84, ned = cy - (linje.offsetHeight || 60) - 30;
     for (const s of STEDER) { if (s.syn || s.fil || !s.historie || !isFinite(s.x) || !isFinite(s.y)) continue; const dx = s.x - cx, dy = s.y - cy, k = Math.min(dx ? hx / Math.abs(dx) : 9, dy ? (dy > 0 ? ned : op) / Math.abs(dy) : 9); if (k >= 1) continue; s.x = cx + dx * k; s.y = cy + dy * k; s.syn = s.kant = true; } }

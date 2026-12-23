@@ -24,6 +24,9 @@ body[data-stil="4"] #hvid{background:#8a87b6}
 /* øverst: vejen hjem, æblerne og lyden */
 .u-top{position:fixed;inset:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) auto max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:14px;pointer-events:none;z-index:6}
 .u-top>*{pointer-events:auto}
+/* en svag skygge foroven, så navnet, kilden og æblerne også kan læses hen over sne og lyse tage */
+.u-top::before{content:"";position:fixed;inset:0 0 auto;height:120px;z-index:-1;background:linear-gradient(rgba(16,38,64,.5),rgba(16,38,64,.28) 45%,rgba(16,38,64,0));opacity:0;transition:opacity .8s;pointer-events:none}
+.fremme .u-top::before{opacity:1}
 .u-hjem{margin-right:auto;align-self:flex-start;padding:6px 0;color:#fff;font:600 15px/1.2 var(--sans);text-decoration:none;text-shadow:0 1px 5px rgba(10,40,70,.6)}
 .u-hjem:hover{text-decoration:underline;text-underline-offset:3px}
 .u-taeller{display:flex;align-items:center;gap:6px;color:#fff;font:600 26px/1 var(--sans);font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(10,40,70,.65);opacity:0;transition:opacity .8s}

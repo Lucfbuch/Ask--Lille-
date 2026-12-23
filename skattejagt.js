@@ -1,5 +1,5 @@
 // Juleskattejagten (december 2026): fem røde julegaver, der ryster lidt, på fem sider, man skal lede efter
-// (siden om Lucas, Købmandens foreninger, Vinter, Billedarkiv og Privatliv). Gaven er nem at se, når man
+// (siden om Lucas, Købmandens foreninger, tidslinjen på Historie, Vinter og forsiden). Gaven er nem at se, når man
 // først er på den rigtige side; det svære er at finde siderne (Lucas' ønske).
 // Hver gave giver en bid af en sætning, og slutningen kan ikke gættes. Den første, der sender hele sætningen til Lucas, vinder.
 // script.js henter kun denne fil, mens jagten er i gang (se SKATTEJAGT dér).
@@ -23,8 +23,8 @@
   // og tæl skattejagt.js?v= op i script.js. Så viser alle gaver "Vinderen er fundet" i stedet for ordene.
   const VINDER = false;
 
-  const SIDER = ['lucas', 'koebmandens-foreninger', 'vinter', 'billedarkiv', 'privatliv'];
-  const fil = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  const SIDER = ['lucas', 'koebmandens-foreninger', 'vinter', 'historie', 'index'];
+  const fil = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
   const nr = SIDER.indexOf(fil);
   if (nr < 0) return;
 
@@ -33,8 +33,8 @@
     () => document.querySelector('.h-sub-tekst h1'),
     () => document.querySelector('#vaer-med h2'),
     () => document.querySelector('.aar-linje'),
-    () => document.querySelector('#aar-1950 .ark-hoved h2'),
-    () => document.querySelectorAll('section.privat h2')[1]
+    () => { const a = [...document.querySelectorAll('.aar-stop .aar')].find(e => e.textContent.trim() === '1952'); return a && a.parentNode.querySelector('h3'); },
+    () => { const a = document.querySelector('.h-forside h1.nedtael'); const b = a && a.parentNode.querySelector('a.btn[href*="teambooking"]'); return b && b.parentNode; } // ved siden af "Book færgen"
   ][nr]();
   if (!sted) return;
 
@@ -97,6 +97,8 @@
 .sj-gave{position:relative;display:inline-block;vertical-align:-.08em;width:clamp(24px,.95em,36px);aspect-ratio:40/42;margin-left:.3em;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 92%;animation:sj-ryst 3.6s ease-in-out infinite}
 .sj-gave::after{content:"";position:absolute;inset:-9px}
 .sj-gave svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(60,20,10,.22))}
+.h-forside .sj-gave{width:36px;margin:0 0 0 6px;align-self:center;flex:none}
+@media(max-width:620px){.h-forside .hero-actions:has(.sj-gave){position:relative}.h-forside .hero-actions .btn:has(+.sj-gave){margin-right:58px}.h-forside .sj-gave{position:absolute;right:5px;bottom:10px;margin:0}}
 .sj-gave:hover{animation-duration:1.2s}
 .sj-gave:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:4px}
 @keyframes sj-ryst{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(-9deg)}80%{transform:rotate(8deg)}84%{transform:rotate(-7deg)}88%{transform:rotate(5deg)}92%{transform:rotate(-3deg)}96%{transform:rotate(1deg)}}
@@ -105,7 +107,7 @@
 .sj-top{position:relative;background:#F1F5EE;padding:30px 30px 26px;text-align:center;border-bottom:1px solid rgba(20,51,60,.1)}
 .sj-top svg{display:block;width:54px;height:57px;margin:0 auto 14px}
 .sj-nr{font-size:14px;font-weight:650;color:#3F6A4C;margin:0 0 6px}
-.sj-top h2{font-family:'Source Sans 3',system-ui,sans-serif;font-size:25px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#1B2A2E;margin:0}
+.sj-boks .sj-top h2{max-width:none;padding:0;font-family:'Source Sans 3',system-ui,sans-serif;font-size:25px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#1B2A2E;margin:0;text-align:center}
 .sj-luk{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#4A5A5E;font-size:26px;line-height:1;cursor:pointer}
 .sj-luk:hover{background:rgba(20,51,60,.08)}
 .sj-ind{padding:24px 30px 28px}
@@ -118,7 +120,7 @@
 .sj-laes-h{font-size:19px;font-weight:700;letter-spacing:.02em;color:#1B2A2E;margin:0 0 6px}
 .sj-ind p.sj-slut{font-size:14.5px;color:#4A5A5E;margin-top:14px}
 .sj-ind a.sj-mail{color:#2F5A3D;font-weight:600;white-space:nowrap}
-@media(max-width:480px){.sj-top{padding:20px 22px 18px}.sj-top svg{width:42px;height:44px;margin-bottom:10px}.sj-ord{margin-bottom:16px}.sj-ind{padding:20px 22px 24px}.sj-top h2{font-size:22px}.sj-ord{font-size:31px}}
+@media(max-width:480px){.sj-top{padding:20px 22px 18px}.sj-top svg{width:42px;height:44px;margin-bottom:10px}.sj-ord{margin-bottom:16px}.sj-ind{padding:20px 22px 24px}.sj-boks .sj-top h2{font-size:22px}.sj-ord{font-size:31px}}
 `;
   document.head.appendChild(css);
 
