@@ -34,15 +34,23 @@ body[data-stil="4"] #hvid{background:#8a87b6}
 .u-lyd:hover{background:#EFE6D3}
 .u-lyd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .u-lyd .fra,.u-lyd[aria-pressed=true] .til{display:none}
-/* to knapper, der drejer kortet. Kun til mus: med fingre drejer man med to fingre */
-.u-drej{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 62px);right:max(20px,calc(env(safe-area-inset-right) + 4px));display:grid;gap:8px;z-index:5;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+/* kompasset nederst til højre: pilene drejer kortet, kompasrosen kan trækkes rundt, og et tryk på den vender nord opad */
+.u-drej{position:fixed;bottom:calc(var(--linje,60px) + 14px);right:max(16px,env(safe-area-inset-right));display:grid;grid-template-columns:repeat(3,auto);align-items:center;gap:6px 8px;z-index:3;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 .fremme:not(.dykker) .u-drej{opacity:1;visibility:visible;transition:opacity .6s}
-.grov .u-drej,.fladt .u-drej{display:none}
-.u-drej button{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--papir);color:#1B2A2E;display:grid;place-items:center;box-shadow:0 3px 14px rgba(20,41,20,.25);touch-action:none}
+.fladt .u-drej{display:none}
+.u-drej span{grid-column:1/-1;justify-self:center;color:#fff;font:600 15px/1.2 var(--sans);text-shadow:0 0 2px rgba(10,30,20,.75),0 1px 4px rgba(10,30,20,.9),0 0 14px rgba(10,30,20,.6);pointer-events:none}
+.u-drej button{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--papir);color:#1B2A2E;display:grid;place-items:center;box-shadow:0 3px 14px rgba(20,41,20,.25);touch-action:none}
 .u-drej button:hover{background:#EFE6D3}
 .u-drej button:active{background:#E6DBC4}
-.u-drej svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.u-drej svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 .u-drej .u-dh svg{transform:scaleX(-1)}
+.u-drej .u-kompas{width:68px;height:68px;cursor:grab}
+.u-kompas:active{cursor:grabbing}
+.u-drej .u-kompas svg{width:62px;height:62px;stroke:none;fill:#1B2A2E}
+.u-kompas g{transform-origin:32px 32px;transform:rotate(var(--n,0deg))}
+.u-kompas .n{fill:var(--roed)}
+.u-kompas .s{fill:#a9b3ab}
+.u-kompas text{font:600 11px var(--sans);text-anchor:middle}
 .u-lyd[aria-pressed=true] .fra{display:inline}
 .u-kilde{position:fixed;left:max(16px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 30px);font-size:12px;line-height:1.2;z-index:6;opacity:0;transition:opacity .8s}
 .fremme .u-kilde{opacity:.9}

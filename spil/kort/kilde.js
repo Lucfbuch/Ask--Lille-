@@ -34,13 +34,22 @@ const lydKnap = $('.u-lyd');
 function visLyd() { lydKnap.setAttribute('aria-pressed', String(!lydTil)); lydKnap.setAttribute('aria-label', lydTil ? T.lydFra : T.lydTil); }
 lydKnap.addEventListener('click', () => { lydTil = !lydTil; visLyd(); lyd.saet(lydTil); });
 
-// ---------- drej kortet: to knapper til mus (med fingre drejer man med to fingre) ----------
-document.querySelectorAll('.u-drej button').forEach(k => {
-  const v = k.classList.contains('u-dv') ? -1 : 1, kan = () => kort && kort.drej && fremme && !ramme, stop = () => { if (kort && kort.drej) kort.drej(0); };
-  k.addEventListener('pointerdown', e => { if (!kan()) return; k.setPointerCapture(e.pointerId); kort.drej(v); });
+// ---------- drej kortet: pilene og kompasset nederst til højre ----------
+const kompas = $('.u-kompas'), kanDreje = () => kort && kort.drej && fremme && !ramme;
+document.querySelectorAll('.u-dv,.u-dh').forEach(k => {
+  const v = k.classList.contains('u-dv') ? -1 : 1, stop = () => { if (kort && kort.drej) kort.drej(0); };
+  k.addEventListener('pointerdown', e => { if (!kanDreje()) return; k.setPointerCapture(e.pointerId); kort.drej(v); });
   k.addEventListener('pointerup', stop); k.addEventListener('pointercancel', stop); k.addEventListener('lostpointercapture', stop);
-  k.addEventListener('click', e => { if (e.detail === 0 && kan()) { kort.drej(v); setTimeout(stop, 420); } }); // med tastaturet: et lille stykke pr. tryk
+  k.addEventListener('click', e => { if (e.detail === 0 && kanDreje()) { kort.drej(v); setTimeout(stop, 420); } }); // med tastaturet: et lille stykke pr. tryk
 });
+if (kompas) { // træk rundt i kompasset, eller tryk på det for at få nord opad
+  let sidst = null, drejet = 0; const vinkel = e => { const r = kompas.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  kompas.addEventListener('pointerdown', e => { if (!kanDreje()) return; kompas.setPointerCapture(e.pointerId); sidst = vinkel(e); drejet = 0; });
+  kompas.addEventListener('pointermove', e => { if (sidst == null || !kanDreje()) return; const v = vinkel(e), d = ((v - sidst) % 360 + 540) % 360 - 180; sidst = v; drejet += Math.abs(d); if (drejet > 4) kort.vend(-d); });
+  for (const n of ['pointerup', 'pointercancel']) kompas.addEventListener(n, () => { sidst = null; });
+  kompas.addEventListener('click', () => { if (kanDreje() && drejet <= 4) kort.nord(); drejet = 0; });
+}
+if (window.ResizeObserver && linje) new ResizeObserver(() => krop.style.setProperty('--linje', linje.offsetHeight + 'px')).observe(linje); // kompasset står lige over linjen nederst
 
 // ---------- prikkerne på kortet ----------
 // Steder med en mission er et æble. De andre er en lille prik. Ligger to æbler for tæt til en finger, står de som ét med et tal, og et tryk flyver tættere på.
@@ -56,7 +65,7 @@ function visPrik(s) { const n = aebler[s.id] || 0; s.el_.dataset.aebler = n; s.e
 STEDER.forEach(visPrik);
 
 const P = { x: 0, y: 0, synlig: false };
-function flyt() {
+function flyt() { if (kompas && kort && !kort.flad) kompas.style.setProperty('--n', (-kort.syn).toFixed(1) + 'deg');
   if (!fremme) return;
   for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P, s.sted); s.x = P.x; s.y = P.y; s.syn = P.synlig; s.i = null; s.kant = false; }
   // Steder med en historie, der ligger uden for hele kortet (Lindholm), står i kanten med navnet på, så man kan finde derud.

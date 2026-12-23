@@ -573,7 +573,7 @@ export const kort = {
   get afstand() { return kamera.position.distanceTo(styr.target); },
   get flyttet() { return !tur && !flyv && kamera.position.distanceTo(slut.pos) > slut.afstand * 0.06; },
   laas(til) { styr.enabled = !til && !tur; },
-  drej(v) { styr.drej(v); }, selv: false, kend(p) { LANDNET.push(p[0], p[1]); }, // kend = et sted på havet, man også må flyve hen til
+  drej(v) { styr.drej(v); }, vend(d) { styr.vend(d); }, nord() { styr.nord(); }, get syn() { return styr.stilling.az + 180; }, // syn = den vej, man kigger, i grader fra nord selv: false, kend(p) { LANDNET.push(p[0], p[1]); }, // kend = et sted på havet, man også må flyve hen til
   // knapperne, der drejer kortet; selv = man har selv flyttet kortet
   spor(id) { const f = levende.spor && levende.spor[id]; if (f) f(); }, // missionen har sat et spor på kortet
 };
