@@ -1,4 +1,6 @@
-<!doctype html><html lang="da"><meta charset="utf-8"><meta name="robots" content="noindex"><body style="margin:0;background:#cfe3d2"><canvas id="c"></canvas>
+<!doctype html><html lang="da"><meta charset="utf-8">
+<script src="laas.js?v=1"></script>
+<meta name="robots" content="noindex"><body style="margin:0;background:#cfe3d2"><canvas id="c"></canvas>
 <script>window.Mission={til:false,hvem:'a',send(){}}</script><script src="spil-faelles.js"></script><script>
 // Prøveside til figurernes bevægelser: ?led=1|0, ?vis=navn,navn, ?toej=brand, ?z=.3
 const { figur, hent, B } = SpilFaelles, q = new URLSearchParams(location.search), led = q.get('led') !== '0', toej = q.get('toej'), Z = +q.get('z') || .3;

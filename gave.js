@@ -2,22 +2,29 @@
 // papiret rives op, og siden ligger inde bagved. Vises kun 24.-26. december 2026 og forsvinder af sig selv.
 // Forhåndsvis med ?gave (eller ?dato=2026-12-24). Der gemmes intet på enheden: gaven vises,
 // når man kommer udefra, og ikke når man genindlæser eller klikker rundt på selve siden.
+// Før åbningen (laas.js) viser den samme gave en nedtælling i stedet for knappen og kan ikke pakkes op.
 (function(){
+  if (window.gaveVist) return;
+  window.gaveVist = true;
+  const laas = window.gaveLaas;
   const q = new URLSearchParams(location.search);
   const nu = new Date();
   const to = n => String(n).padStart(2, '0');
   const dato = q.get('dato') || nu.getFullYear() + '-' + to(nu.getMonth() + 1) + '-' + to(nu.getDate());
   const nav = performance.getEntriesByType('navigation')[0];
-  if (nav && nav.type !== 'navigate') return; // genindlæst eller tilbage-knap: gaven er set
-  if (!q.has('gave')) {
+  if (!laas && nav && nav.type !== 'navigate') return; // genindlæst eller tilbage-knap: gaven er set
+  if (!laas && !q.has('gave')) {
     if (dato < '2026-12-24' || dato > '2026-12-26' || location.hash) return;
     if (document.referrer && new URL(document.referrer).origin === location.origin) return;
   }
 
   const T = {
-    da: { til: 'Til dig', fra: 'fra Lucas', ny: 'Øerne har fået ny hjemmeside.', knap: 'Pak den op', tak: 'Tak til alle, der har sendt billeder til siden.', hjalp: 'Det har været en stor hjælp.' },
-    en: { til: 'For you', fra: 'from Lucas', ny: 'The islands have a new website.', knap: 'Unwrap it', tak: 'Thank you to everyone who sent photos for the site.', hjalp: 'It has been a great help.' },
-    de: { til: 'Für dich', fra: 'von Lucas', ny: 'Die Inseln haben eine neue Website.', knap: 'Auspacken', tak: 'Danke an alle, die Bilder für die Seite geschickt haben.', hjalp: 'Das war eine große Hilfe.' }
+    da: { til: 'Til dig', fra: 'fra Lucas', ny: 'Øerne har fået ny hjemmeside.', knap: 'Pak den op', tak: 'Tak til alle, der har sendt billeder til siden.', hjalp: 'Det har været en stor hjælp.',
+      snart: 'Øernes nye hjemmeside åbner juleaftensdag kl. 12.', enhed: ['timer', 'min.', 'sek.'], faerge: 'Skal du med færgen?', book: 'Book færgen' },
+    en: { til: 'For you', fra: 'from Lucas', ny: 'The islands have a new website.', knap: 'Unwrap it', tak: 'Thank you to everyone who sent photos for the site.', hjalp: 'It has been a great help.',
+      snart: 'The islands’ new website opens on 24 December at 12 noon, Danish time.', enhed: ['hours', 'min', 'sec'], faerge: 'Taking the ferry?', book: 'Book the ferry' },
+    de: { til: 'Für dich', fra: 'von Lucas', ny: 'Die Inseln haben eine neue Website.', knap: 'Auspacken', tak: 'Danke an alle, die Bilder für die Seite geschickt haben.', hjalp: 'Das war eine große Hilfe.',
+      snart: 'Die neue Website der Inseln öffnet am 24. Dezember um 12 Uhr.', enhed: ['Std.', 'Min.', 'Sek.'], faerge: 'Mit der Fähre unterwegs?', book: 'Fähre buchen' }
   }[document.documentElement.lang] || null;
   if (!T) return;
 
@@ -49,6 +56,14 @@
 @keyframes gave-sving{0%{transform:rotate(7deg)}35%{transform:rotate(-8deg)}65%{transform:rotate(-1deg)}100%{transform:rotate(-3deg)}}
 @keyframes gave-fald{0%{transform:rotate(-3deg)}18%{transform:translateY(-10px) rotate(-1deg)}100%{transform:translate(-40px,115vh) rotate(-32deg)}}
 @keyframes gave-fald-tak{0%{transform:rotate(2.5deg)}18%{transform:translateY(-8px) rotate(4deg)}100%{transform:translate(50px,115vh) rotate(34deg)}}
+.gave.laast,.gave.laast .gave-kort{cursor:default}
+.gave.laast .g-ny{text-wrap:balance}
+.gave.laast .gave-tak{margin-top:9px}
+.gave-ur{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.gave-ur span{width:58px;font:400 15px/1.2 'Source Sans 3',system-ui,sans-serif;color:#4A5A5E}
+.gave-ur b{display:block;font:600 38px/1 'Source Serif 4',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#C13B2A;margin-bottom:4px}
+.gave-tak a{display:inline-block;padding:7px 4px 3px;color:#A5301F;font:600 17px/1.3 'Source Sans 3',system-ui,sans-serif;text-underline-offset:3px}
+.gave-tak a:focus-visible{outline:3px solid #21352B;outline-offset:2px}
 @media(max-width:620px){.gave-tak{padding:14px 18px}.gave-tak .g-tak{font-size:18px}.gave-kort{width:248px}.gave-kort .g-til{font-size:33px}}
 @media(max-height:680px) and (max-width:779px){.gave-kort{padding:38px 20px 16px}.gave-kort .g-ny{margin-top:6px}.gave-kort button{margin-top:10px;padding:13px 24px}.gave-tak{padding:12px 16px}.gave-tak .g-hj{margin-top:2px}}
 @media(max-height:560px){.gave-kort{padding:34px 20px 14px}.gave-kort .g-ny{margin-top:6px}.gave-kort button{margin-top:9px;padding:12px 22px}}
@@ -61,8 +76,14 @@
   gave.setAttribute('aria-modal', 'true');
   gave.setAttribute('aria-label', T.til + ' ' + T.fra);
   gave.innerHTML = `<canvas aria-hidden="true"></canvas><div class="gave-kort"><p class="g-til">${T.til}</p><p class="g-fra">${T.fra}</p><p class="g-ny">${T.ny}</p><button type="button">${T.knap}</button></div><div class="gave-tak"><p class="g-tak">${T.tak}</p><p class="g-hj">${T.hjalp}</p></div>`;
+  if (laas) {
+    gave.classList.add('laast');
+    gave.querySelector('.g-ny').textContent = T.snart;
+    gave.querySelector('.gave-kort button').outerHTML = `<div class="gave-ur" role="timer">${T.enhed.map(e => `<span><b>00</b>${e}</span>`).join('')}</div>`;
+    gave.querySelector('.gave-tak').innerHTML = `<p class="g-tak">${T.faerge}</p><a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">${T.book}</a>`;
+  }
   document.head.appendChild(stil);
-  document.body.prepend(gave);
+  if (laas) document.documentElement.append(gave); else document.body.prepend(gave);
 
   const laerred = gave.querySelector('canvas'), kort = gave.querySelector('.gave-kort'), tak = gave.querySelector('.gave-tak');
   const c = laerred.getContext('2d');
@@ -309,6 +330,24 @@
     e.preventDefault(); pakOp();
   }
   function nyStr(){ if (!start) maal(); }
+  if (laas) {
+    // Låst: et tryk får kun mærkesedlen til at gynge
+    const tal = gave.querySelectorAll('.gave-ur b');
+    let vis = 0;
+    const tael = () => {
+      const s = Math.ceil((laas.aabner - Date.now()) / 1000);
+      if (s <= 0) { clearInterval(vis); return laas.aabn(); }
+      [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].forEach((n, i) => { tal[i].textContent = to(n); });
+    };
+    vis = setInterval(tael, 250); tael();
+    gave.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      kort.style.animation = 'none'; kort.offsetWidth; kort.style.animation = '';
+    });
+    addEventListener('resize', maal); maal();
+    if (document.fonts) { document.fonts.ready.then(maal); document.fonts.addEventListener('loadingdone', maal); }
+    return;
+  }
   gave.addEventListener('click', pakOp);
   gave.addEventListener('wheel', e => { e.preventDefault(); pakOp(); }, { passive: false });
   gave.addEventListener('touchmove', e => { e.preventDefault(); pakOp(); }, { passive: false });
