@@ -7,7 +7,7 @@ export function fladtKort(aarstid) {
   const laerred = document.getElementById('kort'), rod = laerred.dataset.rod || '', img = new Image();
   img.id = 'kort'; img.className = 'u-fladt'; img.alt = laerred.getAttribute('aria-label') || ''; img.dataset.rod = rod; img.draggable = false;
   let nu = null, efter = null;
-  const vaelg = () => { const n = innerHeight > innerWidth ? 'flad-hoej' : 'flad'; if (n !== nu) { nu = n; img.src = `${rod}images/spil/kort/${n}-${tid}.webp?v=1`; } };
+  const vaelg = () => { const n = innerHeight > innerWidth ? 'flad-hoej' : 'flad'; if (n !== nu) { nu = n; img.src = `${rod}images/spil/kort/${n}-${tid}.webp?v=2`; } };
   vaelg(); laerred.replaceWith(img); document.body.classList.add('fladt');
   addEventListener('resize', vaelg);
   const loekke = () => { if (efter && !document.hidden) efter(performance.now() / 1000); requestAnimationFrame(loekke); }; requestAnimationFrame(loekke);
