@@ -31,15 +31,20 @@
   const plads = n => { const h = S.tilstand === 'spil' || S.tilstand === 'slutter', s = clamp(H / 3300, .14, .28) * (smal() ? .85 : 1), v = h ? (n === S.hvem) : n === 'a', b = 330 * s; if (h && !v && smal()) return null; return [v ? b + (smal() ? 2 : 34) : W - b - (smal() ? 2 : 34), H + (smal() ? 60 : 40) * s, s]; };
   const optaget = (x, y, m = 0) => { if (y < 74 + ST * .5) return true; for (const n of ['a', 'l']) { const p = plads(n); if (p && Math.abs(x - p[0]) < 330 * p[2] + m && y > p[1] - 900 * p[2] - m) return true; } return false; };
 
+  // Sandet er 1800 x 1260 punkter. En telefon på højkant ser kun den midterste tredjedel og henter derfor et smallere udsnit (900 x 1260).
+  const sandSkala = (w, h, st) => Math.max(w / 1800, h / 1260, clamp(st / 105, .62, 1.1)), smaltSand = (w, h, st) => w / sandSkala(w, h, st) <= 890, stenMaal = (w, h) => clamp(Math.sqrt(w * h) * .125, 62, 118);
+  const maalOm = () => maal();
   function maal(gW, gH) {
-    W = S.W; H = S.H; const gST = ST; ST = clamp(Math.sqrt(W * H) * .125, 62, 118);
+    W = S.W; H = S.H; lagNyt = true; const gST = ST; ST = stenMaal(W, H);
     if (gW) for (const q of ting) { q.x *= W / gW; q.y *= H / gH; q.s *= ST / gST; }
-    const k = S.bag, c = k.getContext('2d'); k.width = W * S.dpr; k.height = H * S.dpr; c.scale(S.dpr, S.dpr); c.imageSmoothingQuality = 'high'; const i = B.sand, m = clamp(ST / 105, .62, 1.1), sk = Math.max(W / i.width, H / i.height, m); c.drawImage(i, (W - i.width * sk) / 2, (H - i.height * sk) / 2, i.width * sk, i.height * sk);
+    const k = S.bag, c = k.getContext('2d'); k.width = W * S.dpr; k.height = H * S.dpr; c.scale(S.dpr, S.dpr); c.imageSmoothingQuality = 'high'; const sk = sandSkala(W, H, ST);
+    if (!S.har(['sand']) && !smaltSand(W, H, ST)) S.senere(['strand/sand']).then(maalOm); // telefonen er vendt om: nu er der brug for hele stranden
+    const i = S.har(['sand']) ? B.sand : B['sand-smal']; c.drawImage(i, (W - i.width * sk) / 2, (H - i.height * sk) / 2, i.width * sk, i.height * sk);
     if (gW && S.tilstand === 'start') forfra();
   }
   const nySten = (x, y, s, nr) => ({ slags: nr >= 23 ? 'pind' : nr >= 21 ? 'musling' : 'sten', nr, x, y, s, rot: r(-.16, .16), hx: 0, hy: 0, z: Math.random() });
   function strand(antal, soe, taet) {
-    ting = []; const maalene = [], n = antal + soe; let fors = 0;
+    lagNyt = true; ting = []; const maalene = [], n = antal + soe; let fors = 0;
     while (maalene.length < n && fors++ < 4000) { const er = maalene.length >= antal, x = r(ST * .7, W - ST * .7), y = r(ST * .8, H - ST * .7); if (S.tilstand !== 'start' && optaget(x, y, ST * .5)) continue; if (maalene.some(q => Math.hypot(q.x - x, q.y - y) < ST * (fors > 2500 ? 1 : 1.7))) continue; maalene.push({ slags: er ? 'soe' : 'vaet', nr: er ? 16 + Math.floor(r(0, 2)) : Math.floor(r(0, 16)), x, y, s: ST * (er ? .92 : r(1.0, 1.2)), rot: 0, hx: 0, hy: 0, z: 0 }); }
     const a = ST * lerp(1.0, .72, taet), sten = [];
     for (let y = -a * .2; y < H + a; y += a * .84) for (let x = (Math.round(y / a) % 2) * a * .5 - a * .2; x < W + a; x += a) { if (Math.random() > lerp(.80, .97, taet)) continue; const u = Math.random(); let nr = u < .04 ? 21 + Math.floor(r(0, 2)) : u < .04 + .05 + taet * .04 ? 23 + Math.floor(r(0, 4)) : Math.floor(r(0, STEN)); sten.push(nySten(x + r(-.3, .3) * a, y + r(-.3, .3) * a, ST * (nr >= 21 ? r(.8, 1.05) : r(.62, 1.22)), nr)); }
@@ -73,7 +78,7 @@
     ringe.push({ x, y, t: 0 });
   }
   function tag(q) {
-    q.taget = 1; ting = ting.filter(p => p !== q); const v = q.slags === 'soe' ? 3 : 1; point += v; if (v === 3) antalS++; else antalV++; hint = 0; tekst.push({ s: '+' + v, x: q.x, y: q.y - ST * .3, t: 0 }); flyver.push({ ...q, t: 0, x0: q.x + q.hx, y0: q.y + q.hy });
+    q.taget = 1; ting = ting.filter(p => p !== q); plet(q); const v = q.slags === 'soe' ? 3 : 1; point += v; if (v === 3) antalS++; else antalV++; hint = 0; tekst.push({ s: '+' + v, x: q.x, y: q.y - ST * .3, t: 0 }); flyver.push({ ...q, t: 0, x0: q.x + q.hx, y0: q.y + q.hy });
     for (let i = 0; i < 12; i++) { const a = r(0, 6.3), k = r(40, 170); glimt.push({ x: q.x, y: q.y, vx: Math.cos(a) * k, vy: Math.sin(a) * k, t: 0, s: r(.6, 1.2) }); }
     S.lyd(v === 3 ? 'stor' : 'find'); S.fig[S.hvem].jubel(v === 3, v === 3 ? 1 : .5); S.fig[makker()].jubel(false, .5);
     if (!saaet[q.slags]) { saaet[q.slags] = 1; S.boble(q.slags === 'soe' ? t.soe : t.foerste, hos(S.hvem), 1.9); }
@@ -101,11 +106,22 @@
 
   const felt = (c, ark, nr, x, y, s, rot) => { c.save(); c.translate(x, y); if (rot) c.rotate(rot); c.drawImage(B[ark], nr % 8 * C, Math.floor(nr / 8) * C, C, C, -s / 2, -s / 2, s, s); c.restore(); };
   const stjerne = (c, x, y, s, k, v) => { c.save(); c.translate(x, y); c.rotate(v); c.globalAlpha = k; c.fillStyle = '#fff8d6'; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, l = i % 2 ? s * .24 : s; c.lineTo(Math.cos(a) * l, Math.sin(a) * l); } c.fill(); c.restore(); };
+  // Stenene ligger stille det meste af tiden, så de tegnes én gang i deres eget lærred. Når en sten triller, eller et fund bliver taget, tegnes kun pletten omkring den om.
+  const lag = document.createElement('canvas'), lagC = lag.getContext('2d'); let lagNyt = true, pletter = [];
+  const plet = q => { const R = q.s + ST * .16 + 3; for (const [x, y] of [[q.x + q.hx, q.y + q.hy], [q.px, q.py]]) pletter.push([x - R, y - R, x + R, y + R]); };
+  function opdaterLag() {
+    const d = S.dpr; if (lagNyt) { lag.width = S.ler.width; lag.height = S.ler.height; lagC.imageSmoothingQuality = 'medium'; pletter = [[0, 0, W, H]]; lagNyt = false; for (const q of ting) q.rullet = q.hop > 0; }
+    else for (const q of ting) if (q.hop > 0 || q.rullet) { plet(q); q.rullet = q.hop > 0; }
+    for (const [x0, y0, x1, y1] of pletter) {
+      const a = Math.floor(x0 * d), b = Math.floor(y0 * d), bw = Math.ceil(x1 * d) - a, bh = Math.ceil(y1 * d) - b; lagC.setTransform(1, 0, 0, 1, 0, 0); lagC.clearRect(a, b, bw, bh); lagC.save(); lagC.beginPath(); lagC.rect(a, b, bw, bh); lagC.clip(); lagC.setTransform(d, 0, 0, d, 0, 0);
+      for (const q of ting) { const X = q.x + q.hx, Y = q.y + q.hy, R = q.s + ST * .16; if (X + R < x0 || X - R > x1 || Y + R < y0 || Y - R > y1) continue; const h = q.hop > 0 ? Math.sin(q.hop * Math.PI) : 0; felt(lagC, fund(q) ? 'fund' : 'sten', q.nr, X, Y - h * ST * .16, q.s * 1.28 * (1 + h * .10), q.rot + h * .25); }
+      lagC.restore();
+    }
+    for (const q of ting) { q.px = q.x + q.hx; q.py = q.y + q.hy; } pletter = [];
+  }
   function tegn(c) {
     if (vaad > 0) { c.fillStyle = `rgba(92,64,28,${.26 * vaad})`; c.fillRect(0, 0, W, H); }
-    for (const q of ting) {
-      const h = q.hop > 0 ? Math.sin(q.hop * Math.PI) : 0; felt(c, fund(q) ? 'fund' : 'sten', q.nr, q.x + q.hx, q.y + q.hy - h * ST * .16, q.s * 1.28 * (1 + h * .10), q.rot + h * .25);
-    }
+    opdaterLag(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(lag, 0, 0); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     for (const q of ting) if (q.blink > 0 || q.vis) { const k = q.vis ? .8 + .2 * Math.sin(S.ur * 8) : Math.sin(q.blink * Math.PI); stjerne(c, q.x + q.hx + q.s * .12, q.y + q.hy - q.s * .12, ST * (q.vis ? .13 : .26) * k, k, S.ur * .8); if (q.vis) { c.strokeStyle = 'rgba(178,52,37,.9)'; c.lineWidth = 3; c.beginPath(); c.arc(q.x + q.hx, q.y + q.hy, ST * .55, 0, 7); c.stroke(); } }
     for (const q of ringe) { c.strokeStyle = `rgba(110,78,36,${.5 * (1 - q.t)})`; c.lineWidth = 2; c.beginPath(); c.arc(q.x, q.y, 6 + q.t * 18, 0, 7); c.stroke(); }
     if (boelge > 0) boelgeTegn(c);
@@ -129,5 +145,5 @@
 
   S.ler.addEventListener('pointerdown', e => { if (S.pause) return; const p = S.punkt(e); mus = p; if (S.tilstand === 'spil') { if (e.pointerType !== 'mouse') e.preventDefault(); tryk(...p); } });
   S.ler.addEventListener('pointermove', e => { mus = S.punkt(e); S.ler.style.cursor = S.tilstand === 'spil' ? 'pointer' : ''; });
-  S.koer(['strand/sand', 'strand/sten', 'strand/fund']);
+  { const { width: w, height: h } = S.boks.getBoundingClientRect(); S.koer([smaltSand(w, h, stenMaal(w, h)) ? 'strand/sand-smal' : 'strand/sand', 'strand/sten', 'strand/fund']); }
 })();

@@ -1,6 +1,6 @@
 """Renovér et sommerhus: tekster og det, siden bygges med. Se LAESMIG.md. Selve missionen ligger i sommerhus.js."""
 M = dict(
-    v_js=2, v_css=2, v_billeder=1,
+    v_js=3, v_css=2, v_billeder=1,
     ikon='sommerhus/ikon',
     da=dict(titel='Renovér et sommerhus', beskr='En mission med Askør og Lilleør. Det gamle sommerhus på Askø er til salg. Mal det, læg nyt tag og lav haven, som du vil have den.',
             ind='Det gamle sommerhus bag diget er til salg. Gør det til dit eget.',

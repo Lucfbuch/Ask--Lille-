@@ -2,7 +2,7 @@
 # Siden bygges som en mission, så den får samme ramme, men den står ikke blandt de otte steder og giver ingen æbler.
 LISTE = '\n  <ul class="hule-liste"></ul>'
 M = dict(
-    v_js=2, v_css=1, v_billeder=2,
+    v_js=3, v_css=1, v_billeder=2,
     ikon='roed',
     ekstra=dict(da=LISTE, en=LISTE, de=LISTE),
     da=dict(titel='Hulen', beskr='Askør og Lilleørs hjem under æbletræerne på Lilleø. Hulen er faldefærdig, og æblerne fra missionerne bruges på at sætte den i stand.',

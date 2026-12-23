@@ -10,10 +10,10 @@ import re
 from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
-V_JS, V_CSS = 3, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 9, 5, 7  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_JS, V_CSS = 4, 1  # aeblespil.js og aeblespil.css
+V_FAELLES, V_NYE, V_SPILCSS = 10, 6, 8  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 3  # univers.js og billederne univers*.webp på oversigten
-V_MISSION = 1  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
+V_MISSION = 2  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
                ind='Askør og Lilleør plukker æbler på Lilleø. Grib så mange, du kan, på ét minut.', hvem='Hvem vil du være?', begge='Begge to (to spillere)',
@@ -51,6 +51,9 @@ def hoved(sprog, fil, titel, beskr, css, js, del_billede=None, mission=True):
     s = en(s, r'<a class="aktiv" href=', '<a href=')
     s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', r'\g<1>' + ''.join(f'\n<link rel="stylesheet" href="{p}{c}">' for c in css) + (f'\n<script src="{p}mission.js?v={V_MISSION}"></script>' if mission else ''))
     s = en(s, r'<script src="[^"]*billedarkiv\.js\?v=\d+"></script>\n?', ''.join(f'<script src="{p}{q}"></script>\n' for q in js))
+    if mission:  # menuen, søgningen og årstiderne ses ikke inde i universet, så der hentes script.js ikke, og ellers først efter spillet
+        m = re.search(r'<script src="([^"]*script\.js\?v=\d+)"></script>\n', s)
+        s = s.replace(m[0], '').replace('</body>', f"<script>Mission.til || document.write('<script src=\"{m[1]}\"><\\/script>')</script>\n</body>")
     return mappe / (fil + '.html'), p, s
 
 
