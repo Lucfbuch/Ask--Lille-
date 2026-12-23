@@ -414,4 +414,4 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - `#frugtavl` og `#landbrug` på `oebo.html` (da/en/de) er Lucas' ønske: frugtavlere og landmænd er også øboere. I "På denne side" står Frugtavl til venstre og Landbrug til højre på samme linje. `hop-r--fuld` gør, at underteksterne også vises på lave pc-skærme, selv om listen har otte punkter.
 - Siderne rettes i hånden på alle tre sprog. Nævn ingen gårde eller personer ved navn uden et ja, og hæng ikke kommunen ud i teksten om roerne.
 - Kilder: lex.dk (Askø og Lilleø), VisitDenmark om Lilleø-vinen, Folketidende 10/8-2023 (afgrøder på Askø, kornhøsten på færgen) og 27/11-2024 (roerne er opgivet, frø dyrkes stadig).
-- Der er endnu ingen billeder af mejetærsker eller roeoptager med lov til brug. Får vi dem, så skift et af de små billeder i `.dyrk-fotos`.
+- Mejetærskeren (`images/mejetaersker.webp`) er Lisa Birgitte Mulvads billede fra Facebook-gruppen Askø & Lilleø. Lucas valgte 23/12-2026 at bruge det; fotografen er ikke spurgt. Kommer der et nej, så sæt `mosaik-hest-gaard` tilbage som det store billede. Der er ikke længere roer på Askø, så brug ikke roeoptageren.
