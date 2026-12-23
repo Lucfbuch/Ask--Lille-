@@ -44,7 +44,10 @@ nav.top{
   background:rgba(239,243,240,.86);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--linje);
 }
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+/* --nh er hele menuens højde. Indholdet står i de øverste 64px; resten er luft til færgen, så den ikke rammer knapperne (Lucas, 23. dec 2026) */
+:root{--nh:76px}
+@media(max-width:620px){:root{--nh:72px}}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:calc(var(--nh) - 1px);padding-bottom:calc(var(--nh) - 65px);gap:16px}
 .brand{font-family:'Source Sans 3',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .brand .og{white-space:nowrap}
 .aeble-o{display:inline-block;width:.64em;height:.75em;margin:0 .01em;vertical-align:-.035em;overflow:visible;transform-origin:50% 90%;transition:transform .3s ease}
@@ -82,7 +85,7 @@ nav.top{
 .burger{display:none;background:none;border:none;font-size:24px;cursor:pointer;color:var(--hav)}
 @media(max-width:820px){
   .nav-links{
-    display:none;position:absolute;top:64px;left:0;right:0;
+    display:none;position:absolute;top:calc(var(--nh) - 1px);left:0;right:0;
     background:var(--soeglas);border-bottom:1px solid var(--linje);
     flex-direction:column;gap:0;padding:8px 24px 16px;
   }
@@ -902,15 +905,15 @@ body.mag{--papir:#F5EFE4;background:var(--papir)}
 nav.top{transition:transform .35s cubic-bezier(.4,0,.2,1),background-color .25s,border-color .25s}
 nav.top.skjult{transform:translateY(-100%)}
 nav.top.ved-top{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
-body.foto-top nav.top{margin-bottom:-65px}
-body.foto-top header.hero--foto{border-top:65px solid transparent}
+body.foto-top nav.top{margin-bottom:calc(-1 * var(--nh))}
+body.foto-top header.hero--foto{border-top:var(--nh) solid transparent}
 body.foto-top nav.top.ved-top{background:linear-gradient(180deg,rgba(8,20,25,.45),rgba(8,20,25,0))}
 body.foto-top nav.top.ved-top .brand,body.foto-top nav.top.ved-top .burger,body.foto-top nav.top.ved-top .sprog>a[aria-current]{color:#fff}
 body.foto-top nav.top.ved-top .sprog>a[aria-current]{background:rgba(255,255,255,.16)}
 @media(min-width:821px){body.foto-top nav.top.ved-top .nav-links a{color:#fff;opacity:.9}}
 @media(prefers-reduced-motion:reduce){nav.top{transition:none}}
 /* Færgen flyttes ud af menuen af script.js, så den bliver i toppen, når menuen gemmer sig */
-body>.overfart{position:fixed;top:43px;left:0;right:0;z-index:51;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+body>.overfart{position:fixed;top:calc(var(--nh) - 22px);left:0;right:0;z-index:51;transition:transform .35s cubic-bezier(.4,0,.2,1)}
 body>.overfart.op{transform:translateY(-70px)}
 @media(prefers-reduced-motion:reduce){body>.overfart{transition:none}}
 /* Sprogvælger som én lille knap (kun når script.js kører; ellers vises alle sprog som før) */
@@ -1440,10 +1443,10 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
 /* ===== Topmenu på pc: alt på én linje med logoet i midten (Lucas, 21. dec 2026) =====
    DA | Turist Sejlere Øbo | Askø og Lilleø | Historie Kalender | Book færgen.
    DA beholder sin kasse med dropdown, Book færgen er en rød knap, og underkantens streg med færgen går fra skærmkant
-   til skærmkant. Menuen er 65px høj og står helt stille ved scroll. Telefonens menu er uændret. */
+   til skærmkant. Menuen er --nh høj og står helt stille ved scroll. Telefonens menu er uændret. */
 @media(min-width:1101px){
   /* Yderste kolonner er lige brede, så logoet altid står præcis i midten, uanset hvor lange ordene er på da/en/de */
-  .nav-inner.nav-delt{display:grid;grid-template-columns:124px 1fr auto 1fr 124px;align-items:center;gap:0;height:64px}
+  .nav-inner.nav-delt{display:grid;grid-template-columns:124px 1fr auto 1fr 124px;align-items:center;gap:0;height:calc(var(--nh) - 1px)}
   .nav-delt .nav-hoejre{display:contents}
   .nav-inner.nav-delt>*,.nav-hoejre>*{grid-row:1}
   .nav-delt .sprog{grid-column:1;justify-self:start}
@@ -1458,7 +1461,6 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
   nav.top,nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
   /* Intet flytter sig ved scroll (ellers ryster menuen) */
   nav.top.kompakt,nav.top.kompakt .nav-inner,body>.overfart.op{transform:none}
-  body>.overfart{top:43px}
   /* Når sprogmenuen er åben, sejler færgen bag den */
   body:has(nav.top .sprog.aaben)>.overfart{z-index:49}
 }
@@ -1471,7 +1473,7 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
    punkt. Sprogknappen rykker derfor op til 56px mod venstre (aldrig nærmere skærmkanten end 52px), så de står samme sted
    som på dansk i stedet for helt ude ved skærmkanten (Lucas, 23. dec 2026). Se findPlads() i maskot.js */
 @media(min-width:1281px){html:not([lang=da]) .nav-delt .sprog{margin-left:max(-56px,598px - 50vw)}}
-@media(min-width:1101px){section[id]{scroll-margin-top:80px}}
+@media(min-width:1101px){section[id]{scroll-margin-top:90px}}
 /* Historie: arkivfotos i topcollagen (dec 2026). Vandmærket nederst til venstre skal blive synligt. */
 .h-sub-arkiv img{object-position:left bottom}
 .h-sub-kilde{margin:12px 2px 0;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;letter-spacing:0;line-height:1.5;color:#7A6E5E}
@@ -1573,8 +1575,7 @@ footer .foot-kontakt{margin-top:28px}
 }
 
 /* Øbo, Turist og Sejlere: overblik med hopknapper, undermenu der følger med, og foreninger der foldes ud */
-:root{--nb:65px}
-@media(max-width:1100px){:root{--nb:44px}}
+:root{--nb:var(--nh)}
 /* hopknapper */
 .hop{margin-top:30px}
 .hop-t{font-family:'Source Serif 4',Georgia,serif;font-style:normal;font-weight:600;font-size:19px;color:#3F6A4C;margin:0 0 10px}
@@ -1835,7 +1836,7 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
 /* ===== Forsidens collage: hele billedet skal kunne ses på én skærm, også på en bærbar (dec 2026) =====
    161px = menuen og vejrlinjen over billedet (137px) + 24px luft under. På høje skærme er størrelsen som før. */
 @media(min-width:901px){
-  .h-mag-collage:not(.h-sub-collage){width:100%;aspect-ratio:1/1.2625;min-height:460px;max-height:calc(100vh - 161px);max-height:calc(100svh - 161px);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+  .h-mag-collage:not(.h-sub-collage){width:100%;aspect-ratio:1/1.2625;min-height:460px;max-height:calc(100vh - 96px - var(--nh));max-height:calc(100svh - 96px - var(--nh));grid-template-rows:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
   .h-mag-collage:not(.h-sub-collage) figure{aspect-ratio:auto;min-height:0}
 }
 
@@ -2125,7 +2126,7 @@ section#film{padding-bottom:84px}
     --x:calc(var(--m) + max(4.5*var(--h1),300px));
     --w:min(calc(100vw - var(--x)),2200px);
     --y:calc(50% - .42*var(--w));
-    position:relative;overflow:hidden;padding:0;height:calc(100vh - 65px);height:calc(100svh - 65px);min-height:540px;max-height:max(560px,66vw);background:#F5EFE4}
+    position:relative;overflow:hidden;padding:0;height:calc(100vh - var(--nh));height:calc(100svh - var(--nh));min-height:540px;max-height:max(560px,66vw);background:#F5EFE4}
   /* Fotoet og havet omkring det */
   .h-luft{display:block;position:absolute;inset:0;overflow:hidden;isolation:isolate;background:linear-gradient(#b4e6f9 50%,#020c17 50%)}
   .h-luft-hav{position:absolute;left:0;right:0;top:var(--y);height:calc(var(--w)*.69136);background:var(--kv)}
@@ -2201,7 +2202,7 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .soeg-knap:focus-visible{outline:2px solid #3F6A4C;outline-offset:1px}
 @media(max-width:1100px){.nav-hoejre:has(.soeg-knap){gap:4px}.nav-hoejre .nav-cta{order:1;margin-left:6px}}
 @media(min-width:1101px){.nav-hoejre .soeg-knap{grid-column:5;justify-self:end;margin-right:calc(var(--bookbredde,103px) + 12px)}}
-.soeg-panel{position:fixed;z-index:60;top:calc(65px + var(--daekket,0px));left:0;right:0;display:flex;flex-direction:column;background:#FFFCF6;box-shadow:0 24px 60px rgba(20,30,30,.28);font-family:'Source Sans 3',system-ui,sans-serif;color:var(--blaek);overflow:hidden}
+.soeg-panel{position:fixed;z-index:60;top:calc(var(--nh) + var(--daekket,0px));left:0;right:0;display:flex;flex-direction:column;background:#FFFCF6;box-shadow:0 24px 60px rgba(20,30,30,.28);font-family:'Source Sans 3',system-ui,sans-serif;color:var(--blaek);overflow:hidden}
 .soeg-panel[hidden]{display:none}
 @media(min-width:1101px){.soeg-panel{top:73px;left:auto;right:calc(max(50% - 570px,0px) + 24px);width:470px;border-radius:16px}}
 .soeg-felt{flex:none;display:flex;align-items:center;gap:10px;height:52px;margin:14px 14px 0;padding:0 4px 0 16px;background:#fff;border:1px solid rgba(27,42,46,.45);border-radius:99px}
