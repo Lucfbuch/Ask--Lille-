@@ -8,8 +8,8 @@ const SpilFaelles = (() => {
   const hent = (navne, v = 1) => Promise.all(navne.map(n => new Promise((ok, nej) => { const i = B[n.split('/').pop()] = new Image(); i.onload = ok; i.onerror = nej; i.src = rod + n + '.webp?v=' + v; })));
 
   // ---------- Askør og Lilleør fra livet og op
-  // Tøj til en mission: krop og arme malet om (kilde: project-files spilunivers/kilde/toej/) og en hat. Missionen henter 'toej/askoer-<navn>' og 'toej/lilleoer-<navn>' og sætter S.fig.a.toej = S.fig.l.toej = '<navn>'.
-  const TOEJ = { brand: {"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"hat":[0,468,380,192,170,30,446],"skulder":["#34405c","#1c2334"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"hat":[0,416,380,192,100,8,436],"skulder":["#34405c","#1c2334"]}} };
+  // Tøj til en mission: krop og arme malet om (kilde: project-files spilunivers/kilde/toej/). Aldrig hat eller hjelm: de beholder æblet på hovedet (Lucas, 23. dec 2026). Missionen henter 'toej/askoer-<navn>' og 'toej/lilleoer-<navn>' og sætter S.fig.a.toej = S.fig.l.toej = '<navn>'.
+  const TOEJ = { brand: {"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"skulder":["#34405c","#1c2334"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"skulder":["#34405c","#1c2334"]}} };
   const fjeder = (o, n, maal, stiv, daemp, dt) => { const v = n + 'v'; o[v] = (o[v] || 0) + ((maal - o[n]) * stiv - (o[v] || 0) * daemp) * dt; o[n] += o[v] * dt; };
   const formOeje = p => { const q = new Path2D(), n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; q.moveTo(...m(p[n - 1], p[0])); for (let i = 0; i < n; i++) q.quadraticCurveTo(...p[i], ...m(p[i], p[(i + 1) % n])); return q; };
   for (const R of Object.values(RIG)) { R.form = R.ojne.map(formOeje); R.ramme = R.ojne.map(p => { const x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }); }
@@ -19,7 +19,6 @@ const SpilFaelles = (() => {
     let c;
     const paa = () => g.toej && B[ark + '-' + g.toej] && TOEJ[g.toej][navn];
     const lag = n => { const t = paa(); if (t && t[n]) return c.drawImage(B[ark + '-' + g.toej], ...t[n].slice(0, 4), t[n][4], t[n][5], t[n][2], t[n][3]); const [x, y, w, h, X, Y] = R.lag[n]; c.drawImage(B[ark], x, y, w, h, X, Y, w * 2, h * 2); };
-    const hat = () => { const t = paa(); if (t && t.hat) c.drawImage(B[ark + '-' + g.toej], ...t.hat.slice(0, 4), t.hat[4], t.hat[5], t.hat[6], t.hat[6] * t.hat[3] / t.hat[2]); };
     const om = (x, y, rot, f) => { c.save(); c.translate(x, y); c.rotate(rot); c.translate(-x, -y); f(); c.restore(); };
     function arm(mx, my, spejl, lang) {
       const [sx, sy] = R.skulder, [hx, hy] = R.haand, k0 = Math.atan2(hy - sy, hx - sx), l0 = Math.hypot(hx - sx, hy - sy), sp = 2 * R.akse + (navn === 'a' ? 20 : 4);
@@ -83,7 +82,7 @@ const SpilFaelles = (() => {
       const aand = rolig ? 0 : Math.sin(g.tid * 2.1) * 4.5;
       const vinker = g.vink > 0; if (del !== 'arme') { if (vinker) om(...R.vinkled, (navn === 'a' ? 1 : -1) * (Math.sin(g.tid * 9) * .12 + .02), () => lag('vink'));
       c.save(); c.translate(g.ix * 7, -aand + g.iy * 4);
-      om(...R.hals, g.hoved + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); hat(); });
+      om(...R.hals, g.hoved + Math.sin(g.tid * 1.3) * .012, () => { om(...R.blad, g.blad, () => lag('blad')); lag('hoved'); ansigt(); });
       c.restore(); if (g.ben) { lag('benV'); lag('benH'); }
       c.save(); c.translate(R.akse, R.hofte); c.scale(1 + aand * .0012, 1 + aand / (R.hofte - R.hals[1])); c.translate(-R.akse, -R.hofte); lag('krop'); c.restore(); // kroppen ånder
       if (R.fletV) for (const [n, f] of [['fletV', 1], ['fletH', .9]]) om(...R[n], g.flet * f + g.hoved * .5 + Math.sin(g.tid * 1.6 + f * 9) * .015, () => lag(n)); }
