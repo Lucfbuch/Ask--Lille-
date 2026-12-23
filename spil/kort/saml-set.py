@@ -146,6 +146,7 @@ for t in ud['ting']:
             if len(t['r']) > 8: t['r'] = [[-1132, 108], [-1118, 110]] + t['r'][1:12] + [[-1105, 159], [-1112, 163], [-1124, 166], [-1133, 162], [-1139, 148], [-1138, 128], [-1136, 114]]
 # tre stykker af hovedvejen har ingen måling i kortdata, men er asfalt på fotos: Lilleø, ned til havnen og svinget midt i byen
 ud['veje'] += [{'p': [-450.0, -1395.1], 'overflade': 'asfalt', 'bredde': 3.4}, {'p': [-790.0, 880.0], 'overflade': 'asfalt', 'bredde': 4.6}, {'p': [-76.0, -2.0], 'overflade': 'asfalt', 'bredde': 4.8}]
+ud['veje'] += [{'p': [472, 1013.9], 'til': [884, 895], 'overflade': 'graes', 'bredde': 2.4}, {'p': [1300, 969], 'overflade': 'grus', 'bredde': 3.6}]  # engsporet er græs, og vejen mod Østerhoved er smal
 # set ved krydstjekket: to manglende vogne, og den hvide container ved mosteriet er en lukket kasse
 ud['ting'] += [{'slags': 'campingvogn', 'p': [-192.3, -268.7], 'farve': '#ecebe6', 'retning': 90, 'laengde': 4}, {'slags': 'campingvogn', 'p': [-937, -1570], 'farve': '#8d8f8c', 'retning': 90, 'laengde': 5}]
 for t in ud['ting']:
@@ -154,6 +155,12 @@ for t in ud['ting']:
     if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
 for v in ud['veje_ny']:
     if v['p'][0] == [-40.5, -122.5]: v['p'][0] = [-37.5, -124.6]  # indkørslen begynder midt på vejen, ikke i hækken
+ud['ting'] += [{'slags': 'flagstang', 'p': [537.7, 530.3]}, {'slags': 'flagstang', 'p': [399.9, 557.8]}, {'slags': 'trampolin', 'p': [399, 552.5]}]
+# trærækker og træer, der stod ude på vejen, flyttet på plads efter luftfotoet
+FLYT = {(484.6, 369): [], (-812.2, 681.8): [[[-812.1, 661.8], [-811.4, 672.3]], [[-810, 677], [-809, 681.5]]], (-799.0, 737.5): [[[-797.7, 738], [-802.4, 707.5]]]}
+ud['traer']['raekker'] = [{**r, 'linje': l} for r in ud['traer']['raekker'] for l in FLYT.get(tuple(r['linje'][0]), [r['linje']])]
+TRAE = {(556, 757): [555.7, 758.2], (60.5, 55.5): [59.4, 57.9], (-109, -100.8): [-109.8, -102.9], (-176.3, -203): [-176.2, -204.6], (-131.9, 234.3): [-131.9, 233.1]}
+ud['traer']['nye'] = [TRAE.get((t[0], t[1]), t[:2]) + t[2:] for t in ud['traer']['nye']]
 for nr in ('72', '73', '297'): ud['huse'].get(nr, {}).pop('terrasse', None)  # 72 og 73 har fået målte terrasser, og 297 har ingen
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
