@@ -154,6 +154,11 @@ for t in ud['ting']:
     if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
 for v in ud['veje_ny']:
     if v['p'][0] == [-40.5, -122.5]: v['p'][0] = [-37.5, -124.6]  # indkørslen begynder midt på vejen, ikke i hækken
+# trærækker og træer, der stod ude på vejen, flyttet på plads efter luftfotoet
+FLYT = {(-812.2, 681.8): [[[-812.1, 661.8], [-811.4, 672.3]], [[-810, 677], [-809, 681.5]]], (-799.0, 737.5): [[[-797.7, 738], [-802.4, 707.5]]], (898, 795): [[[902.2, 798], [914.6, 800.2], [918, 803.9], [921.1, 807.4], [927.6, 808.7]]]}
+ud['traer']['raekker'] = [{**r, 'linje': l} for r in ud['traer']['raekker'] for l in FLYT.get(tuple(r['linje'][0]), [r['linje']])]
+TRAE = {(60.5, 55.5): [59.4, 57.9], (-109, -100.8): [-109.8, -102.9], (-176.3, -203): [-176.2, -204.6], (-131.9, 234.3): [-131.9, 233.1]}
+ud['traer']['nye'] = [TRAE.get((t[0], t[1]), t[:2]) + t[2:] for t in ud['traer']['nye']]
 for nr in ('72', '73', '297'): ud['huse'].get(nr, {}).pop('terrasse', None)  # 72 og 73 har fået målte terrasser, og 297 har ingen
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
