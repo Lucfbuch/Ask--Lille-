@@ -19,3 +19,4 @@
 .spil-losseplads .spil-vidste b,.spil-losseplads .spil-kilde{display:inline;margin:0}
 .spil-losseplads .spil-raekke{margin-top:8px}
 .spil-losseplads .spil-raekke .spil-knap{min-height:44px;padding:8px 18px}}
+.spil-losseplads .spil-panel :is(h1,h2){max-width:none}
