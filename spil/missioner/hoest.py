@@ -1,6 +1,6 @@
 # Missionen "Høsten" i Askør og Lilleørs univers: kør den gule mejetærsker og høst marken. Selve missionen er hoest.js.
 M = dict(
-    v_js=1, v_css=None, v_billeder=1,
+    v_js=2, v_css=None, v_billeder=1,
     ikon='hoest/aks',
     tid=120,
     da=dict(titel='Høsten', beskr='En lille mission med Askør og Lilleør. Kør den gule mejetærsker, og høst kornmarken på Askø.',
