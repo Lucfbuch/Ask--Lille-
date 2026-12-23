@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Bygger spillene på da, en og de: spil.html (oversigten), aeblespil.html, faergespil.html og vaettelysspil.html.
+"""Bygger spillene på da, en og de: spil.html (oversigten), aeblespil.html, faergespil.html og vaettelysspil.html,
+og de nye missioner til universet, som hver har sin egen fil i spil/missioner/ (se spil/missioner/LAESMIG.md).
 
 Menu, footer og versionsnumre tages fra billedarkiv.html, så byg igen, hvis de ændres:
     python3 spil/byg.py
 """
+import importlib.util
 import re
 from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
-V_JS, V_CSS = 1, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 2, 4, 3  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_JS, V_CSS = 2, 1  # aeblespil.js og aeblespil.css
+V_FAELLES, V_NYE, V_SPILCSS = 3, 5, 4  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 2  # univers.js og billederne univers*.webp på oversigten
+V_MISSION = 1  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
                ind='Askør og Lilleør plukker æbler på Lilleø. Grib så mange, du kan, på ét minut.', hvem='Hvem vil du være?', begge='Begge to (to spillere)',
@@ -36,17 +39,17 @@ def en(s, *a, **k):
     return ny
 
 
-def hoved(sprog, fil, titel, beskr, css, js):
+def hoved(sprog, fil, titel, beskr, css, js, del_billede=None, mission=True):
     """Menu, hoved og footer fra billedarkiv.html, klar til et nyt <main>."""
     mappe, p = (ROD, '') if sprog == 'da' else (ROD / sprog, '../')
     s = (mappe / 'billedarkiv.html').read_text()
     s = en(s, r'<title>.*?</title>', f'<title>{titel} · Askø & Lilleø</title>')
     s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel} · Askø & Lilleø')
     s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
-    s = en(s, r'images/del/[a-z-]+\.jpg', f'images/del/{fil}.jpg')
+    s = en(s, r'images/del/[a-z-]+\.jpg', f'images/del/{del_billede or fil}.jpg')
     s = s.replace('billedarkiv.html', fil + '.html')
     s = en(s, r'<a class="aktiv" href=', '<a href=')
-    s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', r'\g<1>' + ''.join(f'\n<link rel="stylesheet" href="{p}{c}">' for c in css))
+    s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', r'\g<1>' + ''.join(f'\n<link rel="stylesheet" href="{p}{c}">' for c in css) + (f'\n<script src="{p}mission.js?v={V_MISSION}"></script>' if mission else ''))
     s = en(s, r'<script src="[^"]*billedarkiv\.js\?v=\d+"></script>\n?', ''.join(f'<script src="{p}{q}"></script>\n' for q in js))
     return mappe / (fil + '.html'), p, s
 
@@ -64,7 +67,7 @@ def byg(sprog):
     fil, p, s = hoved(sprog, 'aeblespil', t['titel'], t['beskr'], CSS, [f'aeblespil.js?v={V_JS}'])
     img = lambda n: f'<img src="{p}images/spil/{n}.webp?v=1" alt="" width="160" height="160">'
     main = f'''<main>
-<div class="spil" role="region" aria-label="{t['bane']}">
+<div class="spil" data-mission="aebler" role="region" aria-label="{t['bane']}">
   <canvas aria-hidden="true"></canvas>
   <canvas tabindex="-1" aria-label="{t['bane']}"></canvas>
 
@@ -165,7 +168,7 @@ def byg_ny(sprog, navn):
     <div class="spil-tid" role="img" aria-label="{t['tid']}">{UR}<b>60</b></div>'''
         ekstra = ''
     main = f'''<main>
-<div class="spil {'spil-hav' if hav else 'spil-strand'}" role="region" aria-label="{t['titel']}">
+<div class="spil {'spil-hav' if hav else 'spil-strand'}" data-mission="{'faerge' if hav else 'vaettelys'}" role="region" aria-label="{t['titel']}">
   <canvas aria-hidden="true"></canvas>
   <canvas tabindex="-1" aria-label="{t['titel']}"></canvas>
 
@@ -219,7 +222,7 @@ UNI = {
 
 def byg_uni(sprog):
     t = UNI[sprog]
-    fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [f'spil-faelles.js?v={V_FAELLES}', f'univers.js?v={V_UNI}'])
+    fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [f'spil-faelles.js?v={V_FAELLES}', f'univers.js?v={V_UNI}'], mission=False)
     link = lambda k, h: f'<a class="uni-spil uni-{k}" href="{h}.html"><span><b>{t[k][0]}</b>{t[k][1]}</span></a>'
     u = f'{p}images/spil/univers'
     fil.write_text(ind(s, f'''<main>
@@ -235,9 +238,72 @@ def byg_uni(sprog):
 </main>'''))
 
 
+# ---------- Nye missioner til universet: én fil pr. mission i spil/missioner/
+def hent_missioner():
+    ud = {}
+    for f in sorted((ROD / 'spil' / 'missioner').glob('*.py')):
+        spec = importlib.util.spec_from_file_location(f.stem, f)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        ud[f.stem] = m.M
+    return ud
+
+
+def byg_mission(sprog, navn, M):
+    """Den faste side om en mission. M er beskrevet i spil/missioner/LAESMIG.md."""
+    f, t = SPROG[sprog], M[sprog]
+    css = CSS + ([f"{navn}.css?v={M['v_css']}"] if M.get('v_css') else [])
+    fil, p, s = hoved(sprog, navn, t['titel'], t['beskr'], css, [f'spil-faelles.js?v={V_FAELLES}', f"{navn}.js?v={M['v_js']}"], del_billede=M.get('del', 'spil'))
+    bil = lambda n: f'{p}images/spil/{n}.webp?v={M.get("v_billeder", 1)}'
+    regler = ''.join(f'\n      <li><img src="{bil(i)}" alt="">{x}</li>' for i, x in t.get('regler', []))
+    regler = f'\n    <ul class="spil-regler spil-tegnet">{regler}\n    </ul>' if regler else ''
+    tid = f'\n    <div class="spil-tid" role="img" aria-label="{t["tid"]}">{UR}<b>{M["tid"]}</b></div>' if M.get('tid') else ''
+    main = f'''<main>
+<div class="spil spil-{navn}" data-mission="{navn}" role="region" aria-label="{t['titel']}">
+  <canvas aria-hidden="true"></canvas>
+  <canvas tabindex="-1" aria-label="{t['titel']}"></canvas>
+
+  <div class="spil-hud" hidden>
+    <div class="spil-point" role="img" aria-label="{t['point']}"><img src="{bil(M['ikon'])}" alt="" width="160" height="160"><b>0</b></div>{tid}
+    <button type="button" class="spil-lyd{'' if tid else ' spil-skub'}" aria-pressed="false" aria-label="{f['lyd']}">{LYD}</button>
+    <button type="button" class="spil-pauseknap" aria-label="{f['pause']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>{M.get('ekstra', {}).get(sprog, '')}
+  <div class="spil-boble" aria-hidden="true" hidden></div>
+
+  <div class="spil-panel spil-start">
+    <h1>{t['titel']}</h1>
+    <p>{t['ind']}</p>{regler}
+    <p class="spil-hvem">{t['hvem']}</p>
+    <div class="spil-valg">
+      <button type="button" class="spil-knap" data-hvem="a">Askør</button>
+      <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
+    </div>
+    <p class="spil-smaa"><span class="spil-pc">{t['pc']}</span><span class="spil-mobil">{t['mobil']}</span></p>
+    <a class="spil-alle" href="spil.html">{f['alle']}</a>
+  </div>
+
+  <div class="spil-panel spil-slut" role="status" hidden>
+    <h2></h2>
+    <p></p>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{f['igen']}</button><a class="spil-knap lys" href="spil.html">{f['alle']}</a></div>
+  </div>
+
+  <div class="spil-panel spil-pause" hidden>
+    <h2>{f['pause']}</h2>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-videre">{f['videre']}</button><button type="button" class="spil-knap lys spil-stop">{f['stop']}</button></div>
+  </div>
+  <p class="spil-panel spil-fejl">{f['fejl']}</p>
+</div>
+</main>'''
+    fil.write_text(ind(s, main))
+
+
+MISSIONER = hent_missioner()
 for sprog in SPROG:
     byg(sprog)
     byg_uni(sprog)
     for navn in NYE:
         byg_ny(sprog, navn)
-print('Byggede 12 sider')
+    for navn, M in MISSIONER.items():
+        byg_mission(sprog, navn, M)
+print(f'Byggede {12 + 3 * len(MISSIONER)} sider')

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Prøvekort til universet</title>
+<link rel="stylesheet" href="../fonts/fonts.css?v=2">
+<style>
+/* Prøvekort uden 3D: åbner missionerne på samme måde som det rigtige kort (univers.html). Kun til at prøve med. Se HANDOVER.md. */
+html,body{margin:0;height:100%;background:#1f6d93;color:#FBF8F1;font:17px/1.4 'Source Sans 3',system-ui,sans-serif}
+main{box-sizing:border-box;max-width:760px;margin:0 auto;padding:28px 16px 40px}
+h1{margin:0 0 4px;font:600 32px/1.1 'Source Serif 4',Georgia,serif}
+p{margin:0 0 14px}
+.valg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px}
+label{display:inline-flex;align-items:center;gap:6px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+li button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:10px 16px;border:0;border-radius:14px;background:#FBF8F1;color:#1B2A2E;font:600 18px/1.2 'Source Sans 3',system-ui,sans-serif;cursor:pointer;text-align:left}
+li button:hover{background:#EFE6D3}
+li button[disabled]{opacity:.45;cursor:default}
+li span{font-size:15px;font-weight:600;color:#B23425;white-space:nowrap}
+#log{margin-top:18px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.25);font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;min-height:3em}
+#cert{margin-top:14px;min-height:48px;padding:10px 20px;border:0;border-radius:999px;background:#B23425;color:#fff;font:600 17px/1.2 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:10;background:#16303D}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prøvekort</h1>
+  <p>Åbner hver mission, som det rigtige kort gør. Intet gemmes.</p>
+  <div class="valg">
+    <label><input type="radio" name="hvem" value="a" checked> Askør</label>
+    <label><input type="radio" name="hvem" value="l"> Lilleør</label>
+    <label><input type="checkbox" id="lyd" checked> Lyd</label>
+    <label>Sprog <select id="sprog"><option value="">dansk</option><option value="en/">engelsk</option><option value="de/">tysk</option></select></label>
+  </div>
+  <ul id="liste"></ul>
+  <button type="button" id="cert">Vis certifikatet</button>
+  <div id="log" aria-live="polite"></div>
+</main>
+<script src="../certifikat.js?v=1"></script>
+<script>
+const MISSIONER = [['aebler', 'aeblespil', 'Grib æblerne'], ['faerge', 'faergespil', 'Sejl til Bandholm'], ['vaettelys', 'vaettelysspil', 'Find vættelys'], ['koebmand', 'koebmand', 'Købmanden'], ['brandbil', 'brandbil', 'Brandbilen'], ['hoest', 'hoest', 'Høsten'], ['losseplads', 'losseplads', 'Lossepladsen'], ['sommerhus', 'sommerhus', 'Renovér et sommerhus']];
+const aebler = {}, liste = document.getElementById('liste'), log = document.getElementById('log'), lyd = document.getElementById('lyd');
+let ramme = null;
+const hvem = () => document.querySelector('[name=hvem]:checked').value, sprog = () => document.getElementById('sprog').value;
+const skriv = s => { log.textContent = (new Date().toTimeString().slice(0, 8) + '  ' + s + '\n' + log.textContent).slice(0, 1200); };
+function tegn() {
+  liste.textContent = '';
+  for (const [id, fil, navn] of MISSIONER) {
+    const li = document.createElement('li'), k = document.createElement('button'), s = document.createElement('span');
+    k.type = 'button'; k.textContent = navn; s.textContent = aebler[id] ? '● '.repeat(aebler[id]).trim() + ' ' + aebler[id] + '/3' : ''; k.append(s);
+    k.onclick = () => aabn(id, fil); li.append(k); liste.append(li);
+  }
+}
+function aabn(id, fil) {
+  ramme = document.createElement('iframe'); ramme.allow = 'autoplay'; ramme.title = id;
+  ramme.src = `../${sprog()}${fil}.html?univers&hvem=${hvem()}&lyd=${lyd.checked ? 1 : 0}`;
+  ramme.onerror = () => skriv(id + ': kunne ikke hentes');
+  document.body.append(ramme); skriv('åbner ' + ramme.src.replace(location.origin, ''));
+}
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || e.data.univers !== 1) return;
+  const d = e.data; skriv(JSON.stringify(d));
+  if (d.type === 'resultat') aebler[d.mission] = Math.max(aebler[d.mission] || 0, d.aebler);
+  if (d.type === 'lyd') lyd.checked = d.til;
+  if (d.type === 'luk' && ramme) { ramme.remove(); ramme = null; tegn(); if (MISSIONER.every(m => aebler[m[0]])) vis(); }
+});
+const vis = () => UniversCertifikat.vis({ hvem: hvem(), aebler: Object.values(aebler).reduce((a, b) => a + b, 0) || 24, sprog: sprog().slice(0, 2) || 'da' });
+document.getElementById('cert').onclick = vis;
+tegn();
+</script>
+</body>
+</html>

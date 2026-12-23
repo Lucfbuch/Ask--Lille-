@@ -89,13 +89,15 @@ const SpilFaelles = (() => {
     const t = { da: ['Slå lyden til', 'Slå lyden fra'], en: ['Turn sound on', 'Turn sound off'], de: ['Ton einschalten', 'Ton ausschalten'] }[sprog] || ['', ''], hud = $('.spil-hud'), startP = $('.spil-start'), slutP = $('.spil-slut'), pauseP = $('.spil-pause'), lydK = $('.spil-lyd');
     const fokus = el => el.focus({ preventScroll: true, focusVisible: false });
     S.lyd = n => lyde[n]();
+    const mus = Mission.musik(() => ac, () => stille || S.pause || S.tilstand !== 'spil'); // sp.melodi: se mission.js
     S.saetPause = p => { if (p && S.tilstand !== 'spil') return; S.pause = p; pauseP.hidden = !p; if (p) fokus($('.spil-videre')); };
     S.start = hvem => {
       if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume();
-      S.hvem = hvem; S.tilstand = 'spil'; startP.hidden = slutP.hidden = true; hud.hidden = false; boks.classList.add('koerer'); S.saetPause(false); boks.scrollIntoView({ block: 'end', behavior: 'instant' }); ler.focus({ preventScroll: true }); sp.start();
+      S.hvem = hvem; S.tilstand = 'spil'; if (sp.melodi) mus.start(sp.melodi); startP.hidden = slutP.hidden = true; hud.hidden = false; boks.classList.add('koerer'); S.saetPause(false); boks.scrollIntoView({ block: 'end', behavior: 'instant' }); ler.focus({ preventScroll: true }); sp.start();
     };
-    S.slut = (h, p, fakta) => { S.tilstand = 'slut'; hud.hidden = true; S.boble(null); $('.spil-slut h2').textContent = h; $('.spil-slut p').textContent = p; const f = $('.spil-fakta'); if (f) f.textContent = fakta || ''; slutP.hidden = false; boks.classList.remove('koerer'); fokus($('.spil-igen')); };
-    S.tilStart = () => { S.tilstand = 'start'; S.boble(null); hud.hidden = slutP.hidden = true; startP.hidden = false; boks.classList.remove('koerer'); sp.forfra(); fokus($('.spil-valg button')); };
+    // ekstra = { aebler: 1-3, kilde: [navn, adresse] } giver æbler og "Vidste du?" med kilde og melder resultatet til kortet
+    S.slut = (h, p, fakta, ekstra) => { S.tilstand = 'slut'; hud.hidden = true; S.boble(null); $('.spil-slut h2').textContent = h; $('.spil-slut p').textContent = p; const f = $('.spil-fakta'); if (f) f.textContent = fakta || ''; if (ekstra && ekstra.aebler) Mission.slut({ aebler: ekstra.aebler, fakta, kilde: ekstra.kilde }); slutP.hidden = false; boks.classList.remove('koerer'); fokus($('.spil-igen')); };
+    S.tilStart = () => { S.tilstand = 'start'; S.boble(null); hud.hidden = slutP.hidden = true; startP.hidden = false; boks.classList.remove('koerer'); sp.forfra(); fokus($('.spil-valg button,.spil-startknap')); };
     // taleboble: sted() giver spidsen i billedet
     const bob = $('.spil-boble'); let bobTid = 0, bobSted = null;
     S.boble = (tekst, sted, tid = 2.2) => { bob.hidden = !tekst; if (!tekst) { bobTid = 0; return; } bob.textContent = tekst; bobSted = sted; bobTid = tid; bob.classList.remove('ny'); void bob.offsetWidth; bob.classList.add('ny'); bobFlyt(); };
@@ -103,7 +105,8 @@ const SpilFaelles = (() => {
     S.taler = () => bobTid > 0;
     boks.querySelectorAll('.spil-valg button').forEach(k => { k.onclick = () => S.start(k.dataset.hvem); });
     $('.spil-igen').onclick = () => S.start(S.hvem); $('.spil-videre').onclick = () => { S.saetPause(false); ler.focus({ preventScroll: true }); }; $('.spil-stop').onclick = () => { S.saetPause(false); S.tilStart(); };
-    $('.spil-pauseknap').onclick = () => S.saetPause(true); lydK.onclick = () => { stille = !stille; lydK.setAttribute('aria-pressed', stille); lydK.setAttribute('aria-label', t[stille ? 0 : 1]); };
+    $('.spil-pauseknap').onclick = () => S.saetPause(true); const lydVis = () => { lydK.setAttribute('aria-pressed', stille); lydK.setAttribute('aria-label', t[stille ? 0 : 1]); }; if (!Mission.lyd) { stille = true; lydVis(); }
+    lydK.onclick = () => { stille = !stille; lydVis(); Mission.send('lyd', { til: !stille }); };
     ler.addEventListener('contextmenu', e => e.preventDefault());
     addEventListener('keydown', e => { if (S.tilstand === 'spil' && !e.metaKey && !e.ctrlKey && (e.key === 'Escape' || e.key === 'p')) { S.saetPause(!S.pause); e.preventDefault(); } });
     addEventListener('blur', () => S.saetPause(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) S.saetPause(true); });
@@ -117,7 +120,7 @@ const SpilFaelles = (() => {
     };
     S.koer = navne => hent(['askoer', 'lilleoer', ...navne]).then(() => {
       maal(); sp.forfra(); new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== S.W || Math.round(b.height) !== S.H) maal(); }).observe(boks);
-      new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) S.saetPause(true); }).observe(boks); boks.classList.add('klar'); sidst = performance.now(); requestAnimationFrame(loekke);
+      new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) S.saetPause(true); }).observe(boks); boks.classList.add('klar'); Mission.klar(boks, S.start); sidst = performance.now(); requestAnimationFrame(loekke);
     }).catch(e => { console.error(e); boks.classList.add('fejl'); });
     return S;
   }

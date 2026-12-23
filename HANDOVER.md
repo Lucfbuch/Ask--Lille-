@@ -274,6 +274,20 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 - Koden: `spil-faelles.js` (figurer, lyd, paneler, ur) bruges af de to nye spil, `spil.css` af alle. Siderne bygges af `python3 spil/byg.py`. Tæl `V_FAELLES`/`V_NYE`/`V_SPILCSS` op dér ved ændringer. Intet gemmes på enheden.
 - Billederne i `images/spil/hav`, `images/spil/strand` og `univers*.webp` er lavet i Blender til os, så ingen fotorettigheder. Kilderne ligger i project-files `spilunivers/kilde/`.
 
+## Askør og Lilleørs univers (under opbygning, dec 2026)
+
+Intet af det her er live endnu. Lucas vil se universet køre, før noget kommer på siden, og `spil.html` bliver stående som den er, til han har bestemt sig. Rammen står i spilbiblen: https://claude.ai/artifact/DYDdR2E2JguKkPS7pxe6rw.
+
+- Universet er et 3D-kort over øerne (`univers.html`, bygges i sin egen tråd), hvor man trykker på steder og løser missioner. Otte missioner: `aebler`, `faerge`, `vaettelys` (de tre spil, vi har) og `koebmand`, `brandbil`, `hoest`, `losseplads`, `sommerhus` (nye, én fil pr. mission i `spil/missioner/`, se `LAESMIG.md` dér).
+- **Aftalen mellem kort og mission.** Kortet åbner missionen i en ramme over hele skærmen: `mission.html?univers&hvem=a|l&lyd=1|0`. `mission.js` (hentes i `<head>` på alle spil) skjuler så menu og bund, springer valget af figur over og sender beskeder til kortet med `postMessage` til vores egen adresse: `{univers:1, mission, type}` hvor `type` er `klar`, `resultat` (med `aebler` 1-3), `lyd` (med `til`) eller `luk`. Kortet beholder det højeste antal æbler pr. mission i hukommelsen. Intet gemmes på enheden.
+- Uden `?univers` er de tre spil præcis som før: ingen æbler, ingen musik, samme tekster.
+- I universet kan man ikke tabe. Grænserne for 2 og 3 æbler: æblespillet 20 og 40 point, vættelys 8 og 16 point, færgen: Kragenæs giver 1, Bandholm 2, Bandholm på højst 30 minutter 3. De er sat efter skøn og ikke prøvet på børn.
+- Musikken er små melodier, der laves i browseren (`Mission.musik` i `mission.js`). Jeg har ikke kunnet høre dem, kun tjekket, at de spiller. Lyt dem igennem, før det går live.
+- `certifikat.js`: certifikatet "en sand Askø-Lilleøer", som kortet viser med `UniversCertifikat.vis({hvem, aebler, sprog})`, når der er et æble fra alle otte. Tegnes på et lærred og kan gemmes som billede. Navnet, man kan skrive, gemmes ikke.
+- `spil/proevekort.html` er et prøvekort uden 3D til at prøve missionerne med. Det skal ikke linkes nogen steder og kan slettes, når det rigtige kort er færdigt.
+- Universets navn står ét sted: `NAVN` øverst i `mission.js` (og `univers` i `certifikat.js`). Navnet er valgt af Claude og kan ændres af Lucas.
+- Tæl `V_MISSION`, `V_FAELLES` (også i `certifikat.js`), `V_NYE`, `V_JS` og `V_SPILCSS` op i `spil/byg.py` ved ændringer.
+
 ## Leje af den gamle skole (PDF)
 
 Priser, kontakt og husregler står kun i de tre PDF'er i `dokumenter/`. Ret dem i `oversaettelse/skole_pdf.py`, og kør `python3 oversaettelse/skole_pdf.py`, så bygges dansk, engelsk og tysk på én gang.
