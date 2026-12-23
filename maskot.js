@@ -48,7 +48,7 @@
     ['https://web-side.dk/Website/Websites/www.askoe-nyt.dk/file/%C3%98-historier%20ved%20Mie%20Lobedanz.pdf#page=28']
   ];
   const T = {
-    da: { sig: 'Vidste du?', kilde: 'Kilde', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', hjaelp: ['Du kan også besøge øerne i ', 'vores spilunivers', '.'], mere: 'Fortæl mig noget', spil: 'Til spiluniverset', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
+    da: { sig: 'Vidste du?', kilde: 'Kilde', hvem: 'Hvem er vi?', navn: 'Vi er Askør og Lilleør', om: 'Vi bor sammen i æbleplantagerne på Lilleø. Nogle gange dukker en af os op på siden og fortæller noget, du måske ikke vidste om øerne.', hjaelp: ['Du kan også besøge os i ', 'vores spilunivers', '.'], mere: 'Fortæl mig noget', spil: 'Til spiluniverset', luk: 'Luk', til: 'En til', vaek: 'Gå væk', farvel: 'Farvel', smutter: ['Nu må jeg smutte igen.', 'Nu må vi smutte igen.'], fakta: [
       ['I 1524 fik bønderne på Askø besked fra kongen om at plante frugttræer. 500 år senere dyrker man stadig æbler her.', 'Lex, Askø'],
       ['Lolland Kommune er en af de kommuner, hvor det regner mindst, og solen skinner mere end i landet som helhed.', 'Trap Danmark'],
       ['Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.', 'Det tabte land'],
@@ -68,7 +68,7 @@
       ['Der er set mindst tre slags ugler på Askø: natugle, skovhornugle og mosehornugle.', 'Askø Nyt, marts 2013'],
       ['Dronning Margrethe besøgte Askø og Lilleø den 31. august 2022.', 'Kongehuset, med billeder'],
       ['I 1950’erne gik børnene på Askø kun i skole hver anden dag, fordi de store og de små skiftedes.', 'Mie Lobedanz'] ] },
-    en: { sig: 'Did you know?', kilde: 'Source', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', hjaelp: ['You can also visit the islands in ', 'our game world', '.'], mere: 'Tell me something', spil: 'To the game world', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
+    en: { sig: 'Did you know?', kilde: 'Source', hvem: 'Who are we?', navn: 'We are Askør and Lilleør', om: 'We live together in the apple orchards on Lilleø. Sometimes one of us pops up on the page and tells you something you may not know about the islands.', hjaelp: ['You can also visit us in ', 'our game world', '.'], mere: 'Tell me something', spil: 'To the game world', luk: 'Close', til: 'Another', vaek: 'Go away', farvel: 'Bye', smutter: ['I have to run now.', 'We have to run now.'], fakta: [
       ['In 1524 the king ordered the farmers on Askø to plant fruit trees. 500 years later, people still grow apples here.', 'Lex, Askø'],
       ['Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.', 'Trap Danmark'],
       ['Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.', 'Det tabte land'],
@@ -88,7 +88,7 @@
       ['At least three kinds of owl have been seen on Askø: tawny owl, long-eared owl and short-eared owl.', 'Askø Nyt, March 2013'],
       ['Queen Margrethe visited Askø and Lilleø on 31 August 2022.', 'The Danish Royal House, with photos'],
       ['In the 1950s the children on Askø only went to school every other day, because the older and younger ones took turns.', 'Mie Lobedanz'] ] },
-    de: { sig: 'Schon gewusst?', kilde: 'Quelle', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', hjaelp: ['Du kannst die Inseln auch in ', 'unserer Spielwelt', ' besuchen.'], mere: 'Erzähl mir etwas', spil: 'Spielwelt', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
+    de: { sig: 'Schon gewusst?', kilde: 'Quelle', hvem: 'Wer sind wir?', navn: 'Wir sind Askør und Lilleør', om: 'Wir wohnen zusammen in den Apfelplantagen auf Lilleø. Manchmal taucht einer von uns auf der Seite auf und erzählt etwas, das du vielleicht noch nicht über die Inseln wusstest.', hjaelp: ['Du kannst uns auch in ', 'unserer Spielwelt', ' besuchen.'], mere: 'Erzähl mir etwas', spil: 'Spielwelt', luk: 'Schließen', til: 'Noch eins', vaek: 'Geh weg', farvel: 'Tschüss', smutter: ['Jetzt muss ich weiter.', 'Jetzt müssen wir weiter.'], fakta: [
       ['1524 wies der König die Bauern auf Askø an, Obstbäume zu pflanzen. 500 Jahre später werden hier immer noch Äpfel angebaut.', 'Lex, Askø'],
       ['Lolland gehört zu den Kommunen Dänemarks mit dem wenigsten Regen, und die Sonne scheint hier mehr als im Landesdurchschnitt.', 'Trap Danmark'],
       ['Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.', 'Det tabte land'],
