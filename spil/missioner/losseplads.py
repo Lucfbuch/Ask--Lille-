@@ -1,0 +1,21 @@
+# Lossepladsen: missionens tekster og det, siden bygges med. Se LAESMIG.md. Billederne er tegnet i Blender; kilden ligger i projektmappen under spilunivers/kilde/losseplads/.
+M = dict(
+    v_js=1, v_css=1, v_billeder=1,
+    ikon='losseplads/ikon',
+    tid=120,
+    da=dict(titel='Lossepladsen', beskr='En mission med Askør og Lilleør. Sortér affaldet på containerpladsen på Askø, før den sure mand bliver for sur.',
+            ind='Traileren er fuld, og det hele skal i den rigtige container. Den sure mand holder øje med dig.',
+            regler=[('losseplads/regel1', 'Sortér tingene'), ('losseplads/regel2', 'Fejl gør ham sur'), ('losseplads/regel3', 'Helt sur? Så tager han et billede')],
+            hvem='Hvem skal sortere?', pc='Træk tingen hen til containeren med musen, eller klik på containeren. Du kan også bruge piletasterne og mellemrum.',
+            mobil='Træk tingen hen til containeren med fingeren, eller tryk på containeren.', point='Rigtigt sorteret', tid='Tid tilbage'),
+    en=dict(titel='The tip', beskr='A mission with Askør and Lilleør. Sort the rubbish at the container yard on Askø before the grumpy man gets too grumpy.',
+            ind='The trailer is full, and everything has to go in the right container. The grumpy man is watching you.',
+            regler=[('losseplads/regel1', 'Sort the things'), ('losseplads/regel2', 'Mistakes make him grumpy'), ('losseplads/regel3', 'Too grumpy? He takes a picture')],
+            hvem='Who is going to sort?', pc='Drag the thing to the container with the mouse, or click the container. You can also use the arrow keys and space.',
+            mobil='Drag the thing to the container with your finger, or tap the container.', point='Sorted right', tid='Time left'),
+    de=dict(titel='Der Wertstoffhof', beskr='Eine Mission mit Askør und Lilleør. Sortiere den Abfall auf dem Containerplatz auf Askø, bevor der mürrische Mann zu sauer wird.',
+            ind='Der Anhänger ist voll, und alles muss in den richtigen Container. Der mürrische Mann passt genau auf.',
+            regler=[('losseplads/regel1', 'Sortiere die Sachen'), ('losseplads/regel2', 'Fehler machen ihn sauer'), ('losseplads/regel3', 'Zu sauer? Dann macht er ein Foto')],
+            hvem='Wer sortiert?', pc='Zieh das Ding mit der Maus zum Container oder klick den Container an. Es geht auch mit den Pfeiltasten und der Leertaste.',
+            mobil='Zieh das Ding mit dem Finger zum Container oder tipp den Container an.', point='Richtig sortiert', tid='Verbleibende Zeit'),
+)
