@@ -9,7 +9,7 @@ import * as T from './tekstur.js';
 import { bygSkov, pakUd } from './skov.js';
 import { bygHuse } from './huse.js';
 import { bygHavn, iHavn } from './havn.js';
-import { bygTing, vejbaand } from './ting.js';
+import { bygTing, vejbaand, bygDige } from './ting.js';
 import { bygHule, huleTraeer, bygFigurer, bygHeste, bygSurfere } from './dyr.js';
 import { Efterbehandling } from './film.js';
 
@@ -252,7 +252,10 @@ function byg(stil) {
   // øerne: strand, land, marker
   const mat = (o) => new THREE.MeshLambertMaterial(o);
   const kant = new Samler().saet(F.sand);
-  for (const r of LAND) skraaning(kant, r, p => iHavn(p[0], p[1]) ? 0.8 : 9, 1.0, -0.8);
+  // langs diget er der ingen strand, kun en stenkant lige ned i vandet
+  const vedDige = (x, z) => (set.dige || []).some(d => d.p.some((a, i) => { const b = d.p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t) < 14; }));
+  for (const r of LAND) skraaning(kant, r, p => iHavn(p[0], p[1]) ? 0.8 : vedDige(p[0], p[1]) ? 0.1 : 9, 1.0, -0.8);
+  for (const d of set.dige || []) bygDige({ d, G: kant, eng: F.eng, S });
   // dæmningen: veje, der går over vand, får en stensætning under sig
   for (const v of VEJE) { if (v.s !== 'road' || !v.p.some(p => !paaLand(p[0], p[1]))) continue; kant.saet(F.sand, 0.86); for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1]; if (paaLand(a[0], a[1]) && paaLand(b[0], b[1])) continue; const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d; const P = (p, k, y) => [p[0] + nx * k, y, p[1] + nz * k]; kant.firkant(P(a, 5, 1.1), P(b, 5, 1.1), P(b, -5, 1.1), P(a, -5, 1.1)); kant.firkant(P(a, 5, 1.1), P(b, 5, 1.1), P(b, 11, -0.7), P(a, 11, -0.7)); kant.firkant(P(a, -5, 1.1), P(b, -5, 1.1), P(b, -11, -0.7), P(a, -11, -0.7)); } }
   const kantNet = kant.net(mat({ vertexColors: true, side: THREE.DoubleSide })); kantNet.receiveShadow = true; scene.add(kantNet);
@@ -261,12 +264,12 @@ function byg(stil) {
   const jord = T.malLand({ px: lille ? 2048 : 4096, x0: TX0, z0: TZ0, str: TS, land: LAND, arealer: data.arealer, skov: data.skov, veje: VEJE, huse: HUSE, traeer: TRAEER, strand: set.strand, F, billedbog: S.billedbog, rektangel });
   const landGeo = saml(LAND.map(r => flade(r, 1.0))); { const lp = landGeo.attributes.position, lu = landGeo.attributes.uv; for (let i = 0; i < lp.count; i++) lu.setXY(i, (lp.getX(i) - TX0) / TS, 1 - (lp.getZ(i) - TZ0) / TS); }
   const landNet = new THREE.Mesh(landGeo, mat({ map: jord })); landNet.receiveShadow = true; scene.add(landNet);
-  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(S.aften ? 0x2f4644 : 0xffffff), S.aften ? 0.88 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
+  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(S.aften ? 0x2f4644 : 0x9fb5ae), S.aften ? 0.88 : 0.5), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
 
   // veje, stier og moler
   const vej = new Samler();
   for (const v of VEJE) { if (v.s !== 'road') continue; for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1]; if (paaLand(a[0], a[1]) && paaLand(b[0], b[1])) continue; baand(vej.saet(F.vej), [a, b], 3.1, 1.18); } } // vejen over dæmningen (resten er malet på terrænet)
-  const moleBred = m => Math.max(1.6, m.bredde || (m.c === 'bridge' ? 1.6 : 1.8)) / 2 + 0.1, broer = data.mole.filter(m => !iHavn(m.p[0][0], m.p[0][1])); // havnens broer står i havn.js
+  const moleBred = m => (m.bredde || (m.c === 'bridge' ? 1.6 : 1.8)) / 2 + 0.1, broer = data.mole.filter(m => !iHavn(m.p[0][0], m.p[0][1])); // havnens broer står i havn.js
   for (const m of broer) baand(vej.saet(F.sand, 0.72), m.p, moleBred(m), 1.15);
   // Vejene på land får et skarpt bånd oven på den malede vej. Græsspor og stier er kun malet.
   const vejFarve = v => { const c = new THREE.Color(F.vej); return S.aarstid === 'vinter' ? c : v.overflade === 'asfalt' ? c.lerp(new THREE.Color(S.aften ? 0x4c546c : 0x868b8f), 0.68) : c.lerp(new THREE.Color(F.sti), 0.55).lerp(new THREE.Color(0x59606c), S.aften ? 0.4 : 0); };
@@ -274,11 +277,11 @@ function byg(stil) {
   bygTing({ ting: set.ting.filter(t => t.slags !== 'flagstang'), vand: data.soer, iPolygon, scene, mat, S, Samler, boks });
   const vejNet = vej.net(mat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); vejNet.receiveShadow = true; scene.add(vejNet);
   // molerne skal stå i vandet
-  const moleKant = new Samler().saet(F.sand, 0.6); for (const m of broer) for (let i = 0; i < m.p.length - 1; i++) { const a = m.p[i], b = m.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = moleBred(m), nx = -(b[1] - a[1]) / d * k, nz = (b[0] - a[0]) / d * k; moleKant.firkant([a[0] + nx, 1.15, a[1] + nz], [b[0] + nx, 1.15, b[1] + nz], [b[0] + nx, -0.5, b[1] + nz], [a[0] + nx, -0.5, a[1] + nz]); moleKant.firkant([a[0] - nx, 1.15, a[1] - nz], [b[0] - nx, 1.15, b[1] - nz], [b[0] - nx, -0.5, b[1] - nz], [a[0] - nx, -0.5, a[1] - nz]); }
+  const moleKant = new Samler().saet(F.sand, 0.6); for (const m of broer) for (let i = 0; i < m.p.length - 1; i++) { const a = m.p[i], b = m.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = moleBred(m); if (m.bredde < 1.5) { const v = Math.atan2(b[1] - a[1], b[0] - a[0]), t = new THREE.Color(0xb9ab92).multiply(new THREE.Color(S.aften ? 0xccc0ae : 0xffffff)).getHex(); boks(moleKant.saet(t), (a[0] + b[0]) / 2, 1.1, (a[1] + b[1]) / 2, d, 0.16, k * 2, v); for (let q = 0; q <= d + 0.1; q += Math.max(1.5, d / Math.ceil(d / 2.4))) for (const w of [-k, k]) boks(moleKant.saet(t, 0.75), a[0] + (b[0] - a[0]) * q / d - Math.sin(v) * w, 0.4, a[1] + (b[1] - a[1]) * q / d + Math.cos(v) * w, 0.16, 2, 0.16, v); moleKant.saet(F.sand, 0.6); continue; } const nx = -(b[1] - a[1]) / d * k, nz = (b[0] - a[0]) / d * k; moleKant.firkant([a[0] + nx, 1.15, a[1] + nz], [b[0] + nx, 1.15, b[1] + nz], [b[0] + nx, -0.5, b[1] + nz], [a[0] + nx, -0.5, a[1] + nz]); moleKant.firkant([a[0] - nx, 1.15, a[1] - nz], [b[0] - nx, 1.15, b[1] - nz], [b[0] - nx, -0.5, b[1] - nz], [a[0] - nx, -0.5, a[1] - nz]); }
   scene.add(moleKant.net(mat({ vertexColors: true, side: THREE.DoubleSide })));
 
   // Husene (se huse.js)
-  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, saerlige: set.saerlige, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
+  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, saerlige: set.saerlige, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p).concat(HUSE.map(h => h.s && h.s.flagstang).filter(Array.isArray)) });
 
   if (S.billedbog) { // tynde streger om huse, kyst og marker
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(streger, 3)); scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x5c4a3a, transparent: true, opacity: 0.75 })));

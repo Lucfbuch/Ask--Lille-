@@ -10,8 +10,8 @@ import re
 from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
-V_JS, V_CSS = 4, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 10, 6, 8  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_JS, V_CSS = 4, 2  # aeblespil.js og aeblespil.css
+V_FAELLES, V_NYE, V_SPILCSS = 10, 6, 9  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 3  # univers.js og billederne univers*.webp på oversigten
 V_MISSION = 2  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
@@ -306,7 +306,7 @@ def byg_mission(sprog, navn, M):
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
 # Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
-V_KORTJS, V_KORTCSS = 13, 7  # universkort.js og univers.css
+V_KORTJS, V_KORTCSS = 14, 7  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
                om='Askør og Lilleør er to æblegnomer. De bor i en hule under æbletræerne på Lilleø, og den er ved at falde sammen.',

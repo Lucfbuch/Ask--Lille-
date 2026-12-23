@@ -8,6 +8,7 @@ def frisk(c, slags=None, tag=False):
     """Skråfotos er tåget og blege. Her får farven lys og kulør tilbage uden at skifte tone."""
     r, g, b = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, s = colorsys.rgb_to_hls(r, g, b); gr = h * 360
     if tag and slags == 'tegl' and (gr < 42 or gr > 345) and s > 0.12: s, l, h = max(0.3, min(0.42, s * 1.35)), min(0.6, max(0.33, l * 0.88)), h if gr > 345 else min(h, 20 / 360)  # røde teglsten; lyse tage bliver ved med at være lyse
+    elif tag and slags == 'plade' and (gr < 40 or gr > 340) and l <= 0.7: s, l = min(0.4, s * 1.1), min(0.8, 0.02 + l * 1.02)  # rustbrune pladetage er brune, ikke orange
     elif slags == 'straa': s, l = max(0.22, s * 1.5), min(0.62, l * 1.05)
     elif l > 0.7: l, s = min(0.96, l * 1.12), min(0.6, s * 1.15)  # hvide og lyse mure
     elif tag and 0.5 < h < 0.75: l, s = min(0.92, 0.02 + l * 1.04), min(0.3, s * 0.75)  # sorte og grå tage er ikke marineblå
@@ -25,6 +26,7 @@ def hus(x):
     if x.get('tagfarve'): u['tagfarve'] = frisk(x['tagfarve'], x.get('tag'), True)
     v = x.get('vinduer')
     if isinstance(v, str) and re.match(r'#[0-9a-f]{6}$', v, re.I) and v.lower() < '#c': u['vinduer'] = v  # kun mørke rammer er værd at nævne
+    if x.get('fac'): u['fac'] = x['fac']
     if x.get('r'):
         r = x['r']; h = x.get('hoej_side')
         if x.get('form') == 'ensidig' and isinstance(h, list) and len(r) == 4: # læg den høje side først, så r[0]-r[1] altid er den
@@ -53,6 +55,7 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
         elif x.get('r'): h = hus(x); h.update({'del': x['del_af']} if x.get('del_af') is not None else {}); ud['nye'].append(h)
 for fil in glob.glob(K + '/hele-oeen-land-alle-marker.json') + sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')):
     L = json.load(open(fil))
+    for q in L.get('dige', []): ud.setdefault('dige', []).append({'p': R1(q['p'])})
     for q in L.get('hegn', []):
         m = (q.get('linje') or q.get('p') or [[-200, 800]]); m = m[len(m) // 2]
         if not (-450 < m[0] < -60 and 680 < m[1] < 1000): ud['traer']['raekker'].append({'linje': R1(q.get('linje') or q['p']), 'hoejde': q.get('hoejde') or 5, 'afstand': max(2.5, q.get('afstand') or 4), 'slags': q.get('slags') if q.get('slags') in ('loev', 'busk', 'poppel', 'gran') else 'loev'})
@@ -99,6 +102,8 @@ def side(v):
     if isinstance(v.get('varmepumpe'), dict): u.setdefault('kasser', []).append({**v['varmepumpe'], 'dybde': 0.4, 'farve': '#d5d8d8'})
     return u
 def sider(v): return {k: side(fri(w)) for k, w in v.items() if k in ('nord', 'syd', 'oest', 'vest') and isinstance(w, dict)}
+for u in list(ud['huse'].values()) + ud['nye']:
+    if u.get('fac'): u['fac'] = sider(u['fac'])
 for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
     D2 = json.load(open(fil))
     for nr, v in D2.items():
@@ -130,7 +135,7 @@ for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
         for n, e in D2['shelters']['aaben_side'].items(): ud['huse'][n]['saerlig'] = 'shelter'; t = [float(q) for q in re.findall(r'-?\d+\.\d+', e)]; ud['huse'][n]['aabner'] = [(t[0] + t[2]) / 2, (t[1] + t[3]) / 2]
 # De tre huse ved plantagen på Lilleø er alle gule (Lucas 23/12-2026)
 for h in [ud['huse'].get(n) for n in ('543', '544', '545')] + [q for q in ud['nye'] if q.get('del') in (543, 544, 545)]:
-    if h and (h.get('murfarve') or 'del' not in h): h['murfarve'] = '#edcb6b'
+    if h and (h.get('murfarve') or 'del' not in h): h['murfarve'] = '#f0da8c'
 # Containerpladsen ved Sundsørevej (Lucas 23/12-2026): tre blå containere på en jordplads med haveaffald ud mod vandet
 blaa = iter(['#3f6fa8', '#2f5f9c', '#4a7db5'])
 for t in ud['ting']:
@@ -139,6 +144,14 @@ for t in ud['ting']:
         if t['slags'] == 'grusplads': # jordpladsen går helt ud under bunkerne mod vandet
             t['farve'] = '#a98a74' if len(t['r']) > 8 else '#5f5148'
             if len(t['r']) > 8: t['r'] = [[-1132, 108], [-1118, 110]] + t['r'][1:12] + [[-1105, 159], [-1112, 163], [-1124, 166], [-1133, 162], [-1139, 148], [-1138, 128], [-1136, 114]]
+# tre stykker af hovedvejen har ingen måling i kortdata, men er asfalt på fotos: Lilleø, ned til havnen og svinget midt i byen
+ud['veje'] += [{'p': [-450.0, -1395.1], 'overflade': 'asfalt', 'bredde': 3.4}, {'p': [-790.0, 880.0], 'overflade': 'asfalt', 'bredde': 4.6}, {'p': [-76.0, -2.0], 'overflade': 'asfalt', 'bredde': 4.8}]
+# set ved krydstjekket: to manglende vogne, og den hvide container ved mosteriet er en lukket kasse
+ud['ting'] += [{'slags': 'campingvogn', 'p': [-192.3, -268.7], 'farve': '#ecebe6', 'retning': 90, 'laengde': 4}, {'slags': 'campingvogn', 'p': [-937, -1570], 'farve': '#8d8f8c', 'retning': 90, 'laengde': 5}]
+for t in ud['ting']:
+    if t['slags'] == 'container' and t['p'] == [-616.9, -1422.3]: t['lukket'] = True
+    if t['slags'] == 'bassin' and t.get('p') == [1130.5, 784.4]: t['farve'] = '#262b2e'  # sort drikkekar
+    if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
 for t in ud['ting']:
