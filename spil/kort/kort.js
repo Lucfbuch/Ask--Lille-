@@ -9,9 +9,12 @@ import * as T from './tekstur.js';
 import { bygSkov, pakUd } from './skov.js';
 import { bygHuse } from './huse.js';
 import { bygHavn, iHavn } from './havn.js';
+import { bygTing, vejbaand } from './ting.js';
+import { bygHule, huleTraeer, bygFigurer, bygHeste, bygSurfere } from './dyr.js';
 import { Efterbehandling } from './film.js';
 
 import data from './data.json';
+import set from './set.json';
 import traer from './traer.json';
 
 // ---------- små hjælpere ----------
@@ -46,11 +49,29 @@ function rektangel(r) {
   if (b > a) { [a, b] = [b, a]; [ux, uz, vx, vz] = [vx, vz, -ux, -uz]; }
   return { cx, cz, ux, uz, vx, vz, a, b, A };
 }
+// Det, der er set på skråfotos (set.json), lægges oven på kortdata: hvad der gror på markerne, vejenes bredde og belægning, nye veje og vandhuller.
+const SLAGS = { korn: 'farmland', jord: 'farmland', graes: 'meadow', plantage: 'orchard', brak: 'brak' };
+for (const m of set.marker) { const felt = { c: SLAGS[m.slags] || 'meadow', valg: m.slags === 'korn' ? 0 : m.slags === 'jord' ? 1 : undefined, v: m.retning == null ? undefined : (m.retning - 90) * Math.PI / 180, raekke: m.raekke };
+  if (m.r) data.arealer.push({ ...felt, r: m.r }); else { const a = data.arealer.filter(a => a.c !== 'residential' && iPolygon(m.p[0], m.p[1], a.r)).sort((x, y) => areal(x.r) - areal(y.r))[0]; if (a) Object.assign(a, felt); } }
+if (set.traer.figen) for (const a of data.arealer) if (a.figen) a.r = set.traer.figen;
+const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !== 'road') continue; for (let i = 0; i < q.p.length - 1; i++) { const a = q.p[i], c = q.p[i + 1], dx = c[0] - a[0], dz = c[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dz * t - p[1]); if (d < 25 && (!bedst || d < bedst.d)) bedst = { d, q }; } } return bedst && bedst.q; };
+{ const fund = set.veje.map(v => [v, vejVed(v.p)]), ret = set.veje_ret.map(v => [v, vejVed(v.p)]); // slå alle op, før noget flyttes
+  for (const [v, q] of fund) if (q && v.til) { // kun stykket mellem p og "til" får den belægning: del vejen i to dér
+    const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0), i = naer(v.til), foran = naer(v.p) < i, rest = { ...q, overflade: v.overflade === 'asfalt' ? 'grus' : q.overflade, p: foran ? q.p.slice(i) : q.p.slice(0, i + 1) }; q.p = foran ? q.p.slice(0, i + 1) : q.p.slice(i); if (rest.p.length > 1) data.veje.push(rest); }
+  for (const [v, q] of fund) if (q) { if (v.vaek) q.s = 'vaek'; else Object.assign(q, { overflade: v.overflade, bredde: v.bredde }); }
+  for (const [v, q] of ret) if (q) { // skift stykket mellem de to punkter, der ligger nærmest den nye linjes ender
+    const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0); let a = naer(v.ny[0]), b = naer(v.ny.at(-1)), l = v.ny; if (a > b) { [a, b] = [b, a]; l = l.slice().reverse(); } q.p = [...q.p.slice(0, a), ...l, ...q.p.slice(b + 1)]; } }
+for (const v of set.veje_ny) data.veje.push({ ...v, s: 'road' });
+{ // vandhuller, der er set bedre på fotos, erstatter kortdatas; og kysten får nye punkter dér, hvor den har flyttet sig
+  const midt = r => r.reduce((m, p) => [m[0] + p[0] / r.length, m[1] + p[1] / r.length], [0, 0]), nye = set.vand.map(midt).concat(set.vand_vaek);
+  data.soer = data.soer.filter(r => { const m = midt(r); return !nye.some(n => Math.hypot(n[0] - m[0], n[1] - m[1]) < 14 || iPolygon(n[0], n[1], r)); }).concat(set.vand); data.mole.push(...set.moler);
+  for (const ny of set.kyst) { let bedst = null; for (const l of data.land) { const r = l[0], naer = e => r.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(r[b][0] - e[0], r[b][1] - e[1]) ? i : b, 0), a = naer(ny[0]), b = naer(ny.at(-1)), d = Math.hypot(r[a][0] - ny[0][0], r[a][1] - ny[0][1]) + Math.hypot(r[b][0] - ny.at(-1)[0], r[b][1] - ny.at(-1)[1]); if (!bedst || d < bedst.d) bedst = { l, a, b, d }; }
+    let { l, a, b } = bedst, r = l[0], n = ny; if (a > b) { [a, b] = [b, a]; n = ny.slice().reverse(); } const gennem = b - a <= r.length / 2; l[0] = gennem ? [...r.slice(0, a), ...n, ...r.slice(b + 1)] : [...n.slice().reverse(), ...r.slice(a + 1, b)]; } }
 const LAND = data.land.map(l => l[0]), I_HAVN = p => !p || iHavn(p[0], p[1]), VEJE = data.veje.map(v => v.s !== 'road' ? v : { ...v, p: v.p.filter((p, i, l) => !I_HAVN(p) || !I_HAVN(l[i - 1]) || !I_HAVN(l[i + 1])) }).filter(v => v.p.length > 1); // havnens egne veje og broer står i havn.js
 const paaLand = (x, z) => LAND.some(r => iPolygon(x, z, r));
 
 // Huse og træer er en anelse højere end i virkeligheden, så de kan ses fra luften. 1 = helt som i virkeligheden.
-const OP = 1.15;
+const OP = location.search.includes('op=1') ? 1 : 1.15; // op=1 bruges, når kortet holdes op mod et skråfoto
 
 // ---------- det, der er ens i alle stilarter, regnes ud én gang ----------
 // Bebyggede områder i kortdata: sommerhusområdet Askø Strandvig (mørke træhuse) og landsbyerne (hvide og gule huse med røde tage).
@@ -58,10 +79,12 @@ const BEBYGGET = data.arealer.filter(a => a.c === 'residential').map(a => a.r);
 const SH = (data.steder.find(s => s.id === 'sommerhusomraadet') || { p: [575, 705] }).p;
 const erSommerhus = r => { const [x0, x1, z0, z1] = kasse(r); return Math.hypot((x0 + x1) / 2 - SH[0], (z0 + z1) / 2 - SH[1]) < 800; };
 const SOMMERHUS = BEBYGGET.filter(erSommerhus), LANDSBY = BEBYGGET.filter(r => !erSommerhus(r));
-const HUSE = data.bygninger.map((b, i) => {
-  const o = rektangel(b.r), A = areal(b.r), rnd = tilfaeldig(1000 + i);
-  return { r: b.r, o, A, fyld: A / o.A, kirke: b.c === 'church', tank: b.c === 'slurry_tank', m: b.m, s: b.s, sommerhus: SOMMERHUS.some(r => iPolygon(o.cx, o.cz, r)), t: [rnd(), rnd(), rnd(), rnd()] };
+// Grundridsene fra kortdata, rettet med det, der er set på skråfotos (set.json): husene kan have nye mål, nye længer (del = hovedhusets nummer) eller være væk.
+const HUSE = data.bygninger.map((b, i) => set.vaek.includes(i) ? null : ({ ...b, nr: i, s: set.huse[i], r: (set.huse[i] || {}).r || b.r })).filter(Boolean).concat(set.nye.map(n => ({ r: n.r, s: n, c: '' }))).map((b, i) => {
+  const o = rektangel(b.r), A = areal(b.r), rnd = tilfaeldig(1000 + (b.nr ?? i + 500));
+  return { r: b.r, o, A, fyld: A / o.A, kirke: b.c === 'church', nr: b.nr, tank: b.c === 'slurry_tank', m: b.m, s: b.s, sommerhus: SOMMERHUS.some(r => iPolygon(o.cx, o.cz, r)), t: [rnd(), rnd(), rnd(), rnd()] };
 });
+for (const h of HUSE) if (h.s && h.s.del != null) h.far = HUSE.find(f => f.nr === h.s.del);
 
 // Træer, hække og hegn: [x, z, kronens bredde, højde, slags] i meter. De står, hvor de gør i virkeligheden (se skov.js).
 // Slags 0 = løvtræ (og figentræ, lavt og bredt), 1 = busk eller hæk, 2 = poppel, 3 = æbletræ
@@ -69,21 +92,34 @@ const TRAEER = (() => {
   const rnd = tilfaeldig(7), PL = data.arealer.filter(a => a.c === 'orchard').map(a => ({ r: a.r, k: kasse(a.r) }));
   const iHus = (x, z) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + 2 && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + 2);
   const iPlantage = (x, z) => PL.some(({ r, k }) => x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, r)); // her står æbletræerne i rækker (længere nede)
-  const popP = (data.steder.find(s => s.id === 'vejen-med-poplerne') || {}).p, hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
-  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.25, t[1] - hulP[1] - 6) < 36));
-  // poplerne langs Østerhovedvej
-  const pop = data.steder.find(s => s.id === 'vejen-med-poplerne');
-  if (pop) for (const v of data.veje) { if (v.s !== 'road') continue; for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 1) continue; const nx = -(b[1] - a[1]) / d, nz = (b[0] - a[0]) / d; for (let s = 0; s < d; s += 13) { const x = a[0] + (b[0] - a[0]) * s / d, z = a[1] + (b[1] - a[1]) * s / d; if (Math.hypot(x - pop.p[0], z - pop.p[1]) < 230) ud.push([x + nx * 6, z + nz * 6, 3.6, 13 + rnd() * 4, 2]); } } }
+  const hulP = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
+  const ud = pakUd(traer).filter(t => paaLand(t[0], t[1]) && !(t[3] < 5 && iPlantage(t[0], t[1])) && !set.traer.vaek.some(r => iPolygon(t[0], t[1], r)) && !set.traer.enkelt.some(q => Math.abs(q[0] - t[0]) + Math.abs(q[1] - t[1]) < 0.8) && !(hulP && Math.hypot((t[0] - hulP[0]) / 1.2, t[1] - hulP[1] - 5) < 29));
+  // Rettet efter skråfotos: hvad der er fældet (vaek), hvilken slags træer der står et sted, og læhegn, som højdekortet har misset
+  { const NR = { loev: 0, birk: 0, pil: 0, figen: 0, busk: 1, slaaen: 1, poppel: 2, aeble: 3, frugt: 3, gran: 4, fyr: 4 }, bredde = (h, s) => s === 'poppel' ? 3.4 : s === 'birk' ? h * 0.46 : s === 'figen' ? h * 1.35 : s === 'pil' ? h * 0.85 : s === 'busk' || s === 'slaaen' ? Math.max(1.8, h * 0.95) : s === 'fyr' ? h * 0.4 : s === 'gran' ? h * 0.42 : Math.min(h * 0.72, 7.5);
+    for (const q of set.traer.slags) for (const t of ud) if (t[3] >= 5 && iPolygon(t[0], t[1], q.r)) { t[4] = NR[q.slags]; if (q.slags === 'poppel') t[2] = Math.min(t[2], 4); if (q.slags === 'gran') t[2] = Math.min(t[2], t[3] * 0.48); }
+    for (const [x, z, h, s] of set.traer.nye) if (paaLand(x, z)) ud.push([x, z, bredde(h, s), h, NR[s] ?? 0]);
+    for (const q of set.traer.raekker) for (let i = 0, rest = 0; i < q.linje.length - 1; i++) { const a = q.linje[i], b = q.linje[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let d = rest; for (; d < L; d += q.afstand) { const h = q.hoejde * (0.86 + rnd() * 0.28), x = a[0] + (b[0] - a[0]) * d / L + rnd() * 0.8 - 0.4, z = a[1] + (b[1] - a[1]) * d / L + rnd() * 0.8 - 0.4; if (!iHus(x, z)) ud.push([x, z, bredde(h, q.slags) * (0.9 + rnd() * 0.2), h, NR[q.slags] ?? 0]); } rest = d - L; } }
+  // poplerne på Lilleø står tæt på begge sider af vejen fra dæmningen op til krydset
+  { const v = vejVed([-608, -1250]); if (v) for (const t of ud) if (t[3] > 6 && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((t[0] - a[0]) * dx + (t[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - t[0], a[1] + dz * k - t[1]) < 9; })) { t[4] = 2; t[2] = Math.min(t[2], 4); } }
+  const paaVej = (x, z) => data.veje.some(v => v.s === 'road' && v.p.some((a, i) => { const b = v.p[i + 1]; if (!b || Math.min(a[0], b[0]) - 5 > x || Math.max(a[0], b[0]) + 5 < x || Math.min(a[1], b[1]) - 5 > z || Math.max(a[1], b[1]) + 5 < z) return false; const dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a[0] + dx * k - x, a[1] + dz * k - z) < 4.5; }));
   // æbletræer i rækker i plantagerne (med en lysning omkring hulen)
   const hulen = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
+  const FELTER = data.arealer.filter(a => ['orchard', 'meadow', 'farmland', 'brak'].includes(a.c)).map(a => ({ a, k: kasse(a.r) })), oeverst = (x, z) => { for (let i = FELTER.length - 1; i >= 0; i--) { const { a, k } = FELTER[i]; if (x > k[0] && x < k[1] && z > k[2] && z < k[3] && iPolygon(x, z, a.r)) return a; } }; // ligger to marker oven på hinanden, gælder den øverste
   for (const a of data.arealer) {
-    if (a.c !== 'orchard') continue; const o = rektangel(a.r), trin = 11, raekke = 13;
+    if (a.c !== 'orchard') continue; const o = rektangel(a.r), tyk = a.raekke && a.raekke < 7, trin = tyk ? 2.6 : 6.6, raekke = a.raekke || 8.4; // smalle rækker med små træer tæt på hinanden, hvor fotoet viser det
+    if (a.figen && set.traer.figen) continue; // figenbuskene er sat én for én efter fotos
     if (a.figen) { for (let u = -o.a; u <= o.a; u += 8.5) for (let v = -o.b + 4; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !iHus(x, z)) { ud.push([x, z, 5.6 + rnd(), 3 + rnd() * 0.8, 0]); } } continue; } // figenplantagen bag Askø-Krukken: lave, brede træer i rækker
-    for (let u = -o.a; u <= o.a; u += trin) for (let v = -o.b; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !(hulen && Math.hypot((x - hulen[0]) / 1.25, z - hulen[1] - 6) < 36)) { ud.push([x, z, 5.8 + rnd() * 1.4, 4.2 + rnd() * 1.1, 3]); } }
+    // rækkerne går den vej, de gør på luftfotoet (a.v); ellers langs markens længste side
+    const ux = a.v == null ? o.ux : Math.cos(a.v), uz = a.v == null ? o.uz : Math.sin(a.v), R = Math.hypot(o.a, o.b);
+    for (let v = -R; v <= R; v += raekke) for (let u = -R; u <= R; u += trin) { const x = o.cx + u * ux - v * uz + rnd() * 0.6, z = o.cz + u * uz + v * ux + rnd() * 0.6; if (iPolygon(x, z, a.r) && oeverst(x, z) === a && !iHus(x, z) && !paaVej(x, z) && !(hulen && Math.hypot((x - hulen[0]) / 1.2, z - hulen[1] - 5) < 29)) ud.push(tyk ? [x, z, 2.5 + rnd() * 0.5, 2.7 + rnd() * 0.6, 3] : [x, z, 4.4 + rnd() * 1.1, 3.4 + rnd() * 0.9, 3]); }
   }
+  if (hulen) ud.push(...huleTraeer(hulen));
   return ud;
 })();
+// Hestene går i de to folde ved Gosmers gård (Østerhoved). Faste pladser: [x, z, retning]
+const HESTE = [[1140, 868, 0.6], [1146, 873, 2.4], [1131, 893, -0.5], [1162, 889, 3.6], [1183, 752, 1.2], [1152, 903, 5.2], [1176, 757, 4]];
 
+const SURF = [860, 270]; // midten af det vand, surferne krydser på
 const FAERGERUTE = (data.veje.find(v => v.s === 'water') || { p: [[-694, 1501], [-2867, 751]] }).p.slice().reverse(); // fra havnen og ud
 
 // ---------- geometri-byggeklodser ----------
@@ -220,23 +256,27 @@ function byg(stil) {
   const kantNet = kant.net(mat({ vertexColors: true, side: THREE.DoubleSide })); kantNet.receiveShadow = true; scene.add(kantNet);
   // Ét malet terræn (tekstur.js): marker med plovspor, græs, sand, veje og skygge under træer og huse.
   const TS = 3560, TX0 = 135 - TS / 2, TZ0 = -105 - TS / 2;
-  const jord = T.malLand({ px: lille ? 2048 : 4096, x0: TX0, z0: TZ0, str: TS, land: LAND, arealer: data.arealer, skov: data.skov, veje: VEJE, huse: HUSE, traeer: TRAEER, F, billedbog: S.billedbog, rektangel });
+  const jord = T.malLand({ px: lille ? 2048 : 4096, x0: TX0, z0: TZ0, str: TS, land: LAND, arealer: data.arealer, skov: data.skov, veje: VEJE, huse: HUSE, traeer: TRAEER, strand: set.strand, F, billedbog: S.billedbog, rektangel });
   const landGeo = saml(LAND.map(r => flade(r, 1.0))); { const lp = landGeo.attributes.position, lu = landGeo.attributes.uv; for (let i = 0; i < lp.count; i++) lu.setXY(i, (lp.getX(i) - TX0) / TS, 1 - (lp.getZ(i) - TZ0) / TS); }
   const landNet = new THREE.Mesh(landGeo, mat({ map: jord })); landNet.receiveShadow = true; scene.add(landNet);
-  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(0xffffff), S.aften ? 0 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
+  if (data.soer.length) scene.add(new THREE.Mesh(saml(data.soer.map(r => flade(r, 1.06))), new THREE.MeshStandardMaterial({ color: new THREE.Color(F.soe).lerp(new THREE.Color(S.vand.farve), 0.35).lerp(new THREE.Color(S.aften ? 0x2f4644 : 0xffffff), S.aften ? 0.88 : 0.14), roughness: 0.22, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })));
 
   // veje, stier og moler
   const vej = new Samler();
   for (const v of VEJE) { if (v.s !== 'road') continue; for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1]; if (paaLand(a[0], a[1]) && paaLand(b[0], b[1])) continue; baand(vej.saet(F.vej), [a, b], 3.1, 1.18); } } // vejen over dæmningen (resten er malet på terrænet)
-  const broer = data.mole.filter(m => !iHavn(m.p[0][0], m.p[0][1])); // havnens broer står i havn.js
-  for (const m of broer) baand(vej.saet(F.sand, 0.72), m.p, m.c === 'bridge' ? 1.6 : 2.6, 1.15);
+  const moleBred = m => Math.max(1.6, m.bredde || (m.c === 'bridge' ? 1.6 : 1.8)) / 2 + 0.1, broer = data.mole.filter(m => !iHavn(m.p[0][0], m.p[0][1])); // havnens broer står i havn.js
+  for (const m of broer) baand(vej.saet(F.sand, 0.72), m.p, moleBred(m), 1.15);
+  // Vejene på land får et skarpt bånd oven på den malede vej. Græsspor og stier er kun malet.
+  const vejFarve = v => { const c = new THREE.Color(F.vej); return S.aarstid === 'vinter' ? c : v.overflade === 'asfalt' ? c.lerp(new THREE.Color(S.aften ? 0x4c546c : 0x868b8f), 0.68) : c.lerp(new THREE.Color(F.sti), 0.55).lerp(new THREE.Color(0x59606c), S.aften ? 0.4 : 0); };
+  for (const v of VEJE) { if (v.s !== 'road' || v.overflade === 'graes' || !(v.overflade || /unclassified|residential|service|unknown/.test(v.c))) continue; const b = v.bredde || (v.c === 'unclassified' ? 4.6 : v.c === 'residential' ? 4 : 3.2); vej.saet(vejFarve(v).getHex()); let del = []; const faerdig = () => { if (del.length > 1) vejbaand(vej, del, b, v.overflade === 'asfalt' ? 1.07 : 1.06); del = []; }; v.p.forEach(p => { if (paaLand(p[0], p[1])) del.push(p); else { if (del.length) del.push(p); faerdig(); } }); faerdig(); }
+  bygTing({ ting: set.ting.filter(t => t.slags !== 'flagstang'), vand: data.soer, iPolygon, scene, mat, S, Samler, boks });
   const vejNet = vej.net(mat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); vejNet.receiveShadow = true; scene.add(vejNet);
   // molerne skal stå i vandet
-  const moleKant = new Samler().saet(F.sand, 0.6); for (const m of broer) for (let i = 0; i < m.p.length - 1; i++) { const a = m.p[i], b = m.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = (m.c === 'bridge' ? 1.6 : 2.6), nx = -(b[1] - a[1]) / d * k, nz = (b[0] - a[0]) / d * k; moleKant.firkant([a[0] + nx, 1.15, a[1] + nz], [b[0] + nx, 1.15, b[1] + nz], [b[0] + nx, -0.5, b[1] + nz], [a[0] + nx, -0.5, a[1] + nz]); moleKant.firkant([a[0] - nx, 1.15, a[1] - nz], [b[0] - nx, 1.15, b[1] - nz], [b[0] - nx, -0.5, b[1] - nz], [a[0] - nx, -0.5, a[1] - nz]); }
+  const moleKant = new Samler().saet(F.sand, 0.6); for (const m of broer) for (let i = 0; i < m.p.length - 1; i++) { const a = m.p[i], b = m.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = moleBred(m), nx = -(b[1] - a[1]) / d * k, nz = (b[0] - a[0]) / d * k; moleKant.firkant([a[0] + nx, 1.15, a[1] + nz], [b[0] + nx, 1.15, b[1] + nz], [b[0] + nx, -0.5, b[1] + nz], [a[0] + nx, -0.5, a[1] + nz]); moleKant.firkant([a[0] - nx, 1.15, a[1] - nz], [b[0] - nx, 1.15, b[1] - nz], [b[0] - nx, -0.5, b[1] - nz], [a[0] - nx, -0.5, a[1] - nz]); }
   scene.add(moleKant.net(mat({ vertexColors: true, side: THREE.DoubleSide })));
 
   // Husene (se huse.js)
-  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon });
+  const streger = []; levende.skorstene = bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, boks, facader: set.facader, saerlige: set.saerlige, flagstaenger: set.ting.filter(t => t.slags === 'flagstang' && t.p).map(t => t.p) });
 
   if (S.billedbog) { // tynde streger om huse, kyst og marker
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(streger, 3)); scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x5c4a3a, transparent: true, opacity: 0.75 })));
@@ -278,7 +318,10 @@ function byg(stil) {
     const gl = laerred(64, g => { blødPlet(g, 32, 32, 32, '255,170,80', 0.9); blødPlet(g, 32, 32, 11, '255,226,170', 1); });
     const vinduer = [], lanterne = new Samler().saet(0xffffff), stolpe = new Samler().saet(0x1c2230); for (const p of [[-767.6, 1432], [-758, 1499.6], [-709, 1534.6], [-726.6, 1427], [-717, 1466], [-699, 1484], [-687, 1502], [-40, 0], [-96, 22], [10, -30], [-150, -40], [-80, 110]]) { vinduer.push(p[0], 5.2, p[1]); boks(lanterne, p[0], 5.2, p[1], 0.4, 0.35, 0.4, 0); boks(stolpe, p[0], 3, p[1], 0.14, 4.4, 0.14, 0); }
     scene.add(lanterne.net(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc070).multiplyScalar(2.5) })), stolpe.net(mat({ vertexColors: true })));
-    const vg = new THREE.BufferGeometry(); vg.setAttribute('position', new THREE.Float32BufferAttribute(vinduer, 3)); const lysNet = new THREE.Points(vg, new THREE.PointsMaterial({ map: gl, size: 26, opacity: 0.55, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); scene.add(lysNet);
+    const vg = new THREE.BufferGeometry(); vg.setAttribute('position', new THREE.Float32BufferAttribute(vinduer, 3)); const lysNet = new THREE.Points(vg, new THREE.PointsMaterial({ map: gl, size: 9, opacity: 0.6, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); scene.add(lysNet);
+    // lyset, der falder på jorden under hver lygte
+    const skaer = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: gl, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }), vinduer.length / 3), sm = new THREE.Matrix4();
+    for (let i = 0; i < vinduer.length; i += 3) skaer.setMatrixAt(i / 3, sm.makeScale(20, 1, 20).setPosition(vinduer[i], 1.5, vinduer[i + 2])); skaer.frustumCulled = false; scene.add(skaer);
     const sp = []; const r2 = tilfaeldig(5); for (let i = 0; i < 900; i++) { const a = r2() * 6.283, e = Math.asin(0.06 + r2() * 0.94); sp.push(Math.cos(a) * Math.cos(e) * 55000, Math.sin(e) * 55000, Math.sin(a) * Math.cos(e) * 55000); }
     const sg2 = new THREE.BufferGeometry(); sg2.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); const stjerner = new THREE.Points(sg2, new THREE.PointsMaterial({ color: 0xdfe6ff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0.85, fog: false, depthWrite: false })); stjerner.layers.set(1); scene.add(stjerner); // lag 1: stjernerne spejler sig ikke som streger i vandet
     const maane = new THREE.Sprite(new THREE.SpriteMaterial({ map: laerred(128, g => { blødPlet(g, 64, 64, 64, '190,205,255', 0.5); g.fillStyle = '#f4f1e4'; g.beginPath(); g.arc(64, 64, 20, 0, 7); g.fill(); g.fillStyle = 'rgba(190,190,180,0.5)'; g.beginPath(); g.arc(58, 58, 5, 0, 7); g.arc(70, 68, 4, 0, 7); g.fill(); }), fog: false, depthWrite: false })); maane.position.copy(solRetning).multiplyScalar(50000); maane.scale.setScalar(7000); scene.add(maane);
@@ -293,7 +336,7 @@ function byg(stil) {
     { const st = data.steder.find(q => q.id === 'risbaekstenen'); if (st) pl.push([st.p[0], st.p[1], 5]); }
     for (const [x, y, z, str] of havneSten) pl.push([x, z, str, y]);
     const hk = T.stenBillede(), sm = new THREE.MeshStandardMaterial({ color: new THREE.Color(F.sand).lerp(new THREE.Color(0xb9bab8), 0.65).multiplyScalar(S.aften ? 0.72 : 0.6), roughness: 0.95, displacementMap: hk, displacementScale: 0.55, displacementBias: -0.3, bumpMap: hk, bumpScale: 2 });
-    const sten = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, lille ? 1 : 2), sm, pl.length), d2 = new THREE.Object3D();
+    const sten = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), sm, pl.length), d2 = new THREE.Object3D();
     pl.forEach((q, i) => { d2.position.set(q[0], q[3] ?? q[2] * 0.12, q[1]); d2.rotation.set(r3() * 6.283, r3() * 6.283, r3() * 6.283); d2.scale.set(q[2] * (0.8 + r3() * 0.5), q[2] * (0.55 + r3() * 0.3), q[2] * (0.8 + r3() * 0.5)); d2.updateMatrix(); sten.setMatrixAt(i, d2.matrix); });
     sten.castShadow = sten.receiveShadow = true; sten.layers.set(1); scene.add(sten);
     // Sælstenen: en stor sten ude i vandet vest for havnen (Lucas viste stedet 23. dec 2026), med to små ved siden af og en sæl, der ligger og tørrer
@@ -307,35 +350,21 @@ function byg(stil) {
       sael.position.set(0.2, 3.95, 0.3); sael.rotation.y = 0.9; sael.scale.setScalar(1.6); g.add(sael); levende.sael = hoved; g.position.set(ss.p[0], 0, ss.p[1]); scene.add(g); } }
 
   // Små partikler: røg fra skorstenene i landsbyen og måger over havnen og dæmningen.
-  { const roegKort = T.skyBillede(9), by = data.steder.find(q => q.id === 'askoe-by'), naer = levende.skorstene.filter(q => by && Math.hypot(q[0] - by.p[0], q[2] - by.p[1]) < 260).filter((q, i) => i % 3 === 0).slice(0, 7), plH = data.steder.find(q => q.id === 'lilleoe-plantagerne'); if (plH) naer.push([plH.p[0] + HULE[0] + 9 * hx / 2.2, 0.95 + 17.5 * hx / 2.2, plH.p[1] + HULE[1] - 2 * hx / 2.2]);
+  { const roegKort = T.skyBillede(9), by = data.steder.find(q => q.id === 'askoe-by'), naer = levende.skorstene.filter(q => by && Math.hypot(q[0] - by.p[0], q[2] - by.p[1]) < 260).filter((q, i) => i % 3 === 0).slice(0, 7), plH = data.steder.find(q => q.id === 'lilleoe-plantagerne'); if (plH) naer.push(levende.huleRoeg = [plH.p[0] + HULE[0], 10, plH.p[1] + HULE[1]]);
     levende.roeg = []; if (!S.miniature && S.id !== 5) for (const q of naer) for (let i = 0; i < 5; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: roegKort, color: S.aften ? 0x9a9ac0 : 0xf2ece4, transparent: true, opacity: 0, depthWrite: false })); sp.userData = { fra: q, fase: i / 5 + q[0] * 0.01 }; sp.layers.set(1); scene.add(sp); levende.roeg.push(sp); }
     const maageKort = laerred(64, g => { g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, 40); g.quadraticCurveTo(20, 14, 32, 34); g.quadraticCurveTo(44, 14, 58, 40); g.stroke(); });
     levende.maager = []; const r4 = tilfaeldig(61); for (let i = 0; i < (S.aften ? 0 : 16); i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: maageKort, color: S.billedbog ? 0x6a5a4a : 0xffffff, transparent: true, depthWrite: false, fog: false })); const hjem = i % 2 ? [-720, 1470] : [-200, -700]; sp.userData = { cx: hjem[0] + (r4() - 0.5) * 300, cz: hjem[1] + (r4() - 0.5) * 300, r: 60 + r4() * 160, y: 35 + r4() * 60, fart: (0.12 + r4() * 0.12) * (r4() < 0.5 ? 1 : -1), fase: r4() * 6.283 }; sp.layers.set(1); scene.add(sp); levende.maager.push(sp); } }
 
-  // Liv på kortet: Askør og Lilleør i plantagen på Lilleø, svaner ved dæmningen og heste på engen. Flade billeder, der altid vender mod kameraet.
+  // Liv på kortet: Askør og Lilleør i plantagen på Lilleø, svaner ved dæmningen og heste i folden. De to og svanerne er flade billeder, der altid vender mod kameraet.
   { levende.dyr = []; const r5 = tilfaeldig(77), sted = id => (data.steder.find(q => q.id === id) || {}).p, nat = S.aften ? 0x7f88b4 : 0xffffff;
     const billede = (kortT, x, z, h, forhold, flyt) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: kortT, transparent: true, alphaTest: 0.3, color: nat })); sp.center.set(0.5, 0); sp.scale.set(h * forhold, h, 1); sp.position.set(x, 1, z); sp.layers.set(1); sp.userData = { x, z, flyt: flyt || (() => 0), fase: r5() * 6.283 }; scene.add(sp); levende.dyr.push(sp); return sp; };
     const pl = sted('lilleoe-plantagerne');
-    if (pl) for (const [fil, dx, forhold] of [['askoer', -8, 360 / 668], ['lilleoer', 8, 340 / 628]]) { const t = new THREE.TextureLoader().load(rod + 'images/maskot/' + fil + '.webp?v=2'); t.colorSpace = THREE.SRGBColorSpace; billede(t, pl[0] + HULE[0] + dx * 2.6 * hx / 2.2, pl[1] + HULE[1] + 25 * hx / 2.2, 21 * hx / 2.2, forhold, (sp, tid) => { sp.position.y = 1 + Math.abs(Math.sin(tid * 1.5 + sp.userData.fase)) * 1.1; }); }
-    // Hulen: en græshøj med stenkarm og rund rød dør i en lysning mellem æbletræerne. Askør og Lilleør står på hver sin side af døren.
-    if (pl) { const hxz = [pl[0] + HULE[0], pl[1] + HULE[1]], g = new THREE.Group(), k = hx / 2.2, lys = new THREE.Color(F.plantage).lerp(new THREE.Color(0xe4ea86), 0.38), graes = mat({ color: lys }), stenM = mat({ color: 0xc4bcae });
-      const bund = new THREE.Mesh(new THREE.CircleGeometry(34, 40), mat({ color: new THREE.Color(F.plantage).lerp(new THREE.Color(0xe4ea86), 0.2), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); bund.rotation.x = -Math.PI / 2; bund.scale.set(1.25, 1, 1); bund.position.set(0, 0.12, 6); bund.receiveShadow = true; g.add(bund);
-      const hoej = new THREE.Mesh(new THREE.SphereGeometry(19, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), graes); hoej.scale.set(1.3, 0.72, 1.05); hoej.castShadow = hoej.receiveShadow = true; g.add(hoej);
-      const gang = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.6, 9, 22), stenM); gang.rotation.x = Math.PI / 2; gang.position.set(0, 4.4, 15.5); gang.castShadow = true; g.add(gang);
-      const doer = new THREE.Mesh(new THREE.CircleGeometry(5.5, 28), mat({ color: 0xc13b2a })); doer.position.set(0, 4.4, 20.06); g.add(doer);
-      const rude = new THREE.Mesh(new THREE.CircleGeometry(1.25, 14), new THREE.MeshBasicMaterial({ color: S.aften ? 0xffd27a : 0xfff3cc })); rude.position.set(-1.6, 6.4, 20.12); g.add(rude);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.28, 6, 14), mat({ color: 0xd6a94a })); ring.position.set(-1.6, 6.4, 20.14); g.add(ring);
-      const knop = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), mat({ color: 0xd6a94a })); knop.position.set(3.3, 4.2, 20.2); g.add(knop);
-      for (const [x, z, r] of [[-9.5, 19.5, 2.2], [9.8, 19.2, 2.5], [-13.5, 17.6, 1.6], [13.6, 17.4, 1.5]]) { const st = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), stenM); st.scale.y = 0.7; st.position.set(x, r * 0.3, z); st.castShadow = true; g.add(st); }
-      const pibe = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.9, 7, 8), stenM); pibe.position.set(9, 13.6, -2); pibe.castShadow = true; g.add(pibe);
-      g.position.set(hxz[0], 0.95, hxz[1]); g.scale.setScalar(k); scene.add(g); levende.hule = g; }
+    // Hulen, de to foran den, hestene ved Gosmers gård og surferne på vandet er i dyr.js
+    if (pl) { const pos = [pl[0] + HULE[0], pl[1] + HULE[1]]; const h = bygHule({ scene, mat, S, F, Samler, boks, pos, tilfaeldig }); levende.hule = h.gruppe; levende.huleRoeg.splice(0, 3, ...h.roeg); levende.dyr.push(...bygFigurer({ scene, S, rod, pos })); }
+    bygHeste({ scene, mat, S, Samler, steder: HESTE });
     const svane = laerred(128, g => { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(56, 96, 44, 21, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(22, 90); g.quadraticCurveTo(2, 72, 24, 70); g.lineTo(44, 84); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 13; g.lineCap = 'round'; g.beginPath(); g.moveTo(88, 92); g.bezierCurveTo(114, 74, 78, 54, 96, 34); g.stroke(); g.beginPath(); g.arc(98, 31, 10, 0, 7); g.fill(); g.fillStyle = '#e8842a'; g.beginPath(); g.moveTo(105, 26); g.lineTo(125, 35); g.lineTo(105, 38); g.fill(); g.fillStyle = '#20242a'; g.beginPath(); g.arc(102, 29, 2.2, 0, 7); g.fill(); });
     const dm = sted('daemningen'), vejAfstand = (x, z) => { let m = 1e9; for (const v of data.veje) { if (v.s !== 'road') continue; for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = dx * dx + dz * dz || 1, k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l)); m = Math.min(m, Math.hypot(x - a[0] - k * dx, z - a[1] - k * dz)); } } return m; };
-    if (dm) for (let i = 0, n = 0; i < 300 && n < 7; i++) { const x = dm[0] + (r5() - 0.5) * 420, z = dm[1] + (r5() - 0.5) * 420, d = vejAfstand(x, z); if (d < 28 || d > 110 || paaLand(x, z) || [[14, 0], [-14, 0], [0, 14], [0, -14]].some(q => paaLand(x + q[0], z + q[1]))) continue; n++; billede(svane, x, z, 7.5, 1, (sp, tid) => { const u = sp.userData, v = tid * 0.05 + u.fase; sp.position.set(u.x + Math.cos(v) * 9, -1.1 + Math.sin(tid * 1.3 + u.fase) * 0.12, u.z + Math.sin(v) * 9); }); }
-    const hest = farve => laerred(128, g => { g.fillStyle = farve; g.beginPath(); g.ellipse(58, 62, 36, 17, 0, 0, 7); g.fill(); for (const x of [30, 40, 76, 86]) g.fillRect(x, 66, 7, 46); g.beginPath(); g.moveTo(80, 52); g.lineTo(104, 22); g.lineTo(116, 28); g.lineTo(96, 66); g.fill(); g.beginPath(); g.ellipse(112, 30, 13, 7, 0.5, 0, 7); g.fill(); g.beginPath(); g.moveTo(100, 20); g.lineTo(104, 10); g.lineTo(108, 21); g.fill(); g.fillStyle = '#2a2018'; g.beginPath(); g.moveTo(24, 52); g.quadraticCurveTo(8, 60, 12, 92); g.quadraticCurveTo(20, 70, 28, 62); g.fill(); g.beginPath(); g.moveTo(82, 50); g.lineTo(102, 22); g.lineTo(96, 20); g.lineTo(76, 46); g.fill(); });
-    const heste = [hest('#7a4a2c'), hest('#3c2a20'), hest('#b08a5c')];
-    const enge = data.arealer.filter(a => a.c === 'meadow' && areal(a.r) > 6000).map(a => { const k = kasse(a.r); return { a, k, d: Math.hypot((k[0] + k[1]) / 2 - 265, (k[2] + k[3]) / 2 + 34) }; }).sort((p, q) => p.d - q.d)[0];
-    if (enge) for (let i = 0, n = 0; i < 200 && n < 6; i++) { const k = enge.k, x = k[0] + r5() * (k[1] - k[0]), z = k[2] + r5() * (k[3] - k[2]); if (!iPolygon(x, z, enge.a.r) || levende.dyr.some(d => Math.hypot(d.userData.x - x, d.userData.z - z) < 16)) continue; billede(heste[n % 3], x, z, 8.5, 1); n++; } }
+    if (dm) for (let i = 0, n = 0; i < 300 && n < 7; i++) { const x = dm[0] + (r5() - 0.5) * 420, z = dm[1] + (r5() - 0.5) * 420, d = vejAfstand(x, z); if (d < 28 || d > 110 || paaLand(x, z) || [[14, 0], [-14, 0], [0, 14], [0, -14]].some(q => paaLand(x + q[0], z + q[1]))) continue; n++; billede(svane, x, z, 7.5, 1, (sp, tid) => { const u = sp.userData, v = tid * 0.05 + u.fase; sp.position.set(u.x + Math.cos(v) * 9, -1.1 + Math.sin(tid * 1.3 + u.fase) * 0.12, u.z + Math.sin(v) * 9); }); } }
 
   // Spor efter missionerne. Gælder kun denne omgang, intet gemmes. Når Høsten er klaret, er marken ved Lindholm-siden stubmark med halmballer.
   { const p = (data.steder.find(q => q.id === 'marken-lindholm-siden') || {}).p, marker = data.arealer.filter(a => a.c === 'farmland');
@@ -391,6 +420,8 @@ function byg(stil) {
     // Liv i Askø by, som altid er der: en traktor med halmvogn kører hovedvejen gennem byen og tilbage, en drage står over skolens plæne,
     // en flok stære kredser over tagene, og en sejlbåd krydser ude på vandet. Hver ting er en funktion i levende.liv, som tegn() kalder med tiden.
     levende.liv = []; const by = sted('askoe-by');
+    levende.liv.push(...bygSurfere({ scene, mat, S, Samler, boks, midte: SURF })); // en windsurfer og en kitesurfer krydser frem og tilbage
+
     if (levende.sael) levende.liv.push(t => { const u = t * 0.25 % 6.283; levende.sael.rotation.z = Math.max(0, Math.sin(u)) ** 3 * 0.5; levende.sael.rotation.y = Math.sin(t * 0.6) * 0.25 * Math.max(0, Math.sin(u)); }); // sælen løfter hovedet og ser sig om en gang imellem
     if (by && !S.miniature) {
       // traktoren: de to lange veje, der mødes i byen, sat sammen til én rute
@@ -547,7 +578,7 @@ export const kort = {
   get afstand() { return kamera.position.distanceTo(styr.target); },
   get flyttet() { return !tur && !flyv && kamera.position.distanceTo(slut.pos) > slut.afstand * 0.06; },
   laas(til) { styr.enabled = !til && !tur; },
-  drej(v) { styr.drej(v); }, selv: false, kend(p) { LANDNET.push(p[0], p[1]); }, // kend = et sted på havet, man også må flyve hen til
+  drej(v) { styr.drej(v); }, vend(d) { styr.vend(d); }, nord() { styr.nord(); }, get syn() { return styr.stilling.az + 180; }, // syn = den vej, man kigger, i grader fra nord selv: false, kend(p) { LANDNET.push(p[0], p[1]); }, // kend = et sted på havet, man også må flyve hen til
   // knapperne, der drejer kortet; selv = man har selv flyttet kortet
   spor(id) { const f = levende.spor && levende.spor[id]; if (f) f(); }, // missionen har sat et spor på kortet
 };
@@ -562,4 +593,4 @@ styr.afbryd = () => { if (tur) return false; if (flyv) { if (flyv.saa) return fa
 styr.dobbelt = (x, z, az, el, afstand) => { if (tur || flyv) return; kort.hjemme = false; kort.selv = true; const maal = new THREE.Vector3(x, 0, z), a = Math.max(styr.minDistance, afstand * 0.42); flyv = { t0: performance.now(), tid: 620, fra: kamera.position.clone(), til: retning(az, Math.max(el, a < 400 ? 24 : el)).multiplyScalar(a).add(maal), maalFra: styr.target.clone(), maal }; };
 
 // Til afprøvning: stop uret og tegn et bestemt øjeblik (u = hvor langt turen ned er, 0-1; null = fremme).
-window.proeve = { styr, get scene() { return scene; }, get levende() { return levende; }, kort, frys(u, tid = 20) { frosset = true; S._dt = 0; if (u == null) { if (tur) landet(); } else { tur = { t0: 0 }; styr.enabled = false; turTil(u); tur = null; } const gemt = tur; tegn(tid * 1000); tur = gemt; }, tegn(tid = 20) { frosset = true; S._dt = 0; const f = flyv; if (f) { kamera.position.copy(f.til); styr.target.copy(f.maal); kamera.lookAt(f.maal); flyv = null; if (f.saa) f.saa(); } tegn(tid * 1000); }, fri() { frosset = false; } };
+window.proeve = { styr, kamera, get scene() { return scene; }, get levende() { return levende; }, kort, frys(u, tid = 20) { frosset = true; S._dt = 0; if (u == null) { if (tur) landet(); } else { tur = { t0: 0 }; styr.enabled = false; turTil(u); tur = null; } const gemt = tur; tegn(tid * 1000); tur = gemt; }, tegn(tid = 20) { frosset = true; S._dt = 0; const f = flyv; if (f) { kamera.position.copy(f.til); styr.target.copy(f.maal); kamera.lookAt(f.maal); flyv = null; if (f.saa) f.saa(); } tegn(tid * 1000); }, fri() { frosset = false; } };

@@ -113,8 +113,14 @@ export function lavStyring(kamera, flade, retning) {
   // Knapperne på skærmen: drej til venstre (-1) eller højre (1), så længe knappen holdes nede.
   s.drej = v => { if (v && !maa()) return; if (v) { synk(); iBrug(); } knap = v; };
 
+  // Kompasset: s.vend(grader) drejer med det samme, mens man trækker i det. s.nord() drejer blødt, til nord er opad.
+  let hjemAz = null;
+  s.vend = d => { if (!maa()) return; synk(); hjemAz = null; az += d; skriv(); iBrug(); };
+  s.nord = () => { if (!maa()) return; synk(); iBrug(); hjemAz = 180; };
+
   s.update = (dt = 0.016) => {
-    synk(); if (!s.enabled) { taster.clear(); knap = 0; return; }
+    synk(); if (nede.size || knap || taster.size) hjemAz = null;
+    if (hjemAz != null && s.enabled) { const d = ((hjemAz - az) % 360 + 540) % 360 - 180; if (Math.abs(d) < 0.1) hjemAz = null; az += d * (1 - Math.exp(-dt * 7)); skriv(); } if (!s.enabled) { taster.clear(); knap = 0; return; }
     const k = n => (taster.has(n) ? 1 : 0);
     if (toNyt) { toNyt = false; if (nede.size === 2 && to) toFingre(dt); }
     if (!nede.size) {

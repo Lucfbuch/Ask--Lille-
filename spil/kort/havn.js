@@ -24,10 +24,10 @@ export function bygHavn({ scene, mat, S, F, Samler, boks, tilfaeldig }) {
   const f = (c, s = 0.6) => { k.set(c); if (sne) k.lerp(hvid, s); if (S.aften) k.multiply(nat); return k.getHex(); };
   const plan = (ring, y, c, lys) => { J.saet(c, lys); for (const [i, j, n] of THREE.ShapeUtils.triangulateShape(ring.map(q => new THREE.Vector2(q[0], q[1])), [])) { const P = m => [ring[m][0], y, ring[m][1]]; J.tri(P(i), P(n), P(j)); } };
   const mur = (ring, y0, y1, c, luk = true) => { G.saet(c); for (let i = 0; i < ring.length - (luk ? 0 : 1); i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; G.firkant([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]); } };
-  plan(GRAES, 1.05, new THREE.Color(F.eng).getHex()); plan(GRUSVEJ, 1.09, f(0xcfc9ba)); plan(ASFALT, 1.1, f(0xa9aaa8, 0.35)); plan(GRUSMOLE, 1.1, f(0xc9c2b2));
+  plan(GRAES, 1.05, new THREE.Color(F.eng).getHex()); plan(GRUSVEJ, 1.09, f(0xcfc9ba)); plan(ASFALT, 1.1, f(0xa9aaa8, 0.12)); plan(GRUSMOLE, 1.1, f(0xc9c2b2, 0.4));
   // striber til bilerne, der venter på færgen
   J.saet(f(0xf4f2ea, 0.1)); for (const [a, b] of [[[-696.6, 1467.6], [-693.6, 1467.6]], [[-695.4, 1412], [-693.4, 1467.4]], [[-691.4, 1438], [-692.8, 1465]]]) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / d * 0.13, nz = (b[0] - a[0]) / d * 0.13; J.firkant([a[0] - nx, 1.16, a[1] - nz], [b[0] - nx, 1.16, b[1] - nz], [b[0] + nx, 1.16, b[1] + nz], [a[0] + nx, 1.16, a[1] + nz]); }
-  const TRAE = f(0x9c9488, 0.45), TRAEM = f(0x6f675c, 0.15);
+  const TRAE = f(0x9c9488, 0.25), TRAEM = f(0x6f675c, 0.15);
   for (const [p, b] of BROER) for (let i = 0; i < p.length - 1; i++) { const [x0, z0] = p[i], [x1, z1] = p[i + 1], L = Math.hypot(x1 - x0, z1 - z0), v = Math.atan2(z1 - z0, x1 - x0), y = 1.22 + i * 0.01; boks(G.saet(TRAE), (x0 + x1) / 2, y, (z0 + z1) / 2, L + 0.6, 0.24, b, v); // dæk, planker på tværs og pæle under
     G.saet(TRAEM); for (let t = 0.6; t < L; t += 1.6) boks(G, x0 + (x1 - x0) * t / L, y + 0.125, z0 + (z1 - z0) * t / L, 0.09, 0.02, b, v); for (let t = 1; t < L; t += 5) for (const s of [-1, 1]) boks(G, x0 + (x1 - x0) * t / L - (z1 - z0) / L * s * b * 0.5, 0.5, z0 + (z1 - z0) * t / L + (x1 - x0) / L * s * b * 0.5, 0.28, 2.6, 0.28, v); }
   const DAEK = [[-724.6, 1477], [-718.6, 1475.8], [-718.2, 1484.2], [-722.4, 1488.4], [-723.4, 1488.2]]; plan(DAEK, 1.24, TRAE); mur(DAEK, -0.6, 1.24, TRAEM); // trædækket ved kajen

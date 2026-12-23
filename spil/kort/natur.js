@@ -6,7 +6,7 @@ import { tilfaeldig } from './tekstur.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // Returnerer { gren, blade }: to net i enhedsstørrelse (roden i 0, højden ca. 1).
-// form: 'loev' (bred krone), 'poppel' (høj og smal) eller 'busk' (ingen stamme, til hegn)
+// form: 'loev' (bred krone), 'poppel' (høj og smal), 'gran' (kegle) eller 'busk' (ingen stamme, til hegn)
 export function bygTrae(seed, form = 'loev', dybde = 2) {
   const rnd = tilfaeldig(seed), gp = [], gu = [], bp = [], bu = [], bn = [];
   const midte = V(0, form === 'poppel' ? 0.55 : 0.66, 0);
@@ -29,7 +29,10 @@ export function bygTrae(seed, form = 'loev', dybde = 2) {
     for (let i = 0; i < n; i++) { const v = v0 + i / n * 6.283 + (rnd() - 0.5) * 0.9, ud = form === 'poppel' ? 0.28 : 0.85; const ny = ret.clone().multiplyScalar(0.62).add(V(Math.cos(v) * ud, 0.22 + rnd() * 0.2, Math.sin(v) * ud)).normalize(); gren(p.clone().addScaledVector(ret, laengde * (0.55 + rnd() * 0.45)), ny, laengde * (form === 'poppel' ? 0.62 : 0.7), tyk * 0.6, d - 1); }
     if (form === 'poppel' || rnd() < 0.7) gren(slut, ret.clone().add(V((rnd() - 0.5) * 0.3, 0.1, (rnd() - 0.5) * 0.3)).normalize(), laengde * 0.62, tyk * 0.6, d - 1); // stammen fortsætter
   };
-  if (form === 'busk') { for (let i = 0; i < 6; i++) klump(V((rnd() - 0.5) * 0.7, 0.3 + rnd() * 0.45, (rnd() - 0.5) * 0.7), 0.36 + rnd() * 0.1); }
+  if (form === 'gran') { prisme(V(0, 0, 0), V(0, 0.92, 0), 0.03, 0.006); // etager af hængende grene, der bliver smallere opad
+    for (let e = 0; e < 7; e++) { const y = 0.16 + e * 0.125, r = 0.3 * (1 - e / 7.6), n = e < 4 ? 6 : 4; for (let i = 0; i < n; i++) { const v = i / n * 6.283 + e * 0.7 + rnd() * 0.3, ud = V(Math.cos(v), 0, Math.sin(v)), t = V(-ud.z, 0, ud.x), top = V(0, y + 0.13, 0), a = top.clone().addScaledVector(t, r * 0.16), b = top.clone().addScaledVector(t, -r * 0.16), c = V(0, y - 0.05, 0).addScaledVector(ud, r * 1.35).addScaledVector(t, -r * 0.62), d = V(0, y - 0.05, 0).addScaledVector(ud, r * 1.35).addScaledVector(t, r * 0.62), q = ud.clone().add(V(0, 0.7, 0)).normalize();
+      for (const [p, uu, vv] of [[a, 0.62, 0.95], [b, 0.38, 0.95], [c, 0.05, 0.12], [a, 0.62, 0.95], [c, 0.05, 0.12], [d, 0.95, 0.12]]) { bp.push(p.x, p.y, p.z); bu.push(uu, vv); bn.push(q.x, q.y, q.z); } } } }
+  else if (form === 'busk') { for (let i = 0; i < 6; i++) klump(V((rnd() - 0.5) * 0.7, 0.3 + rnd() * 0.45, (rnd() - 0.5) * 0.7), 0.36 + rnd() * 0.1); }
   else { gren(V(0, 0, 0), V((rnd() - 0.5) * 0.1, 1, (rnd() - 0.5) * 0.1).normalize(), form === 'poppel' ? 0.42 : 0.36, form === 'poppel' ? 0.028 : 0.04, dybde);
     for (let i = 0; i < (form === 'poppel' ? 7 : 5); i++) klump(V((rnd() - 0.5) * (form === 'poppel' ? 0.16 : 0.42), (form === 'poppel' ? 0.3 : 0.55) + rnd() * (form === 'poppel' ? 0.6 : 0.3), (rnd() - 0.5) * (form === 'poppel' ? 0.16 : 0.42)), 0.17 + rnd() * 0.06); } // fylder kronen ud
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(gu, 2)); g.computeVertexNormals();
