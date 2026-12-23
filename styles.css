@@ -1724,6 +1724,21 @@ body:has(.ubar) section[id]{scroll-margin-top:calc(var(--nb) + 42px)}
   .prak-link strong{font-size:19px;align-self:end}
   .prak-link span{margin-top:2px;font-size:15px;align-self:start}
 }
+/* Ti punkter: tegningen over teksten. Fem i hver række på pc, to i hver række på telefon */
+@media(min-width:1101px){
+  .prak-net{grid-template-columns:repeat(5,1fr);gap:34px 28px;margin-top:34px}
+  .prak-link{display:block}
+  .prak-link svg{width:66px;height:43px;margin-bottom:12px}
+  .prak-link strong{font-size:20px}
+  .prak-link span{font-size:15.5px}
+}
+@media(max-width:620px){
+  .prak-net{grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:24px}
+  .prak-link{display:block}
+  .prak-link svg{width:56px;height:37px;margin-bottom:9px}
+  .prak-link strong{font-size:18px}
+  .prak-link span{margin-top:2px;font-size:14.5px;line-height:1.35}
+}
 /* Æblegrenen må ikke støde ind i tegningerne */
 #praktisk .gren{transform:scale(.72);transform-origin:100% 0}
 @media(max-width:1000px){#praktisk .gren{transform:scale(.6)}}
