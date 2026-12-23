@@ -67,6 +67,55 @@ body[data-stil="4"] #hvid{background:#8a87b6}
 .i-gang:not(.fremme):not(.rolig-ind) .u-velkommen{animation:u-hils 4.6s 5.6s both}
 @keyframes u-hils{0%{opacity:0;transform:translateY(14px)}22%,70%{opacity:1;transform:none}100%{opacity:0}}
 
+/* historierne: en boks midt på kortet. Teksten står til venstre, billederne (dengang og i dag) til højre på mørk bund. Uden billeder er boksen smal. */
+.u-laes{padding:0;border:0;background:none;color:var(--groen);font:600 16px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+.u-laes:hover{text-decoration-thickness:2px}
+.u-historie{width:min(1080px,calc(100vw - 56px));height:min(640px,calc(100dvh - 110px));max-width:none;max-height:none;padding:0;border:0;border-radius:3px;background:var(--papir);color:var(--groen);box-shadow:0 30px 90px rgba(0,0,0,.5);overflow:hidden}
+.u-historie[open]{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:minmax(0,1fr)}
+.u-historie.uden{width:min(640px,calc(100vw - 56px));height:fit-content;max-height:calc(100dvh - 110px)}
+.u-historie.uden[open]{grid-template-columns:1fr}
+.u-historie::backdrop{background:rgba(14,24,28,.52)}
+.h-tekst{padding:52px 46px 34px 52px;overflow-y:auto;overscroll-behavior:contain;font:400 18px/1.62 var(--sans)}
+.uden .h-tekst{padding:52px 60px 38px 52px}
+.h-aar{margin:0 0 8px;font:600 15px/1.2 var(--sans);letter-spacing:.06em;opacity:.72}
+.h-tekst h2{margin:0 0 20px;font:600 36px/1.1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.h-tekst h2:focus{outline:0}
+.h-tekst p{margin:0 0 1em}
+.h-tekst .h-kilder{margin:28px 0 0;padding-top:14px;border-top:1px solid rgba(33,53,43,.2);font-size:14px;line-height:1.55}
+.h-kilder b{font-weight:600}
+.h-kilder a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.h-billeder{display:flex;flex-direction:column;min-height:0;background:#182a2e;color:#F4EFE4}
+.h-ramme{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:52px 62px 14px;touch-action:pan-y}
+.h-ramme img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border:7px solid #FBF8F1;background:#FBF8F1;box-shadow:0 10px 34px rgba(0,0,0,.45);user-select:none;-webkit-user-drag:none}
+.h-under{padding:6px 62px 26px;min-height:104px;font:400 15px/1.45 var(--sans)}
+.h-under p{margin:0}
+.h-tid{font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#E9C97A;white-space:pre}
+.h-billedtekst{margin-top:3px!important;font-size:16px}
+.h-kredit{margin-top:4px!important;font-size:13px;opacity:.72}
+.h-kredit a{color:inherit;text-underline-offset:2px;text-decoration-thickness:1px}
+.h-luk,.h-pil{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#F4EFE4}
+.h-luk{top:8px;right:8px;z-index:2}
+.uden .h-luk{color:var(--groen)}
+.h-luk svg,.h-pil svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h-pil{top:calc(50% + 19px);margin-top:-22px}
+.h-forrige{left:9px;transform:scaleX(-1)}.h-naeste{right:9px}
+@media (hover:hover){.h-luk:hover,.h-pil:hover{background:rgba(244,239,228,.14)}.uden .h-luk:hover{background:rgba(33,53,43,.1)}}
+:is(.h-luk,.h-pil,.u-laes):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.u-historie a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+@media (max-width:820px){
+  .u-historie,.u-historie.uden{width:calc(100vw - 20px);height:fit-content;max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain}
+  .u-historie[open]{display:flex;flex-direction:column}
+  .h-billeder{order:-1;flex:none}
+  .h-ramme{flex:none;padding:50px 46px 10px}
+  .h-ramme img{max-height:min(44dvh,340px)}
+  .h-under{padding:6px 22px 18px;min-height:0}
+  .h-tekst,.uden .h-tekst{padding:26px 22px 26px;overflow:visible;font-size:17px}
+  .uden .h-tekst{padding-top:46px}
+  .h-tekst h2{font-size:29px;margin-bottom:14px}
+  .h-forrige{left:1px}.h-naeste{right:1px}
+}
+@media (max-height:520px) and (min-width:821px){.u-historie{height:calc(100dvh - 28px)}.u-historie.uden{max-height:calc(100dvh - 28px)}.uden .h-tekst{padding-top:30px}.h-tekst{padding-top:30px;font-size:16px}.h-tekst h2{font-size:28px}.h-ramme{padding-top:30px}.h-under{min-height:0;padding-bottom:14px}}
+
 /* prikkerne på kortet */
 #prikker{position:fixed;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s;z-index:2;overflow:hidden}
 .fremme #prikker{opacity:1;visibility:visible;transition:opacity .9s}
@@ -97,6 +146,8 @@ body[data-stil="4"] #hvid{background:#8a87b6}
 .prik span{position:absolute;left:19px;top:-25px;white-space:nowrap;font:600 14px/1 var(--sans);padding:5px 7px;border-radius:2px;background:var(--papir);color:var(--groen);opacity:0;transform:translateX(-4px);transition:opacity .15s,transform .15s;pointer-events:none}
 .prik:not(.mission) span{left:13px;top:-12px}
 .prik:hover span,.prik:focus-visible span{opacity:1;transform:none}
+.prik.kant span{opacity:1;transform:none;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.prik.kant-h span{left:auto;right:13px}
 .klynge em{position:absolute;left:5px;top:-34px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#fff;color:var(--groen);font:700 13px/19px var(--sans);font-style:normal;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .klynge svg{animation:u-vip 2.6s ease-in-out infinite}
 body[data-stil="4"] .prik .rund{background:#ffc56a;border-color:#1a2440;box-shadow:0 0 10px 2px rgba(255,197,106,.6)}

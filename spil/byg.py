@@ -300,24 +300,24 @@ def byg_mission(sprog, navn, M):
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
 # Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
-V_KORTJS, V_KORTCSS = 3, 2  # universkort.js og univers.css
+V_KORTJS, V_KORTCSS = 4, 3  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
                ind='Flyv ned til Askø og Lilleø, og besøg de otte steder.', hvem='Hvem vil du være?', lydnote='Der er lyd på. Du kan slå den fra oppe i hjørnet.',
-               lydFra='Slå lyden fra', lydTil='Slå lyden til', venter='Henter kortet', velkommen='Velkommen til Askø og Lilleø', tryk='Tryk på et æble på kortet.',
-               status='{n} af 8 steder besøgt', alle='Du har været alle otte steder.', cert='Se certifikatet', start='Start', igen='Prøv igen', hele='Hele kortet', gaaInd='Gå ind', hule='Hulen', huleTekst='Her bor Askør og Lilleør. Æblerne kan bruges på tøj og ting til hulen.',
+               lydFra='Slå lyden fra', lydTil='Slå lyden til', venter='Henter kortet', velkommen='Velkommen til Askø og Lilleø', tryk='Tryk på et æble eller en rød prik på kortet.',
+               status='{n} af 8 steder besøgt', alle='Du har været alle otte steder.', cert='Se certifikatet', start='Start', igen='Prøv igen', hele='Hele kortet', historie='Læs historien', kilder='Kilder', dengang='Dengang', idag='I dag', luk='Luk', forrige='Forrige billede', naeste='Næste billede', billedeAf='Billede {n} af {m}', foto='Foto', gaaInd='Gå ind', hule='Hulen', huleTekst='Her bor Askør og Lilleør. Æblerne kan bruges på tøj og ting til hulen.',
                vidste='Vidste du?', kilde='Kilde', afTre='{n} af 3 æbler', aebler='{n} æbler', hjem='Til forsiden', kortdata='Kortdata', kortlabel='Kort over Askø og Lilleø',
                fejl='Kortet kunne ikke hentes. Prøv at åbne siden igen.', uden='Kortet skal bruge JavaScript.'),
     'en': dict(beskr='Fly down through the clouds to Askø and Lilleø, tap the places and help Askør and Lilleør with eight little missions.',
                ind='Fly down to Askø and Lilleø and visit the eight places.', hvem='Who do you want to be?', lydnote='The sound is on. You can turn it off up in the corner.',
-               lydFra='Turn sound off', lydTil='Turn sound on', venter='Loading the map', velkommen='Welcome to Askø and Lilleø', tryk='Tap an apple on the map.',
-               status='{n} of 8 places visited', alle='You have been to all eight places.', cert='See the certificate', start='Start', igen='Try again', hele='The whole map', gaaInd='Go in', hule='The burrow', huleTekst='Askør and Lilleør live here. Spend your apples on clothes and things for the burrow.',
+               lydFra='Turn sound off', lydTil='Turn sound on', venter='Loading the map', velkommen='Welcome to Askø and Lilleø', tryk='Tap an apple or a red dot on the map.',
+               status='{n} of 8 places visited', alle='You have been to all eight places.', cert='See the certificate', start='Start', igen='Try again', hele='The whole map', historie='Read the story', kilder='Sources', dengang='Then', idag='Today', luk='Close', forrige='Previous picture', naeste='Next picture', billedeAf='Picture {n} of {m}', foto='Photo', gaaInd='Go in', hule='The burrow', huleTekst='Askør and Lilleør live here. Spend your apples on clothes and things for the burrow.',
                vidste='Did you know?', kilde='Source', afTre='{n} of 3 apples', aebler='{n} apples', hjem='To the front page', kortdata='Map data', kortlabel='Map of Askø and Lilleø',
                fejl='The map could not be loaded. Try opening the page again.', uden='The map needs JavaScript.'),
     'de': dict(beskr='Flieg durch die Wolken hinunter nach Askø und Lilleø, tipp die Orte an und hilf Askør und Lilleør bei acht kleinen Missionen.',
                ind='Flieg hinunter nach Askø und Lilleø und besuch die acht Orte.', hvem='Wer möchtest du sein?', lydnote='Der Ton ist an. Oben in der Ecke kannst du ihn ausschalten.',
-               lydFra='Ton ausschalten', lydTil='Ton einschalten', venter='Die Karte wird geladen', velkommen='Willkommen auf Askø und Lilleø', tryk='Tipp auf einen Apfel auf der Karte.',
-               status='{n} von 8 Orten besucht', alle='Du warst an allen acht Orten.', cert='Urkunde ansehen', start='Start', igen='Noch einmal', hele='Die ganze Karte', gaaInd='Hineingehen', hule='Die Höhle', huleTekst='Hier wohnen Askør und Lilleør. Gib deine Äpfel für Kleidung und Sachen für die Höhle aus.',
+               lydFra='Ton ausschalten', lydTil='Ton einschalten', venter='Die Karte wird geladen', velkommen='Willkommen auf Askø und Lilleø', tryk='Tipp auf einen Apfel oder einen roten Punkt auf der Karte.',
+               status='{n} von 8 Orten besucht', alle='Du warst an allen acht Orten.', cert='Urkunde ansehen', start='Start', igen='Noch einmal', hele='Die ganze Karte', historie='Die Geschichte lesen', kilder='Quellen', dengang='Damals', idag='Heute', luk='Schließen', forrige='Voriges Bild', naeste='Nächstes Bild', billedeAf='Bild {n} von {m}', foto='Foto', gaaInd='Hineingehen', hule='Die Höhle', huleTekst='Hier wohnen Askør und Lilleør. Gib deine Äpfel für Kleidung und Sachen für die Höhle aus.',
                vidste='Schon gewusst?', kilde='Quelle', afTre='{n} von 3 Äpfeln', aebler='{n} Äpfel', hjem='Zur Startseite', kortdata='Kartendaten', kortlabel='Karte von Askø und Lilleø',
                fejl='Die Karte konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', uden='Die Karte braucht JavaScript.'),
 }
@@ -348,6 +348,9 @@ KORT_STEDER = [
     ('lilleoe-gaardbutik', 330, 32, ('Gårdbutikken', 'The farm shop', 'Der Hofladen'), 15), ('badebroen', 420, 30, ('Badebroen', 'The bathing jetty', 'Der Badesteg'), None),
     ('legepladsen', 420, 30, ('Legepladsen', 'The playground', 'Der Spielplatz'), None),
 ]
+# Kameraets afstand og vinkel for steder, der kun har en historie (ellers 300 m og 36 grader)
+KORT_HISTORIE_KAMERA = {'askoe-by': (520, 34), 'lindholm': (700, 30), 'stenalderbopladsen': (520, 32), 'sommerhusomraadet': (560, 32), 'oesterhoved': (520, 30),
+                        'saelstenen': (420, 30), 'faergelejet': (360, 32), 'pumpehuset': (360, 32)}
 
 
 def maskot_fakta():
@@ -372,13 +375,30 @@ def byg_kort(sprog):
     s = en(s, r'<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">\n', '')
     s = en(s, r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex">')
     fakta = maskot_fakta()[sprog]
-    steder = [dict(id=m, fil=f, sted=st, afstand=a, vinkel=v, navn=n[i], tekst=tx[i]) for m, f, st, a, v, n, tx in KORT_MISSIONER]
+    # Historierne til de røde prikker (spil/kort/historier.json, lavet af spil/kort/historier.py): tekst, kilder og billeder dengang og i dag
+    hist, UKENDT = {}, dict(da='Fotograf ukendt', en='Photographer unknown', de='Fotograf unbekannt')
+    for h in json.loads((ROD / 'spil/kort/historier.json').read_text()):
+        hist[h['id']] = dict(h, sprogdel=dict(navn=h['navn'][sprog], tekst=h['tekst'][sprog], kilder=h['kilder'], **({'aar': h['aar']} if h.get('aar') else {}),
+                                                billeder=[dict({k: b[k] for k in ('fil', 'w', 'h', 'tid', 'aar', 'link') if k in b}, tekst=b['tekst'][sprog], kredit=b['kredit'].replace('Fotograf ukendt', UKENDT[sprog])) for b in h['billeder']]))
+    brugt = set()
+
+    def med_historie(d):
+        h = hist.get(d['sted'])
+        if h:
+            brugt.add(d['sted'])
+            d['historie'] = h['sprogdel']
+        return d
+    steder = [med_historie(dict(id=m, fil=f, sted=st, afstand=a, vinkel=v, navn=n[i], tekst=tx[i])) for m, f, st, a, v, n, tx in KORT_MISSIONER]
     steder.append(dict(id='hule', fil='hule', hule=True, sted='hule', afstand=240, vinkel=34, navn=t['hule'], tekst=t['huleTekst']))  # Askør og Lilleørs hjem: ikke en mission
     for st, a, v, n, nr in KORT_STEDER:
         d = dict(sted=st, afstand=a, vinkel=v, navn=n[i])
-        if nr is not None:
+        if nr is not None and st not in hist:
             d.update(fakta=fakta[nr][0], kilde=[fakta[nr][1], fakta[nr][2]])
-        steder.append(d)
+        steder.append(med_historie(d))
+    for st, h in hist.items():  # steder, der kun har en historie
+        if st not in brugt:
+            a, v = KORT_HISTORIE_KAMERA.get(st, (300, 36))
+            steder.append(med_historie(dict(sted=st, afstand=a, vinkel=v, navn=h['navn'][sprog], **({'p': h['p']} if h.get('p') else {}))))
     data = json.dumps(dict(sprog=sprog, t={k: v for k, v in t.items() if k != 'beskr'}, steder=steder), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     adr = lambda x: ('../' if sprog != 'da' else '') + ('' if x == 'da' else x + '/') + 'univers.html'
     sprogvalg = ''.join(f'<a href="{"univers.html" if x == sprog else adr(x)}" lang="{x}"' + (' aria-current="true"' if x == sprog else '') + f'>{n}</a>' for x, n in (('da', 'Dansk'), ('en', 'English'), ('de', 'Deutsch')))

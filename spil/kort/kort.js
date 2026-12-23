@@ -57,7 +57,7 @@ const HUSE = data.bygninger.map((b, i) => {
   return { r: b.r, o, A, fyld: A / o.A, kirke: b.c === 'church', tank: b.c === 'slurry_tank', m: b.m, sommerhus: SOMMERHUS.some(r => iPolygon(o.cx, o.cz, r)), t: [rnd(), rnd(), rnd(), rnd()] };
 });
 
-// Træer: [x, z, bredde, højde, slags] hvor slags 0 = løvtræ, 1 = hegn, 2 = poppel, 3 = æbletræ
+// Træer: [x, z, bredde, højde, slags] hvor slags 0 = løvtræ (og figentræ, lavt og bredt), 1 = hegn, 2 = poppel, 3 = æbletræ
 const TRAEER = (() => {
   const ud = [], rnd = tilfaeldig(7);
   const iHus = (x, z) => HUSE.some(h => Math.abs((x - h.o.cx) * h.o.ux + (z - h.o.cz) * h.o.uz) < h.o.a + 2 && Math.abs((x - h.o.cx) * h.o.vx + (z - h.o.cz) * h.o.vz) < h.o.b + 2);
@@ -78,6 +78,7 @@ const TRAEER = (() => {
   const hulen = (q => q && [q.p[0] + HULE[0], q.p[1] + HULE[1]])(data.steder.find(q => q.id === 'lilleoe-plantagerne'));
   for (const a of data.arealer) {
     if (a.c !== 'orchard') continue; const o = rektangel(a.r), trin = 11, raekke = 13;
+    if (a.figen) { for (let u = -o.a; u <= o.a; u += 8.5) for (let v = -o.b + 4; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !iHus(x, z)) { const s = 2.7 + rnd() * 0.5; ud.push([x, z, s, s * 0.66, 0]); } } continue; } // figenplantagen bag Askø-Krukken: lave, brede træer i rækker
     for (let u = -o.a; u <= o.a; u += trin) for (let v = -o.b; v <= o.b; v += raekke) { const x = o.cx + u * o.ux + v * o.vx, z = o.cz + u * o.uz + v * o.vz; if (iPolygon(x, z, a.r) && !(hulen && Math.hypot((x - hulen[0]) / 1.25, z - hulen[1] - 6) < 36)) { const s = 2.9 + rnd() * 0.7; ud.push([x, z, s, s * 0.95, 3]); } }
   }
   return ud;

@@ -25,6 +25,11 @@ for f in load('land'):
     else: print('pt',c,f['properties'],file=sys.stderr)
 out['land']=land;out['skov']=skov;out['traer']=traer
 out['arealer']=[{'c':f['properties'].get('class'),'r':ring(f['geometry']['coordinates'][0])} for f in load('arealer') if inb(f['geometry']['coordinates'][0][0])]
+# Lucas 23/12-2026: skoven bag Askø-Krukken er i virkeligheden deres figenplantage. Den flyttes fra skov til plantage med mærket 'figen'.
+for i,a in enumerate(skov):
+    if a['c']=='forest' and abs(sum(q[0] for q in a['r'])/len(a['r'])-54)<5 and abs(sum(q[1] for q in a['r'])/len(a['r'])+122)<5:
+        out['arealer'].append({'c':'orchard','figen':True,'r':skov.pop(i)['r']}); break
+else: print('figenplantagen bag Krukken blev ikke fundet',file=sys.stderr)
 out['bygninger']=[{'c':f['properties'].get('class') or f['properties'].get('subtype') or '', 'r':ring(f['geometry']['coordinates'][0])} for f in load('bygninger')]
 # Højder, tag og væg fra bygningsdata.json (BBR + Skråfoto) lægges på de grundrids, der ligger samme sted.
 try:
