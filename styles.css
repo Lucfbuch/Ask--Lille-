@@ -2337,3 +2337,14 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .fo-fold[open] summary i::after{transform:none}
 .fo-fold>div{padding:0 0 34px 348px}
 @media(max-width:760px){.fo-fold summary{padding:22px 0}.fo-fold>div{padding:0 0 26px}}
+
+/* Gamle billeder ved årstal på Historie. Vises hele, så arkivets mærke aldrig skæres væk. */
+.aar-foto{margin:18px 0 0;max-width:420px}
+.aar-foto a{display:block;border-radius:4px;overflow:hidden;background:#E9E4D8;box-shadow:0 10px 24px rgba(60,40,20,.10);transition:box-shadow .2s ease,transform .2s ease}
+.aar-foto a:hover{box-shadow:0 14px 30px rgba(60,40,20,.16);transform:translateY(-1px)}
+.aar-foto a:focus-visible{outline:2px solid var(--aeble);outline-offset:3px}
+.aar-foto img{display:block;width:100%;height:auto}
+.aar-foto figcaption{margin-top:9px;font-size:15px;line-height:1.45;color:var(--blaek)}
+.aar-foto figcaption span{color:var(--graa)}
+.aar-stop .aar-foto+p.aar-kilde{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.aar-foto a{transition:none}}
