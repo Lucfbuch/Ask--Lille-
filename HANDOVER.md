@@ -246,6 +246,10 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 `gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
 
+## Juleskattejagten (til 3. januar 2027)
+
+`skattejagt.js` gemmer fem små julegaver, én ved en overskrift på hver af siderne Turist, Sejlere, Øbo, Historie og Kalender (da/en/de). Et tryk åbner en boks med ét ord og et spor til den næste gave. Den første, der mailer alle fem ord til Lucas, vinder 200 kr. til købmanden. Ordene står kodet i filen, så de ikke kan søges frem i kildekoden, og gaverne sættes ind af scriptet, så sidens søgning ikke finder dem. `script.js` henter kun filen til og med 3. januar 2027. Er der en vinder før, så sæt `SKATTEJAGT` til `false` i `script.js` og tæl `script.js?v=` op. Forhåndsvis efter fristen med `?skattejagt`. Bagefter kan filen og de få linjer i `script.js` slettes.
+
 `julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
 
 ## Askør og Lilleør, øernes æblegnomer (21. dec 2026)

@@ -513,6 +513,15 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     holder.appendChild(hare);
   }
 
+  // Juleskattejagten: fem gemte julegaver på undersiderne (skattejagt.js). Den slukker selv efter 3. januar 2027.
+  // Er der fundet en vinder før, så sæt SKATTEJAGT til false, og gaverne er væk. Forhåndsvis efter fristen med ?skattejagt.
+  const SKATTEJAGT = true;
+  if ((SKATTEJAGT && nu < new Date(2027, 0, 4)) || q.has('skattejagt')) {
+    const j = document.createElement('script');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'skattejagt.js?v=1');
+    document.body.appendChild(j);
+  }
+
   // December: gran og sløjfe i hjørnet af billederne (julepynt.js hentes kun i december).
   if (aarstid === 'jul' && collage) {
     const j = document.createElement('script');
