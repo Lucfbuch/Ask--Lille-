@@ -130,7 +130,7 @@ for fil in sorted(glob.glob(K + '/omraade-?-detaljer.json')):
         for n, e in D2['shelters']['aaben_side'].items(): ud['huse'][n]['saerlig'] = 'shelter'; t = [float(q) for q in re.findall(r'-?\d+\.\d+', e)]; ud['huse'][n]['aabner'] = [(t[0] + t[2]) / 2, (t[1] + t[3]) / 2]
 # De tre huse ved plantagen på Lilleø er alle gule (Lucas 23/12-2026)
 for h in [ud['huse'].get(n) for n in ('543', '544', '545')] + [q for q in ud['nye'] if q.get('del') in (543, 544, 545)]:
-    if h and (h.get('murfarve') or 'del' not in h): h['murfarve'] = '#edcb6b'
+    if h and (h.get('murfarve') or 'del' not in h): h['murfarve'] = '#f0da8c'
 # Containerpladsen ved Sundsørevej (Lucas 23/12-2026): tre blå containere på en jordplads med haveaffald ud mod vandet
 blaa = iter(['#3f6fa8', '#2f5f9c', '#4a7db5'])
 for t in ud['ting']:
@@ -140,7 +140,11 @@ for t in ud['ting']:
             t['farve'] = '#a98a74' if len(t['r']) > 8 else '#5f5148'
             if len(t['r']) > 8: t['r'] = [[-1132, 108], [-1118, 110]] + t['r'][1:12] + [[-1105, 159], [-1112, 163], [-1124, 166], [-1133, 162], [-1139, 148], [-1138, 128], [-1136, 114]]
 # tre stykker af hovedvejen har ingen måling i kortdata, men er asfalt på fotos: Lilleø, ned til havnen og svinget midt i byen
-ud['veje'] += [{'p': [-374.8, -1420.3], 'overflade': 'asfalt', 'bredde': 3.4}, {'p': [-790.0, 880.0], 'overflade': 'asfalt', 'bredde': 4.6}, {'p': [-76.0, -2.0], 'overflade': 'asfalt', 'bredde': 4.8}]
+ud['veje'] += [{'p': [-450.0, -1395.1], 'overflade': 'asfalt', 'bredde': 3.4}, {'p': [-790.0, 880.0], 'overflade': 'asfalt', 'bredde': 4.6}, {'p': [-76.0, -2.0], 'overflade': 'asfalt', 'bredde': 4.8}]
+# set ved krydstjekket: to manglende vogne, og den hvide container ved mosteriet er en lukket kasse
+ud['ting'] += [{'slags': 'campingvogn', 'p': [-192.3, -268.7], 'farve': '#ecebe6', 'retning': 90, 'laengde': 4}, {'slags': 'campingvogn', 'p': [-937, -1570], 'farve': '#8d8f8c', 'retning': 90, 'laengde': 5}]
+for t in ud['ting']:
+    if t['slags'] == 'container' and t['p'] == [-616.9, -1422.3]: t['lukket'] = True
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
 for t in ud['ting']:
