@@ -49,6 +49,11 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-spil:is(:hover,:focus-visible) span{background:#B23425;color:#fff;transform:translateX(-50%) translateY(-4px)}
 .uni-spil:is(:hover,:focus-visible) b{color:#fff}
 .uni-spil:focus-visible{outline:0}.uni-spil:focus-visible span{outline:3px solid #21352B;outline-offset:3px}
+/* vejen ind til det store kort (univers.html): samme slags mærkat som de tre spil, men rød, fordi det er hovedvejen */
+.uni-stor{display:inline-block;margin-top:16px;padding:10px 22px 11px;border-radius:14px;background:#B23425;color:#fff;font:400 16px/1.3 'Source Sans 3',system-ui,sans-serif;text-decoration:none;pointer-events:auto;box-shadow:0 5px 18px rgba(12,42,60,.32);transition:transform .18s,background-color .18s;-webkit-tap-highlight-color:transparent}
+.uni-stor b{display:block;font:600 24px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.01em}
+.uni-stor:is(:hover,:focus-visible){background:#8E281C;transform:translateY(-4px)}
+.uni-stor:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .uni-a{left:4%;top:26%;width:27%;height:41%}.uni-a span{top:88%}
 .uni-f{left:77%;top:26%;width:19%;height:22%}.uni-f span{bottom:103%}
 .uni-v{left:42%;top:68%;width:29%;height:13%}.uni-v span{top:112%}
@@ -61,6 +66,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-v{left:14%;top:80%;width:72%;height:16%}.uni-v span{top:-10%}}
 @media(max-width:620px){
 .uni-f{left:52%}
+.uni-stor{margin-top:10px;padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-stor b{font-size:19px}
 .uni-tekst h1{font-size:28px}.uni-tekst p{font-size:16px;margin-top:3px}
 .uni-spil span{padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-spil b{font-size:19px}
 .spil-hav .spil-regler{gap:12px}.spil-strand .spil-regler{gap:14px;font-size:15px}.spil-hav .spil-regler img{height:44px}
@@ -71,7 +77,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .vaet-tegning{margin-top:10px}.vaet-tegning img{width:min(230px,80%)}
 .spil-hud .hav-min{padding:0 14px 0 11px;gap:6px}}
 @media(max-height:640px){.vaet-tegning{display:none}.spil-hav .spil-regler img{height:34px}.spil-alle{margin-top:4px}}
-@media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span{transition:none}}
+@media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span,.uni-stor{transition:none}}
 @media print{.uni{display:none}}
 /* Universet: en mission åbnet fra kortet (mission.js sætter i-univers på html) fylder hele rammen uden menu og bund */
 html.i-univers,html.i-univers body{height:100%;margin:0;padding:0;overflow:hidden;background:#16303D}

@@ -413,6 +413,15 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   else if (t === dag(5, 23)) fest = 'sankthans';
   if (fest) document.documentElement.dataset.fest = fest;
 
+  // Juleskattejagten: fem gemte julegaver på undersiderne (skattejagt.js). Den slukker selv efter 3. januar 2027.
+  // Er der fundet en vinder før, så sæt SKATTEJAGT til false, og gaverne er væk. Forhåndsvis efter fristen med ?skattejagt.
+  const SKATTEJAGT = true;
+  if ((SKATTEJAGT && nu < new Date(2027, 0, 4)) || q.has('skattejagt')) {
+    const j = document.createElement('script');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'skattejagt.js?v=1');
+    document.body.appendChild(j);
+  }
+
   // Juleaften og juledagene: julemanden flyver hen over siden (julemand.js hentes kun de dage).
   // På forsiden på pc og telefon flyver kanen i stedet inde i selve luftfotoet (julekane.js); tablet har den tegnede. Forhåndsvis med ?julekane.
   if (fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane')) {
@@ -424,7 +433,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if (!document.querySelector('.spil, .uni') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
     // Askør og Lilleør, øernes æblegnomer. På computer og telefon, ikke på tablet og ikke på spilsiderne, hvor de selv er med.
     const m = document.createElement('script');
-    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=15');
+    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=16');
     document.body.appendChild(m);
   }
 

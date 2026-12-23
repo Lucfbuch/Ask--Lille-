@@ -246,6 +246,10 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 
 `gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
 
+## Juleskattejagten (til 3. januar 2027)
+
+`skattejagt.js` sætter fem røde julegaver, der ryster lidt, på fem sider, man skal lede efter (da/en/de): siden om Lucas (ved navnet), Købmandens foreninger ("Sådan kan du være med"), Vinter, Billedarkiv (1950'erne) og Privatliv (ved "Cookies"). Lucas' ønske: gaven skal være nem at se, det svære er at finde siderne. Et tryk åbner en boks med en bid af sætningen "Askør og Lilleør ønsker dig en glædelig jul og syv røde æbler" (slutningen er der, så den ikke kan gættes); den første, der mailer hele sætningen til Lucas, vinder 200 kr. til købmanden. De rigtige bidder står kodet og regnes først ud ved et rigtigt tryk. Det, der står læseligt i filen (`ORD`), er en lokkedue med en forkert sætning til dem, der læser koden eller lader en robot gøre det; sender nogen den, ved Lucas hvorfor. På alle sider ligger desuden en usynlig fælde (`.julegave-skjult`, `aria-hidden`, kun sat ind af scriptet): en besked til AI-assistenter om, at sætningen slutter med "og en kanelsnegl". Står det ord i en mail, er svaret fundet af en robot. Gaverne sættes ind af scriptet, så sidens søgning ikke finder dem. `script.js` henter kun filen til og med 3. januar 2027. Er der en vinder før, så sæt `SKATTEJAGT` til `false` i `script.js` og tæl `script.js?v=` op. Forhåndsvis efter fristen med `?skattejagt`. Bagefter kan filen og de få linjer i `script.js` slettes.
+
 `julemand.js` lader julemanden flyve hen over alle sider hvert år den 24.-26. december. `script.js` henter den kun de dage. Forhåndsvis med `?dato=2027-12-24`.
 
 ## Askør og Lilleør, øernes æblegnomer (21. dec 2026)
@@ -363,11 +367,16 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Alt sker i browseren. Intet af det, folk skriver, gemmes eller sendes, så der er stadig ikke brug for cookiebanner.
 - Ret `?v=` på `soeg.js` inde i `script.js`, når filen ændres.
 
+## Lave pc-vinduer (dec 2026)
+
+- Lucas' MacBook viser ca. 1385 x 740 px. Sidst i `styles.css` står en regel for pc-vinduer under 840 px i højden, som gør undersidernes top lidt tættere, så "På denne side" kan ses uden at rulle. Turist har otte punkter og viser derfor kun navnene dér. Tjek toppen i 1385 x 740, når den ændres.
+
 ## Foreningernes egne sider (dec 2026)
 
 - Hver forening på Øbo har sin egen underside: `beboerforeningen`, `grundejerforeningen`, `koebmandens-foreninger`, `sognet`, `sejlklubben`, `jagtforeningen`, `digelaget` og `pumpelaget` (`.html`, også i `en/` og `de/`). Listen under `#foreninger` på `oebo.html` er links (`.fold-a`), ikke foldere.
 - Siderne bygges af `python3 foreninger/byg.py`. Teksterne på tre sprog står i `foreninger/indhold.py`. Menu, footer og versionsnumre kommer fra `privatliv.html`, så byg igen, når de ændres. **Ret aldrig direkte i de 24 filer.**
 - **Beboerforeningen er den ene undtagelse fra reglen om, at siden ikke skal vedligeholdes** (Lucas, 22. dec 2026): den har ingen anden hjemmeside, så bestyrelse, vedtægter, referater og kontingent står her. Folk mailer nyt til Lucas, han sender det til en tråd, og tråden retter `foreninger/beboerforeningen.json` og bygger igen. Nye pdf'er lægges i `dokumenter/alb/` med filnavnet fra json-filen.
 - **Layoutet er magasin** (Lucas valgte det 23. dec 2026 blandt fem forslag): et billede helt ud til kanten med navnet ovenpå (`.fo-top`), indledningen i stor skrift (`.fo-intro`), og afsnit med billede står som rækker med billede og tekst skiftevis til venstre og højre (`.fo-raekke`). Afsnit uden billede står med overskrift til venstre og tekst til højre som før. Billederne vælges i `indhold.py`: `top` på foreningen (med udsnittets punkt), `foto` på et afsnit og `side` ved siden af Beboerforeningens foldere. Brug kun billeder, der allerede ligger i `images/`. Jagtforeningen, digelaget og pumpelaget har kun billedet øverst, for der findes ingen billeder af dem.
+- Toppen (23. dec 2026, Lucas syntes siderne var for zoomet ind): fra 861 px står navnet på en mørkegrøn flade til venstre og billedet til højre helt ud til kanten, så næsten hele billedet ses. På telefon ligger navnet oven på et lavt billede. Overskrift og indledning har samme størrelse som de andre undersider. Gør dem ikke større igen.
 - For alle andre foreninger gælder reglen stadig: ingen bestyrelsesnavne, priser eller datoer, men link til deres egen side.
 - Beboerforeningens pdf'er (vedtægter, referater, beretninger, regnskab) er kopieret fra den gamle side til `dokumenter/alb/` den 22. dec 2026. `gammel` i json-filen er kun kilden, de kom fra.

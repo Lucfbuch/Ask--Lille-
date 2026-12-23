@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 2, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 8, 5, 6  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 8, 5, 7  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 2  # univers.js og billederne univers*.webp på oversigten
 V_MISSION = 1  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
@@ -212,11 +212,11 @@ def byg_ny(sprog, navn):
 
 # ---------- Oversigten med de to øer
 UNI = {
-    'da': dict(titel='Askør og Lilleørs spil', beskr='Tre små spil om Askø og Lilleø: grib æblerne, sejl færgen til Bandholm og find vættelys på stranden.', ind='Tre små spil om øerne. Vælg et sted på kortet.',
+    'da': dict(titel='Askør og Lilleørs spil', beskr='Tre små spil om Askø og Lilleø: grib æblerne, sejl færgen til Bandholm og find vættelys på stranden.', ind='Tre små spil om øerne. Vælg et sted på kortet.', stor='Flyv ned over øerne, og vælg mellem otte missioner',
                a=('Grib æblerne', 'I plantagen på Lilleø'), f=('Sejl til Bandholm', 'Uden om Kragenæs'), v=('Find vættelys', 'Mellem stenene på stranden')),
-    'en': dict(titel='Games with Askør and Lilleør', beskr='Three little games about Askø and Lilleø: catch the apples, sail the ferry to Bandholm and find belemnites on the beach.', ind='Three little island games. Pick a place on the map.',
+    'en': dict(titel='Games with Askør and Lilleør', beskr='Three little games about Askø and Lilleø: catch the apples, sail the ferry to Bandholm and find belemnites on the beach.', ind='Three little island games. Pick a place on the map.', stor='Fly down over the islands and choose between eight missions',
                a=('Catch the apples', 'In the orchard on Lilleø'), f=('Sail to Bandholm', 'Steer clear of Kragenæs'), v=('Find the belemnites', 'Among the stones on the beach')),
-    'de': dict(titel='Spiele mit Askør und Lilleør', beskr='Drei kleine Spiele über Askø und Lilleø: Äpfel fangen, mit der Fähre nach Bandholm fahren und Donnerkeile am Strand finden.', ind='Drei kleine Spiele über die Inseln. Wähl einen Ort auf der Karte.',
+    'de': dict(titel='Spiele mit Askør und Lilleør', beskr='Drei kleine Spiele über Askø und Lilleø: Äpfel fangen, mit der Fähre nach Bandholm fahren und Donnerkeile am Strand finden.', ind='Drei kleine Spiele über die Inseln. Wähl einen Ort auf der Karte.', stor='Flieg über die Inseln und wähl aus acht Missionen',
                a=('Fang die Äpfel', 'In der Plantage auf Lilleø'), f=('Auf nach Bandholm', 'Vorbei an Kragenæs'), v=('Finde Donnerkeile', 'Zwischen den Steinen am Strand')),
 }
 
@@ -225,10 +225,11 @@ def byg_uni(sprog):
     t = UNI[sprog]
     fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [f'spil-faelles.js?v={V_FAELLES}', f'univers.js?v={V_UNI}'], mission=False)
     link = lambda k, h: f'<a class="uni-spil uni-{k}" href="{h}.html"><span><b>{t[k][0]}</b>{t[k][1]}</span></a>'
+    navn = re.search(sprog + r": '([^']*)'", (ROD / 'mission.js').read_text().split('const NAVN = {')[1].split('}')[0]).group(1)  # universets navn står kun i mission.js
     u = f'{p}images/spil/univers'
     fil.write_text(ind(s, f'''<main>
 <div class="uni">
-  <div class="uni-tekst"><h1>{t['titel']}</h1><p>{t['ind']}</p></div>
+  <div class="uni-tekst"><h1>{t['titel']}</h1><p>{t['ind']}</p><a class="uni-stor" href="univers.html"><b>{navn}</b>{t['stor']}</a></div>
   <div class="uni-kort">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="{u}-hoej.webp?v={V_KORT}" width="1100" height="1760"><img src="{u}.webp?v={V_KORT}" srcset="{u}-m.webp?v={V_KORT} 1200w, {u}.webp?v={V_KORT} 2200w" sizes="100vw" alt="" width="2200" height="1240" fetchpriority="high"></picture>
     {link('a', 'aeblespil')}
