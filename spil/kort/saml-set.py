@@ -7,16 +7,17 @@ K = sys.argv[1]; HER = os.path.dirname(os.path.abspath(__file__)); D = json.load
 def frisk(c, slags=None, tag=False):
     """Skråfotos er tåget og blege. Her får farven lys og kulør tilbage uden at skifte tone."""
     r, g, b = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, s = colorsys.rgb_to_hls(r, g, b); gr = h * 360
-    if tag and slags == 'tegl' and (gr < 42 or gr > 345) and s > 0.12: s, l, h = max(0.36, min(0.5, s * 1.5)), min(0.56, max(0.33, l * 0.76)), h if gr > 345 else min(h, 20 / 360)  # røde teglsten; lyse tage bliver ved med at være lyse
+    if tag and slags == 'tegl' and (gr < 42 or gr > 345) and s > 0.12: s, l, h = max(0.3, min(0.42, s * 1.35)), min(0.6, max(0.33, l * 0.88)), h if gr > 345 else min(h, 20 / 360)  # røde teglsten; lyse tage bliver ved med at være lyse
     elif slags == 'straa': s, l = max(0.22, s * 1.5), min(0.62, l * 1.05)
     elif l > 0.7: l, s = min(0.96, l * 1.12), min(0.6, s * 1.15)  # hvide og lyse mure
-    else: l, s = min(0.92, 0.02 + l * 1.04), min(0.5 if gr < 20 or gr > 340 else 0.62, s * (1.15 if s < 0.12 or 0.45 < h < 0.75 else 1.45))
+    elif tag and 0.5 < h < 0.75: l, s = min(0.92, 0.02 + l * 1.04), min(0.3, s * 0.75)  # sorte og grå tage er ikke marineblå
+    else: l, s = min(0.92, 0.02 + l * 1.04), min(0.5 if gr < 20 or gr > 340 else 0.34 if 60 < gr < 170 else 0.62, s * (1.15 if s < 0.12 or 0.45 < h < 0.75 else 1.45))
     return '#%02x%02x%02x' % tuple(round(max(0, min(1, v)) * 255) for v in colorsys.hls_to_rgb(h, l, s))
 R1 = lambda ring: [[round(p[0], 1), round(p[1], 1)] for p in ring]
 
 def hus(x):
     u = {}
-    for k in ('mur', 'tag', 'form', 'fh', 'rh', 'skorsten', 'solceller', 'udestue', 'terrasse', 'flagstang', 'rund', 'aaben'):
+    for k in ('mur', 'tag', 'form', 'fh', 'rh', 'skorsten', 'solceller', 'udestue', 'terrasse', 'flagstang', 'rund', 'aaben', 'valm_ender', 'valm_dybde'):
         if x.get(k) not in (None, False, ''): u[k] = x[k]
     if x.get('skorsten') == 0: u['skorsten'] = 0
     if x.get('murfarve'): u['murfarve'] = frisk(x['murfarve'], x.get('mur'))
@@ -35,7 +36,13 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
     alle = json.load(open(fil)); ret = fil.replace('.json', '-rettelser.json')
     if os.path.exists(ret):
         for q in json.load(open(ret)):
-            noegle = 'nr' if 'nr' in q else 'navn'; ram = [x for x in alle if noegle in x and x[noegle] == q[noegle]] if noegle in q else []
+            if q.get('erstat'): alle = [x for x in alle if x.get('del_af') != q['nr']]  # husets gamle længer går ud, og de nye følger efter i filen
+            noegle = 'nr' if 'nr' in q else 'navn'; ram = [x for x in alle if noegle in x and x[noegle] == q[noegle] and x.get('del_af') is None] if noegle in q else []
+            if 'ved' in q:  # en længe uden nummer slås op på sin midte
+                nh = [(math.hypot(sum(p[0] for p in x['r']) / len(x['r']) - q['ved'][0], sum(p[1] for p in x['r']) / len(x['r']) - q['ved'][1]), i) for i, x in enumerate(alle) if x.get('r') and x.get('del_af') == q.get('del_af')]; d, i = min(nh, default=(9, 0))
+                if d > 1.5: print('fandt ikke længen', q)
+                else: alle[i].update({k: v for k, v in q.items() if k != 'ved'})
+                continue
             if ram: ram[0].update(q)
             else: alle.append(q)
     for x in alle:
@@ -46,21 +53,23 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
 for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + sorted(glob.glob(K + '/omraade-?-land-rettelser.json')) + glob.glob(K + '/hele-oeen-land.json'):
     L = json.load(open(fil))
     for m in L.get('marker', []): ud['marker'].append({k: v for k, v in {'p': m.get('p'), 'slags': m.get('slags'), 'retning': m.get('retning'), 'r': R1(m['r']) if m.get('r') else None}.items() if v is not None})
-    for v in L.get('veje', []): ud['veje'].append({k: w for k, w in {'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'vaek': v.get('vaek')}.items() if w})
+    for v in L.get('veje', []): ud['veje'].append({k: w for k, w in {'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'vaek': v.get('vaek'), 'til': v.get('til')}.items() if w})
     for v in L.get('veje_ret', []): ud['veje_ret'].append({'p': v['p'], 'ny': R1(v['ny_p'])})
     for v in L.get('veje_ny', []): ud['veje_ny'].append({'c': v.get('c', 'service'), 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'p': R1(v['p'])})
     for v in L.get('strand', []): ud['strand'].append({'slags': v.get('slags', 'sand'), 'r': R1(v['r'])})
     for v in L.get('vand_ny', []):
         if 'under vand' not in v.get('note', ''): ud['vand'].append(R1(v['r']))  # en mark, der kun er oversvømmet om vinteren, tæller ikke
-    for v in L.get('vand_vaek', []): ud['vand_vaek'].append(v['p'])
+    for v in L.get('vand_vaek', []): ud['vand_vaek'].append(v['p'] if isinstance(v, dict) else v)
     for v in L.get('moler_ny', []): ud['moler'].append({'c': v.get('c', 'pier'), 'p': R1(v['p']), 'bredde': v.get('bredde')})
     for v in L.get('kyst', []): ud['kyst'].append(R1(v['r']))
     for t in L.get('ting', []):
         if t.get('vaek'): ud['ting'] = [q for q in ud['ting'] if math.hypot(q['p'][0] - t['p'][0], q['p'][1] - t['p'][1]) > 4]; continue
-        if t.get('slags') != 'badebro' or L.get('moler_ny'): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h')}.items() if v is not None})
+        if t.get('slags') != 'badebro' or L.get('moler_ny'): ud['ting'].append({k: v for k, v in {'slags': t.get('slags'), 'p': R1([t['p']])[0] if t.get('p') else None, 'r': R1(t['r']) if isinstance(t.get('r'), list) else None, 'farve': None if t.get('slags') in ('grusplads', 'asfaltplads', 'siv') else t.get('farve'), 'retning': t.get('retning'), 'laengde': t.get('laengde'), 'd': t.get('d') or (t['radius'] * 2 if t.get('radius') else None) or (t['r'] * 2 if isinstance(t.get('r'), (int, float)) else None), 'h': t.get('h') or t.get('hoejde'), 'linje': R1(t['linje']) if t.get('linje') else None}.items() if v is not None})
 # grus- og gårdspladser
 for fil in sorted(glob.glob(K + '/omraade-?-land*.json')):
-    for t in json.load(open(fil)).get('pladser', []): ud['ting'].append({'slags': 'grusplads', 'p': [round(v, 1) for v in t['r'][0]], 'r': R1(t['r'])})
+    for t in json.load(open(fil)).get('pladser', []):
+        if t.get('erstatter'): ud['ting'] = [q for q in ud['ting'] if not (q['slags'] == 'grusplads' and math.hypot(q['p'][0] - t['erstatter'][0], q['p'][1] - t['erstatter'][1]) < 1)]
+        ud['ting'].append({'slags': 'grusplads', 'p': [round(v, 1) for v in t['r'][0]], 'r': R1(t['r']), **({'farve': '#8f9192'} if t.get('overflade') in ('beton', 'asfalt', 'fliser') else {})})
 def midt(r): return [sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r)]
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []

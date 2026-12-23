@@ -54,6 +54,8 @@ for (const m of set.marker) { const felt = { c: SLAGS[m.slags] || 'meadow', valg
   if (m.r) data.arealer.push({ ...felt, r: m.r }); else { const a = data.arealer.filter(a => a.c !== 'residential' && iPolygon(m.p[0], m.p[1], a.r)).sort((x, y) => areal(x.r) - areal(y.r))[0]; if (a) Object.assign(a, felt); } }
 const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !== 'road') continue; for (let i = 0; i < q.p.length - 1; i++) { const a = q.p[i], c = q.p[i + 1], dx = c[0] - a[0], dz = c[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dz * t - p[1]); if (d < 25 && (!bedst || d < bedst.d)) bedst = { d, q }; } } return bedst && bedst.q; };
 { const fund = set.veje.map(v => [v, vejVed(v.p)]), ret = set.veje_ret.map(v => [v, vejVed(v.p)]); // slå alle op, før noget flyttes
+  for (const [v, q] of fund) if (q && v.til) { // kun stykket mellem p og "til" får den belægning: del vejen i to dér
+    const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0), i = naer(v.til), foran = naer(v.p) < i, rest = { ...q, overflade: v.overflade === 'asfalt' ? 'grus' : q.overflade, p: foran ? q.p.slice(i) : q.p.slice(0, i + 1) }; q.p = foran ? q.p.slice(0, i + 1) : q.p.slice(i); if (rest.p.length > 1) data.veje.push(rest); }
   for (const [v, q] of fund) if (q) { if (v.vaek) q.s = 'vaek'; else Object.assign(q, { overflade: v.overflade, bredde: v.bredde }); }
   for (const [v, q] of ret) if (q) { // skift stykket mellem de to punkter, der ligger nærmest den nye linjes ender
     const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0); let a = naer(v.ny[0]), b = naer(v.ny.at(-1)), l = v.ny; if (a > b) { [a, b] = [b, a]; l = l.slice().reverse(); } q.p = [...q.p.slice(0, a), ...l, ...q.p.slice(b + 1)]; } }
@@ -249,15 +251,15 @@ function byg(stil) {
   // veje, stier og moler
   const vej = new Samler();
   for (const v of VEJE) { if (v.s !== 'road') continue; for (let i = 0; i < v.p.length - 1; i++) { const a = v.p[i], b = v.p[i + 1]; if (paaLand(a[0], a[1]) && paaLand(b[0], b[1])) continue; baand(vej.saet(F.vej), [a, b], 3.1, 1.18); } } // vejen over dæmningen (resten er malet på terrænet)
-  const broer = data.mole.filter(m => !iHavn(m.p[0][0], m.p[0][1])); // havnens broer står i havn.js
-  for (const m of broer) baand(vej.saet(F.sand, 0.72), m.p, m.c === 'bridge' ? 1.6 : 2.6, 1.15);
+  const moleBred = m => Math.max(1.6, m.bredde || (m.c === 'bridge' ? 1.6 : 1.8)) / 2 + 0.1, broer = data.mole.filter(m => !iHavn(m.p[0][0], m.p[0][1])); // havnens broer står i havn.js
+  for (const m of broer) baand(vej.saet(F.sand, 0.72), m.p, moleBred(m), 1.15);
   // Vejene på land får et skarpt bånd oven på den malede vej. Græsspor og stier er kun malet.
-  const vejFarve = v => { const c = new THREE.Color(F.vej); return S.aarstid === 'vinter' ? c : v.overflade === 'asfalt' ? c.lerp(new THREE.Color(S.aften ? 0x59617a : 0x8b9094), 0.62) : c.lerp(new THREE.Color(F.sti), 0.55); };
+  const vejFarve = v => { const c = new THREE.Color(F.vej); return S.aarstid === 'vinter' ? c : v.overflade === 'asfalt' ? c.lerp(new THREE.Color(S.aften ? 0x4c546c : 0x868b8f), 0.68) : c.lerp(new THREE.Color(F.sti), 0.55).lerp(new THREE.Color(0x59606c), S.aften ? 0.4 : 0); };
   for (const v of VEJE) { if (v.s !== 'road' || v.overflade === 'graes' || !(v.overflade || /unclassified|residential|service|unknown/.test(v.c))) continue; const b = v.bredde || (v.c === 'unclassified' ? 4.6 : v.c === 'residential' ? 4 : 3.2); vej.saet(vejFarve(v).getHex()); let del = []; const faerdig = () => { if (del.length > 1) vejbaand(vej, del, b, v.overflade === 'asfalt' ? 1.07 : 1.06); del = []; }; v.p.forEach(p => { if (paaLand(p[0], p[1])) del.push(p); else { if (del.length) del.push(p); faerdig(); } }); faerdig(); }
-  bygTing({ ting: set.ting.filter(t => t.slags !== 'flagstang'), scene, mat, S, Samler, boks });
+  bygTing({ ting: set.ting.filter(t => t.slags !== 'flagstang'), vand: data.soer, iPolygon, scene, mat, S, Samler, boks });
   const vejNet = vej.net(mat({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); vejNet.receiveShadow = true; scene.add(vejNet);
   // molerne skal stå i vandet
-  const moleKant = new Samler().saet(F.sand, 0.6); for (const m of broer) for (let i = 0; i < m.p.length - 1; i++) { const a = m.p[i], b = m.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = (m.c === 'bridge' ? 1.6 : 2.6), nx = -(b[1] - a[1]) / d * k, nz = (b[0] - a[0]) / d * k; moleKant.firkant([a[0] + nx, 1.15, a[1] + nz], [b[0] + nx, 1.15, b[1] + nz], [b[0] + nx, -0.5, b[1] + nz], [a[0] + nx, -0.5, a[1] + nz]); moleKant.firkant([a[0] - nx, 1.15, a[1] - nz], [b[0] - nx, 1.15, b[1] - nz], [b[0] - nx, -0.5, b[1] - nz], [a[0] - nx, -0.5, a[1] - nz]); }
+  const moleKant = new Samler().saet(F.sand, 0.6); for (const m of broer) for (let i = 0; i < m.p.length - 1; i++) { const a = m.p[i], b = m.p[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = moleBred(m), nx = -(b[1] - a[1]) / d * k, nz = (b[0] - a[0]) / d * k; moleKant.firkant([a[0] + nx, 1.15, a[1] + nz], [b[0] + nx, 1.15, b[1] + nz], [b[0] + nx, -0.5, b[1] + nz], [a[0] + nx, -0.5, a[1] + nz]); moleKant.firkant([a[0] - nx, 1.15, a[1] - nz], [b[0] - nx, 1.15, b[1] - nz], [b[0] - nx, -0.5, b[1] - nz], [a[0] - nx, -0.5, a[1] - nz]); }
   scene.add(moleKant.net(mat({ vertexColors: true, side: THREE.DoubleSide })));
 
   // Husene (se huse.js)

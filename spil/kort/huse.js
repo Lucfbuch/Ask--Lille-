@@ -26,14 +26,14 @@ function laenger(h, iPolygon) {
 export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstaenger = [] }) {
   const spande = {}, spand = n => spande[n] || (spande[n] = new Samler()), skorstene = [], vinter = S.aarstid === 'vinter', hvid = new THREE.Color(0xe4eaf0), k1 = new THREE.Color(), k2 = new THREE.Color();
   // Rigtige farver følger lyset: lidt køligere om aftenen, og et tyndt lag sne på tagene om vinteren, så farven stadig kan anes.
-  const toen = (c, tag) => { k1.setHex(hex(c)); if (vinter && tag) k1.lerp(hvid, 0.55); if (S.aften) k1.multiply(k2.setRGB(0.8, 0.75, 0.68)); return k1.getHex(); };
+  const toen = (c, tag) => { k1.setHex(hex(c)); if (vinter && tag) k1.lerp(hvid, 0.55); if (S.aften) k1.lerp(k2.setHex(0x3a4a68), 0.16).multiply(k2.setRGB(0.8, 0.75, 0.68)); return k1.getHex(); };
   const gave = (Sm, c, lys) => Sm.saet(c, lys);
 
   // Askø Kirke bygges for sig, så den ligner: hvidkalket, røde tegltage, tårn i vest med kamtakkede gavle, skib, lavere kor mod øst og våbenhus mod nord.
   // Målene følger grundridset og skråfotos (project-files spilunivers/research/skraafoto/kirken-*.jpg).
   const bygKirke = () => {
     const C = [-118.45, 257.1], U = [0.99972, -0.02362], V = [0.02362, 0.99972], SK = 1.08, VF = OP, y0 = Y0;
-    const kalk = gave(spand('mur|puds'), S.aften ? 0xe2d8c8 : 0xffffff, 1.04), tegl = gave(spand('tag|tegl'), F.tag[0], 1), ens = [0, 0.4, 0.4, 0.6], ting = spand('glat');
+    const kalk = gave(spand('mur|puds'), S.aften ? 0xe2d8c8 : 0xffffff, 1.04), tegl = gave(spand('tag|tegl'), S.aften || vinter ? F.tag[0] : 0xc9623f, 1), ens = [0, 0.4, 0.4, 0.6], ting = spand('glat');
     // en længe: midte (cu, cv) i kirkens egne mål, halv længde a langs rygningen og halv bredde b. gavle: [første ende, anden ende] med kamtakker; trin: antal takker
     const laenge = (cu, cv, a, b, tagfod, ryg, langsU, gavle, trin, over = 0.5) => {
       const L = langsU ? U : V, B = langsU ? V : [-U[0], -U[1]], mx = C[0] + (cu * U[0] + cv * V[0]) * SK, mz = C[1] + (cu * U[1] + cv * V[1]) * SK; a *= SK; b *= SK;
@@ -71,6 +71,7 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
   // Ét stykke hus med sit eget tag. O er tagets kant: midte, retning langs rygningen (ux, uz), halv længde A og halv bredde B. t0 er tagkantens højde og top rygningens.
   // Ved ensidigt tag ligger den høje side mod -v.
   const laenge = (O, form, t0, top, q) => { const { M, TG, RU, GL, h, s, murC, tagC, lys, lille, stor, mur, tagslags, foerste } = q, { ux, uz, cx, cz, A, B } = O, p = (l, w, y) => [cx + l * ux - w * uz, y, cz + l * uz + w * ux];
+    const valmEnder = s.valm_ender ? (O.vendt ? s.valm_ender.slice().reverse() : s.valm_ender) : [1, 1];
     const ud = Math.min(lille ? 0.18 : 0.38, A * 0.12, B * 0.2), a = A - ud, b = B - ud, fladt = form === 'fladt', ens = form === 'ensidig', hl = fladt ? 0 : (top - t0) / (ens ? 2 * B : B), HV = fladt ? t0 : t0 + ud * hl, vaegH = w => ens ? top - (w + B) * hl : HV; // murens overkant, hvor den møder taget
     M.saet(murC, lys); TG.saet(tagC, lys);
     const side = (l0, w0, l1, w1, nl, nw, yA, yB, doer) => { const L = Math.hypot(l1 - l0, w1 - w0); if (L < 0.2) return;
@@ -81,12 +82,12 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
       for (let i = 0; i < n; i++) { const c = L * (i + 0.5) / n, bb = i === dn ? 0.5 : h.sommerhus && h.t[2] > 0.5 ? 0.85 : 0.58, y0 = Y0 + (i === dn ? 0.05 : 0.85) * OP, y1 = Math.min(Y0 + 2.05 * OP, Math.min(yA, yB) - 0.15), e = (x, y) => p(l0 + dl * (c + x) + nl * gu, w0 + dw * (c + x) + nw * gu, y);
         if (y1 - y0 < 0.4) continue; if (i === dn) GL.saet(h.sommerhus ? 0x6d5a48 : [0x4c5f52, 0x5d4030, 0x37424d, 0xe9e4d8][Math.floor(h.t[0] * 4)]).firkant(e(-bb, y0), e(bb, y0), e(bb, y1), e(-bb, y1)); else RU.saet(s.vinduer ? toen(s.vinduer) : 0xffffff).firkant(e(-bb, y0), e(bb, y0), e(bb, y1), e(-bb, y1)); } };
     side(-a, -b, a, -b, 0, -1, vaegH(-b), vaegH(-b), false); side(a, b, -a, b, 0, 1, vaegH(b), vaegH(b), foerste);
-    for (const e of [-1, 1]) { side(e * a, -b, e * a, b, e, 0, vaegH(-b), vaegH(b), false); if (form === 'sadel') M.saet(murC, lys).tri(p(e * a, -b, HV), p(e * a, b, HV), p(e * a, 0, top), [0, 0.4], [b / 1.2, 0.4], [b / 2.4, 0.7]); }
+    for (const e of [-1, 1]) { side(e * a, -b, e * a, b, e, 0, vaegH(-b), vaegH(b), false); if (form === 'sadel' || (form === 'valm' && !valmEnder[e < 0 ? 0 : 1])) M.saet(murC, lys).tri(p(e * a, -b, HV), p(e * a, b, HV), p(e * a, 0, top), [0, 0.4], [b / 1.2, 0.4], [b / 2.4, 0.7]); }
     const uv = (x, y) => [0, 0, x / 2.4, y / 1.9], tyk = 0.16 * OP, kant = pts => { for (let i = 0; i < pts.length; i++) { const P = pts[i], Q = pts[(i + 1) % pts.length]; TG.firkant([P[0], P[1] - tyk, P[2]], [Q[0], Q[1] - tyk, Q[2]], Q, P, [0, 0, 0.1, 0.1]); } }; // tagets tykkelse, så det ikke ligner papir
     if (fladt || ens) { const y = 0.12 * OP, f = [p(-A, -B, (ens ? top : t0) + y), p(A, -B, (ens ? top : t0) + y), p(A, B, t0 + y), p(-A, B, t0 + y)]; TG.firkant(...f, uv(2 * A, 2 * B)); kant(f); return p; }
-    const skraa = Math.hypot(B, top - t0), v = form === 'valm' ? Math.min(B * 0.95, A) : 0, L = 2 * A;
-    for (const w of [-1, 1]) { const f = [p(-A, w * B, t0), p(A, w * B, t0), p(A - v, 0, top), p(-A + v, 0, top)]; TG.firkant(...f, uv(L, skraa)); kant([f[0], f[1]].concat(form === 'valm' ? [] : [f[2], f[3]])); }
-    if (form === 'valm') for (const e of [-1, 1]) TG.tri(p(e * A, -B, t0), p(e * A, B, t0), p(e * (A - v), 0, top), [0, 0], [2 * B / 2.4, 0], [B / 2.4, skraa / 1.9]);
+    const skraa = Math.hypot(B, top - t0), L = 2 * A, dybde = Math.min(s.valm_dybde || B * 0.95, A), [v0, v1] = [0, 1].map(i => form === 'valm' && valmEnder[i] ? dybde : 0);
+    for (const w of [-1, 1]) { const f = [p(-A, w * B, t0), p(A, w * B, t0), p(A - v1, 0, top), p(-A + v0, 0, top)]; TG.firkant(...f, uv(L, skraa)); kant([f[0], f[1]].concat(v0 || v1 ? [] : [f[2], f[3]])); }
+    if (form === 'valm') for (const [e, v] of [[-1, v0], [1, v1]]) if (v) TG.tri(p(e * A, -B, t0), p(e * A, B, t0), p(e * (A - v), 0, top), [0, 0], [2 * B / 2.4, 0], [B / 2.4, skraa / 1.9]);
     else if (tagslags === 'straa' || tagslags === 'tegl') { const r = tagslags === 'straa' ? 0.4 : 0.16; TG.saet(tagC, lys * 0.86); for (const w of [-1, 1]) TG.firkant(p(-A, w * r, top - r * hl + 0.09), p(A, w * r, top - r * hl + 0.09), p(A, 0, top + 0.12), p(-A, 0, top + 0.12), uv(L, 0.4)); TG.saet(tagC, lys); } // rygningen
     return p; };
 
@@ -116,8 +117,8 @@ export function bygHuse({ HUSE, S, F, mat, scene, Samler, OP, iPolygon, flagstae
       if (form === 'kegle' || form === 'valm') for (let i = 0; i < r.length; i++) { const A = r[i], B = r[(i + 1) % r.length]; TG.tri([A[0], HV, A[1]], [B[0], HV, B[1]], [mx, TOP, mz], [0, 0], [0.5, 0], [0.25, 1.5]); }
       else { const y = form === 'aaben' ? HV - 0.8 : HV; for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(r.map(q => new THREE.Vector2(q[0], q[1])), [])) TG.tri([r[i][0], y, r[i][1]], [r[j][0], y, r[j][1]], [r[k][0], y, r[k][1]]); } continue; }
     const q = { M, TG, RU, GL, h, s, murC, tagC, lys, lille, stor, mur, tagslags, foerste: true }; let O, p;
-    if (set) { const [P0, P1, P2, P3] = s.r, lx = (P1[0] - P0[0] + P2[0] - P3[0]) / 2, lz = (P1[1] - P0[1] + P2[1] - P3[1]) / 2, L = Math.hypot(lx, lz) || 1, bx = (P3[0] - P0[0] + P2[0] - P1[0]) / 2, bz = (P3[1] - P0[1] + P2[1] - P1[1]) / 2; let ux = lx / L, uz = lz / L; if (-bx * uz + bz * ux < 0) { ux = -ux; uz = -uz; } // v peger fra r[0]-r[1] (den høje side ved ensidigt tag) over mod den anden side
-      O = { cx: (P0[0] + P1[0] + P2[0] + P3[0]) / 4, cz: (P0[1] + P1[1] + P2[1] + P3[1]) / 4, ux, uz, A: L / 2, B: Math.hypot(bx, bz) / 2 }; q.foerste = !h.far; p = laenge(O, form, HV, TOP, q); }
+    if (set) { const [P0, P1, P2, P3] = s.r, lx = (P1[0] - P0[0] + P2[0] - P3[0]) / 2, lz = (P1[1] - P0[1] + P2[1] - P3[1]) / 2, L = Math.hypot(lx, lz) || 1, bx = (P3[0] - P0[0] + P2[0] - P1[0]) / 2, bz = (P3[1] - P0[1] + P2[1] - P1[1]) / 2; let ux = lx / L, uz = lz / L, vendt = false; if (-bx * uz + bz * ux < 0) { ux = -ux; uz = -uz; vendt = true; } // v peger fra r[0]-r[1] (den høje side ved ensidigt tag) over mod den anden side
+      O = { cx: (P0[0] + P1[0] + P2[0] + P3[0]) / 4, cz: (P0[1] + P1[1] + P2[1] + P3[1]) / 4, ux, uz, vendt, A: L / 2, B: Math.hypot(bx, bz) / 2 }; q.foerste = !h.far; p = laenge(O, form, HV, TOP, q); }
     else { const dele = laenger(h, iPolygon), bred0 = Math.min(dele[0].u1 - dele[0].u0, dele[0].v1 - dele[0].v0) / 2, hl = (TOP - HV) / Math.max(bred0, 0.5), ud = lille ? 0.18 : 0.38;
       dele.forEach((d, i) => { const lu = d.u1 - d.u0, lv = d.v1 - d.v0, langsU = (lu >= lv) !== !!(s.paa_tvaers && !i), b = (langsU ? lv : lu) / 2, mu = (d.u0 + d.u1) / 2, mv = (d.v0 + d.v1) / 2, top = form === 'fladt' ? HV : i ? Math.min(HV + hl * b, TOP) : TOP, X = { cx: o.cx + mu * o.ux + mv * o.vx, cz: o.cz + mu * o.uz + mv * o.vz, ux: langsU ? o.ux : o.vx, uz: langsU ? o.uz : o.vz, A: (langsU ? lu : lv) / 2 + ud, B: b + ud };
         q.foerste = !i; const e = laenge(X, form, form === 'fladt' ? HV : HV - ud * (top - HV) / Math.max(b, 0.5), top, q); if (!i) { p = e; O = X; } }); }
