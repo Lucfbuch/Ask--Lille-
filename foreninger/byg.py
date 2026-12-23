@@ -56,6 +56,30 @@ def betal(t):
             '</dl>')
 
 
+def maal(sti):
+    """Bredde og højde på et jpg-billede, læst direkte fra filen."""
+    d = sti.read_bytes()
+    i = 2
+    while i < len(d):
+        m, l = d[i + 1], int.from_bytes(d[i + 2:i + 4], 'big')
+        if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big')
+        i += 2 + l
+    raise ValueError(sti)
+
+
+def billede(foto, sprog, p, sizes, top=False):
+    """Billede fra images/ med webp, hvis det findes. Toppens billede har ingen billedtekst og hentes først."""
+    navn, alt = foto[:2]
+    pos = f' style="object-position:{foto[2]}"' if top else ''
+    b, h = maal(ROD / f'images/{navn}.jpg')
+    kilder = [f'{p}images/{navn}{e}.webp {w}w' for e, w in (('-m', 800), ('', b)) if (ROD / f'images/{navn}{e}.webp').exists()]
+    source = f'<source srcset="{", ".join(kilder)}" sizes="{sizes}" type="image/webp">' if kilder else ''
+    hent = 'fetchpriority="high"' if top else 'loading="lazy"'
+    img = f'<picture>{source}<img src="{p}images/{navn}.jpg" alt="{html.escape(alt[sprog])}" width="{b}" height="{h}" {hent}{pos}></picture>'
+    return img if top else f'<figure>{img}<figcaption>{html.escape(alt[sprog])}</figcaption></figure>'
+
+
 def byg(sprog, f):
     t = T[sprog]
     mappe = ROD if sprog == 'da' else ROD / sprog
@@ -73,10 +97,9 @@ def byg(sprog, f):
     s = en(s, r'<li><a href="oebo\.html">', '<li><a class="aktiv" href="oebo.html">', count=1)
     oebo = re.search(r'<a class="aktiv" href="oebo\.html">(.*?)</a>', s)[1]
 
-    knap = f'\n      <div class="hero-actions"><a class="btn btn-ghost" href="{f["knap"]["href"]}">{f["knap"][sprog]} {PIL}</a></div>' if f.get('knap') else ''
+    knap = f'\n    <div class="hero-actions"><a class="btn btn-ghost" href="{f["knap"]["href"]}">{f["knap"][sprog]} {PIL}</a></div>' if f.get('knap') else ''
 
-    afsnit = ''
-    for a in f['afsnit']:
+    def tekst(a):
         krop = a[sprog].replace('{P}', p)
         if '{BESTYRELSE}' in krop:
             krop = krop.replace('{BESTYRELSE}', bestyrelse(t)).replace('{VALGT}', ALB['valgt'][sprog])
@@ -88,36 +111,71 @@ def byg(sprog, f):
             krop = krop.replace('{LINKS}', links(a['links'], sprog))
         krop = krop.replace('{BETAL}', betal(t))
         assert '{' not in krop, krop
-        if a.get('fold'):
-            afsnit += f'''      <details class="privat-afsnit fo-fold reveal" id="{a['id']}">
-        <summary><h2>{a['h'][sprog]}</h2><i aria-hidden="true"></i></summary>
-        <div>{krop}</div>
-      </details>
-'''
+        return krop
+
+    # Afsnit med billede bliver en række med billede og tekst side om side, skiftevis til venstre og højre.
+    # Afsnit uden billede og foldere samles i blokke med streger imellem.
+    blokke, blok, n_foto = '', [], 0
+
+    def luk():
+        nonlocal blokke, blok
+        if not blok:
+            return
+        indre = '\n'.join(blok)
+        if f.get('side') and any('fo-fold' in b for b in blok):
+            side = ''.join(billede(x, sprog, p, '(max-width:860px) 30vw, 340px') for x in f['side'])
+            blokke += f'    <div class="fo-to">\n      <div class="privat-tekst">\n{indre}\n      </div>\n      <aside class="fo-side">{side}</aside>\n    </div>\n'
         else:
-            afsnit += f'''      <div class="privat-afsnit reveal" id="{a['id']}">
+            blokke += f'    <div class="privat-tekst">\n{indre}\n    </div>\n'
+        blok = []
+
+    for a in f['afsnit']:
+        krop = tekst(a)
+        if a.get('fold'):
+            blok.append(f"""        <details class="privat-afsnit fo-fold reveal" id="{a['id']}">
+          <summary><h2>{a['h'][sprog]}</h2><i aria-hidden="true"></i></summary>
+          <div>{krop}</div>
+        </details>""")
+        elif a.get('foto'):
+            luk()
+            n_foto += 1
+            blokke += f"""    <div class="fo-raekke{' fo-raekke--h' if n_foto % 2 == 0 else ''} reveal" id="{a['id']}">
+      {billede(a['foto'], sprog, p, '(max-width:860px) 92vw, 520px')}
+      <div class="fo-raekke-tekst">
         <h2>{a['h'][sprog]}</h2>
-        <div>{krop}</div>
+        {krop}
       </div>
-'''
+    </div>
+"""
+        else:
+            blok.append(f"""        <div class="privat-afsnit reveal" id="{a['id']}">
+          <h2>{a['h'][sprog]}</h2>
+          <div>{krop}</div>
+        </div>""")
+    luk()
+
     andre = ''.join(f'<li><a href="{g["fil"]}.html">{g["navn"][sprog]}</a></li>' for g in FORENINGER if g is not f)
-    main = f'''<main>
-<header class="h-mag h-sub h-privat h-fo">
+    main = f"""<main>
+<header class="fo-top">
+  {billede(f['top'], sprog, p, '100vw', top=True)}
   <div class="wrap">
-    <div class="h-sub-tekst">
-      <p class="brod"><a href="index.html">{t['forside']}</a> / <a href="oebo.html">{oebo}</a> / <a href="oebo.html#foreninger">{t['foreninger']}</a></p>
+    <p class="brod"><a href="index.html">{t['forside']}</a> / <a href="oebo.html">{oebo}</a> / <a href="oebo.html#foreninger">{t['foreninger']}</a></p>
+    <div>
       <p class="sek-label">{f['label'][sprog]}</p>
       <h1>{titel}</h1>
-      <p class="hero-lede">{f['lede'][sprog]}</p>{knap}
     </div>
   </div>
 </header>
 
+<section class="fo-intro">
+  <div class="wrap">
+    <p class="fo-lede">{f['lede'][sprog]}</p>{knap}
+  </div>
+</section>
+
 <section class="privat fo">
   <div class="wrap">
-    <div class="privat-tekst">
-{afsnit}    </div>
-  </div>
+{blokke}  </div>
 </section>
 
 <section class="fo-andre">
@@ -127,7 +185,7 @@ def byg(sprog, f):
     <p class="fo-tilbage"><a href="oebo.html#foreninger"><span aria-hidden="true">←</span> {t['tilbage'].format(oebo)}</a></p>
   </div>
 </section>
-</main>'''
+</main>"""
     a, z = s.index('<main>'), s.index('</main>') + 7
     (mappe / f'{side}.html').write_text(s[:a] + main + s[z:])
 
