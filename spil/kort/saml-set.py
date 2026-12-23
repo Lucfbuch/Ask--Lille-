@@ -155,8 +155,9 @@ for t in ud['ting']:
     if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
 for v in ud['veje_ny']:
     if v['p'][0] == [-40.5, -122.5]: v['p'][0] = [-37.5, -124.6]  # indkørslen begynder midt på vejen, ikke i hækken
+ud['ting'] += [{'slags': 'flagstang', 'p': [537.7, 530.3]}, {'slags': 'flagstang', 'p': [399.9, 557.8]}, {'slags': 'trampolin', 'p': [399, 552.5]}]
 # trærækker og træer, der stod ude på vejen, flyttet på plads efter luftfotoet
-FLYT = {(-812.2, 681.8): [[[-812.1, 661.8], [-811.4, 672.3]], [[-810, 677], [-809, 681.5]]], (-799.0, 737.5): [[[-797.7, 738], [-802.4, 707.5]]]}
+FLYT = {(484.6, 369): [], (-812.2, 681.8): [[[-812.1, 661.8], [-811.4, 672.3]], [[-810, 677], [-809, 681.5]]], (-799.0, 737.5): [[[-797.7, 738], [-802.4, 707.5]]]}
 ud['traer']['raekker'] = [{**r, 'linje': l} for r in ud['traer']['raekker'] for l in FLYT.get(tuple(r['linje'][0]), [r['linje']])]
 TRAE = {(556, 757): [555.7, 758.2], (60.5, 55.5): [59.4, 57.9], (-109, -100.8): [-109.8, -102.9], (-176.3, -203): [-176.2, -204.6], (-131.9, 234.3): [-131.9, 233.1]}
 ud['traer']['nye'] = [TRAE.get((t[0], t[1]), t[:2]) + t[2:] for t in ud['traer']['nye']]
