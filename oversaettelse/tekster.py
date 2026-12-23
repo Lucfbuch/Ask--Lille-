@@ -79,6 +79,7 @@ FOOT["en"] = f'''<footer>
         <h2 class="foot-h">The vision for this site</h2>
         <p>Everyone should be able to find practical information about Askø and Lilleø, read about island life past and present, and see what is happening at the moment. That goes for residents, holiday home owners, sailors and visitors alike.</p>
         <p>This website is made in the spirit of the islands, voluntarily and not for profit, by <a class="foot-lucas" href="lucas.html">Lucas&nbsp;Fugleholm&nbsp;Buch</a>.</p>
+        <p class="foot-fotos">Thanks for the photos to Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle and Jens&nbsp;Falk.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Privacy and cookies</a>
     </div>
@@ -119,6 +120,7 @@ FOOT["de"] = f'''<footer>
         <h2 class="foot-h">Die Vision dieser Seite</h2>
         <p>Alle sollen leicht praktische Informationen zu Askø und Lilleø finden, über das Inselleben früher und heute lesen und sehen, was gerade los ist. Das gilt für Bewohner, Ferienhausbesitzer, Segler und Besucher.</p>
         <p>Diese Website wurde im Geist der Inseln, ehrenamtlich und ohne Gewinnabsicht, von <a class="foot-lucas" href="lucas.html">Lucas&nbsp;Fugleholm&nbsp;Buch</a> erstellt.</p>
+        <p class="foot-fotos">Danke für die Fotos an Belinda&nbsp;Kvick&nbsp;Jakobsen, Pernille&nbsp;Jakobsen, Bui&nbsp;Schou&nbsp;Jørgensen, Kurt&nbsp;Lejbølle und Jens&nbsp;Falk.</p>
       </div>
       <a class="foot-privat" href="privatliv.html">Datenschutz und Cookies</a>
     </div>
