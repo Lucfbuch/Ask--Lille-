@@ -58,6 +58,7 @@ const vejVed = p => { let bedst = null; for (const q of data.veje) { if (q.s !==
 { const fund = set.veje.map(v => [v, vejVed(v.p)]), ret = set.veje_ret.map(v => [v, vejVed(v.p)]); // slå alle op, før noget flyttes
   for (const [v, q] of fund) if (q && v.til) { // kun stykket mellem p og "til" får den belægning: del vejen i to dér
     const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0), i = naer(v.til), foran = naer(v.p) < i, rest = { ...q, overflade: v.overflade === 'asfalt' ? 'grus' : q.overflade, p: foran ? q.p.slice(i) : q.p.slice(0, i + 1) }; q.p = foran ? q.p.slice(0, i + 1) : q.p.slice(i); if (rest.p.length > 1) data.veje.push(rest); }
+  for (const f of fund) if (!f[0].til) f[1] = vejVed(f[0].p); // efter delingen kan punktet høre til det andet stykke
   for (const [v, q] of fund) if (q) { if (v.vaek) q.s = 'vaek'; else Object.assign(q, { overflade: v.overflade, bredde: v.bredde }); }
   for (const [v, q] of ret) if (q) { // skift stykket mellem de to punkter, der ligger nærmest den nye linjes ender
     const naer = e => q.p.reduce((b, p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < Math.hypot(q.p[b][0] - e[0], q.p[b][1] - e[1]) ? i : b, 0); let a = naer(v.ny[0]), b = naer(v.ny.at(-1)), l = v.ny; if (a > b) { [a, b] = [b, a]; l = l.slice().reverse(); } q.p = [...q.p.slice(0, a), ...l, ...q.p.slice(b + 1)]; } }
