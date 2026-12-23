@@ -2093,7 +2093,10 @@ html.daekket nav.top::before{content:"";position:absolute;left:0;right:0;bottom:
 .fr-se b{display:inline-block;font-weight:400;transition:transform .25s}
 .film-raekke a:hover .fr-se b{transform:translateX(4px)}
 .film-raekke a:focus-visible{outline:2px solid var(--hav);outline-offset:4px;border-radius:4px}
+/* Filmene står sidst på siden: lidt mere luft ned til bunden */
+section#film{padding-bottom:84px}
 @media(max-width:900px){.film-grid{grid-template-columns:1fr}#film .gren{display:none}}
+@media(max-width:620px){section#film{padding-bottom:60px}}
 @media(max-width:620px){.fr-se{display:none}.film-raekke a{gap:16px;padding:16px 0}.fr-t strong{font-size:19px}}
 
 /* ===== Forsidens top på pc: luftfotoet af øerne i fuld bredde, teksten i havet til venstre (dec 2026) =====
