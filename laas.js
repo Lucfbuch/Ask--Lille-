@@ -43,7 +43,7 @@
       location.replace(new URL((sprog === 'da' ? '' : sprog + '/') + (proev ? 'index.html?gave' : ''), rod).href);
     }
   };
-  document.head.append(Object.assign(document.createElement('script'), { src: new URL('gave.js?v=4', rod).href }));
+  document.head.append(Object.assign(document.createElement('script'), { src: new URL('gave.js?v=5', rod).href }));
 
   // Går besøgendes ur forkert, så brug serverens tid
   if (!proev) fetch(her, { method: 'HEAD', cache: 'no-store' }).then(r => {

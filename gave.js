@@ -19,12 +19,12 @@
   }
 
   const T = {
-    da: { til: 'Til dig', fra: 'fra Lucas', ny: 'Øerne har fået ny hjemmeside.', knap: 'Pak den op', tak: 'Tak til alle, der har sendt billeder til siden.', hjalp: 'Det har været en stor hjælp.',
-      snart: 'Øernes nye hjemmeside åbner juleaftensdag kl. 12.', enhed: ['timer', 'min.', 'sek.'], faerge: 'Skal du med færgen?', book: 'Book færgen' },
-    en: { til: 'For you', fra: 'from Lucas', ny: 'The islands have a new website.', knap: 'Unwrap it', tak: 'Thank you to everyone who sent photos for the site.', hjalp: 'It has been a great help.',
-      snart: 'The islands’ new website opens on 24 December at 12 noon, Danish time.', enhed: ['hours', 'min', 'sec'], faerge: 'Taking the ferry?', book: 'Book the ferry' },
-    de: { til: 'Für dich', fra: 'von Lucas', ny: 'Die Inseln haben eine neue Website.', knap: 'Auspacken', tak: 'Danke an alle, die Bilder für die Seite geschickt haben.', hjalp: 'Das war eine große Hilfe.',
-      snart: 'Die neue Website der Inseln öffnet am 24. Dezember um 12 Uhr.', enhed: ['Std.', 'Min.', 'Sek.'], faerge: 'Mit der Fähre unterwegs?', book: 'Fähre buchen' }
+    da: { til: 'Til øerne', ny: 'Ny hjemmeside', knap: 'Pak den op', tak: 'Tak til alle, der har sendt billeder til siden.', hjalp: 'Det har været en stor hjælp.',
+      snart: 'Åbner juleaftensdag kl. 12', enhed: ['timer', 'min.', 'sek.'], faerge: 'Skal du med færgen?', book: 'Book færgen' },
+    en: { til: 'For the islands', ny: 'A new website', knap: 'Unwrap it', tak: 'Thank you to everyone who sent photos for the site.', hjalp: 'It has been a great help.',
+      snart: 'Opens on 24 December at 12 noon, Danish time', enhed: ['hours', 'min', 'sec'], faerge: 'Taking the ferry?', book: 'Book the ferry' },
+    de: { til: 'Für die Inseln', ny: 'Eine neue Website', knap: 'Auspacken', tak: 'Danke an alle, die Bilder für die Seite geschickt haben.', hjalp: 'Das war eine große Hilfe.',
+      snart: 'Öffnet am 24.\u00a0Dezember um 12\u00a0Uhr', enhed: ['Std.', 'Min.', 'Sek.'], faerge: 'Mit der Fähre unterwegs?', book: 'Fähre buchen' }
   }[document.documentElement.lang] || null;
   if (!T) return;
 
@@ -40,7 +40,7 @@
 .gave-kort::after{content:"";position:absolute;left:50%;bottom:calc(100% - 21px);width:2px;margin-left:-1px;height:var(--snor);background:#D9C9A4;border-radius:1px}
 .gave-kort p{margin:0;font-family:'Source Serif 4',Georgia,serif;line-height:1.15}
 .gave-kort .g-til{font-size:36px;font-weight:600;letter-spacing:-.01em}
-.gave-kort .g-fra{font-size:21px;margin-top:3px}
+.gave-kort .g-under{font-size:21px;margin-top:3px}
 .gave-kort .g-ny{font-family:'Source Sans 3',system-ui,sans-serif;font-size:16px;line-height:1.4;color:#4A5A5E;margin-top:12px}
 .gave-kort button{margin-top:16px;border:0;border-radius:999px;background:#C13B2A;color:#fff;font:600 17px/1 'Source Sans 3',system-ui,sans-serif;padding:15px 26px;cursor:pointer}
 .gave-kort button:hover{background:#A5301F}
@@ -74,11 +74,11 @@
   gave.className = 'gave';
   gave.setAttribute('role', 'dialog');
   gave.setAttribute('aria-modal', 'true');
-  gave.setAttribute('aria-label', T.til + ' ' + T.fra);
-  gave.innerHTML = `<canvas aria-hidden="true"></canvas><div class="gave-kort"><p class="g-til">${T.til}</p><p class="g-fra">${T.fra}</p><p class="g-ny">${T.ny}</p><button type="button">${T.knap}</button></div><div class="gave-tak"><p class="g-tak">${T.tak}</p><p class="g-hj">${T.hjalp}</p></div>`;
+  gave.setAttribute('aria-label', T.til + ': ' + T.ny);
+  gave.innerHTML = `<canvas aria-hidden="true"></canvas><div class="gave-kort"><p class="g-til">${T.til}</p><p class="g-under">${T.ny}</p><button type="button">${T.knap}</button></div><div class="gave-tak"><p class="g-tak">${T.tak}</p><p class="g-hj">${T.hjalp}</p></div>`;
   if (laas) {
     gave.classList.add('laast');
-    gave.querySelector('.g-ny').textContent = T.snart;
+    gave.querySelector('.g-under').insertAdjacentHTML('afterend', `<p class="g-ny">${T.snart}</p>`);
     gave.querySelector('.gave-kort button').outerHTML = `<div class="gave-ur" role="timer">${T.enhed.map(e => `<span><b>00</b>${e}</span>`).join('')}</div>`;
     gave.querySelector('.gave-tak').innerHTML = `<p class="g-tak">${T.faerge}</p><a href="https://lolland-ferry.teambooking.dk/new-booking?lang=da-DK">${T.book}</a>`;
   }
