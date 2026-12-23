@@ -97,6 +97,9 @@ for s in out['steder']:
     if s['id']=='skolen':
         b=next((b for b in out['bygninger'] if b.get('m',{}).get('sted')=='skolen'),None)
         if b: s['p']=[round(sum(q[0] for q in b['r'])/len(b['r']),1), round(sum(q[1] for q in b['r'])/len(b['r']),1)]
+# Sælstenen: stedsdatabasens nål står nord for byen. Lucas viste 23. dec 2026 på kortet, at den ligger ude i vandet vest for havnen.
+for s in out['steder']:
+    if s['id']=='saelstenen': s['p']=[-960.0,1530.0]
 mangler=[i for i in BRUGT if i not in [s['id'] for s in out['steder']]]
 if mangler: print('mangler i steder.json:',mangler,file=sys.stderr)
 json.dump(out,open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':'))
