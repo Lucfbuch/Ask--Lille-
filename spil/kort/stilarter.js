@@ -132,7 +132,7 @@ export function medAarstid(stil, navn) {
   const a = AARSTID[navn === 'jul' ? 'vinter' : navn]; if (!a) return stil;
   const dag = STILARTER.find(x => x.id === 5), erDag = stil.id === 5, del = c => [c >> 16 & 255, c >> 8 & 255, c & 255];
   const flyt = (ny, fraDag, fraStil) => { if (erDag || fraDag == null || fraStil == null) return ny; const n = del(ny), d = del(fraDag), t = del(fraStil), c = n.map((v, i) => v * Math.min(1, t[i] / Math.max(d[i], 24))), graa = (c[0] + c[1] + c[2]) / 3; return c.map(v => Math.max(0, Math.min(255, Math.round((v * 0.6 + graa * 0.4) * 0.82)))).reduce((x, v) => x << 8 | v, 0); }; // aldrig lysere end om dagen, og lidt gråere, så sneen ikke bliver lilla
-  const ud = { ...stil, farver: { ...stil.farver }, gloed: a.gloed, aebler: a.aebler };
+  const ud = { ...stil, farver: { ...stil.farver }, gloed: a.gloed, aebler: a.aebler, aarstid: navn === 'jul' ? 'vinter' : navn };
   for (const k in a.farver) { const ny = a.farver[k], d = dag.farver[k] ?? dag.farver.trae[0], t = stil.farver[k] ?? stil.farver.trae[0]; ud.farver[k] = Array.isArray(ny) ? ny.map((c, i) => flyt(c, d[i], t[i])) : flyt(ny, d, t); }
   if (erDag && a.dag) for (const k in a.dag) ud[k] = { ...stil[k], ...a.dag[k] };
   return ud;

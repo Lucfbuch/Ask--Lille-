@@ -118,6 +118,7 @@ function luk() {
   const r = ramme; if (!r) return; ramme = null; clearTimeout(r.ur); const s = r.sted, ny = (aebler[s.id] || 0) - r.foer;
   kort.pause(false); kort.laas(false); lyd.duk(false); r.classList.remove('vist'); krop.classList.remove('dykker'); setTimeout(() => r.remove(), 500);
   valgt = s; kort.flyvTil(s.p[0], s.p[1], s.afstand, s.vinkel, 1400); visPrik(s); visLinje();
+  if (aebler[s.id] && kort.spor) kort.spor(s.id);
   if (ny > 0) { lyd.aebler(aebler[s.id]); const t = $('.u-taeller'); t.classList.remove('ny'); void t.offsetWidth; t.classList.add('ny'); s.el_.classList.remove('ny'); void s.el_.offsetWidth; s.el_.classList.add('ny'); }
   if (antal() === MISSIONER.length && !certVist) setTimeout(visCert, 1700); else setTimeout(() => { if (!ramme && !lGaa.hidden) lGaa.focus({ preventScroll: true }); }, 100);
 }

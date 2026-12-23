@@ -5,21 +5,21 @@
   const { lav, B, clamp, lerp, glid, r, valg, rolig, sprog } = SpilFaelles;
   const T = {
     da: {
-      slut: ['Høsten er i gang', 'Godt høstet!', 'Flot høstet!', 'Hele marken er høstet!'], del: p => `Du høstede ${p} % af marken.`, hel: s => `Du høstede hele marken og havde ${s} sekunder tilovers.`, mere: ['Ved 60 % får du to æbler.', 'Ved 90 % får du tre æbler.'],
+      slut: ['Høsten er i gang', 'Godt høstet!', 'Flot høstet!', 'Hele marken er høstet!'], del: p => `Du fik ${p} % af kornet i hus, før regnen kom.`, hel: s => `Du fik hele marken i hus, ${s} sekunder før regnen.`, mere: ['Ved 60 % får du to æbler.', 'Ved 90 % får du tre æbler.'],
       klar: ['Peg med musen, hvor du vil hen.', 'Hold fingeren, hvor du vil hen.'], fuld: 'Tanken er fuld!', toemt: ['Så er der plads igen.', 'Godt læsset af!'], hare: 'En hare! Vi venter lidt.', fasan: 'En fasan! Den løber selv.',
-      halv: 'Halvdelen er høstet.', faerge: 'Mejetærskeren kom med færgen.', oer: 'Rundt og rundt. Jeg bliver helt ør!', snart: 'Der er ikke meget korn tilbage.',
+      halv: 'Halvdelen er høstet.', regn: 'Regnen trækker op! Fuld fart!', torden: 'Det tordner! Dyrene løber hjem.', nyvogn: 'Vognen er fuld. Den kører hjem med kornet.', nyher: 'Her er en tom vogn.', faerge: 'Mejetærskeren kom med færgen.', oer: 'Rundt og rundt. Jeg bliver helt ør!', snart: 'Der er ikke meget korn tilbage.',
       fakta: ['Her i Lolland Kommune regner det mindre end de fleste steder i landet, og solen skinner mere.', 'Askøs højeste punkt ligger kun 4 til 5 meter over havet.', 'Indtil 1868 gik havet næsten helt op til Askø Kirke. Engen, der ligger der i dag, var en vig.']
     },
     en: {
-      slut: ['The harvest has begun', 'Good harvest!', 'Great harvest!', 'The whole field is harvested!'], del: p => `You harvested ${p}% of the field.`, hel: s => `You harvested the whole field with ${s} seconds to spare.`, mere: ['At 60% you get two apples.', 'At 90% you get three apples.'],
+      slut: ['The harvest has begun', 'Good harvest!', 'Great harvest!', 'The whole field is harvested!'], del: p => `You got ${p}% of the wheat in before the rain came.`, hel: s => `You got the whole field in, ${s} seconds before the rain.`, mere: ['At 60% you get two apples.', 'At 90% you get three apples.'],
       klar: ['Point the mouse where you want to go.', 'Hold your finger where you want to go.'], fuld: 'The tank is full!', toemt: ['Room for more now.', 'Nicely unloaded!'], hare: 'A hare! We wait a moment.', fasan: 'A pheasant! Off it runs.',
-      halv: 'Half the field is done.', faerge: 'The combine came over on the ferry.', oer: 'Round and round. My head is spinning!', snart: 'Not much wheat left now.',
+      halv: 'Half the field is done.', regn: 'Rain is coming! Full speed!', torden: 'Thunder! The animals run home.', nyvogn: 'The trailer is full. Off it goes with the wheat.', nyher: 'Here is an empty trailer.', faerge: 'The combine came over on the ferry.', oer: 'Round and round. My head is spinning!', snart: 'Not much wheat left now.',
       fakta: ['Lolland is one of the municipalities in Denmark with the least rain, and it gets more sun than the country as a whole.', 'The highest point on Askø is only 4 to 5 metres above the sea.', 'Until 1868 the sea reached almost all the way up to Askø Church. The meadow there today used to be a cove.']
     },
     de: {
-      slut: ['Die Ernte hat begonnen', 'Gut geerntet!', 'Toll geerntet!', 'Das ganze Feld ist geerntet!'], del: p => `Du hast ${p} % vom Feld geerntet.`, hel: s => `Du hast das ganze Feld geerntet und hattest noch ${s} Sekunden übrig.`, mere: ['Bei 60 % gibt es zwei Äpfel.', 'Bei 90 % gibt es drei Äpfel.'],
+      slut: ['Die Ernte hat begonnen', 'Gut geerntet!', 'Toll geerntet!', 'Das ganze Feld ist geerntet!'], del: p => `Du hast ${p} % vom Korn eingebracht, bevor der Regen kam.`, hel: s => `Du hast das ganze Feld eingebracht, ${s} Sekunden vor dem Regen.`, mere: ['Bei 60 % gibt es zwei Äpfel.', 'Bei 90 % gibt es drei Äpfel.'],
       klar: ['Zeig mit der Maus, wohin du willst.', 'Halt den Finger dorthin, wo du hinwillst.'], fuld: 'Der Tank ist voll!', toemt: ['Jetzt ist wieder Platz.', 'Gut abgeladen!'], hare: 'Ein Hase! Wir warten kurz.', fasan: 'Ein Fasan! Er läuft von selbst weg.',
-      halv: 'Die Hälfte ist geerntet.', faerge: 'Der Mähdrescher kam mit der Fähre.', oer: 'Rundherum. Mir ist ganz schwindelig!', snart: 'Jetzt ist nicht mehr viel Korn übrig.',
+      halv: 'Die Hälfte ist geerntet.', regn: 'Der Regen kommt! Volle Fahrt!', torden: 'Es donnert! Die Tiere laufen nach Hause.', nyvogn: 'Der Wagen ist voll. Er fährt das Korn nach Hause.', nyher: 'Hier ist ein leerer Wagen.', faerge: 'Der Mähdrescher kam mit der Fähre.', oer: 'Rundherum. Mir ist ganz schwindelig!', snart: 'Jetzt ist nicht mehr viel Korn übrig.',
       fakta: ['In der Kommune Lolland regnet es weniger als fast überall in Dänemark, und die Sonne scheint mehr.', 'Der höchste Punkt von Askø liegt nur 4 bis 5 Meter über dem Meer.', 'Bis 1868 reichte das Meer fast bis an die Kirche von Askø. Die Wiese, die heute dort liegt, war eine Bucht.']
     }
   }, t = T[sprog] || T.da;
@@ -28,18 +28,18 @@
   const MELODI = { bpm: 108, mel: 'g4 . h4 d5 . h4 g4 . a4 . c5 e5 . c5 a4 . h4 . d5 g5 . d5 h4 . a4 h4 a4 f#4 d4 . - . g4 . h4 d5 . h4 g4 . c5 . e5 g5 . e5 c5 . d5 . h4 g4 a4 . f#4 . g4 . . . . . - .', bas: 'g2 . . d3 g2 . d3 . a2 . . e3 a2 . e3 . g2 . . d3 g2 . d3 . d3 . . a2 d3 . . . g2 . . d3 g2 . d3 . c3 . . g2 c3 . g2 . g2 . . d3 d3 . a2 . g2 . d3 . g2 . . .' };
 
   // ---------- Tal, der bestemmer, hvor svært det er
-  const TID = 120, TAU = Math.PI * 2, GRAD = Math.PI / 180, K = Math.sin(50 * GRAD), CZ = Math.cos(50 * GRAD); // kameraet ser 50 grader ned, som da billederne blev tegnet
-  const N = 78;        // marken er så mange skærebordsbredder i anden. Bestemmer mejetærskerens størrelse på skærmen
-  const FART = 1.3;    // skærebordsbredder i sekundet
+  const TID = 85, REGN = 30, TAU = Math.PI * 2, GRAD = Math.PI / 180, K = Math.sin(50 * GRAD), CZ = Math.cos(50 * GRAD); // kameraet ser 50 grader ned, som da billederne blev tegnet
+  const N = 56;        // marken er så mange skærebordsbredder i anden. Bestemmer mejetærskerens størrelse på skærmen
+  const FART = 1.5;    // skærebordsbredder i sekundet
   const DREJ = 2.5;    // radianer i sekundet
-  const TANK = .26;    // tanken rummer så stor en del af marken
+  const TANK = .34;    // tanken rummer så stor en del af marken
   const TO = 60, TRE = 90; // procent høstet til to og tre æbler (spilbiblen)
   const DYR = 4, DS = 1.7, TEX = 1.45, VS = 1.2, SNEGL = 6.8; // SNEGL: så langt ude til siden ender tømmesneglen (meter) // dyr i kornet, hvor meget større end virkeligheden dyrene og kornet tegnes
 
   let W, H, BH = 100, SH = 100, hz = 50, FY = 100, FW = 300, FH = 300, gw = 300, gh = 400, w = 48, u = 8, hh = 5, ux = 0, uy = 0;
   let kornT = null, kornS = null, halmC = null, dq = 1, kol = 0, rk = 0, celler = null, antal = 0, skaaret = 0;
   let m = null, dyr = [], stoev = [], draaber = [], peg = null, finger = false, taster = new Set();
-  let tid = TID, tank = 0, laesset = 0, fuld = false, fuldTid = 0, sidstPct = -1, sidstTal = 0, efter = 0, faktaNr = Math.floor(Math.random() * 3), sagt = {}, sidstSagt = -99, snur = 0, faerge = null, vognHop = 0, sporL = 0, klip = 0;
+  let tid = TID, tank = 0, laesset = 0, fuld = false, fuldTid = 0, sidstPct = -1, sidstTal = 0, efter = 0, faktaNr = Math.floor(Math.random() * 3), sagt = {}, sidstSagt = -99, snur = 0, faerge = null, vognHop = 0, sporL = 0, klip = 0, uvejr = 0, lyn = 0, vogn = { x: 0, fase: 'her', t: 0 }, vognBund = 0, banke = null;
   const S = lav({ start, trin, tegn, maal, forfra, melodi: MELODI }), elPoint = S.$('.spil-point b'), elTid = S.$('.spil-tid b');
   const pct = () => Math.min(100, Math.floor(skaaret / Math.max(1, antal) / .985 * 100));
   const visPct = () => { const p = pct(); if (p === sidstPct) return; sidstPct = p; elPoint.textContent = sprog === 'en' ? p + '%' : p + '\u00a0%'; };
@@ -111,7 +111,7 @@
   const staar = (x, y) => { const i = Math.floor(x / gw * kol), j = Math.floor(y / gh * rk); return i >= 0 && j >= 0 && i < kol && j < rk && !celler[j * kol + i]; };
 
   function nulstil() {
-    nytGitter(); bygKorn(); stoev = []; draaber = []; peg = null; finger = false; taster.clear(); tid = TID; tank = laesset = 0; fuld = false; fuldTid = 0; sidstPct = -1; sagt = {}; sidstSagt = -99; snur = 0; faerge = null; vognHop = 0; efter = 0; sidstTal = 0; klip = 0;
+    nytGitter(); bygKorn(); stoev = []; draaber = []; peg = null; finger = false; taster.clear(); tid = TID; tank = laesset = 0; fuld = false; fuldTid = 0; sidstPct = -1; sagt = {}; sidstSagt = -99; snur = 0; faerge = null; vognHop = 0; efter = 0; sidstTal = 0; klip = 0; uvejr = 0; lyn = 0; vogn = { x: 0, fase: 'her', t: 0 }; vognBund = 0; for (const g of [S.fig.a, S.fig.l]) g.haeld = 0;
     m = { x: ux + 1.55 * w, y: gh - .5 * w, a: -Math.PI / 2, v: 0, stop: 0, laes: null, auto: 0 };
     // dyrene sidder spredt i kornet, ikke lige ved vognen
     dyr = []; let fors = 0;
@@ -141,14 +141,19 @@
       if (m.auto) { const d = vinkel(m.autoA - m.a); if (Math.abs(d) < .05) m.auto = 0; else maalA = m.a + m.auto * Math.min(Math.abs(d), 1); }
     }
     if (m.stop > 0) { m.stop -= dt; k = 0; maalA = null; }
-    if (maalA !== null) { const d = vinkel(maalA - m.a), tr = clamp(d, -DREJ * dt, DREJ * dt); m.a = vinkel(m.a + tr); snur = snur * (1 - dt * .22) + tr; if (Math.abs(d) > 1.2) k *= .6; }
-    m.v = lerp(m.v, FART * w * k, Math.min(1, dt * (k ? 4 : 9)));
+    let sving = 0; if (maalA !== null) { const d = vinkel(maalA - m.a), tr = clamp(d, -DREJ * dt, DREJ * dt); m.a = vinkel(m.a + tr); snur = snur * (1 - dt * .22) + tr; sving = tr / Math.max(dt, .001); if (Math.abs(d) > 1.2) k *= .6; }
+    S.fig[foerer()].haeld = clamp(sving * .13, -.32, .32); // føreren læner sig i svinget
+    m.v = lerp(m.v, FART * (tid < REGN ? 1.22 : 1) * w * k, Math.min(1, dt * (k ? 4 : 9)));
     m.x = clamp(m.x + Math.cos(m.a) * m.v * dt, -.1 * w, gw + .1 * w); m.y = clamp(m.y + Math.sin(m.a) * m.v * dt, -.1 * w, gh + .22 * w);
     return tg;
   }
   function trin(dt) {
     if (S.tilstand === 'spil') {
       tid -= dt; const s = Math.max(0, Math.ceil(tid)); if (s !== sidstTal) { elTid.textContent = s; elTid.parentNode.classList.toggle('knap', s <= 10 && s > 0); if (s <= 5 && s > 0) S.lyd('tik'); sidstTal = s; }
+      uvejr = clamp((REGN - tid) / REGN, 0, 1) ** .8;
+      if (tid < REGN && !sagt.regn) { sagt.regn = 1; sig(t.regn, true, 3); S.fig[makker()].gys(.8); torden(.6); }
+      if (tid < 12 && !sagt.torden) { sagt.torden = 1; lyn = 1; torden(1); S.fig[foerer()].gys(.7); let loeb = 0; for (const d of dyr) if (d.tilstand === 'skjult') { d.tilstand = 'op'; d.t = 0; d.vx = 1; d.vy = r(-.35, .35); loeb++; } if (loeb) sig(t.torden, true, 2.8); }
+      if (vogn.fase !== 'her') { vogn.t += dt; if (vogn.fase === 'ud') { vogn.x = -((vogn.t / 2.4) ** 2) * (ux + 5 * w); if (vogn.t >= 2.4) { vogn.fase = 'ind'; vogn.t = 0; vognBund = laesset; } } else { vogn.x = (1 - glid(Math.min(1, vogn.t / 2.2))) * (W - ux + 5 * w); if (vogn.t >= 2.2) { vogn.fase = 'her'; vogn.x = 0; S.lyd('find'); sig(t.nyher); } } }
       if (m.laes) laes(dt); else {
         const tg = styr(dt), fx = Math.cos(m.a), fy = Math.sin(m.a);
         // høst
@@ -159,17 +164,17 @@
         }
         klip -= dt; if (fuld) { fuldTid += dt; if (fuldTid > 9) { fuldTid = 0; sig(t.fuld, true, 2.8); } }
         // dyr foran skærebordet: stands, og lad dem løbe
-        for (const d of dyr) { if (d.tilstand !== 'skjult') continue; const dx = d.x - m.x, dy = d.y - m.y, fr = dx * fx + dy * fy, si = -dx * fy + dy * fx; if (fr > 1.2 * u && fr < 8.4 * u && Math.abs(si) < 4 * u) { d.tilstand = 'op'; d.t = 0; m.stop = 1.7; const v = Math.atan2(dy, dx) + (si >= 0 ? .55 : -.55); d.vx = Math.cos(v); d.vy = Math.sin(v); S.lyd('kast'); if (!sagt[d.slags]) { sagt[d.slags] = 1; sig(t[d.slags], true, 2.6); } } }
+        for (const d of dyr) { if (d.tilstand !== 'skjult') continue; const dx = d.x - m.x, dy = d.y - m.y, fr = dx * fx + dy * fy, si = -dx * fy + dy * fx; if (fr > 1.2 * u && fr < 8.4 * u && Math.abs(si) < 4 * u) { d.tilstand = 'op'; d.t = 0; m.stop = 1.7; S.fig[foerer()].gys(.6); const v = Math.atan2(dy, dx) + (si >= 0 ? .55 : -.55); d.vx = Math.cos(v); d.vy = Math.sin(v); S.lyd('kast'); if (!sagt[d.slags]) { sagt[d.slags] = 1; sig(t[d.slags], true, 2.6); } } }
         // læs af: tanken er fuld, og man styrer selv derhen, eller man peger på vognen
         const du = Math.hypot(m.x - ux, m.y - uy);
-        if (tank > .02 && m.stop <= 0 && ((fuld && tg && du < 1.7 * w) || (tank > TANK * .15 && tg && !tg.tast && tg.y > gh + .12 * w && Math.abs(tg.x - ux) < 1.6 * w && du < 1.3 * w))) m.laes = { fase: 'ind', t: 0, x: m.x, y: m.y, a: m.a, da: vinkel(Math.PI - m.a) };
+        if (vogn.fase === 'her' && tank > .02 && m.stop <= 0 && ((fuld && tg && du < 1.7 * w) || (tank > TANK * .15 && tg && !tg.tast && tg.y > gh + .12 * w && Math.abs(tg.x - ux) < 1.6 * w && du < 1.3 * w))) m.laes = { fase: 'ind', t: 0, x: m.x, y: m.y, a: m.a, da: vinkel(Math.PI - m.a) };
         if (Math.abs(snur) > 2.4 * TAU && !sagt.oer) { sagt.oer = 1; S.fig[foerer()].oer = 2.4; S.lyd('oer'); sig(t.oer, true, 2.6); }
       }
       const p = pct(); if (p >= 50 && !sagt.halv) { sagt.halv = 1; sig(t.halv); } if (p >= 88 && p < 100 && !sagt.snart) { sagt.snart = sig(t.snart) ? 1 : 0; }
       if (!faerge && TID - tid > 9) { faerge = { x: -.12 }; S.lyd('horn'); } if (faerge && faerge.x > .3 && !sagt.faerge) sagt.faerge = sig(t.faerge) ? 1 : 0;
-      if (p >= 100 || tid <= 0) { tid = Math.max(0, tid); S.tilstand = 'slutter'; efter = 1.4; S.lyd(p >= 100 ? 'stor' : 'slut'); S.fig.a.jubel(true, 1.4); S.fig.l.jubel(true, 1.4); }
+      if (p >= 100 || tid <= 0) { tid = Math.max(0, tid); S.tilstand = 'slutter'; efter = p >= 100 ? 1.4 : 2.3; if (p < 100) { uvejr = 1; lyn = 1; torden(1); } S.lyd(p >= 100 ? 'stor' : 'slut'); S.fig.a.jubel(true, 1.4); S.fig.l.jubel(true, 1.4); }
     } else if (S.tilstand === 'slutter') { m.v = lerp(m.v, 0, Math.min(1, dt * 6)); if ((efter -= dt) < 0) faerdig(); }
-    if (faerge) faerge.x += dt / 70;
+    if (faerge) faerge.x += dt / 70; lyn = Math.max(0, lyn - dt * 2.6);
     vognHop = Math.max(0, vognHop - dt * 3);
     for (const d of dyr) dyrTrin(d, dt); dyr = dyr.filter(d => d.tilstand !== 'vaek');
     for (const q of stoev) { q.t += dt / q.liv; q.x += q.vx * dt; q.y += q.vy * dt; } stoev = stoev.filter(q => q.t < 1);
@@ -198,9 +203,10 @@
     else if (l.fase === 'toem') {
       const k = Math.min(1, l.t / l.tid), nu = l.fra * (1 - k); laesset += tank - nu; tank = nu; vognHop = Math.max(vognHop, .35);
       if (!rolig && Math.random() < dt * 40) draaber.push({ x: r(-.5, .5), t: 0, liv: r(.3, .5) });
-      if (k >= 1) { tank = 0; fuld = false; m.laes = null; m.auto = 0; if (!finger) peg = null; S.lyd('find'); S.fig[foerer()].jubel(false, .7); S.fig[makker()].jubel(false, .7); if (!sagt.toemt) { sagt.toemt = 1; sig(t.toemt[0], true, 2); } else sig(valg(t.toemt)); }
+      if (k >= 1) { tank = 0; fuld = false; m.laes = null; m.auto = 0; if (!finger) peg = null; if (laesset - vognBund > TANK * 1.85 && tid > 12 && pct() < 97) { vogn.fase = 'ud'; vogn.t = 0; S.fig[makker()].vink = 2.4; S.tone(70, 0, .5, .08, 'triangle', 95); S.tone(95, .4, 1.4, .06, 'triangle', 120); sagt.toemt = 1; sig(t.nyvogn, true, 2.8); } S.lyd('find'); S.fig[foerer()].jubel(false, .7); S.fig[makker()].jubel(false, .7); if (!sagt.toemt) { sagt.toemt = 1; sig(t.toemt[0], true, 2); } else sig(valg(t.toemt)); }
     }
   }
+  const torden = v => { S.tone(95, 0, .35, .12 * v, 'triangle', 50); S.tone(62, .12, 1.2, .14 * v, 'triangle', 36); S.tone(48, .5, 1.4, .1 * v, 'sine', 30); };
   function faerdig() {
     const p = pct(), ae = p >= TRE ? 3 : p >= TO ? 2 : 1, hel = p >= 100;
     S.slut(t.slut[hel ? 3 : ae - 1], hel ? t.hel(Math.round(tid)) : t.del(p) + (ae < 3 ? ' ' + t.mere[ae - 1] : ''), t.fakta[faktaNr % 3], { aebler: ae, kilde: KILDER[faktaNr % 3] }); faktaNr++;
@@ -223,9 +229,9 @@
     const n = foerer(); if (n) { const [gx, gy] = paa(2.1, 0, 2.7); S.fig[n].tegn(c, gx, gy + ryst, 2.15 * u / 644); }
   }
   function tegnVogn(c) {
-    const vx = sx(ux), vy = sy(uy + SNEGL * u), f = 13.4 * u / 620 * VS, x0 = vx - (1.9 * u + 6.7 * u) * VS, y0 = vy - (.963 * u) * VS - 150 * f - (rolig ? 0 : Math.sin(vognHop * 9) * vognHop * u * .12);
+    const vx = sx(ux) + vogn.x, vy = sy(uy + SNEGL * u), f = 13.4 * u / 620 * VS, x0 = vx - (1.9 * u + 6.7 * u) * VS, y0 = vy - (.963 * u) * VS - 150 * f - (rolig ? 0 : Math.sin(vognHop * 9) * vognHop * u * .12);
     c.drawImage(B.vogn, x0, y0, 620 * f, 300 * f);
-    const trin = laesset <= .004 ? 0 : clamp(Math.ceil(laesset / .985 * 4 - .15), 1, 4); if (trin) c.drawImage(B.vognkorn, 0, (trin - 1) * 120, 280, 120, x0 + 260 * f, y0 + 56 * f, 280 * f, 120 * f);
+    const paa = laesset - vognBund, trin = paa <= .004 ? 0 : clamp(Math.ceil(paa / (TANK * 2) * 4 - .15), 1, 4); if (trin) c.drawImage(B.vognkorn, 0, (trin - 1) * 120, 280, 120, x0 + 260 * f, y0 + 56 * f, 280 * f, 120 * f);
     if (m.laes && m.laes.fase === 'toem') { // kornet løber fra sneglen ned i vognen
       const tx = sx(m.x - .9 * u), ty = sy(m.y + SNEGL * u) - 3.65 * u * CZ, by = sy(m.y + SNEGL * u) - 1.7 * u * CZ;
       const g = c.createLinearGradient(0, ty, 0, by); g.addColorStop(0, '#f2cd6a'); g.addColorStop(1, '#dca83a'); c.strokeStyle = g; c.lineCap = 'round'; c.lineWidth = .42 * u; c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx + Math.sin(S.ur * 30) * .05 * u, by); c.stroke();
@@ -249,7 +255,7 @@
     if (!kornT) return;
     c.drawImage(halmC, 0, FY, FW, FH); c.drawImage(kornS, 0, FY, FW, FH); c.drawImage(kornT, 0, FY - hh, FW, FH);
     // her læsser man af: en ring på jorden, og små pile, når tanken er fuld
-    if (S.tilstand === 'spil' && !m.laes && (fuld || tank > TANK * .5)) {
+    if (S.tilstand === 'spil' && !m.laes && vogn.fase === 'her' && (fuld || tank > TANK * .5)) {
       const x = sx(ux), y = sy(uy), p = rolig ? .5 : (S.ur * 1.2) % 1; c.lineWidth = fuld ? 3 : 2;
       for (const k of fuld ? [p, (p + .5) % 1] : [.6]) { c.strokeStyle = `rgba(251,248,241,${(fuld ? .95 : .5) * (1 - k)})`; c.beginPath(); c.ellipse(x, y, w * (.45 + k * .5), w * (.45 + k * .5) * K, 0, 0, 7); c.stroke(); }
       if (fuld) { const dx = x - sx(m.x), dy = y - sy(m.y), l = Math.hypot(dx, dy); if (l > 2.2 * w) { const a = Math.atan2(dy, dx), n = Math.min(4, Math.floor((l - 1.6 * w) / (.55 * w))); for (let i = 0; i < n; i++) { const d = 1.15 * w + (i + (rolig ? 0 : (S.ur * 1.6) % 1)) * .55 * w, px = sx(m.x) + Math.cos(a) * d, py = sy(m.y) + Math.sin(a) * d; c.save(); c.translate(px, py); c.rotate(a); c.globalAlpha = .9 - i * .12; c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = Math.max(4, .11 * w); c.strokeStyle = 'rgba(33,53,43,.55)'; c.beginPath(); c.moveTo(-.1 * w, -.13 * w); c.lineTo(.04 * w, 0); c.lineTo(-.1 * w, .13 * w); c.stroke(); c.lineWidth = Math.max(2.4, .065 * w); c.strokeStyle = '#FBF8F1'; c.stroke(); c.restore(); } } }
@@ -260,7 +266,26 @@
     for (const q of stoev) { c.fillStyle = `rgba(250,236,186,${.5 * (1 - q.t)})`; c.beginPath(); c.arc(q.x, q.y, (.25 + q.t * .5) * u * q.s, 0, 7); c.fill(); }
     // hvor musen peger hen
     if (peg && peg.mus && S.tilstand === 'spil' && !m.laes) { c.strokeStyle = 'rgba(251,248,241,.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(sx(peg.x), sy(peg.y), .2 * w, .2 * w * K, 0, 0, 7); c.stroke(); }
+    vejr(c);
     for (const n of ['a', 'l']) if (n !== foerer()) { const p = plads(n); S.fig[n].tegn(c, ...p); }
+  }
+  // Regnen trækker ind fra venstre: mørke skyer over himlen, en skygge hen over marken og regn bag fronten. Når tiden er gået, regner det overalt
+  function vejr(c) {
+    if (uvejr <= 0 && lyn <= 0) return;
+    const front = (-.25 + 1.5 * uvejr) * W, q = tilf(23), tt = rolig ? 0 : S.ur;
+    if (!banke || banke.n !== W + '/' + BH) { // skybanken tegnes én gang: tæt og mørk bagtil, løse totter forrest
+      const bw = Math.ceil(W * 1.6), bh = Math.ceil(hz * 1.08), l = document.createElement('canvas'), g = l.getContext('2d'); l.width = bw; l.height = bh; banke = l; banke.n = W + '/' + BH;
+      const tot = (x, y, b, f, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, b); gr.addColorStop(0, `rgba(${f},${a})`); gr.addColorStop(.55, `rgba(${f},${a * .7})`); gr.addColorStop(1, `rgba(${f},0)`); g.fillStyle = gr; g.fillRect(x - b, y - b, b * 2, b * 2); };
+      const gr = g.createLinearGradient(0, 0, bw, 0); gr.addColorStop(0, 'rgba(56,66,90,.95)'); gr.addColorStop(.62, 'rgba(64,74,98,.9)'); gr.addColorStop(.86, 'rgba(60,70,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, bw, bh);
+      for (let i = 0; i < 90; i++) { const dyb = q() ** 1.5, x = bw * (1 - dyb * .5) - bh * .3, b = bh * (.22 + q() * .3) * (.6 + dyb * 1.2); tot(x, bh * (.05 + q() * (.3 + dyb)), b, '70,80,104', .78); if (i % 3 === 0) tot(x + b * .2, bh * (.02 + q() * .25), b * .6, '132,142,164', .3); }
+      const ned = g.createLinearGradient(0, bh * .6, 0, bh); ned.addColorStop(0, 'rgba(0,0,0,0)'); ned.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = ned; g.fillRect(0, bh * .6, bw, bh * .4);
+    }
+    c.drawImage(banke, Math.round(front - banke.width + hz * .3 + Math.sin(tt * .3) * 4), 0);
+    c.fillStyle = `rgba(28,38,62,${(.3 * uvejr).toFixed(3)})`; c.fillRect(0, 0, W, H);
+    if (front > 0) { const g = c.createLinearGradient(front - W * .45, 0, front, 0); g.addColorStop(0, 'rgba(18,28,50,.24)'); g.addColorStop(1, 'rgba(18,28,50,0)'); c.fillStyle = g; c.fillRect(0, 0, front, H); }
+    const n = Math.round(W / 8 * Math.min(1, uvejr * 1.6)); c.strokeStyle = 'rgba(214,228,246,.55)'; c.lineWidth = Math.max(1.3, W / 900); c.lineCap = 'butt'; c.beginPath();
+    for (let i = 0; i < n; i++) { const x = ((i * 97.3 + tt * 70) % (W + 80)) - 40; if (x > front) continue; const y = ((i * 53.7 + tt * (540 + (i % 5) * 70)) % (H + 40)) - 20; c.moveTo(x, y); c.lineTo(x - 5, y + 17); } c.stroke();
+    if (lyn > 0 && !rolig) { c.fillStyle = `rgba(255,255,255,${(.5 * lyn * lyn).toFixed(3)})`; c.fillRect(0, 0, W, H); }
   }
 
   // ---------- Styring: finger, mus og taster

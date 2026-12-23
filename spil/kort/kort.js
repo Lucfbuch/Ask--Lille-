@@ -395,6 +395,20 @@ function byg(stil) {
     const enge = data.arealer.filter(a => a.c === 'meadow' && areal(a.r) > 6000).map(a => { const k = kasse(a.r); return { a, k, d: Math.hypot((k[0] + k[1]) / 2 - 265, (k[2] + k[3]) / 2 + 34) }; }).sort((p, q) => p.d - q.d)[0];
     if (enge) for (let i = 0, n = 0; i < 200 && n < 6; i++) { const k = enge.k, x = k[0] + r5() * (k[1] - k[0]), z = k[2] + r5() * (k[3] - k[2]); if (!iPolygon(x, z, enge.a.r) || levende.dyr.some(d => Math.hypot(d.userData.x - x, d.userData.z - z) < 16)) continue; billede(heste[n % 3], x, z, 8.5, 1); n++; } }
 
+  // Spor efter missionerne. Gælder kun denne omgang, intet gemmes. Når Høsten er klaret, er marken ved Lindholm-siden stubmark med halmballer.
+  { const p = (data.steder.find(q => q.id === 'marken-lindholm-siden') || {}).p, marker = data.arealer.filter(a => a.c === 'farmland');
+    const mark = p && (marker.find(a => iPolygon(p[0], p[1], a.r)) || marker.map(a => { const k = kasse(a.r); return { a, d: Math.hypot((k[0] + k[1]) / 2 - p[0], (k[2] + k[3]) / 2 - p[1]) }; }).sort((x, y) => x.d - y.d).map(x => x.a)[0]);
+    levende.spor = { hoest() {
+      if (!mark || levende.baller) return; const r6 = tilfaeldig(31), k = kasse(mark.r), R = 3.9, steder = [];
+      for (let i = 0; i < 600 && steder.length < 16; i++) { const x = k[0] + r6() * (k[1] - k[0]), z = k[2] + r6() * (k[3] - k[2]); if (Math.hypot(x - p[0], z - p[1]) > 210 || Math.hypot(x - p[0], z - p[1]) < 14 || !iPolygon(x, z, mark.r) || [[12, 0], [-12, 0], [0, 12], [0, -12]].some(q => !iPolygon(x + q[0], z + q[1], mark.r) || !paaLand(x + q[0], z + q[1])) || steder.some(b => Math.hypot(b[0] - x, b[1] - z) < 26)) continue; steder.push([x, z, r6() * 3.14]); }
+      const vinter = S.aarstid === 'vinter';
+      const stub = new THREE.Mesh(flade(mark.r, 1.0), mat({ color: 0xdcc27a, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); stub.renderOrder = -1; scene.add(stub);
+      const geo = new THREE.CylinderGeometry(R, R, R * 1.45, 18); geo.rotateZ(Math.PI / 2);
+      const net = new THREE.InstancedMesh(geo, mat({ color: 0xe0c26a }), steder.length), d = new THREE.Object3D(); net.castShadow = true; net.receiveShadow = true; scene.add(net); levende.baller = net;
+      const saet = v => { steder.forEach((b, i) => { const s = Math.max(0.001, Math.min(1, v * 1.6 - i / steder.length * 0.6)), hop = 1 + Math.sin(Math.min(1, s) * Math.PI) * 0.25; d.position.set(b[0], 1 + R * s * hop, b[1]); d.rotation.set(0, b[2], 0); d.scale.setScalar(s * hop); d.updateMatrix(); net.setMatrixAt(i, d.matrix); }); net.instanceMatrix.needsUpdate = true; stub.material.opacity = (vinter ? 0.25 : 0.5) * Math.min(1, v * 1.5); };
+      if (frosset || matchMedia('(prefers-reduced-motion: reduce)').matches) return saet(1); saet(0); const t0 = performance.now(), trin = () => { const v = Math.min(1, (performance.now() - t0 - 700) / 1300); saet(Math.max(0, v)); if (v < 1 && levende.baller === net) requestAnimationFrame(trin); }; requestAnimationFrame(trin);
+    } }; }
+
   // skyer: nogle få lave over øerne og et lag højt oppe, som turen ned går igennem
   const skyKort = [T.skyBillede(1), T.skyBillede(2), T.skyBillede(3)], skyer = new THREE.Group(); scene.add(skyer); levende.skyer = [];
   for (let i = 0; i < S.skyer; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: skyKort[i % 3], color: F.sky, transparent: true, opacity: S.aften ? 0.5 : 0.9, depthWrite: false, fog: false })); const b = 330 + rnd() * 260; sp.scale.set(b, b * 0.6, 1); sp.position.set(-3000 + rnd() * 6000, 300 + rnd() * 130, -2300 + rnd() * 3400); sp.layers.set(1); skyer.add(sp); levende.skyer.push(sp); }
@@ -505,6 +519,7 @@ export const kort = {
   get afstand() { return kamera.position.distanceTo(styr.target); },
   get flyttet() { return !tur && !flyv && kamera.position.distanceTo(slut.pos) > slut.afstand * 0.06; },
   laas(til) { styr.enabled = !til && !tur; },
+  spor(id) { const f = levende.spor && levende.spor[id]; if (f) f(); }, // missionen har sat et spor på kortet
 };
 
 // Til afprøvning: stop uret og tegn et bestemt øjeblik (u = hvor langt turen ned er, 0-1; null = fremme).
