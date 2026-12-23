@@ -138,6 +138,9 @@ export function medAarstid(stil, navn) {
   return ud;
 }
 
+// Hulen ligger så mange meter fra plantagens æble (x mod øst, z mod syd). Bruges af både prikken og huset på kortet.
+export const HULE = [107, 11];
+
 // Steder, der får en prik på kortet (id fra steder.json) og et kort navn.
 export const PRIKKER = [
   ['havnen', 'Havnen'], ['kirken', 'Kirken'], ['koebmanden', 'Købmanden'], ['skolen', 'Skolen'],

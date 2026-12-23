@@ -2,7 +2,7 @@
 // Startskærm, turen ned, stederne på kortet, linjen nederst, missionerne i en ramme oven på kortet, æblerne og certifikatet.
 // Selve kortet står i kort.js, lyden i lyd.js. Tekster, steder og missioner kommer fra siden (spil/byg.py skriver dem i #u-data).
 // Intet bliver gemt på enheden: figur, lyd og æbler huskes kun, så længe siden er åben.
-import { aarstidNu } from './stilarter.js';
+import { aarstidNu, HULE } from './stilarter.js';
 import { lyd } from './lyd.js';
 import data from './data.json';
 
@@ -21,8 +21,12 @@ const aarstid = ['vinter', 'foraar', 'sommer', 'efteraar', 'jul'].includes(q.get
 const AEBLE = '<svg viewBox="0 0 20 22" aria-hidden="true"><path class="blad" d="M11.4 4.3C12.9 1.5 15.9.8 18.3 1.5 17.3 4 14.5 5.4 11.4 4.3Z"/><path class="krop" d="M10 7.2C8.2 5.8 5.6 5.6 3.6 7 1.2 8.7.6 12 1.6 15.2 2.6 18.4 5 21 7.4 21c1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c2.4 0 4.8-2.6 5.8-5.8 1-3.2.4-6.5-2-8.2-2-1.4-4.6-1.2-6.4.2Z"/></svg>';
 
 let kort = null, hvem = null, lydTil = true, valgt = null, ramme = null, fremme = false, certVist = false;
-const aebler = {}, STEDER = D.steder, MISSIONER = STEDER.filter(s => s.fil);
+const aebler = {}, STEDER = D.steder, MISSIONER = STEDER.filter(s => s.fil && !s.hule);
 const antal = () => MISSIONER.filter(s => aebler[s.id]).length, sum = () => MISSIONER.reduce((a, s) => a + (aebler[s.id] || 0), 0);
+// Hulen: æblerne kan bruges på tøj og ting. Kortet husker, hvad der er brugt og købt, så længe siden er åben. Intet gemmes.
+let brugt = 0, toej = ''; const koebt = [], penge = () => Math.max(0, sum() - brugt);
+const STORE = STEDER.filter(s => s.fil), HULEN = STEDER.find(s => s.hule); // æblerne og hulen: de store mærker
+const HUS = '<svg viewBox="0 0 22 22" aria-hidden="true"><path class="hoej" d="M1.5 19.5C1.5 10.5 5.8 4 11 4s9.5 6.5 9.5 15.500Z"/><circle class="doer" cx="11" cy="14.6" r="4.3"/><circle class="knop" cx="13.2" cy="14.9" r=".8"/></svg>';
 
 // ---------- lydknappen ----------
 const lydKnap = $('.u-lyd');
@@ -32,9 +36,9 @@ lydKnap.addEventListener('click', () => { lydTil = !lydTil; visLyd(); lyd.saet(l
 // ---------- prikkerne på kortet ----------
 // Steder med en mission er et æble. De andre er en lille prik. Ligger to æbler for tæt til en finger, står de som ét med et tal, og et tryk flyver tættere på.
 for (const s of STEDER) {
-  const sted = kortSted(s.sted); s.p = sted || [0, 0]; s.hoejde = 16;
-  const k = s.el_ = el('button', 'prik' + (s.fil ? ' mission' : '')); k.type = 'button';
-  k.innerHTML = (s.fil ? AEBLE + '<i class="pips"><b></b><b></b><b></b></i>' : '<i class="rund"></i>') + '<span></span>'; k.lastChild.textContent = s.navn;
+  const sted = s.hule ? (q => q && [q[0] + HULE[0], q[1] + HULE[1]])(kortSted('lilleoe-plantagerne')) : kortSted(s.sted); s.p = sted || [0, 0]; s.hoejde = s.hule ? 22 : 16;
+  const k = s.el_ = el('button', 'prik' + (s.hule ? ' hule' : s.fil ? ' mission' : '')); k.type = 'button';
+  k.innerHTML = (s.hule ? HUS : s.fil ? AEBLE + '<i class="pips"><b></b><b></b><b></b></i>' : '<i class="rund"></i>') + '<span></span>'; k.lastChild.textContent = s.navn;
   k.addEventListener('click', () => vaelg(s)); prikLag.append(k);
 }
 function kortSted(id) { const s = data.steder.find(x => x.id === id); return s ? s.p : null; }
@@ -47,7 +51,7 @@ function flyt() {
   if (!fremme) return;
   for (const s of STEDER) { kort.paaSkaerm(s.p[0], s.hoejde, s.p[1], P, s.sted); s.x = P.x; s.y = P.y; s.syn = P.synlig; s.i = null; }
   // På det flade billede kan man ikke flyve tættere på, så æbler, der ligger oven i hinanden, skubbes lidt fra hinanden i stedet for at blive til ét.
-  if (kort.flad) for (let i = 0; i < 6; i++) for (const a of MISSIONER) for (const b of MISSIONER) { if (a === b) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; if (d < 44) { const k = (44 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; } }
+  if (kort.flad) for (let i = 0; i < 6; i++) for (const a of STORE) for (const b of STORE) { if (a === b) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1; if (d < 44) { const k = (44 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; } }
   let n = 0; const taet = kort.flad ? 0 : krop.classList.contains('grov') ? 46 : 38, optaget = [];
   for (const s of MISSIONER) {
     if (!s.syn || s.i) continue;
@@ -59,6 +63,8 @@ function flyt() {
     k.el.hidden = false; k.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; optaget.push({ x, y });
   }
   for (let i = n; i < klynger.length; i++) klynger[i].el.hidden = true;
+  // Hulen bliver aldrig en del af en klynge. Ligger den for tæt på et æble, rykkes den lidt til siden.
+  if (HULEN && HULEN.syn) { if (!kort.flad) for (let i = 0; i < 3; i++) for (const o of optaget) { const dx = HULEN.x - o.x, dy = HULEN.y - o.y, d = Math.hypot(dx, dy); if (d < 40) { const k = d > 1 ? 40 / d : 0; HULEN.x = o.x + (k ? dx * k : 40); HULEN.y = o.y + dy * k; } } optaget.push(HULEN); }
   for (const s of STEDER) {
     let vis = s.syn && !s.i;
     if (vis && !s.fil && s !== valgt) { vis = optaget.every(o => Math.hypot(o.x - s.x, o.y - s.y) > 30); if (vis) optaget.push(s); }
@@ -88,6 +94,8 @@ function visLinje() {
   if (!valgt) {
     if (n === MISSIONER.length) { lTekst.textContent = T.alle; lGaa.hidden = false; lGaa.textContent = T.cert; lGaa.onclick = visCert; }
     else lTekst.textContent = n ? fyld(T.status, n) : T.tryk;
+  } else if (valgt.hule) {
+    lTekst.textContent = valgt.tekst; lGaa.hidden = false; lGaa.textContent = T.gaaInd; const s = valgt; lGaa.onclick = () => aabn(s);
   } else if (valgt.fil) {
     const a = aebler[valgt.id] || 0; lTekst.textContent = valgt.tekst; lGaa.hidden = false; lGaa.textContent = a ? T.igen : T.start; const s = valgt; lGaa.onclick = () => aabn(s);
     if (a) { lAebler.hidden = false; lAebler.setAttribute('aria-label', fyld(T.afTre, a)); for (let i = 0; i < 3; i++) { const b = el('span', i < a ? '' : 'tom'); b.innerHTML = AEBLE; lAebler.append(b); } }
@@ -96,7 +104,7 @@ function visLinje() {
     if (valgt.kilde) { const k = el('span', 'u-kildelink', T.kilde + ': '), a = el('a', '', valgt.kilde[0]); a.href = valgt.kilde[1]; a.target = '_blank'; a.rel = 'noopener'; k.append(a); lTekst.append(k); }
   }
   lHele.hidden = !valgt && !erUde;
-  const t = $('.u-taeller'); t.querySelector('b').textContent = sum(); t.setAttribute('aria-label', fyld(T.aebler, sum()));
+  const t = $('.u-taeller'); t.querySelector('b').textContent = penge(); t.setAttribute('aria-label', fyld(T.aebler, penge()));
 }
 lHele.addEventListener('click', hele);
 addEventListener('keydown', e => { if (e.key === 'Escape' && fremme && !ramme && !document.querySelector('.cert') && (valgt || erUde)) hele(); });
@@ -105,7 +113,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && fremme && !ramme &&
 // Missionen åbner i en ramme, der dækker hele skærmen, mens kameraet dykker ned mod stedet. Kortet holder pause, til den lukker igen.
 function aabn(s) {
   if (ramme || !fremme) return; lyd.klik();
-  const r = ramme = el('iframe', 'u-ramme'); r.allow = 'autoplay'; r.title = s.navn; r.src = `${s.fil}.html?univers&hvem=${hvem}&lyd=${lydTil ? 1 : 0}`;
+  const r = ramme = el('iframe', 'u-ramme'); r.allow = 'autoplay'; r.title = s.navn; r.src = `${s.fil}.html?univers&hvem=${hvem}&lyd=${lydTil ? 1 : 0}` + (toej ? '&toej=' + toej : '') + (s.hule ? `&ae=${penge()}&har=${koebt.join(',')}` : '');
   r.sted = s; r.foer = aebler[s.id] || 0; krop.classList.add('dykker'); krop.append(r); kort.laas(true);
   kort.flyvTil(s.p[0], s.p[1], s.afstand * 0.42, s.vinkel + 6, rolig ? 1 : 900, () => { r.dyk = true; visRamme(r); });
   r.ur = setTimeout(() => { r.klar = true; visRamme(r); }, 7000); // vis den alligevel, hvis missionen ikke melder sig
@@ -127,6 +135,10 @@ addEventListener('message', e => {
   const d = e.data;
   if (d.type === 'klar') { ramme.klar = true; visRamme(ramme); }
   if (d.type === 'resultat' && d.mission === ramme.sted.id) aebler[d.mission] = Math.max(aebler[d.mission] || 0, Math.max(1, Math.min(3, d.aebler | 0)));
+  if (ramme.sted.hule && d.mission === 'hule') { // køb og tøjskift i hulen
+    if (d.type === 'koeb' && /^[a-z]{2,12}$/.test(d.ting) && !koebt.includes(d.ting)) { const pris = Math.max(0, Math.min(9, d.pris | 0)); if (pris <= penge()) { brugt += pris; koebt.push(d.ting); visLinje(); } }
+    if (d.type === 'toej') toej = /^[a-z]{2,12}$/.test(d.toej) ? d.toej : '';
+  }
   if (d.type === 'lyd') { lydTil = !!d.til; visLyd(); lyd.saet(lydTil); }
   if (d.type === 'luk') luk();
 });

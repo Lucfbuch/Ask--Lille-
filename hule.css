@@ -1,0 +1,6 @@
+/* Hulen: Askør og Lilleørs hjem under æbletræerne. Resten af udseendet kommer fra spil.css og aeblespil.css. */
+.spil-hule{background:#3a2418}
+.spil-hule canvas{touch-action:none}
+/* Listen med alt, man kan købe, er til tastatur og skærmlæser. Den ses ikke; billedet viser, hvad der er valgt. */
+.hule-liste{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);list-style:none}
+.hule-liste button{font:inherit}

@@ -9,7 +9,8 @@ const SpilFaelles = (() => {
 
   // ---------- Askør og Lilleør fra livet og op
   // Tøj til en mission: krop og arme malet om (kilde: project-files spilunivers/kilde/toej/). Aldrig hat eller hjelm: de beholder æblet på hovedet (Lucas, 23. dec 2026). Missionen henter 'toej/askoer-<navn>' og 'toej/lilleoer-<navn>' og sætter S.fig.a.toej = S.fig.l.toej = '<navn>'.
-  const TOEJ = { brand: {"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"skulder":["#34405c","#1c2334"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"skulder":["#34405c","#1c2334"]}} };
+  const V_TOEJ = 2; // tæl op, når billederne i images/spil/toej/ ændres
+  const TOEJ = {"brand":{"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"skulder":["#34405c","#1c2334"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"skulder":["#34405c","#1c2334"]}},"regn":{"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"skulder":["#dca71e","#b87f0f"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"skulder":["#dca71e","#b87f0f"]}},"kaptajn":{"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"skulder":["#202a4d","#111830"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"skulder":["#202a4d","#111830"]}},"nisse":{"a":{"krop":[0,0,410,422,184,500],"arm":[414,0,168,464,540,526],"vink":[586,0,258,316,-2,456],"skulder":["#ac1f1e","#7e1214"]},"l":{"krop":[0,0,384,380,132,464],"arm":[388,0,186,412,438,510],"vink":[578,0,216,314,460,392],"skulder":["#ac1f1e","#7e1214"]}}};
   const fjeder = (o, n, maal, stiv, daemp, dt) => { const v = n + 'v'; o[v] = (o[v] || 0) + ((maal - o[n]) * stiv - (o[v] || 0) * daemp) * dt; o[n] += o[v] * dt; };
   const formOeje = p => { const q = new Path2D(), n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; q.moveTo(...m(p[n - 1], p[0])); for (let i = 0; i < n; i++) q.quadraticCurveTo(...p[i], ...m(p[i], p[(i + 1) % n])); return q; };
   for (const R of Object.values(RIG)) { R.form = R.ojne.map(formOeje); R.ramme = R.ojne.map(p => { const x = p.map(q => q[0]), y = p.map(q => q[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }); }
@@ -129,6 +130,7 @@ const SpilFaelles = (() => {
     $('.spil-pauseknap').onclick = () => S.saetPause(true); const lydVis = () => { lydK.setAttribute('aria-pressed', stille); lydK.setAttribute('aria-label', t[stille ? 0 : 1]); }; if (!Mission.lyd) { stille = true; lydVis(); }
     lydK.onclick = () => { stille = !stille; lydVis(); Mission.send('lyd', { til: !stille }); };
     ler.addEventListener('contextmenu', e => e.preventDefault());
+    addEventListener('pointerdown', () => { if (ac && ac.state === 'suspended') ac.resume(); }, true); // en side, der starter af sig selv (hulen), får først lyd ved det første tryk
     addEventListener('keydown', e => { if (S.tilstand === 'spil' && !e.metaKey && !e.ctrlKey && (e.key === 'Escape' || e.key === 'p')) { S.saetPause(!S.pause); e.preventDefault(); } });
     addEventListener('blur', () => S.saetPause(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) S.saetPause(true); });
     S.punkt = e => { const b = boks.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
@@ -139,11 +141,14 @@ const SpilFaelles = (() => {
       S.ur += dt; if (bobTid > 0) { bobTid -= dt; if (bobTid <= 0) bob.hidden = true; else bobFlyt(); }
       S.fig.a.trin(dt); S.fig.l.trin(dt); sp.trin(dt); const c = ler.getContext('2d'); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.clearRect(0, 0, S.W, S.H); c.imageSmoothingQuality = 'medium'; sp.tegn(c);
     };
-    S.koer = navne => Promise.all([hent(['askoer', 'lilleoer']), hent(navne, boks.dataset.v || 1)]).then(() => { // data-v er v_billeder fra missionens .py
+    // Tøj købt i hulen følger med ind i missionen (kortet sender ?toej=<navn>). Kun den valgte figur har det på, og en mission med sit eget tøj går forud.
+    { const valgt = new URLSearchParams(location.search).get('toej'); if (Mission.til && TOEJ[valgt]) S.fig[Mission.hvem].toej = valgt; }
+    const toejArk = () => [...new Set([S.fig.a.toej, S.fig.l.toej].filter(n => TOEJ[n]))].flatMap(n => ['toej/askoer-' + n, 'toej/lilleoer-' + n]);
+    S.koer = navne => Promise.all([hent(['askoer', 'lilleoer']), hent(navne, boks.dataset.v || 1), hent(toejArk(), V_TOEJ)]).then(() => { // data-v er v_billeder fra missionens .py
       maal(); sp.forfra(); new ResizeObserver(() => { const b = boks.getBoundingClientRect(); if (Math.round(b.width) !== S.W || Math.round(b.height) !== S.H) maal(); }).observe(boks);
       new IntersectionObserver(e => { ses = e[0].isIntersecting; if (!ses) S.saetPause(true); }).observe(boks); boks.classList.add('klar'); Mission.klar(boks, S.start); sidst = performance.now(); requestAnimationFrame(loekke);
     }).catch(e => { console.error(e); boks.classList.add('fejl'); });
     return S;
   }
-  return { lav, figur, RIG, hent, B, clamp, lerp, glid, r, valg, rolig, sprog };
+  return { lav, figur, RIG, TOEJ, hent, B, clamp, lerp, glid, r, valg, rolig, sprog };
 })();

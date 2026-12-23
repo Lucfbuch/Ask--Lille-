@@ -286,6 +286,6 @@
   S.ler.addEventListener('pointerup', slip); S.ler.addEventListener('pointercancel', slip);
 
   window.__brand = { get s() { return { fase, bil, kryds, pletter, tid, graenser, aebler, maalet, plads: fase === 'sluk' ? plads() : null }; }, vaelg, pletSted };
-  S.fig.a.toej = S.fig.l.toej = 'brand'; // brandjakke og hjelm (spil-faelles.js, TOEJ)
-  S.koer(['brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur', 'toej/askoer-brand', 'toej/lilleoer-brand']);
+  S.fig.a.toej = S.fig.l.toej = 'brand'; // brandjakke (spil-faelles.js, TOEJ)
+  S.koer(['brandbil/by', 'brandbil/bil-oppe', 'brandbil/mark', 'brandbil/bil', 'brandbil/kanon', 'brandbil/halm', 'brandbil/skur']);
 })();

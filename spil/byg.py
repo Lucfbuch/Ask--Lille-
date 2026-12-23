@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 2, 1  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 6, 5, 6  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_FAELLES, V_NYE, V_SPILCSS = 7, 5, 6  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
 V_UNI, V_KORT = 1, 2  # univers.js og billederne univers*.webp på oversigten
 V_MISSION = 1  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
@@ -300,24 +300,24 @@ def byg_mission(sprog, navn, M):
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
 # Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
-V_KORTJS, V_KORTCSS = 2, 1  # universkort.js og univers.css
+V_KORTJS, V_KORTCSS = 3, 2  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
                ind='Flyv ned til Askø og Lilleø, og besøg de otte steder.', hvem='Hvem vil du være?', lydnote='Der er lyd på. Du kan slå den fra oppe i hjørnet.',
                lydFra='Slå lyden fra', lydTil='Slå lyden til', venter='Henter kortet', velkommen='Velkommen til Askø og Lilleø', tryk='Tryk på et æble på kortet.',
-               status='{n} af 8 steder besøgt', alle='Du har været alle otte steder.', cert='Se certifikatet', start='Start', igen='Prøv igen', hele='Hele kortet',
+               status='{n} af 8 steder besøgt', alle='Du har været alle otte steder.', cert='Se certifikatet', start='Start', igen='Prøv igen', hele='Hele kortet', gaaInd='Gå ind', hule='Hulen', huleTekst='Her bor Askør og Lilleør. Æblerne kan bruges på tøj og ting til hulen.',
                vidste='Vidste du?', kilde='Kilde', afTre='{n} af 3 æbler', aebler='{n} æbler', hjem='Til forsiden', kortdata='Kortdata', kortlabel='Kort over Askø og Lilleø',
                fejl='Kortet kunne ikke hentes. Prøv at åbne siden igen.', uden='Kortet skal bruge JavaScript.'),
     'en': dict(beskr='Fly down through the clouds to Askø and Lilleø, tap the places and help Askør and Lilleør with eight little missions.',
                ind='Fly down to Askø and Lilleø and visit the eight places.', hvem='Who do you want to be?', lydnote='The sound is on. You can turn it off up in the corner.',
                lydFra='Turn sound off', lydTil='Turn sound on', venter='Loading the map', velkommen='Welcome to Askø and Lilleø', tryk='Tap an apple on the map.',
-               status='{n} of 8 places visited', alle='You have been to all eight places.', cert='See the certificate', start='Start', igen='Try again', hele='The whole map',
+               status='{n} of 8 places visited', alle='You have been to all eight places.', cert='See the certificate', start='Start', igen='Try again', hele='The whole map', gaaInd='Go in', hule='The burrow', huleTekst='Askør and Lilleør live here. Spend your apples on clothes and things for the burrow.',
                vidste='Did you know?', kilde='Source', afTre='{n} of 3 apples', aebler='{n} apples', hjem='To the front page', kortdata='Map data', kortlabel='Map of Askø and Lilleø',
                fejl='The map could not be loaded. Try opening the page again.', uden='The map needs JavaScript.'),
     'de': dict(beskr='Flieg durch die Wolken hinunter nach Askø und Lilleø, tipp die Orte an und hilf Askør und Lilleør bei acht kleinen Missionen.',
                ind='Flieg hinunter nach Askø und Lilleø und besuch die acht Orte.', hvem='Wer möchtest du sein?', lydnote='Der Ton ist an. Oben in der Ecke kannst du ihn ausschalten.',
                lydFra='Ton ausschalten', lydTil='Ton einschalten', venter='Die Karte wird geladen', velkommen='Willkommen auf Askø und Lilleø', tryk='Tipp auf einen Apfel auf der Karte.',
-               status='{n} von 8 Orten besucht', alle='Du warst an allen acht Orten.', cert='Urkunde ansehen', start='Start', igen='Noch einmal', hele='Die ganze Karte',
+               status='{n} von 8 Orten besucht', alle='Du warst an allen acht Orten.', cert='Urkunde ansehen', start='Start', igen='Noch einmal', hele='Die ganze Karte', gaaInd='Hineingehen', hule='Die Höhle', huleTekst='Hier wohnen Askør und Lilleør. Gib deine Äpfel für Kleidung und Sachen für die Höhle aus.',
                vidste='Schon gewusst?', kilde='Quelle', afTre='{n} von 3 Äpfeln', aebler='{n} Äpfel', hjem='Zur Startseite', kortdata='Kartendaten', kortlabel='Karte von Askø und Lilleø',
                fejl='Die Karte konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', uden='Die Karte braucht JavaScript.'),
 }
@@ -373,6 +373,7 @@ def byg_kort(sprog):
     s = en(s, r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex">')
     fakta = maskot_fakta()[sprog]
     steder = [dict(id=m, fil=f, sted=st, afstand=a, vinkel=v, navn=n[i], tekst=tx[i]) for m, f, st, a, v, n, tx in KORT_MISSIONER]
+    steder.append(dict(id='hule', fil='hule', hule=True, sted='hule', afstand=240, vinkel=34, navn=t['hule'], tekst=t['huleTekst']))  # Askør og Lilleørs hjem: ikke en mission
     for st, a, v, n, nr in KORT_STEDER:
         d = dict(sted=st, afstand=a, vinkel=v, navn=n[i])
         if nr is not None:
