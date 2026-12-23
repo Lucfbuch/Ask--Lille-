@@ -2455,3 +2455,46 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 #start{scroll-margin-top:70px}
 @media(prefers-reduced-motion:no-preference){html:has(.lucas-mere){scroll-behavior:smooth}}
 @media(max-width:620px){.lucas-mere{display:none}}
+
+/* ===== Forsiden: Askør og Lilleør sidder på kortet "Æbler og Lilleø-vin" og peger på universet (dec 2026) =====
+   Kortet er her delt i to lag i .s6-o-hylde: billedet (.s6-o, klippet) og teksten ovenpå (ikke klippet), så figurerne kan række op over kanten.
+   Overskriften er linket til Turist og dækker hele kortet. Figurerne og taleboblen er linket til univers.html.
+   De sidder på billedets overkant med benene ned i billedet. */
+.s6-o-hylde{position:relative;color:#fff}
+.s6-o-hylde>.s6-o{height:100%}
+.s6-o-hylde:hover>.s6-o img{transform:scale(1.05)}
+.s6-o-hylde>.s6-o-tekst{inset:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 20px 18px}
+.s6-o-link{color:inherit;text-decoration:none}
+.s6-o-link::after{content:"";position:absolute;inset:0}
+.gnom-spil{z-index:2;display:block;color:#1F2A2E;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gnom-spil img{display:block;width:76px;height:auto;transform-origin:50% 78%;filter:drop-shadow(0 3px 5px rgba(8,20,25,.45));transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.gnom-boble{position:absolute;left:calc(100% + 9px);bottom:26px;width:max-content;max-width:150px;padding:9px 13px 10px;border-radius:14px;background:#FFFDF8;font-family:'Source Sans 3',system-ui,sans-serif;font-style:normal;font-size:14px;line-height:1.25;font-weight:500;letter-spacing:0;text-wrap:balance;box-shadow:0 6px 18px rgba(8,20,25,.28);transform-origin:0 80%;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.gnom-boble b{display:block;font-weight:700;white-space:nowrap}
+.gnom-boble::before{content:"";position:absolute;left:-6px;bottom:14px;width:13px;height:13px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.gnom-spil:hover img,.gnom-spil:focus-visible img{transform:rotate(-3deg)}
+.gnom-spil:hover .gnom-boble,.gnom-spil:focus-visible .gnom-boble{transform:scale(1.04)}
+.gnom-spil:focus-visible{outline:none}
+.gnom-spil:focus-visible .gnom-boble{outline:2px solid #1F3A5F;outline-offset:2px}
+/* Kortets overkant skal gå 72 % nede i billedet af figurerne (images/maskot/sidder.webp): midt gennem lårene, ellers sidder de i luften */
+.gnom-spil{position:absolute;inset:0;margin:0;pointer-events:none}
+.gnom-spil>*{pointer-events:auto}
+.gnom-spil img{position:absolute;right:10px;top:-98px;width:126px;filter:drop-shadow(0 4px 6px rgba(8,20,25,.3))}
+.gnom-boble{left:14px;top:44px;bottom:auto;transform-origin:100% 0}
+.gnom-boble::before{left:auto;right:22px;bottom:auto;top:-6px}
+/* Smal pc: kortet er smalt og teksten høj, så boblen viser kun sidste sætning */
+@media(min-width:981px) and (max-width:1100px){.gnom-boble b{display:none}.gnom-boble{top:38px;padding:7px 12px 8px}}
+/* Tablet og telefon: kortet ligger under det store billede, så rækken får luft over sig, og boblen står i luften ved siden af dem */
+@media(max-width:980px){
+  .s6-opl-grid>.m6-stor{margin-bottom:84px}
+  .gnom-spil img{right:auto;left:12px;top:-86px;width:110px}
+  .gnom-boble{left:132px;top:-70px;transform-origin:0 80%}
+  .gnom-boble::before{left:-6px;right:auto;top:auto;bottom:14px}
+}
+@media(max-width:620px){
+  .s6-o-hylde>.s6-o-tekst{padding:0 13px 12px}
+  .s6-opl-grid>.m6-stor{margin-bottom:74px}
+  .gnom-spil img{left:6px;top:-68px;width:88px}
+  .gnom-boble{left:102px;top:-60px;max-width:150px;padding:7px 11px 8px;font-size:13px;line-height:1.22;border-radius:12px}
+  .gnom-boble::before{bottom:12px;width:11px;height:11px;left:-5px}
+}
+@media(max-width:350px){.gnom-boble b{white-space:normal}.gnom-boble{max-width:124px;top:-68px}}
