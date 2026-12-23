@@ -141,7 +141,7 @@ Hver af de tre sider har nu 6 klikbare `.foto-kort` med læs mere-modal (`#hverd
 ## 6d. Forsiden i magasin-look + færgen langs menuen (dec 2026)
 - Forsiden (index.html, `body.mag`) sælger øerne i stedet for at være en menu: collage (5 fotos tæt sammen) → "Du ankommer altid sejlende" → oplevelser i magasinstil → "Fra færge til færge" (dagstur) → dæmnings-stemning → "Der er styr på det praktiske" → havnekort → fællesskab → Facebook. Cremet papir (#F5EFE4), Fraunces-serif til overskrifter, svage stregtegnede æblegrene (`.gren`). CSS-blok "Forside (magasin)" sidst i styles.css.
 - De fire målgrupper står kun som en lille række under collagen (`.h-mag-valg`). Lucas: den store "Hvem er du på øen?"-blok dublerede bare menuen.
-- Færgen langs menuen: `.overfart` i `nav.top` på alle sider (også en/de via NAV i tekster.py); JS i script.js sætter `--p` = sideprogression. Lucas elsker den: behold den.
+- Færgen langs menuen: `.overfart` i `nav.top` på alle sider (også en/de via NAV i tekster.py); JS i script.js sætter `--p` = sideprogression. Lucas elsker den: behold den. Siden 23. dec 2026 har den M/F Askøs rigtige form set fra styrbord (Lucas valgte den enkle af fire udgaver): to skorstene agter, langt hus, styrehus med orange tag og mast. Samme SVG står på alle sider og i tekster.py. `script.js` kloner den til linjen Kragenæs-Askø på forsiden. Hold bredden under ca. 72 px på pc og 54 px på telefon, ellers rammer masten menuordene.
 - Afvist undervejs: fastlåst fuldskærms-søkort, hero-video med stockfærge, rute-streg uden kort, detaljeret søkort ("alt for meget"), 4 "Hvem er du?"-varianter (kort/rute/billetter/faner) og dæmningsfotoet som topbillede. Forslagssiderne forslag-1..10.html er kun til sammenligning (noindex) og kan slettes.
 - rejse.js og images/rejse-kort.jpg samt CSS-blokken for søkortet bruges ikke længere.
 
@@ -245,6 +245,10 @@ Hopknapperne i toppen (`.hop`) og den klæbende undermenu (`.ubar`) hører samme
 ## Julegaven til lanceringen (24.-26. december 2026)
 
 `gave.js` pakker forsiden (da/en/de) ind i julepapir, som rives op ved et tryk. Den vises kun 24.-26. december 2026 og slukker sig selv. Forhåndsvis med `index.html?gave`. Den vises ikke, når man genindlæser eller klikker rundt internt på siden, og gemmer intet på enheden. Efter jul kan `gave.js` og `<script src="gave.js...">` lige efter `<body>` på de tre forsider slettes, men de gør ingen skade.
+
+## Låsen før lanceringen (til 24. december 2026 kl. 12)
+
+`laas.js` ligger øverst i `<head>` på alle sider. Indtil kl. 12 dansk tid viser den kun julegaven med en nedtælling (samme `gave.js`), og bagefter åbner siden af sig selv, uden at noget skal udgives. Den låser kun på askoe-lilleoe.dk, ikke lokalt. Forhåndsvis med `?laas` eller `?laas=5`. Søgemaskiner slipper ind. Lucas har et link med en nøgle; nøglen må ikke stå i koden. Efter jul kan `laas.js` og linjen på siderne slettes.
 
 ## Juleskattejagten (til 3. januar 2027)
 

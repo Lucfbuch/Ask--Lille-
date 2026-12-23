@@ -164,7 +164,9 @@ const fastPlet = (g, x, y, r, a) => { const gr = g.createRadialGradient(x, y, 0,
 const laerredEl = document.getElementById('kort'), rod = laerredEl.dataset.rod || '';
 const lille = Math.min(innerWidth, innerHeight) < 600;
 const renderer = new THREE.WebGLRenderer({ canvas: laerredEl, antialias: true, preserveDrawingBuffer: location.search.includes('proeve'), powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lille ? 1.75 : 2));
+// Tæthed: højst 5,5 mio. punkter i alt. I et stort vindue på en Retina-skærm er det antallet af punkter, der koster tid, ikke husene og træerne.
+const taethed = loft => Math.min(devicePixelRatio || 1, loft, Math.max(1, Math.sqrt(5.5e6 / (innerWidth * innerHeight))));
+let taethedLoft = lille ? 1.75 : 2; renderer.setPixelRatio(taethed(taethedLoft));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
 const kamera = new THREE.PerspectiveCamera(38, 1, 20, 90000); kamera.layers.enable(1);
 const styr = lavStyring(kamera, laerredEl, (az, el) => retning(az, el)); // fri flyvning: træk, zoom, drej (se styring.js)
@@ -489,7 +491,7 @@ function bygSkylag() { // skylaget ligger over kameraets slutsted, så det passe
 
 // ---------- kameraet ----------
 function tilpas() {
-  const b = innerWidth, h = innerHeight; renderer.setSize(b, h, false); if (film) film.stoerrelse(b, h, renderer.getPixelRatio());
+  const b = innerWidth, h = innerHeight; renderer.setPixelRatio(taethed(taethedLoft)); renderer.setSize(b, h, false); if (film) film.stoerrelse(b, h, renderer.getPixelRatio());
   // Øerne ses fra syd. På en stående telefon ses de mere oppefra, så de fylder mere af den høje skærm, og kameraet sigter lidt mod øst, så Østerhoved kommer med.
   const hoej = h > b; kamera.fov = hoej ? 56 : 44; kamera.aspect = b / h; kamera.updateProjectionMatrix();
   const vf = THREE.MathUtils.degToRad(kamera.fov) / 2, hf = Math.atan(Math.tan(vf) * kamera.aspect);
@@ -556,7 +558,7 @@ function maal(dt) {
   if (tur || location.search.includes('proeve')) return; maalt++; maaltTid += dt; if (maalt < 45 && maaltTid < 2.5) return;
   const snit = maaltTid / maalt; maalt = 0; maaltTid = 0;
   // Er den meget langsom, går den straks til laveste trin. Hjælper det heller ikke, får siden besked, så den kan vise kortet som billede i stedet.
-  if (snit > 0.036 && trin < TRIN.length - 1) { trin = snit > 0.1 ? TRIN.length - 1 : trin + 1; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, TRIN[trin])); if (trin >= 2) spejlHver = 2; tilpas(); }
+  if (snit > 0.036 && trin < TRIN.length - 1) { trin = snit > 0.1 ? TRIN.length - 1 : trin + 1; taethedLoft = TRIN[trin]; if (trin >= 2) spejlHver = 2; tilpas(); }
   else if (snit > 0.14 && kort.forSloev) { const f = kort.forSloev; kort.forSloev = null; f(); }
 }
 let sidst = 0;
