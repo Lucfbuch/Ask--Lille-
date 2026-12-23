@@ -8,6 +8,7 @@ def frisk(c, slags=None, tag=False):
     """Skråfotos er tåget og blege. Her får farven lys og kulør tilbage uden at skifte tone."""
     r, g, b = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, s = colorsys.rgb_to_hls(r, g, b); gr = h * 360
     if tag and slags == 'tegl' and (gr < 42 or gr > 345) and s > 0.12: s, l, h = max(0.3, min(0.42, s * 1.35)), min(0.6, max(0.33, l * 0.88)), h if gr > 345 else min(h, 20 / 360)  # røde teglsten; lyse tage bliver ved med at være lyse
+    elif tag and slags == 'plade' and (gr < 40 or gr > 340) and l <= 0.7: s, l = min(0.4, s * 1.1), min(0.8, 0.02 + l * 1.02)  # rustbrune pladetage er brune, ikke orange
     elif slags == 'straa': s, l = max(0.22, s * 1.5), min(0.62, l * 1.05)
     elif l > 0.7: l, s = min(0.96, l * 1.12), min(0.6, s * 1.15)  # hvide og lyse mure
     elif tag and 0.5 < h < 0.75: l, s = min(0.92, 0.02 + l * 1.04), min(0.3, s * 0.75)  # sorte og grå tage er ikke marineblå
@@ -149,6 +150,8 @@ ud['veje'] += [{'p': [-450.0, -1395.1], 'overflade': 'asfalt', 'bredde': 3.4}, {
 ud['ting'] += [{'slags': 'campingvogn', 'p': [-192.3, -268.7], 'farve': '#ecebe6', 'retning': 90, 'laengde': 4}, {'slags': 'campingvogn', 'p': [-937, -1570], 'farve': '#8d8f8c', 'retning': 90, 'laengde': 5}]
 for t in ud['ting']:
     if t['slags'] == 'container' and t['p'] == [-616.9, -1422.3]: t['lukket'] = True
+    if t['slags'] == 'bassin' and t.get('p') == [1130.5, 784.4]: t['farve'] = '#262b2e'  # sort drikkekar
+    if t['slags'] == 'bassin' and 290 < t['p'][0] < 312 and 940 < t['p'][1] < 955: t['farve'] = '#3c4845'  # tankene på renseanlægget har mørkt vand
 # samme flagstang kan være målt både sammen med huset og for sig selv: behold én inden for 14 m
 flag = [h['flagstang'] for h in list(ud['huse'].values()) + ud['nye'] if isinstance(h.get('flagstang'), list)]; nyt = []
 for t in ud['ting']:
