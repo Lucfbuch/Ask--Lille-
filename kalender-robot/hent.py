@@ -365,6 +365,57 @@ def saml_krukken(alle):
     return ud
 
 
+# Ord, der ikke siger noget om, hvilket arrangement det er.
+FYLDORD = {"askø", "lilleø", "øen", "øerne", "kirke", "kirken", "forsamlingshuset", "krukken", "købmanden", "havnen",
+           "skolen", "med", "for", "hos", "ved", "til", "fra", "den", "det", "der", "som", "stor", "store", "årets"}
+
+
+def noegleord(a):
+    return {o for o in re.findall(r"[a-zæøå]{4,}", a["titel"]["da"].lower()) if o not in FYLDORD}
+
+
+def samme_titel(a, b):
+    """Handler de to titler om det samme? Alle ordene i den korteste skal gå igen i den anden, så "Julegudstjeneste
+    i Askø Kirke" og "Gudstjeneste" er ens, men generalforsamlingen i digelaget og den i beboerforeningen er to ting."""
+    kort, lang = sorted((noegleord(a), noegleord(b)), key=len)
+    ens = lambda x, y: x == y or (min(len(x), len(y)) >= 6 and (x.endswith(y) or y.endswith(x)))
+    return bool(kort) and all(any(ens(x, y) for y in lang) for x in kort)
+
+
+def sted_navn(a):
+    return re.sub(r"[^a-zæøå]", "", a["sted"]["da"].lower()) if a["sted"] else ""
+
+
+def samme_arrangement(a, b):
+    """Er det samme arrangement, slået op to gange (i to grupper eller som en påmindelse)?"""
+    if a["dato"] != b["dato"] or (a.get("slut") or a["dato"]) != (b.get("slut") or b["dato"]):
+        return False
+    sa, sb = sted_navn(a), sted_navn(b)
+    if a["tid"] and a["tid"] == b["tid"] and sa and sa == sb:
+        return True  # samme sted på samme klokkeslæt
+    tid_passer = not a["tid"] or not b["tid"] or a["tid"] == b["tid"]
+    sted_passer = not sa or not sb or sa in sb or sb in sa
+    return tid_passer and sted_passer and samme_titel(a, b)
+
+
+def saml_ens(alle):
+    """Det samme arrangement bliver tit slået op flere gange. Vis det én gang: det nyeste opslag gælder,
+    og mangler det klokkeslæt, sted eller tekst, tages det fra det ældre."""
+    ud = []
+    for a in sorted(alle, key=lambda a: a.get("slaaet_op") or "", reverse=True):
+        nyest = next((n for n in ud if samme_arrangement(n, a)), None)
+        if nyest is None:
+            ud.append(dict(a))
+            continue
+        if not nyest["tid"]:
+            nyest["tid"], nyest["sluttid"] = a["tid"], a["sluttid"]
+        elif not nyest["sluttid"] and nyest["tid"] == a["tid"]:
+            nyest["sluttid"] = a["sluttid"]
+        nyest["sted"] = nyest["sted"] or a["sted"]
+        nyest["kort"] = nyest["kort"] or a["kort"]
+    return ud
+
+
 def flet(gamle, nye, idag):
     nye = [dict(a) for a in nye]
     for a in nye:  # et klokkeslæt, der er hentet fra et andet opslag, må ikke gå tabt, når det nyeste læses igen
@@ -377,7 +428,7 @@ def flet(gamle, nye, idag):
     fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
     alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet] + nye
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
-    unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in saml_krukken(alle)}
+    unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in saml_ens(saml_krukken(alle))}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
 
 
