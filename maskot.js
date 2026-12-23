@@ -168,6 +168,7 @@
 .maskot .maskot-kort button:first-child{color:#B23425}
 /* Forsiden: over linjen i menuen */
 .maskot-top{position:absolute;bottom:0}
+.maskot-top .maskot-fig{bottom:-3px}
 .maskot-par{position:absolute;left:0;bottom:0;width:110px;height:0;transform-origin:0 100%}
 .maskot-par .maskot-plads{left:0}
 .maskot-par .li{left:48px;--d:.7s}

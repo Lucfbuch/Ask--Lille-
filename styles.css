@@ -44,10 +44,10 @@ nav.top{
   background:rgba(239,243,240,.86);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--linje);
 }
-/* --nh er hele menuens højde. Indholdet står i de øverste 64px; resten er luft til færgen, så den ikke rammer knapperne (Lucas, 23. dec 2026) */
-:root{--nh:76px}
-@media(max-width:620px){:root{--nh:72px}}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:calc(var(--nh) - 1px);padding-bottom:calc(var(--nh) - 65px);gap:16px}
+/* --nh er hele menuens højde. --ned rykker indholdet så langt ned mod midten, som det kan komme, uden at færgens mast rammer det (Lucas, 23. dec 2026) */
+:root{--nh:76px;--ned:4px}
+@media(max-width:620px){:root{--nh:72px;--ned:2px}}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:calc(var(--nh) - 1px);padding-top:var(--ned);padding-bottom:calc(var(--nh) - 65px - var(--ned));gap:16px}
 .brand{font-family:'Source Sans 3',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .brand .og{white-space:nowrap}
 .aeble-o{display:inline-block;width:.64em;height:.75em;margin:0 .01em;vertical-align:-.035em;overflow:visible;transform-origin:50% 90%;transition:transform .3s ease}
@@ -1454,9 +1454,9 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
   .nav-delt .nav-venstre{grid-column:2;justify-self:end;padding-right:40px}
   .nav-delt .brand{grid-column:3;font-size:28px;line-height:64px}
   .nav-delt .nav-hoejre-links{grid-column:4;justify-self:start;padding-left:40px}
-  .nav-hoejre .nav-cta{grid-column:5;justify-self:end}
+  .nav-hoejre .nav-cta{grid-column:5;justify-self:end;font-size:13.6px;padding-block:6px}
   .nav-delt .nav-links{gap:30px}
-  .nav-delt .nav-links a{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blaek);opacity:1;padding:6px 0}
+  .nav-delt .nav-links a{font-size:14.7px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blaek);opacity:1;padding:5px 0}
   .nav-delt .nav-links a:hover{color:#9A3B26}
   nav.top,nav.top.ved-top{border-bottom:1px solid rgba(27,42,46,.2)}
   /* Intet flytter sig ved scroll (ellers ryster menuen) */
@@ -1466,7 +1466,7 @@ footer .foot-fotos h2.foot-h{margin-bottom:6px}
 }
 @media(min-width:1101px) and (max-width:1280px){
   .nav-delt .nav-links{gap:18px}
-  .nav-delt .nav-links a{font-size:13px;letter-spacing:.08em}
+  .nav-delt .nav-links a{font-size:13.6px;letter-spacing:.08em}
   .nav-delt .nav-venstre{padding-right:24px}.nav-delt .nav-hoejre-links{padding-left:24px}
 }
 /* Engelsk og tysk: ordene i menuen er længere, så der ikke er plads til Askør og Lilleør mellem sprogknappen og første
