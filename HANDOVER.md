@@ -28,7 +28,7 @@ Hjemmesiden for **Askø/Lilleø Beboerforening** — to små øer i Smålandshav
 | `oebo.html` | Alt for øboer, sommerhusbeboere og folk, der overvejer at flytte hertil: praktisk, beredskab, alle foreninger, hverdagen, færgesituationen. ALB og ASG står øverst ved siden af hinanden, resten i tre grupper under; skriv aldrig, at nogen er vigtigere |
 | `oe-liv.html` | **Kun en viderestilling** til `oebo.html` (slået sammen dec 2026). Også på en/ og de/ |
 | `historie.html` | Øernes historie |
-| `billedarkiv.html` | Gamle billeder efter årti og emne (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
+| `billedarkiv.html` | Arkivet: gamle billeder, avisudklip, bøger, fortællinger, film og rapporter med søgning og ti emner (link fra toppen af Historie). Bygges på da/en/de af `billedarkiv/arkiv.py`, se 12 |
 | `kalender.html` | **"Kalender"** (dec 2026; før "Følg med" og "Aktiviteter"): automatisk kalender fra de åbne Facebook-grupper og Askø-Krukkens side (Krukkens åbningsdage skal med, andre steders almindelige åbningstider ikke) plus links til øernes Facebook-grupper/-sider, sejlplan, sogn, købmand. Filnavnet er bevaret, så gamle links virker. `#grupper` er den fulde liste |
 | `foreninger.html` | **Kun en viderestilling** til `oebo.html#foreninger`. Rør den ikke — den holder gamle links i live |
 
@@ -200,7 +200,13 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 - Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
 - Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.
 
-## 12. Billedarkivet (dec 2026)
+## 12. Arkivet (dec 2026)
+
+- Lucas valgte 23/12-2026 en sektion øverst på Historie med alle ti emner som små billeder og et søgefelt; de fører til Arkivet, som stadig ligger på adressen `billedarkiv.html` (`?emne=storm`, `?q=mejeri`).
+- `billedarkiv/ting.json` er alt det, der ikke er billeder: avisudklip, bøger, fortællinger, film, rapporter og Askø Museums sider. Kun en titel og en linje med **vores egne ord** på da/en/de plus et link. Kopiér aldrig museets eller avisernes tekst eller filer herind uden et ja.
+- Dødsulykker og stamtavler med nulevende står ikke som egne kort; der linkes kun til museets oversigter.
+- `python3 billedarkiv/arkiv.py byg` bygger både arkivsiderne og de ti emner på `historie.html` (mellem EMNER-mærkerne) på alle tre sprog. Kør den efter hver ændring i listerne, og efter `oversaet.py`.
+- `skattejagt.js`, `spil/byg.py` og `aarstider/byg.py` bruger `billedarkiv.html`, så behold adressen, `#aar-1950` og `.ark-hoved h2`.
 
 - `billedarkiv.html` (også i `en/` og `de/`) viser kun de billeder, der står i `billedarkiv/billeder.json`. Læg **aldrig** et billede ind, før der er lov til det; skriv hvem der sagde ja i `--tilladelse`.
 - Når et arkiv siger ja: `python3 billedarkiv/arkiv.py tilfoej --data <mappe med data.json og zip> --kilde "Maribo" --tilladelse "..."`. Prøv først med `--proev`. Scriptet henter billederne, sorterer dem efter årti og emne, skriver kreditering og bygger alle tre sprog. `fjern --numre 10,29` tager dem af igen.
