@@ -24,7 +24,8 @@ let kort = null, hvem = null, lydTil = true, valgt = null, ramme = null, fremme 
 const aebler = {}, STEDER = D.steder, MISSIONER = STEDER.filter(s => s.fil && !s.hule);
 const antal = () => MISSIONER.filter(s => aebler[s.id]).length, sum = () => MISSIONER.reduce((a, s) => a + (aebler[s.id] || 0), 0);
 // Hulen: æblerne kan bruges på tøj og ting. Kortet husker, hvad der er brugt og købt, så længe siden er åben. Intet gemmes.
-let brugt = 0, toej = ''; const koebt = [], penge = () => Math.max(0, sum() - brugt);
+let brugt = 0, toej = ''; const HULESKADER = ['tag', 'doer', 'rent', 'gulv', 'pejs', 'kurv', 'garderobe'], HULEALT = 15, koebt = [], // de syv ting, der skal sættes i stand i hulen, og alt, der kan købes (se hule.js)
+   penge = () => Math.max(0, sum() - brugt);
 const STORE = STEDER.filter(s => s.fil), HULEN = STEDER.find(s => s.hule); // æblerne og hulen: de store mærker
 const HUS = '<svg viewBox="0 0 22 22" aria-hidden="true"><path class="hoej" d="M1.5 19.5C1.5 10.5 5.8 4 11 4s9.5 6.5 9.5 15.500Z"/><circle class="doer" cx="11" cy="14.6" r="4.3"/><circle class="knop" cx="13.2" cy="14.9" r=".8"/></svg>';
 
@@ -106,7 +107,7 @@ function visLinje() {
     if (n === MISSIONER.length) { lTekst.textContent = T.alle; lGaa.hidden = false; lGaa.textContent = T.cert; lGaa.onclick = visCert; }
     else lTekst.textContent = n ? fyld(T.status, n) : T.tryk + (kort && !kort.flad && !kort.selv ? ' ' + (krop.classList.contains('grov') ? T.flyvFinger : T.flyvMus) : ''); // hvordan man flyver, står der, til man har prøvet det
   } else if (valgt.hule) {
-    lTekst.textContent = valgt.tekst; lGaa.hidden = false; lGaa.textContent = T.gaaInd; const s = valgt; lGaa.onclick = () => aabn(s);
+    const fin = HULESKADER.every(id => koebt.includes(id)), kan = penge() > 0 && koebt.length < HULEALT; lTekst.textContent = fin ? (kan ? T.huleKoeb : T.huleFin) : kan ? T.huleRaad : valgt.tekst; lGaa.hidden = false; lGaa.textContent = T.gaaInd; const s = valgt; lGaa.onclick = () => aabn(s);
   } else if (valgt.fil) {
     const a = aebler[valgt.id] || 0; lTekst.textContent = valgt.tekst; if (valgt.historie) { const s = valgt, k = el('button', 'u-laes', T.historie); k.type = 'button'; k.onclick = () => historie(s); lTekst.append(' ', k); } lGaa.hidden = false; lGaa.textContent = a ? T.igen : T.start; const s = valgt; lGaa.onclick = () => aabn(s);
     if (a) { lAebler.hidden = false; lAebler.setAttribute('aria-label', fyld(T.afTre, a)); for (let i = 0; i < 3; i++) { const b = el('span', i < a ? '' : 'tom'); b.innerHTML = AEBLE; lAebler.append(b); } }
@@ -117,6 +118,7 @@ function visLinje() {
     if (valgt.kilde) { const k = el('span', 'u-kildelink', T.kilde + ': '), a = el('a', '', valgt.kilde[0]); a.href = valgt.kilde[1]; a.target = '_blank'; a.rel = 'noopener'; k.append(a); lTekst.append(k); }
   }
   lHele.hidden = !valgt && !erUde;
+  if (HULEN && HULEN.el_) HULEN.el_.classList.toggle('kan', penge() > 0 && koebt.length < HULEALT); // hulen vipper, når der er æbler at bruge
   const t = $('.u-taeller'); t.querySelector('b').textContent = penge(); t.setAttribute('aria-label', fyld(T.aebler, penge()));
 }
 lHele.addEventListener('click', hele);
