@@ -238,7 +238,45 @@ function byg(stil) {
   const spande = {}, spand = n => spande[n] || (spande[n] = new Samler()), streger = [], skorstene = [];
   const vaelg = (t, vaegt) => { let s = 0; for (let i = 0; i < vaegt.length; i++) { s += vaegt[i]; if (t < s) return i; } return 0; };
   const MUR = ['puds', 'puds', 'tegl', 'trae'], TAG = ['tegl', 'plade', 'straa', 'plade', 'tegl']; // tag nr. 4 er gamle, falmede tagsten
+  // Askø Kirke bygges for sig, så den ligner: hvidkalket, røde tegltage, tårn i vest med kamtakkede gavle, skib, lavere kor mod øst og våbenhus mod nord.
+  // Målene følger grundridset og skråfotos (project-files spilunivers/research/skraafoto/kirken-*.jpg). Den er gjort lidt større end de andre huse, så man kan kende den.
+  const bygKirke = () => {
+    const C = [-118.45, 257.1], U = [0.99972, -0.02362], V = [0.02362, 0.99972], SK = 1.3, VF = hx * 0.72, y0 = 0.9;
+    const kalk = spand('mur|puds|0|0').saet(0xffffff, 1.04), tegl = spand('tag|tegl|0').saet(0xffffff, 1), ens = [0, 0.12, 0.2, 0.3], ting = spand('skorsten');
+    // en længe: midte (cu, cv) i kirkens egne mål, halv længde a langs rygningen og halv bredde b. gavle: [første ende, anden ende] med kamtakker; trin: antal takker
+    const laenge = (cu, cv, a, b, tagfod, ryg, langsU, gavle, trin, over = 0.5) => {
+      const L = langsU ? U : V, B = langsU ? V : [-U[0], -U[1]], mx = C[0] + (cu * U[0] + cv * V[0]) * SK, mz = C[1] + (cu * U[1] + cv * V[1]) * SK; a *= SK; b *= SK;
+      const e = tagfod * VF, r = ryg * VF, P = (l, w, y) => [mx + l * L[0] + w * B[0], y, mz + l * L[1] + w * B[1]], v = Math.atan2(L[1], L[0]), tyk = 0.7;
+      const kasse = (l, w, y, ll, lw, lh, Sm = kalk) => { const h = [ll / 2, lw / 2, lh / 2]; for (const [d, sg] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) { const k = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => { const q = [0, 0, 0]; q[d] = sg * h[d]; q[(d + 1) % 3] = i * h[(d + 1) % 3]; q[(d + 2) % 3] = j * h[(d + 2) % 3]; return P(l + q[0], w + q[1], y + q[2]); }); Sm.firkant(k[0], k[1], k[2], k[3], ens); } };
+      for (const w of [-b, b]) kalk.firkant(P(-a, w, y0), P(a, w, y0), P(a, w, e), P(-a, w, e), ens);
+      [-a, a].forEach((l, i) => {
+        if (!gavle[i]) { kalk.firkant(P(l, -b, y0), P(l, b, y0), P(l, b, e), P(l, -b, e), ens); kalk.tri(P(l, -b, e), P(l, b, e), P(l, 0, r), [0, 0.12], [0.2, 0.12], [0.1, 0.3]); return; }
+        const ind = l - Math.sign(l) * tyk / 2, top = r + over * VF; for (let k = 0; k < trin; k++) { const bund = k ? e + (top - e) * k / trin : y0, oppe = e + (top - e) * (k + 1) / trin + (k === trin - 1 ? 0.35 * VF : 0), bw = b * (1 - k / trin) + (k ? 0 : 0.12); kasse(ind, 0, (bund + oppe) / 2, tyk, bw * 2, oppe - bund); }
+      });
+      const l0 = -a + (gavle[0] ? tyk : -0.3), l1 = a - (gavle[1] ? tyk : -0.3), ud = 0.3, t0 = e - ud * (r - e) / b, skraa = Math.hypot(b + ud, r - t0), tu = [0, 0, Math.max(1, Math.round((l1 - l0) / 2.4)), Math.max(1, Math.round(skraa / 1.7))];
+      for (const sg of [-1, 1]) tegl.firkant(P(l0, sg * (b + ud), t0), P(l1, sg * (b + ud), t0), P(l1, 0, r), P(l0, 0, r), tu);
+      return { P, kasse, a, b, e, r, VF };
+    };
+    const moerk = 0x2b3038, blaend = 0xd9d4c9;
+    // skibet, koret mod øst og tårnet mod vest
+    const skib = laenge(0, 0, 6.35, 3.05, 3.6, 7.0, true, [false, true], 4);
+    for (const l of [-3.6, 0, 3.6]) skib.kasse(l * SK, skib.b, 2.2 * VF, 0.75, 0.16, 1.35 * VF, ting.saet(moerk));
+    for (const l of [-4.9, 4.2]) skib.kasse(l * SK, -skib.b, 2.2 * VF, 0.75, 0.16, 1.35 * VF, ting.saet(moerk));
+    const kor = laenge(7.95, -0.7, 1.6, 2.4, 3.0, 5.6, true, [false, true], 3);
+    kor.kasse(0, kor.b, 1.9 * VF, 0.65, 0.16, 1.15 * VF, ting.saet(moerk));
+    const taarn = laenge(-8.78, -0.8, 2.38, 2.8, 8.7, 10.9, true, [true, true], 5, 0.9);
+    for (const sg of [-1, 1]) {
+      for (const q of [-0.6, 0.6]) { taarn.kasse(q * SK, sg * taarn.b, 7.3 * VF, 0.45, 0.16, 1.05 * VF, ting.saet(moerk)); taarn.kasse(sg * taarn.a, q * SK, 7.3 * VF, 0.16, 0.45, 1.05 * VF, ting.saet(moerk)); } // glamhullerne
+      for (let i = -2; i <= 2; i++) { const hoej = (2.4 - Math.abs(i) * 0.62) * VF; taarn.kasse(sg * (taarn.a + 0.03), i * 0.82 * SK, taarn.e + 0.25 * VF + hoej / 2, 0.1, 0.42, hoej, ting.saet(blaend)); } // blændingerne i gavlen
+    }
+    // våbenhuset mod nord med døren, og den lave tilbygning ved tårnet
+    const vaaben = laenge(-0.85, -5.6, 2.55, 2.8, 2.6, 4.9, false, [true, false], 4);
+    vaaben.kasse(-vaaben.a - 0.03, 0, 0.9 + 0.95 * VF, 0.12, 1.4, 1.9 * VF, ting.saet(0x4a3022));
+    laenge(-6.05, -4.1, 2.4, 0.95, 2.0, 2.8, true, [false, false], 0);
+  };
+  bygKirke();
   for (const h of HUSE) {
+    if (h.kirke) continue;
     const o = h.o, stor = h.A > 260;
     let vf = h.sommerhus ? vaelg(h.t[0], [0.15, 0.15, 0.25, 0.45]) : stor ? vaelg(h.t[0], [0.55, 0.1, 0.35, 0]) : vaelg(h.t[0], [0.5, 0.25, 0.17, 0.08]);
     let tf = h.sommerhus ? vaelg(h.t[1], [0.15, 0.25, 0, 0.6]) : stor ? vaelg(h.t[1], [0.45, 0.45, 0, 0.1]) : vaelg(h.t[1], [0.55, 0.22, 0.13, 0.1]);
