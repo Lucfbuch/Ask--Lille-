@@ -23,6 +23,8 @@ Billeder beskæres aldrig: arkivernes vandmærke skal kunne ses, og KB's billede
 import argparse, html, io, json, re, sys, zipfile
 from pathlib import Path
 
+import soegetekst
+
 ROD = Path(__file__).resolve().parent.parent
 LISTE = ROD / 'billedarkiv' / 'billeder.json'
 TING = ROD / 'billedarkiv' / 'ting.json'
@@ -69,7 +71,8 @@ UI = {
     'overskrift': ('Museumsarkivet', 'The museum archive', 'Das Museumsarchiv'),
     'spm': ('Hvad vil du vide mere om?', 'What would you like to know more about?', 'Worüber möchtest du mehr wissen?'),
     'soeg': ('Søg i arkivet', 'Search the archive', 'Im Archiv suchen'),
-    'felt': ('Søg gård, navn eller årstal', 'Search a name, place or year', 'Name, Ort oder Jahr suchen'),
+    'felt': ('Et ord, et navn eller et årstal', 'A word, a name or a year', 'Ein Wort, ein Name oder ein Jahr'),
+    'knap': ('Søg', 'Search', 'Suchen'),
     'hele': ('Se hele arkivet', 'See the whole archive', 'Das ganze Archiv ansehen'),
     'alt': ('Alt', 'All', 'Alles'),
     'emner': ('Vælg emne', 'Choose a topic', 'Thema wählen'),
@@ -221,14 +224,14 @@ def billede(b, s):
     tekst, _ = paa(b['tekst'], s) if b.get('tekst') else ('', '')
     data = f' data-tekst="{esc(tekst)}"' if tekst else ''
     data += f' data-link="{esc(b["link"])}"' if b.get('link') else ''
-    return (f'<a class="ak" href="{p}images/arkiv/{n}.webp" data-art="billede" data-emne="{" ".join(b["tema"])}" data-ord="{esc(emneord(b, s))}"'
+    return (f'<a class="ak" data-id="b{b["n"]}" href="{p}images/arkiv/{n}.webp" data-art="billede" data-emne="{" ".join(b["tema"])}" data-ord="{esc(emneord(b, s))}"'
             f' style="--r:{b["w"] / b["h"]:.3f}"{data}>'
             f'<span class="ak-b"><img src="{p}images/arkiv/{n}-s.webp" width="{b["w"]}" height="{b["h"]}" alt="" loading="lazy" decoding="async"></span>'
             f'<span class="ak-m">{ARTER["billede"][0][LANG.index(s)]} · <span class="ak-aar">{esc(aar(b, s))}</span></span>'
             f'<b{lg}>{esc(titel)}</b><small>{esc(kredit(b, s))}</small></a>')
 
 
-def ting(b, s):
+def ting(b, s, nr):
     """Et kort, der fører til teksten eller filmen: hos os selv eller hos den, der ejer den."""
     i, a = LANG.index(s), aar(b, s)
     tekst = f'<span class="ak-d">{esc(paa(b["tekst"], s)[0])}</span>' if b.get('tekst') else ''
@@ -244,17 +247,17 @@ def ting(b, s):
     maerke = f'<i>{esc(a.split("–")[0])}</i>' if a else ''
     # Uden link er kortet en henvisning: vi må ikke lægge teksten ud, og den ligger ikke andre steder på nettet
     start = f'<a class="ak ak-p" href="{SPROG[s] if egen else ""}{esc(link)}"{hl}' if link else '<div class="ak ak-p ak-u"'
-    return (f'{start} data-art="{b["art"]}" data-emne="{" ".join(b["tema"])}" data-ord="{esc(emneord(b, s))}">'
+    return (f'{start} data-id="t{nr}" data-art="{b["art"]}" data-emne="{" ".join(b["tema"])}" data-ord="{esc(emneord(b, s))}">'
             f'<span class="ak-b" aria-hidden="true"><span class="ak-ark ak-{b["art"]}">{maerke}</span></span>'
             f'<span class="ak-m">{navn}{" · " + esc(a) if a else ""}</span>'
             f'<b>{esc(paa(b["titel"], s)[0])}</b>{tekst}<span class="ak-h">{esc(foerst)} <span class="ak-pil">{esc(sidst)}{pil}</span></span>{"</a>" if link else "</div>"}')
 
 
-def soegefelt(s):
-    return (f'<form class="as" action="billedarkiv.html" role="search"><label class="as-l" for="arkSoeg">{ui("soeg", s)}</label><span class="as-f">'
+def soegefelt(s, tekst):
+    return (f'<form class="as" action="billedarkiv.html" role="search" data-arkivtekst="{tekst}"><label class="as-l" for="arkSoeg">{ui("soeg", s)}</label><span class="as-f">'
             '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'
             '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
-            f'<input id="arkSoeg" name="q" type="search" placeholder="{ui("felt", s)}" autocomplete="off" enterkeyhint="search"></span></form>')
+            f'<input id="arkSoeg" name="q" type="search" placeholder="{ui("felt", s)}" autocomplete="off" enterkeyhint="search"><button>{ui("knap", s)}</button></span></form>')
 
 
 def emner(alle, s):
@@ -266,28 +269,28 @@ def emner(alle, s):
     return f'<div class="em" aria-label="{ui("emner", s)}" role="group">' + '\n'.join(ud) + '</div>'
 
 
-def forside(alle, s):
+def forside(alle, s, tekst):
     """Sektionen øverst på Historie."""
     return (f'<section class="ind" id="arkivet"><div class="wrap"><div class="ind-h"><div><p class="sek-label">{ui("overskrift", s)}</p><h2>{ui("spm", s)}</h2></div>'
-            f'{soegefelt(s)}</div>\n{emner(alle, s)}\n<p class="ind-m"><a href="billedarkiv.html">{ui("hele", s)}<span aria-hidden="true"> →</span></a></p></div></section>')
+            f'{soegefelt(s, tekst)}</div>\n{emner(alle, s)}\n<p class="ind-m"><a href="billedarkiv.html">{ui("hele", s)}<span aria-hidden="true"> →</span></a></p></div></section>')
 
 
-def indhold(billeder, andet, s):
-    alle = [(b['fra'], billede(b, s), b) for b in billeder] + [(b['fra'], ting(b, s), b) for b in andet]
+def indhold(billeder, andet, s, tekst):
+    alle = [(b['fra'], billede(b, s), b) for b in billeder] + [(b['fra'], ting(b, s, n), b) for n, b in enumerate(andet)]
     grupper = {}
     for fra, kort, b in sorted(alle, key=lambda x: x[0] or 9999):
         k = periode(fra, s) if fra else ('museet', ui('museet', s)) if b.get('art') == 'museum' else ('uden', ui('udenaar', s))
         grupper.setdefault(k, []).append(kort)
     if (m := ('museet', ui('museet', s))) in grupper: grupper[m] = grupper.pop(m)  # museets egne sider står til sidst
     antal = {a: sum((b['art'] if b['art'] in ARTER else 'billede') == a for _, _, b in alle) for a in ARTER}
-    ud = [soegefelt(s), emner([b for *_, b in alle], s),
+    ud = [soegefelt(s, tekst), emner([b for *_, b in alle], s),
           f'<div class="af"><div class="af-t" role="group" aria-label="{ui("slags", s)}">'
           f'<button type="button" data-art="" aria-pressed="true">{ui("alt", s)} <i>{len(alle)}</i></button>'
           + ''.join(f'<button type="button" data-art="{a}" aria-pressed="false">{ARTER[a][1][LANG.index(s)]} <i>{n}</i></button>' for a, n in antal.items() if n)
           + '</div><p class="af-n" aria-live="polite"></p></div>', '<div class="ak-alle">']
     for (k, navn), kort in grupper.items():
         ud += [f'<div class="ak-per" id="aar-{k}"><div class="ark-hoved"><h2>{esc(navn)}</h2></div><div class="ak-net">', *kort, '</div></div>']
-    ud += ['</div>', f'<p class="af-0" hidden>{ui("nul", s)} <button type="button">{ui("nulstil", s)}</button>.</p>']
+    ud += ['</div>', '<ol class="sr" hidden></ol>', f'<p class="af-0" hidden>{ui("nul", s)} <button type="button">{ui("nulstil", s)}</button>.</p>']
     return '\n'.join(ud)
 
 
@@ -302,10 +305,11 @@ def byg():
     liste, andet = json.loads(LISTE.read_text()), json.loads(TING.read_text())
     for b in liste + andet:
         if ukendt := set(b['tema']) - set(TEMAER): sys.exit(f'Ukendt emne {ukendt} på {b["titel"]["da"]}')
+    tekst = soegetekst.byg(andet)
     for s in SPROG:
         mappe = ROD / ('' if s == 'da' else s)
-        skift(mappe / 'billedarkiv.html', 'ARKIV', indhold(liste, andet, s))
-        skift(mappe / 'historie.html', 'EMNER', forside(liste + andet, s))
+        skift(mappe / 'billedarkiv.html', 'ARKIV', indhold(liste, andet, s, tekst))
+        skift(mappe / 'historie.html', 'EMNER', forside(liste + andet, s, tekst))
     print(f'{len(liste)} billeder og {len(andet)} andre ting i arkivet')
 
 
