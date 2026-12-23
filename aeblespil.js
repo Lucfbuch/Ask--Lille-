@@ -23,7 +23,7 @@
   const sti = document.currentScript.src.replace(/aeblespil\.js.*/, 'images/spil/');
   const B = {};
   const hent = Promise.all(['askoer', 'lilleoer', 'roed', 'groen', 'guld', 'raadden', 'kurv-bag', 'kurv-for', 'kvist', 'loev-bag', 'loev-for', 'graes', 'graes-for', 'plantage', 'blad0', 'blad1'].map(n => new Promise((ok, nej) => {
-    const i = B[n] = new Image(); i.onload = ok; i.onerror = nej; i.src = sti + n + '.webp?v=1';
+    const i = B[n] = new Image(); i.onload = ok; i.onerror = nej; i.src = sti + n + '.webp?v=' + (n === 'askoer' || n === 'lilleoer' ? 2 : 1);
   })));
 
   // ---------- Mål

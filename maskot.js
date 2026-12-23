@@ -235,7 +235,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
 @media print{.maskot{display:none}}`;
 
   const sti = document.currentScript.src.replace(/maskot\.js.*/, 'images/maskot/');
-  const billede = (navn, klasse = '') => `<img class="${klasse}" src="${sti}${navn}.webp?v=2" alt="" decoding="async">`;
+  const billede = (navn, klasse = '') => `<img class="${klasse}" src="${sti}${navn}.webp?v=3" alt="" decoding="async">`;
 
   const f = t.fakta.map(([tekst, ...navne], i) => ({ tekst, navne, links: KILDER[i] }));
   for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
@@ -338,7 +338,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     const kort = document.createElement('section');
     kort.className = 'askoer'; kort.hidden = true;
     kort.setAttribute('aria-label', 'Askør og Lilleør');
-    kort.innerHTML = `<img src="${sti}askoer.webp?v=1" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=1" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><a href="spil.html">${t.spil}</a><button type="button">${t.luk}</button></div>`;
+    kort.innerHTML = `<img src="${sti}askoer.webp?v=2" alt="" width="360" height="668" loading="lazy" decoding="async"><img src="${sti}lilleoer.webp?v=2" alt="" width="340" height="628" loading="lazy" decoding="async"><h2></h2><p aria-live="polite"></p><div><button type="button"></button><a href="spil.html">${t.spil}</a><button type="button">${t.luk}</button></div>`;
     const navn = kort.querySelector('h2'), tekst = kort.querySelector('p'), [mere, luk] = kort.querySelectorAll('button');
     menu.append(el, kort);
     const overfart = document.querySelector('.overfart'), faerge = overfart && overfart.querySelector('.k-faerge');
