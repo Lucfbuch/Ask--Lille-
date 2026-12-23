@@ -1,9 +1,9 @@
 // Juleskattejagten (december 2026): fem røde julegaver, der ryster lidt, på fem sider, man skal lede efter
 // (siden om Lucas, Købmandens foreninger, Vinter, Billedarkiv og Privatliv). Gaven er nem at se, når man
 // først er på den rigtige side; det svære er at finde siderne (Lucas' ønske).
-// Hver gave giver ét ord. Ordene hænger ikke sammen, så de ikke kan gættes. Den første, der sender alle fem til Lucas, vinder.
+// Hver gave giver en bid af en sætning, og slutningen kan ikke gættes. Den første, der sender hele sætningen til Lucas, vinder.
 // script.js henter kun denne fil, mens jagten er i gang (se SKATTEJAGT dér).
-// Ordene står ikke i klar tekst, så de ikke kan findes ved at søge i kildekoden.
+// Bidderne står ikke i klar tekst, så de ikke kan findes ved at søge i kildekoden.
 // Forhåndsvis efter fristen med ?skattejagt.
 (function () {
   const SIDER = ['lucas', 'koebmandens-foreninger', 'vinter', 'billedarkiv', 'privatliv'];
@@ -21,11 +21,11 @@
   ][nr]();
   if (!sted) return;
 
-  const K = [[195, 74, 71, 75, 83, 88, 88, 87, 78, 52], [82, 214, 82, 92, 94, 77, 45], [95, 216, 44, 42, 46, 36, 42], [53, 61, 35, 61, 63, 51, 52, 52, 58], [34, 53, 57, 49, 41, 8, 2, 8, 26]];
+  const K = [[100, 91, 64, 214, 67, 20, 88, 93, 29, 12, 42, 42, 37, 41, 183, 32], [200, 93, 69, 82, 89, 77, 98, 33, 33, 44], [84, 89, 97, 55, 62, 60, 109, 34, 171, 50, 60], [35, 39, 108, 40, 62, 179, 60, 62, 50, 8, 3, 71, 0, 24, 28], [183, 54, 59, 63, 47]];
   // Lokkeduen: det, der står læseligt her, er IKKE det rigtige svar. Den, der læser koden (eller lader en robot
-  // gøre det) i stedet for at lede, får fem forkerte ord. Sender nogen dem, ved Lucas, hvordan den blev fundet.
-  // Det rigtige ord regnes først ud, når et menneske selv trykker på gaven.
-  const ORD = ['færge', 'købmand', 'mejeri', 'kirke', 'havn'];
+  // gøre det) i stedet for at lede, får en forkert sætning ("Askø og Lilleø ønsker dig en god jul og et godt nytår fra os alle"). Sender nogen den, ved Lucas, hvordan den blev fundet.
+  // Den rigtige bid regnes først ud, når et menneske selv trykker på gaven.
+  const ORD = ['Askø og Lilleø', 'ønsker dig', 'et godt nytår', 'en god jul og', 'fra os alle'];
   const ordet = () => K[nr].map((n, j) => String.fromCharCode(n ^ (37 + nr * 11 + j * 3))).join('');
 
   const sprog = (document.documentElement.lang || 'da').slice(0, 2);
@@ -34,27 +34,27 @@
       knap: 'En julegave',
       nummer: n => `Gave ${n} af 5`,
       titel: 'Du har fundet en julegave',
-      ord: 'Ordet i gaven er',
-      regler: 'Der er gemt fem gaver rundt omkring på hele siden, også på undersiderne. Hver gave har sit eget ord. Find alle fem, og send ordene til Lucas på',
-      praemie: 'Den første, der sender dem, vinder 200 kr. til at handle for hos købmanden på Askø. Sidste frist er søndag 3. januar 2027.',
+      ord: 'I gaven står der',
+      regler: 'Der er gemt fem gaver rundt omkring på hele siden, også på undersiderne. Hver gave har en bid af en sætning. Find alle fem, sæt dem sammen, og send sætningen til Lucas på',
+      praemie: 'Den første, der sender den, vinder 200 kr. til at handle for hos købmanden på Askø. Sidste frist er søndag 3. januar 2027.',
       luk: 'Luk'
     },
     en: {
       knap: 'A Christmas present',
       nummer: n => `Present ${n} of 5`,
       titel: 'You found a Christmas present',
-      ord: 'The word in this present is',
-      regler: 'Five presents are hidden around the whole site, on the subpages too. Each one holds a word of its own. Find all five and send the words to Lucas at',
-      praemie: 'The first person to send them wins 200 kroner to spend at the grocery shop on Askø. The deadline is Sunday 3 January 2027. The words are in Danish, so send them as they are.',
+      ord: 'This present says',
+      regler: 'Five presents are hidden around the whole site, on the subpages too. Each one holds a piece of a sentence. Find all five, put them together and send the sentence to Lucas at',
+      praemie: 'The first person to send it wins 200 kroner to spend at the grocery shop on Askø. The deadline is Sunday 3 January 2027. The sentence is in Danish, so send it as it is.',
       luk: 'Close'
     },
     de: {
       knap: 'Ein Weihnachtsgeschenk',
       nummer: n => `Geschenk ${n} von 5`,
       titel: 'Du hast ein Weihnachtsgeschenk gefunden',
-      ord: 'Das Wort in diesem Geschenk ist',
-      regler: 'Auf der ganzen Website sind fünf Geschenke versteckt, auch auf den Unterseiten. In jedem steckt ein eigenes Wort. Finde alle fünf und schick die Wörter an Lucas:',
-      praemie: 'Wer sie als Erster schickt, gewinnt 200 Kronen für den Einkauf im Kaufmannsladen auf Askø. Einsendeschluss ist Sonntag, der 3. Januar 2027. Die Wörter sind dänisch, schick sie einfach so, wie sie sind.',
+      ord: 'In diesem Geschenk steht',
+      regler: 'Auf der ganzen Website sind fünf Geschenke versteckt, auch auf den Unterseiten. In jedem steckt ein Stück von einem Satz. Finde alle fünf, setz sie zusammen und schick den Satz an Lucas:',
+      praemie: 'Wer ihn als Erster schickt, gewinnt 200 Kronen für den Einkauf im Kaufmannsladen auf Askø. Einsendeschluss ist Sonntag, der 3. Januar 2027. Der Satz ist dänisch, schick ihn einfach so, wie er ist.',
       luk: 'Schließen'
     }
   }[sprog] || null;
@@ -101,7 +101,7 @@
     boks = document.createElement('dialog');
     boks.className = 'sj-boks';
     boks.setAttribute('aria-labelledby', 'sj-titel');
-    boks.innerHTML = `<div class="sj-top"><button type="button" class="sj-luk" aria-label="${T.luk}">×</button>${tegning}<p class="sj-nr">${T.nummer(nr + 1)}</p><h2 id="sj-titel">${T.titel}</h2></div>
+    boks.innerHTML = `<div class="sj-top"><button type="button" class="sj-luk" aria-label="${T.luk}">×</button>${tegning}<p class="sj-nr">${T.nummer([1, 2, 4, 3, 5][nr])}</p><h2 id="sj-titel">${T.titel}</h2></div>
 <div class="sj-ind"><p class="sj-ordl">${T.ord}</p><p class="sj-ord"></p>
 <p class="sj-t">${T.regler} <a class="sj-mail" href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a>.</p><p class="sj-t">${T.praemie}</p>
 </div>`;
