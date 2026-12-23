@@ -1629,6 +1629,10 @@ section.ind{padding:34px 0 64px}
 }
 @media(prefers-reduced-motion:reduce){.em-k img,.ak-ark{transition:none}.em-k:hover img,.ak:hover .ak-ark{transform:none}}
 
+.tak-linje{font-size:18px;line-height:1.5;color:#33434A;margin-top:26px;padding-top:16px;border-top:1px solid rgba(120,90,50,.25)}
+.tak-linje a{font-weight:600;color:#2F5A3C;text-decoration:underline;text-decoration-color:rgba(47,90,60,.4);text-underline-offset:3px}
+.tak-linje a:hover{text-decoration-color:currentColor}
+.h-arkiv .h-sub-tekst>.tak-linje{grid-column:1/-1}
 /* Tak til dem, der har samlet det (nederst i Museumsarkivet) */
 section.tak-sek{background:#E9E1CF}
 .tak-sek .wrap{padding-top:44px} /* oven i de 20px, som et afsnit efter et andet får */
