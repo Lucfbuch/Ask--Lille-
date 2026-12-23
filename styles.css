@@ -2520,11 +2520,6 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .aar-foto figcaption{margin-top:9px;font-size:15px;line-height:1.45;color:var(--blaek)}
 .aar-foto figcaption span{color:var(--graa)}
 .aar-stop .aar-foto+p.aar-kilde{margin-top:14px}
-/* To billeder ved siden af hinanden (festivalen); under hinanden på telefon */
-.aar-par{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:560px;margin-top:18px}
-.aar-par .aar-foto{margin:0;max-width:none}
-.aar-par .aar-foto img{aspect-ratio:3/2;object-fit:cover}
-@media(max-width:620px){.aar-par{grid-template-columns:1fr;gap:20px}}
 @media(prefers-reduced-motion:reduce){.aar-foto a{transition:none}}
 .aar-skift .aar-valg{display:flex;gap:6px;margin-bottom:10px}
 .aar-skift .aar-valg button{font:inherit;font-size:15px;line-height:1;padding:8px 14px;border-radius:999px;border:1px solid var(--linje);background:transparent;color:var(--blaek);cursor:pointer}
@@ -2534,6 +2529,7 @@ section:has(>.wrap>.bogreol) .gren{display:none}
 .aar-bane::-webkit-scrollbar{display:none}
 .aar-dia{flex:0 0 100%;scroll-snap-align:start}
 .aar-dia img{border-radius:4px;box-shadow:0 6px 16px rgba(60,40,20,.10)}
+.aar-skift--ens .aar-dia img{aspect-ratio:3/2;object-fit:cover}
 /* Foreningssiderne var for zoomet ind (23. dec 2026): overskrift og indledning har nu samme størrelse som de andre undersider.
    På pc står navnet på en grøn flade til venstre og billedet til højre helt ud til kanten, så man ser næsten hele billedet.
    På telefon er billedet lavere, så det ikke fylder den halve skærm. */
