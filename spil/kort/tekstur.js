@@ -103,7 +103,7 @@ export function malLand(o) {
     // marker, enge og plantager
     o.arealer.forEach((a, i) => {
       const t = tilfaeldig(50 + i), valg = a.valg ?? Math.floor(t() * 4), r = o.rektangel(a.r);
-      const farve = a.c === 'farmland' ? F.marker[valg] : ({ brak: F.brak ?? F.land, meadow: F.eng, grass: F.eng, pitch: F.eng, cemetery: F.eng, orchard: F.plantage, farmyard: F.gaard, playground: F.gaard, residential: F.sommerhus })[a.c];
+      const farve = a.c === 'farmland' ? F.marker[valg] : ({ brak: F.brak ?? F.land, meadow: F.eng, grass: F.eng, pitch: F.eng, cemetery: F.eng, orchard: F.plantage, farmyard: F.eng, playground: F.gaard, residential: F.sommerhus })[a.c];
       if (farve === undefined) return;
       g.save(); flade(g, a.r); g.clip(); g.fillStyle = hex(farve, 0.96 + t() * 0.08); g.fillRect(0, 0, px, px);
       if (a.c === 'farmland' || a.c === 'orchard' || a.c === 'meadow') { // plovspor og rækker langs markens længste side
@@ -116,10 +116,15 @@ export function malLand(o) {
       g.strokeStyle = rgba(0x1e2a12, o.billedbog ? 0.10 : 0.16); g.lineWidth = 1.6 * k; flade(g, a.r); g.stroke(); // markskel
     });
     for (const s of o.skov) { g.fillStyle = s.c === 'forest' ? rgba(F.trae[2], 0.7) : s.c === 'scrub' ? rgba(F.trae[2], 0.3) : hex(F.eng); flade(g, s.r); g.fill(); }
+    // plæne om de huse, der ligger inde i en mark på kortdata (haver og gårde), og tagrør langs vandet
+    { const mark = o.arealer.filter(a => a.c === 'farmland').map(a => a.r), inde = (x, z, r) => { let i = false; for (let a = 0, b = r.length - 1; a < r.length; b = a++) if ((r[a][1] > z) !== (r[b][1] > z) && x < (r[b][0] - r[a][0]) * (z - r[a][1]) / (r[b][1] - r[a][1]) + r[a][0]) i = !i; return i; };
+      const have = o.huse.filter(h => mark.some(r => inde(h.r[0][0], h.r[0][1], r))); g.lineJoin = 'round'; for (const [b, a] of [[40, 0.45], [32, 0.95]]) for (const h of have) { g.strokeStyle = g.fillStyle = rgba(F.eng, a); g.lineWidth = b * k; flade(g, h.r); g.stroke(); g.fill(); } }
+    for (const s of o.strand || []) if (s.slags === 'siv') { flade(g, s.r); g.fillStyle = rgba(F.brak ?? F.land, 0.92, 0.94); g.fill(); g.strokeStyle = rgba(F.brak ?? F.land, 0.4); g.lineWidth = 4 * k; g.stroke(); }
     moenster(grov, px / 256 / 2.2, o.billedbog ? 0.16 : 0.28, 'soft-light'); moenster(fin, 2, 0.22, 'soft-light');
     // sand langs kysten, med vådt sand yderst
     g.lineJoin = g.lineCap = 'round';
     for (const r of o.land) { g.save(); flade(g, r); g.clip(); for (const [b, a] of [[34, 0.2], [23, 0.4], [13, 0.85]]) { g.strokeStyle = rgba(F.sand, a); g.lineWidth = b * k; flade(g, r); g.stroke(); } g.strokeStyle = rgba(F.sand, 0.9, 0.82); g.lineWidth = 5 * k; flade(g, r); g.stroke(); g.restore(); }
+    for (const s of o.strand || []) if (s.slags !== 'siv') { flade(g, s.r); const f = s.slags === 'sten' ? 0x9d978a : F.sand; g.fillStyle = rgba(f, 0.8); g.fill(); g.strokeStyle = rgba(f, 0.35); g.lineWidth = 3 * k; g.stroke(); }
     // veje: mørk rabat under, så selve vejen, og to hjulspor på markvejene
     for (const v of o.veje) { if (v.s !== 'road') continue; const stor = v.c === 'unclassified' || v.c === 'residential', mellem = v.c === 'service' || v.c === 'unknown', b = v.bredde ? v.bredde * 0.85 : stor ? 4.2 : mellem ? 3 : v.c === 'track' ? 3.2 : 2;
       g.strokeStyle = rgba(0x20280f, 0.22); g.lineWidth = (b + 3.5) * k; sti(g, v.p); g.stroke();

@@ -7,10 +7,10 @@ K = sys.argv[1]; HER = os.path.dirname(os.path.abspath(__file__)); D = json.load
 def frisk(c, slags=None, tag=False):
     """Skråfotos er tåget og blege. Her får farven lys og kulør tilbage uden at skifte tone."""
     r, g, b = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]; h, l, s = colorsys.rgb_to_hls(r, g, b); gr = h * 360
-    if tag and slags == 'tegl' and (gr < 42 or gr > 345) and s > 0.12: s, l, h = max(0.44, min(0.54, s * 1.8)), min(0.44, max(0.33, l * 0.68)), min(h, 16 / 360) if gr < 345 else h  # røde teglsten
+    if tag and slags == 'tegl' and (gr < 42 or gr > 345) and s > 0.12: s, l, h = max(0.36, min(0.5, s * 1.5)), min(0.56, max(0.33, l * 0.76)), h if gr > 345 else min(h, 20 / 360)  # røde teglsten; lyse tage bliver ved med at være lyse
     elif slags == 'straa': s, l = max(0.22, s * 1.5), min(0.62, l * 1.05)
     elif l > 0.7: l, s = min(0.96, l * 1.12), min(0.6, s * 1.15)  # hvide og lyse mure
-    else: l, s = min(0.92, 0.02 + l * 1.04), min(0.7, s * (1.15 if s < 0.12 or 0.45 < h < 0.75 else 1.45))
+    else: l, s = min(0.92, 0.02 + l * 1.04), min(0.5 if gr < 20 or gr > 340 else 0.62, s * (1.15 if s < 0.12 or 0.45 < h < 0.75 else 1.45))
     return '#%02x%02x%02x' % tuple(round(max(0, min(1, v)) * 255) for v in colorsys.hls_to_rgb(h, l, s))
 R1 = lambda ring: [[round(p[0], 1), round(p[1], 1)] for p in ring]
 
@@ -30,7 +30,7 @@ def hus(x):
         u['r'] = R1(r)
     return u
 
-ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'strand': [], 'vand': [], 'ting': []}; hvor = {}
+ud = {'huse': {}, 'nye': [], 'vaek': [], 'marker': [], 'veje': [], 'veje_ny': [], 'veje_ret': [], 'strand': [], 'vand': [], 'ting': []}; hvor = {}
 for fil in sorted(glob.glob(K + '/omraade-?.json')):
     alle = json.load(open(fil)); ret = fil.replace('.json', '-rettelser.json')
     if os.path.exists(ret):
@@ -46,7 +46,8 @@ for fil in sorted(glob.glob(K + '/omraade-?.json')):
 for fil in sorted(glob.glob(K + '/omraade-?-land.json')) + glob.glob(K + '/hele-oeen-land.json'):
     L = json.load(open(fil))
     for m in L.get('marker', []): ud['marker'].append({k: v for k, v in {'p': m.get('p'), 'slags': m.get('slags'), 'retning': m.get('retning'), 'r': R1(m['r']) if m.get('r') else None}.items() if v is not None})
-    for v in L.get('veje', []): ud['veje'].append({'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde')})
+    for v in L.get('veje', []): ud['veje'].append({k: w for k, w in {'p': v['p'], 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'vaek': v.get('vaek')}.items() if w})
+    for v in L.get('veje_ret', []): ud['veje_ret'].append({'p': v['p'], 'ny': R1(v['ny_p'])})
     for v in L.get('veje_ny', []): ud['veje_ny'].append({'c': v.get('c', 'service'), 'overflade': v.get('overflade'), 'bredde': v.get('bredde'), 'p': R1(v['p'])})
     for v in L.get('strand', []): ud['strand'].append({'slags': v.get('slags', 'sand'), 'r': R1(v['r'])})
     for v in L.get('vand_ny', []): ud['vand'].append(R1(v['r']))
