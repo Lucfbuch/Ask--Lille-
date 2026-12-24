@@ -4,6 +4,8 @@ const Mission = (() => {
   const NAVN = { da: 'Askør og Lilleørs univers', en: 'Askør and Lilleør’s world', de: 'Die Welt von Askør und Lilleør' }; // universets navn står kun her
   const q = new URLSearchParams(location.search), til = q.has('univers'), sprog = document.documentElement.lang || 'da';
   const hvem = q.get('hvem') === 'l' ? 'l' : 'a';
+  // Spillene findes kun inde i universet (Lucas, 24. dec 2026). Åbner nogen en mission for sig selv, fx fra et gammelt link, kommer de til kortet.
+  if (!til && !q.has('proeve')) location.replace('univers.html');
   if (til) document.documentElement.classList.add('i-univers');
   const T = {
     da: { start: 'Start', kort: 'Tilbage til kortet', igen: 'Prøv igen', vidste: 'Vidste du?', kilde: 'Kilde', aebler: n => `${n} af 3 æbler` },
@@ -27,7 +29,7 @@ const Mission = (() => {
     if (til) {
       const valg = b.querySelector('.spil-valg'), sp = b.querySelector('.spil-hvem');
       if (valg) { const k = el('button', 'spil-knap spil-startknap', t.start); k.type = 'button'; k.onclick = () => start(hvem); valg.replaceWith(k); if (sp) sp.remove(); }
-      b.querySelectorAll('a[href$="spil.html"]').forEach(a => { const k = el('button', a.className, t.kort); k.type = 'button'; k.classList.add('spil-tilkort'); k.onclick = () => send('luk'); a.replaceWith(k); });
+      b.querySelectorAll('a[href$="univers.html"]').forEach(a => { const k = el('button', a.className, t.kort); k.type = 'button'; k.classList.add('spil-tilkort'); k.onclick = () => send('luk'); a.replaceWith(k); });
       const skift = b.querySelector('.spil-skift'); if (skift) skift.remove();
       // på slutskærmen er vejen tilbage til kortet det vigtigste
       const slut = b.querySelector('.spil-slut'), igen = slut && slut.querySelector('.spil-igen'), kort = slut && slut.querySelector('.spil-tilkort');

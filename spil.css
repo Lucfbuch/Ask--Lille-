@@ -34,50 +34,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .vaet-tegning figcaption{margin-top:6px;font-size:15px;line-height:1.35;color:#4A5A5E}
 .spil-strand .spil-panel{box-shadow:0 10px 34px rgba(70,46,14,.38)}
 .spil-panel p.spil-fakta{margin-top:12px;padding-top:12px;border-top:1px solid #D9CDB4}
-/* Oversigten */
-.uni{position:relative;overflow:hidden;background:#479dc2;height:calc(100vh - var(--nh,76px));height:calc(100svh - var(--nh,76px));min-height:540px;max-height:1100px}
-.uni-kort{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:2200/1240;width:max(100%,calc((100svh - var(--nh,76px))*1.7742))}
-.uni-kort picture,.uni-kort img{display:block;width:100%;height:100%}
-.uni-ler{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.uni,.uni-spil{touch-action:pan-y}
-.uni-kort{isolation:isolate}.uni-kort .uni-spil{z-index:2}
-.uni-kort::before{z-index:1;content:"";position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(rgba(10,58,88,.6),rgba(10,58,88,.48) 45%,rgba(10,58,88,0));pointer-events:none}
-.uni-tekst{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4.6vh,48px);text-align:center;padding:0 16px;color:#fff;pointer-events:none}
-.uni-tekst h1{margin:0;font:600 clamp(32px,4.3vw,60px)/1.08 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 14px rgba(12,52,76,.4)}
-.uni-tekst p{margin:8px auto 0;max-width:none;font:500 clamp(17px,1.5vw,21px)/1.4 'Source Sans 3',system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px rgba(12,52,76,.55)}
-.uni-spil{position:absolute;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.uni-spil span{position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;padding:10px 20px 11px;border-radius:14px;background:#FBF8F1;color:#4A5A5E;font:400 16px/1.3 'Source Sans 3',system-ui,sans-serif;text-align:center;box-shadow:0 5px 18px rgba(12,42,60,.32);transition:transform .18s,background-color .18s,color .18s}
-.uni-spil b{display:block;font:600 24px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.01em;color:#B23425;transition:color .18s}
-.uni-spil:is(:hover,:focus-visible) span{background:#B23425;color:#fff;transform:translateX(-50%) translateY(-4px)}
-.uni-spil:is(:hover,:focus-visible) b{color:#fff}
-.uni-spil:focus-visible{outline:0}.uni-spil:focus-visible span{outline:3px solid #21352B;outline-offset:3px}
-/* vejen ind til det store kort (univers.html): samme slags mærkat som de tre spil, men rød, fordi det er hovedvejen */
-.uni-stor{display:inline-block;margin-top:16px;padding:10px 22px 11px;border-radius:14px;background:#B23425;color:#fff;font:400 16px/1.3 'Source Sans 3',system-ui,sans-serif;text-decoration:none;pointer-events:auto;box-shadow:0 5px 18px rgba(12,42,60,.32);transition:transform .18s,background-color .18s;-webkit-tap-highlight-color:transparent}
-.uni-stor b{display:block;font:600 24px/1.2 'Source Serif 4',Georgia,serif;letter-spacing:-.01em}
-.uni-stor:is(:hover,:focus-visible){background:#8E281C;transform:translateY(-4px)}
-.uni-stor:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.uni-a{left:4%;top:26%;width:27%;height:41%}.uni-a span{top:88%}
-.uni-f{left:77%;top:26%;width:19%;height:22%}.uni-f span{bottom:103%}
-.uni-v{left:42%;top:68%;width:29%;height:13%}.uni-v span{top:112%}
-@media(max-aspect-ratio:1/1){
-.uni-kort::before{height:24%}
-.uni{height:auto;min-height:0;max-height:none}
-.uni-kort{position:relative;left:0;top:0;transform:none;width:100%;aspect-ratio:1100/1760}
-.uni-tekst{top:clamp(16px,3vw,44px)}
-.uni-a{left:0;top:15%;width:53%;height:27%}.uni-a span{top:84%}
-.uni-f{left:55%;top:32%;width:42%;height:16%}.uni-f span{top:98%;bottom:auto}
-.uni-v{left:14%;top:80%;width:72%;height:16%}.uni-v span{top:-10%}}
-/* Skærme der er næsten kvadratiske (fx iPad på langs): kortet er bredere end skærmen, så mærkaterne holdes inde ved kanten */
-@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2),(min-aspect-ratio:1/1) and (max-width:900px){
-.uni{--kb:max(100vw,calc((100svh - var(--nh,76px))*1.7742));--ud:calc((var(--kb) - 100vw)/2)}
-.uni-a span{left:max(0px,calc(var(--ud) - var(--kb)*.04 + 16px));transform:none}
-.uni-f span{left:auto;right:max(0px,calc(var(--ud) - var(--kb)*.04 + 16px));transform:none}
-.uni-spil:is(.uni-a,.uni-f):is(:hover,:focus-visible) span{transform:translateY(-4px)}}
 @media(max-width:620px){
-.uni-f{left:52%}
-.uni-stor{margin-top:10px;padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-stor b{font-size:19px}
-.uni-tekst h1{font-size:28px}.uni-tekst p{font-size:16px;margin-top:3px}
-.uni-spil span{padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-spil b{font-size:19px}
 .spil-hav .spil-regler{gap:12px}.spil-strand .spil-regler{gap:14px;font-size:15px}.spil-hav .spil-regler img{height:44px}
 .hav-vej{top:66px;width:calc(100% - 32px);font-size:14px;height:22px}
 .hav-boss{top:96px;right:12px;padding:6px 14px 11px}
@@ -86,8 +43,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .vaet-tegning{margin-top:10px}.vaet-tegning img{width:min(230px,80%)}
 .spil-hud .hav-min{padding:0 14px 0 11px;gap:6px}}
 @media(max-height:640px){.vaet-tegning{display:none}.spil-hav .spil-regler img{height:34px}.spil-alle{margin-top:4px}}
-@media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}.uni-spil span,.uni-stor{transition:none}}
-@media print{.uni{display:none}}
+@media(prefers-reduced-motion:reduce){.hav-min.straf,.spil-boble.ny{animation:none!important}}
 /* Der er trykket på Start, før billederne er hentet: missionen går selv i gang om lidt */
 .spil.venter .spil-start .spil-knap{opacity:.7;cursor:progress}
 
@@ -130,12 +86,5 @@ html.i-univers .spil-panel p.spil-vidste{margin-top:6px;padding-top:6px;font-siz
 html.i-univers .spil-vidste b,html.i-univers .spil-kilde{display:inline;margin:0}html.i-univers .spil-kilde{margin-left:.35em}
 html.i-univers .spil-raekke{margin-top:8px}
 html.i-univers .spil-raekke .spil-knap{min-height:44px;padding:8px 18px}}
-/* Telefonen på langs: færgens mærkat under skibet, så den ikke rammer den røde knap */
-@media(min-aspect-ratio:1/1) and (max-width:950px) and (max-height:480px){
-.uni{min-height:480px}
-.uni-tekst{top:12px}.uni-tekst h1{font-size:28px}.uni-tekst p{font-size:16px;margin-top:2px}
-.uni-stor{margin-top:8px;padding:6px 14px 7px;font-size:14px;border-radius:12px}.uni-stor b{font-size:19px}
-.uni-spil span{padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-spil b{font-size:19px}
-.uni-f span{top:104%;bottom:auto}}
 @media(max-width:359px){.spil-strand .spil-regler li{white-space:normal}.spil-strand .spil-regler{gap:10px;flex-wrap:wrap}}
 .spil-regler img{object-fit:contain}
