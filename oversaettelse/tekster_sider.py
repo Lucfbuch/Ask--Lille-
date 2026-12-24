@@ -365,7 +365,7 @@ SIDER_NY["historie.html"] = [
  ('Ved chaluppen i Askø Havn.', 'By the royal launch in Askø harbour.', 'An der königlichen Barkasse im Hafen von Askø.'),
  ('I dag', 'Today', 'Heute'),
  ('Øerne i dag', 'The islands today', 'Die Inseln heute'),
- ('Beboerforeningen, købmanden og de frivillige holder liv i de to små øer. Færgen sejler i dag fra Kragenæs, og æbletræerne blomstrer stadig hvert forår.', "The residents' association, the island shop and the volunteers keep the two small islands alive. The ferry now sails from Kragenæs, and the apple trees still blossom every spring.", 'Der Bewohnerverein, der Kaufmannsladen und die Freiwilligen halten die zwei kleinen Inseln am Leben. Die Fähre fährt heute ab Kragenæs, und die Apfelbäume blühen noch immer jedes Frühjahr.'),
+ ('Øernes foreningsliv, købmanden og de frivillige holder liv i de to små øer. Færgen sejler i dag fra Kragenæs, og æbletræerne blomstrer stadig hvert forår.', "The islands' clubs and associations, the shop and the volunteers keep the two small islands alive. The ferry now sails from Kragenæs, and the apple trees still blossom every spring.", 'Das Vereinsleben der Inseln, der Kaufmannsladen und die Freiwilligen halten die zwei kleinen Inseln am Leben. Die Fähre fährt heute ab Kragenæs, und die Apfelbäume blühen noch immer jedes Frühjahr.'),
  ('Før og nu', 'Then and now', 'Damals und heute'),
  ('Samme vej, 50 år efter', 'The same road, 50 years later', 'Dieselbe Straße, 50 Jahre später'),
  ('Træk i håndtaget for at se forskellen.', 'Drag the handle to see the difference.', 'Zieh am Griff, um den Unterschied zu sehen.'),
