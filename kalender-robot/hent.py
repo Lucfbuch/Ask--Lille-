@@ -1,5 +1,6 @@
 """Henter nye opslag fra øernes åbne Facebook-grupper og Askø-Krukkens side (via Apify), lader en
 sprogmodel (Google Gemini, gratis-niveauet) finde arrangementerne og skriver data/kalender.json.
+Bagefter skriver skriv_html.py dem direkte ind i kalender.html på da/en/de.
 
 Mange arrangementer står kun på en plakat, så opslagenes billeder sendes med til modellen.
 
@@ -13,6 +14,8 @@ Lokalt kan man prøve uden netværk:
 """
 import argparse, base64, datetime as dt, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
+
+from skriv_html import skriv
 
 GRUPPER = [
     "https://www.facebook.com/groups/41350540776",        # Askø & Lilleø
@@ -462,6 +465,7 @@ def main():
         print(f"data/kalender.json opdateret: {len(resultat['arrangementer'])} arrangementer")
     else:
         print("ingen ændringer")
+    print("sider rettet:", ", ".join(skriv(idag)) or "ingen")
 
 
 if __name__ == "__main__":

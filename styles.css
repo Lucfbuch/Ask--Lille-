@@ -2766,3 +2766,15 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
   .h-forside .vejr .v-felt:first-child small{display:none}
   .h-forside .vejr :is(b,small,.v-radar){font-size:16px}
 }
+
+/* Færgen (faergen.html): kort om færgen ved siden af indledningen */
+.fa-intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.fa-intro .fo-raekker{margin:8px 0 0}
+.fa-intro .fo-raekker div{grid-template-columns:minmax(0,120px) minmax(0,1fr)}
+.fa-intro .fo-raekker dd{font-size:17px}
+.fa-intro .fo-raekker a{color:inherit;text-decoration:underline;text-decoration-color:rgba(29,59,100,.4);text-underline-offset:3px}
+.fa-intro .fo-raekker a:hover{text-decoration-color:currentColor}
+@media(max-width:860px){.fa-intro .wrap{grid-template-columns:minmax(0,1fr);gap:30px}}
+.fo figcaption a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55)}
+/* På smalle skærme løftes billedet, så færgen ligger fri over overskriften */
+@media(max-width:900px){.fa-top img{top:-35%;height:135%}}
