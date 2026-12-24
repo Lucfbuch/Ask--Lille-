@@ -427,7 +427,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   if ((fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane'))
       && document.querySelector('.h-forside .h-luft') && matchMedia('(min-width:901px), (max-width:620px)').matches) {
     const j = document.createElement('script');
-    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julekane.js?v=3');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julekane.js?v=4');
     document.body.appendChild(j);
   }
   if (!document.querySelector('.spil, .uni') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {

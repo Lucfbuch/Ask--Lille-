@@ -28,9 +28,10 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   // På telefon ses kun fotoets midte (ca. 5-94 % af bredden), så runden øst om Askø trækkes lidt ind, ellers flyver kanen ud af skærmen
   if (lille) [[9, .95], [10, .86], [11, .78], [12, .78], [13, .78], [14, .84], [15, .95]].forEach(([i, f]) => { VEJ[i][1] *= f; });
   const SLUT = 35;
-  // Hvor gaverne lander: [u, v i fotoet, og mellem hvilke sekunder kanen er der]. Sommerhusområdet, Askø by, Lilleø
+  // Hvor gaverne lander: [u, v i fotoet, og mellem hvilke sekunder kanen er der]. Gården mod øst, sommerhusområdet, Askø by, Lilleø
   // og til sidst rækken af huse fra færgehavnen og op langs vestkysten (Lucas bad selv om dem).
-  const MAAL = [[.668, .566, 2, 9], [.634, .538, 2, 9], [.612, .588, 2, 9], [.583, .548, 2, 9], [.556, .578, 2, 9], [.531, .546, 2, 9], [.508, .562, 2, 9],
+  const MAAL = [[.762, .598, 2, 9],   // gården øst for sommerhusene (Lucas bad selv om den); på plænen foran husene
+    [.668, .566, 2, 9], [.634, .538, 2, 9], [.612, .588, 2, 9], [.583, .548, 2, 9], [.556, .578, 2, 9], [.531, .546, 2, 9], [.508, .562, 2, 9],
     [.452, .458, 2, 9], [.436, .472, 2, 9], [.424, .452, 2, 9], [.41, .464, 2, 9], [.398, .447, 2, 9],
     [.34, .366, 9.5, 15], [.385, .362, 9.5, 15], [.43, .36, 9.5, 15], [.49, .356, 9.5, 15], [.55, .357, 9.5, 15],
     [.088, .646, 23.5, 28], [.126, .613, 23.5, 28], [.157, .568, 23.5, 28], [.186, .513, 23.5, 28], [.207, .489, 23.5, 28], [.245, .467, 23.5, 28]];
@@ -362,9 +363,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   addEventListener('resize', () => { if (igang) maal(); });
 
   function begynd() {
-    try { byg(); } catch (e) {                               // ingen 3D i browseren: så den tegnede julemand som på de andre sider
-      const j = document.createElement('script'); j.src = document.querySelector('script[src*="julekane.js"]').src.replace(/julekane\.js.*/, 'julemand.js?v=1'); document.body.appendChild(j); return;
-    }
+    try { byg(); } catch (e) { return; }                    // ingen 3D i browseren: så ingen julekane
     luft.appendChild(lag); luft.appendChild(lag3); luft.appendChild(hils); flyv();
     if (document.fonts && document.fonts.load) document.fonts.load("600 16px 'Source Serif 4'").then(() => { if (igang) skrift(); }, () => {});   // skriften hentes først nu; mål hilsenen igen, når den er der
   }
