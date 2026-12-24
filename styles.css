@@ -2778,3 +2778,32 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 .fo figcaption a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55)}
 /* På smalle skærme løftes billedet, så færgen ligger fri over overskriften */
 @media(max-width:900px){.fa-top img{top:-35%;height:135%}}
+
+/* Cykelsiden (cykel.html): kortet er et billede, og ruten ligger ovenpå som SVG med samme udsnit */
+.cy{padding:64px 0 24px;scroll-margin-top:80px}
+.cy .wrap{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:56px;align-items:start}
+.cy-kort{margin:0;position:sticky;top:110px}
+.cy-kort>div{position:relative;border-radius:14px;overflow:hidden;background:#CFE3E6}
+.cy-kort img,.cy-kort svg{display:block;width:100%;height:auto}
+.cy-kort svg{position:absolute;inset:0;height:100%}
+.cy-kort figcaption{margin-top:10px;font-size:15px;line-height:1.45;color:#5b5348}
+.cy-kort figcaption a{color:inherit;text-underline-offset:3px}
+.cy-kant,.cy-rute{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.cy-kant{stroke:#fff;stroke-width:13}
+.cy-rute{stroke:#1D3B64;stroke-width:6.5}
+.cy-pind{stroke:#21352B;stroke-width:3}
+.cy-prik{fill:#fff;stroke:#21352B;stroke-width:3}
+.cy-kort g circle{fill:#21352B;stroke:#fff;stroke-width:4}
+.cy-kort g text{fill:#fff;font:700 25px 'Source Sans 3',system-ui,sans-serif;text-anchor:middle}
+.cy-tekst>p{font-size:17px;line-height:1.5;margin:0 0 14px;max-width:34em}
+.mag .cy-tekst h2{margin:0 0 10px}
+.cy-tekst ol{list-style:none;margin:0;padding:0}
+.cy-tekst li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:4px 16px;padding:13px 0;border-top:1px solid rgba(120,90,50,.2)}
+.cy-tekst li:last-child{border-bottom:1px solid rgba(120,90,50,.2)}
+.cy-nr{width:32px;height:32px;border-radius:50%;background:#21352B;color:#fff;font-weight:700;font-size:17px;line-height:32px;text-align:center}
+.mag .cy-tekst h3{font-size:20px;line-height:1.25;margin:3px 0 2px}
+.cy-tekst li p{margin:0;font-size:17px;line-height:1.45}
+.cy-km{font-size:17px;font-weight:600;padding-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cy-top img{object-position:50% 62%}
+@media(max-width:980px){.cy{padding-top:40px}.cy .wrap{grid-template-columns:minmax(0,1fr);gap:30px}.cy-kort{position:static}}
+@media(max-width:620px){.cy-kort g circle{r:30px}.cy-kort g text{font-size:36px}.cy-kort g text{transform:translateY(3px)}.cy-kant{stroke-width:17}.cy-rute{stroke-width:9}}

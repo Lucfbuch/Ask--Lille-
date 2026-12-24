@@ -430,3 +430,9 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 ## Færgesiden og kalenderen for søgemaskiner og AI (24. dec 2026)
 - `faergen.html` (da/en/de) handler kun om færgen og bruger foreningssidernes klasser (`fo-*`) plus `.fa-top`/`.fa-intro` sidst i `styles.css`. Ingen sejlplan, priser eller telefonnumre: der henvises til Lolland Færgefart. Siderne er skrevet i hånden, ret dem direkte. Den skal ligge lidt gemt (Lucas, 24. dec 2026): kun link fra Turist og footeren, ikke i menuen eller på forsiden, og "Book færgen" peger stadig direkte på bookingen.
 - `kalender-robot/skriv_html.py` skriver arrangementerne ind i `<ol data-kalender>` på kalender.html (da/en/de) hver nat. Ret aldrig listen i hånden. `script.js` tømmer den og tegner den igen fra `data/kalender.json`, så ændres udseendet af et punkt, skal det ændres begge steder. Teksten "ingen arrangementer" står i `data-tekst`, så den ikke læses, når der er nogen.
+
+## Cykelsiden (24. dec 2026)
+- `cykel.html` (da/en/de) viser én rute på cirka 13 km rundt på begge øer med kort og ni stop. Der er link fra Turist ("Kan jeg leje en cykel?") og fra færgesiden. Den står ikke i menuen.
+- Afstandene er målt på OpenStreetMaps veje fra cykelskuret ved havnen. Ruten følger kun navngivne veje og vender på Lilleø, hvor asfalten holder op. Ingen priser eller åbningstider: der linkes til købmanden og Krukken.
+- Kortet er `images/cykelkort.*` (øerne fra 3D-kortet set skråt fra syd). Ruten og tallene ligger ovenpå som SVG med samme udsnit (1370 x 940), så billedet og SVG'en skal skiftes sammen.
+- Billederne er de indsendte (Belinda, Bui, Kurt). Lejecyklerne har vi kun et Facebook-billede af, så det er ikke brugt her.

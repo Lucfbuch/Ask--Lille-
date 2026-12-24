@@ -8,6 +8,7 @@ Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre spro
 
 - [Forside](https://askoe-lilleoe.dk/): Overblik over øerne, ankomst med færge og det praktiske
 - [Færgen](https://askoe-lilleoe.dk/faergen.html): Færgen til Askø og Lilleø fra Kragenæs: hvor den sejler fra, booking, bil og cykel, og hvad man gør, når man går i land
+- [Cykeltur](https://askoe-lilleoe.dk/cykel.html): Rute på cirka 13 km rundt på begge øer fra havnen, med kort, afstande, cykeludlejning, mad og vand undervejs og en kortere tur på 7 km med børn
 - [Turist](https://askoe-lilleoe.dk/turist.html): Endagstur til begge øer, cykler, seværdigheder, børn (legeplads, boldbaner, badebro, lavt vand), overnatning (telt, sheltere, skolen, sommerhuse)
 - [Sejlere](https://askoe-lilleoe.dk/sejlere.html): Askø Havn for gæstesejlere, havnekort, havnehus
 - [Øbo og sommerhusbeboer](https://askoe-lilleoe.dk/oebo.html): Praktisk information, beredskab, foreninger (også beboerforeningen), hverdagen på øerne og at flytte hertil
@@ -28,4 +29,6 @@ Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre spro
 - [English](https://askoe-lilleoe.dk/en/): Askø and Lilleø for visitors and sailors
 - [The ferry](https://askoe-lilleoe.dk/en/faergen.html): The ferry to Askø and Lilleø from Kragenæs
 - [Die Fähre](https://askoe-lilleoe.dk/de/faergen.html): Die Fähre nach Askø und Lilleø ab Kragenæs
+- [Cycling](https://askoe-lilleoe.dk/en/cykel.html): A 13 km loop of both islands
+- [Radtour](https://askoe-lilleoe.dk/de/cykel.html): 13 km um beide Inseln
 - [Deutsch](https://askoe-lilleoe.dk/de/): Askø und Lilleø für Gäste und Segler
