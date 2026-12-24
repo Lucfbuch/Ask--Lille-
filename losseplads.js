@@ -65,7 +65,7 @@
   const TYNGDE = 30, VINKEL = 42 * Math.PI / 180, CB = 3, RIM = 1.47, FANG = 1.8, DYB = 2.4, KANT = .36, HEGN = 18, MANDH = 2.9;
   // hvor de fem containere står i hvert af de tre læs: [til siden fra -1 til 1, dybde fra 0 (nær) til 1 (ved hegnet)]. Stående telefon og liggende skærm
   const OPST = {
-    hoej: [[[-.95, .85], [0, .85], [.95, .85], [-.95, .25], [.2, .25]], [[-.6, 1], [.6, 1], [0, .6], [-.95, .1], [.95, .1]], [[-.95, 1], [0, 1], [.95, 1], [-.92, .62], [.12, .62]]], // på telefonen er der en bane fri i den ene side til manden
+    hoej: [[[-.95, 1], [0, 1], [.95, 1], [-.95, 0], [.95, 0]], [[-.95, 1], [.95, 1], [0, .54], [-.95, 0], [.95, 0]], [[-.95, 1], [0, 1], [.95, 1], [-.95, 0], [.95, 0]]], // på telefonen står de i bånd, der ikke dækker hinanden: bagerst ved hegnet, forrest helt fremme, og højst én imellem, hvor der er fri bane bag den (Lucas 24. dec: de bagerste kunne ikke ses)
     bred: [[[-.92, .5], [-.46, .5], [0, .5], [.46, .5], [.92, .5]], [[-.92, .95], [-.46, .25], [0, .95], [.46, .25], [.92, .95]], [[-.55, 1], [0, 1], [.55, 1], [-.95, .55], [.95, .55]]]
   };
   const BUE = [1, .66, .48], VIND = [0, 1.1, 1.7], MFART = [4.8, 5.4, 6]; // hvor meget af buen man ser, og hvor meget det blæser, i hvert læs
@@ -111,7 +111,7 @@
     const mh = hoej ? Math.min(H * .2, 170) : Math.min(H * .34, 250), ms = mh / MAALER.bund; L.maaler = { x: hoej ? W - MAALER.w * ms * .5 - 2 : Math.min(W - MAALER.w * ms * .6, tr.x + tw + MAALER.w * ms * 1.2), bund: H + (MAALER.h - MAALER.bund) * ms + 4, s: ms };
     L.hjaelper = hoej ? { x: W * .74, y: H - 4, s: ps * .86 } : { x: clamp(tr.x * .45, 52, 190), y: H - 6, s: ps * .94 };
     L.p0 = fraSkaerm(L.hjem[0], L.hjem[1], KAM.F * s / L.is); L.p0[2] = Math.max(.7, L.p0[2]); // hånden, som tingen kastes fra
-    L.naer = (jord(W / 2, tr.y - 20) || [0, -15])[1]; L.y0 = Math.max(L.naer + 3.5, -6); L.y1 = 12.5; L.yp = L.y0 - 2; L.traek = clamp(Math.min(W * .42, H * .25), 110, 190);
+    L.naer = (jord(W / 2, tr.y - 20) || [0, -15])[1]; L.y0 = Math.max(L.naer + 3.5, hoej ? -8 : -6); L.y1 = 12.5; L.yp = L.y0 - 2; L.traek = clamp(Math.min(W * .42, H * .25), 110, 190);
     // Fejø i horisonten: til venstre for midten, og så stor, at fingeren kan ramme den
     const ow = clamp(W * (hoej ? .44 : .22), 150, 320), os = ow / FEJ.w; L.oe = { x: hoej ? W * .37 : W * .3, y: yH + 1.5, s: os, w: ow, ks: Math.min((yH - 14 - 22 * os) / 285, ow * .5 / 210) };
     // fuldt træk skal kunne nå den fjerneste container i alle tre læs, også med det lette og det tunge
@@ -128,7 +128,7 @@
     const hv = halv(L.yp) - 1.25, k = pxU(L.yp), [, fy] = proj(0, L.yp, 0); let x = side * hv, bedst = 1e9;
     for (let f = 1; f >= -.01; f -= .05) {
       const sx = side * f * hv * k; let daekker = (1 - f) * 20;
-      for (const q of cont) { const [cx, cy, ck] = proj(q.tx, q.ty, 0), bx = Math.min(sx + k * .8, cx + ck * CB / 2 - S.W / 2) - Math.max(sx - k * .8, cx - ck * CB / 2 - S.W / 2), by = Math.min(fy, cy) - Math.max(fy - k * MANDH, cy - ck * CB * 1.1); if (bx > 0 && by > 0) daekker += bx * by; }
+      for (const q of cont) { const [cx, cy, ck] = proj(q.tx, q.ty, 0), bx = Math.min(sx + k * .8, cx + ck * CB / 2 - S.W / 2) - Math.max(sx - k * .8, cx - ck * CB / 2 - S.W / 2), by = Math.min(fy, cy) - Math.max(fy - k * MANDH, cy - ck * CB * 1.1); if (bx > 0 && by > 0) daekker += bx * by; const hx = Math.min(sx + k * .5, cx + ck * CB * .3 - S.W / 2) - Math.max(sx - k * .5, cx - ck * CB * .3 - S.W / 2), hy = Math.min(fy - k * MANDH * .55, cy - ck * CB * .74) - Math.max(fy - k * MANDH, cy - ck * CB * 1.05); if (hx > 0 && hy > 0) daekker += hx * hy * 5; } // hovedet foran et skilt tæller ekstra
       if (daekker < bedst) { bedst = daekker; x = side * f * hv; }
     }
     return [x, bedst];
@@ -529,7 +529,7 @@
   // ?proeve: til prøvespilleren. find(i) regner ud, hvordan man rammer container i uden vind
   if (new URLSearchParams(location.search).has('proeve')) window.__losseplads = {
     S, proj, cont, mand, fej, fejStart, kast, forudse, get L() { return L; }, get nu() { return nu; }, get scene() { return scene; }, get fly() { return fly; }, get affald() { return affald; }, get retur() { return retur; }, get laes() { return laes; }, get vind() { return vind; }, get rigtige() { return rigtige; }, get sur() { return sur; }, get tid() { return tid; }, get nr() { return nr; }, get phaser() { return spil; }, get G() { return G; },
-    gruppe, saet: o => { if ('sur' in o) sur = o.sur; if ('tid' in o) tid = o.tid; if ('vind' in o) vind = o.vind; if ('az' in o) { maalet = { az: o.az, p: o.p }; tast = true; sigt = null; sigte(); } if ('laes' in o) { friske = o.laes * LAES; } }, samlOp, startScene,
+    gruppe, nytLaes, saet: o => { if ('sur' in o) sur = o.sur; if ('tid' in o) tid = o.tid; if ('vind' in o) vind = o.vind; if ('az' in o) { maalet = { az: o.az, p: o.p }; tast = true; sigt = null; sigte(); } if ('laes' in o) { friske = o.laes * LAES; } }, samlOp, startScene,
     find: (i, id = nu ? nu.id : 4) => { const k = cont[i]; let bedst = null, bd = 1e9; for (let p = .12; p <= 1; p += .01) for (let az = -.9; az <= .9; az += .01) { const b = forudse(id, az, p); if (b.h && b.h.t === 'ind' && b.h.k === k) { const d = Math.hypot(b.slut[0] - k.X, b.slut[1] - k.Y - DYB / 2); if (d < bd) { bd = d; bedst = { az, p }; } } } return bedst; }
   };
   const s = document.createElement('script'); s.src = MOTOR; s.onerror = () => S.boks.classList.add('fejl');
