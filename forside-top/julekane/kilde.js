@@ -363,9 +363,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
   addEventListener('resize', () => { if (igang) maal(); });
 
   function begynd() {
-    try { byg(); } catch (e) {                               // ingen 3D i browseren: så den tegnede julemand som på de andre sider
-      const j = document.createElement('script'); j.src = document.querySelector('script[src*="julekane.js"]').src.replace(/julekane\.js.*/, 'julemand.js?v=1'); document.body.appendChild(j); return;
-    }
+    try { byg(); } catch (e) { return; }                    // ingen 3D i browseren: så ingen julekane
     luft.appendChild(lag); luft.appendChild(lag3); luft.appendChild(hils); flyv();
     if (document.fonts && document.fonts.load) document.fonts.load("600 16px 'Source Serif 4'").then(() => { if (igang) skrift(); }, () => {});   // skriften hentes først nu; mål hilsenen igen, når den er der
   }
