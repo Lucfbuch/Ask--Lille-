@@ -72,3 +72,7 @@ python3 -m http.server 8765
 - Som fra kortet: `http://127.0.0.1:8765/spil/proevekort.html` (vælg figur, lyd og sprog, og se beskederne nederst)
 
 `faergespil.js` og `vaettelysspil.js` er gode at kigge i. De er bygget på samme måde.
+
+## Spilmotor
+
+Lossepladsen bruger Phaser 4 (`spil/motor/phaser.min.js`, MIT) til at tegne pladsen og effekterne. Missionen henter den selv, og resten af rammen er den samme. Se HANDOVER.md under "Lossepladsen med spilmotor".

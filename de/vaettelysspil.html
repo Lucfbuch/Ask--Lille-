@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/vaettelysspil.html">
 <link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/vaettelysspil.html">
 <link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/vaettelysspil.html">
-<meta name="description" content="Ein kleines Spiel mit Askør und Lilleør. Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen am Strand.">
+<meta name="description" content="Ein kleines Spiel mit Askør und Lilleør. Geh am Strand entlang und finde Donnerkeile und einen versteinerten Seeigel zwischen den Steinen.">
 <link rel="icon" href="../images/favicon-96.png?v=2" sizes="96x96" type="image/png">
 <link rel="icon" href="../images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="../images/favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Askø & Lilleø">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Finde Donnerkeile · Askø & Lilleø">
-<meta property="og:description" content="Ein kleines Spiel mit Askør und Lilleør. Finde Donnerkeile und versteinerte Seeigel zwischen den Steinen am Strand.">
+<meta property="og:description" content="Ein kleines Spiel mit Askør und Lilleør. Geh am Strand entlang und finde Donnerkeile und einen versteinerten Seeigel zwischen den Steinen.">
 <meta property="og:url" content="https://askoe-lilleoe.dk/de/vaettelysspil.html">
 <meta property="og:image" content="https://askoe-lilleoe.dk/images/del/vaettelysspil.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,8 +61,8 @@
   <canvas tabindex="-1" aria-label="Finde Donnerkeile"></canvas>
 
   <div class="spil-hud" hidden>
-    <div class="spil-point" role="img" aria-label="Punkte"><span class="vaet-ikon v"></span><b>0</b></div>
-    <div class="spil-tid" role="img" aria-label="Verbleibende Zeit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
+    <div class="spil-point" role="img" aria-label="Donnerkeile"><span class="vaet-ikon v"></span><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="So weit bist du gekommen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
     <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Ton ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
@@ -73,15 +73,15 @@
     <p>Ein Donnerkeil ist die versteinerte Spitze eines Tintenfischs, der vor über 66 Millionen Jahren im Meer lebte. Man kann sie auf Askø und Lilleø finden, also schau genau hin.</p>
     <figure class="vaet-tegning"><img src="../images/spil/strand/blaeksprutte.webp?v=1" alt="" width="640" height="162"><figcaption>Aus der braunen Spitze wurde der Donnerkeil.</figcaption></figure>
     <ul class="spil-regler">
-      <li><span class="vaet-ikon v" aria-hidden="true"></span>Donnerkeil: 1</li>
-      <li><span class="vaet-ikon s" aria-hidden="true"></span>Versteinerter Seeigel: 3</li>
+      <li><span class="vaet-ikon v" aria-hidden="true"></span>Donnerkeile: viele</li>
+      <li><span class="vaet-ikon s" aria-hidden="true"></span>Versteinerter Seeigel: nur einer</li>
     </ul>
     <p class="spil-hvem">Wer kommt mit an den Strand?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Klick an, was du findest. Mit einem Klick schiebst du auch Steine weg.</span><span class="spil-mobil">Tipp an, was du findest. So schiebst du auch Steine weg.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Klick an, was du für einen Donnerkeil hältst. Stöcke und längliche Steine können dich täuschen. Die Farbe sieht man am besten, kurz nachdem eine Welle die Steine nass gemacht hat. Tastatur: Pfeiltasten und Leertaste.</span><span class="spil-mobil">Tipp an, was du für einen Donnerkeil hältst. Stöcke und längliche Steine können dich täuschen. Die Farbe sieht man am besten, kurz nachdem eine Welle die Steine nass gemacht hat.</span></p>
     <a class="spil-alle" href="spil.html">Alle Spiele</a>
   </div>
 
@@ -147,7 +147,7 @@
 </footer>
 
 <script src="../spil-faelles.js?v=10"></script>
-<script src="../vaettelysspil.js?v=6"></script>
+<script src="../vaettelysspil.js?v=8"></script>
 <script>Mission.til || document.write('<script src="../script.js?v=100"><\/script>')</script>
 </body>
 </html>

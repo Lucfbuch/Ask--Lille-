@@ -5,3 +5,5 @@
 .spil-koebmand .spil-tegnet li{max-width:132px}
 @media(max-width:620px){.spil-koebmand .spil-tegnet{gap:14px}.spil-koebmand .spil-tegnet img{height:60px}}
 @media(max-height:640px){.spil-koebmand .spil-tegnet img{height:46px}}
+/* tre tegninger på startskærmen: lidt tættere på smalle telefoner */
+@media(max-width:380px){.spil-koebmand .spil-tegnet{gap:8px}.spil-koebmand .spil-regler.spil-tegnet li{font-size:13.5px}}

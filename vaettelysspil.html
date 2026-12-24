@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/vaettelysspil.html">
 <link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/vaettelysspil.html">
 <link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/vaettelysspil.html">
-<meta name="description" content="Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.">
+<meta name="description" content="Et lille spil med Askør og Lilleør. Gå langs stranden og find vættelys og et forstenet søpindsvin mellem stenene.">
 <link rel="icon" href="images/favicon-96.png?v=2" sizes="96x96" type="image/png">
 <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Askø & Lilleø">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Find vættelys · Askø & Lilleø">
-<meta property="og:description" content="Et lille spil med Askør og Lilleør. Find vættelys og forstenede søpindsvin mellem stenene på stranden.">
+<meta property="og:description" content="Et lille spil med Askør og Lilleør. Gå langs stranden og find vættelys og et forstenet søpindsvin mellem stenene.">
 <meta property="og:url" content="https://askoe-lilleoe.dk/vaettelysspil.html">
 <meta property="og:image" content="https://askoe-lilleoe.dk/images/del/vaettelysspil.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,8 +61,8 @@
   <canvas tabindex="-1" aria-label="Find vættelys"></canvas>
 
   <div class="spil-hud" hidden>
-    <div class="spil-point" role="img" aria-label="Point"><span class="vaet-ikon v"></span><b>0</b></div>
-    <div class="spil-tid" role="img" aria-label="Tid tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
+    <div class="spil-point" role="img" aria-label="Vættelys"><span class="vaet-ikon v"></span><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="Så langt er du nået"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
     <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
@@ -73,15 +73,15 @@
     <p>Et vættelys er den forstenede spids af en blæksprutte, der levede i havet for over 66 millioner år siden. Man kan finde dem på Askø og Lilleø, så kig godt efter.</p>
     <figure class="vaet-tegning"><img src="images/spil/strand/blaeksprutte.webp?v=1" alt="" width="640" height="162"><figcaption>Den brune spids er det, der blev til vættelyset.</figcaption></figure>
     <ul class="spil-regler">
-      <li><span class="vaet-ikon v" aria-hidden="true"></span>Vættelys: 1</li>
-      <li><span class="vaet-ikon s" aria-hidden="true"></span>Forstenet søpindsvin: 3</li>
+      <li><span class="vaet-ikon v" aria-hidden="true"></span>Vættelys: mange</li>
+      <li><span class="vaet-ikon s" aria-hidden="true"></span>Forstenet søpindsvin: kun ét</li>
     </ul>
     <p class="spil-hvem">Hvem skal med på stranden?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Klik på dem, du finder. Du kan skubbe stenene væk med et klik.</span><span class="spil-mobil">Tryk på dem, du finder. Du kan skubbe stenene væk med et tryk.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Klik på det, du tror er et vættelys. Pinde og aflange sten kan narre dig. Farven ses bedst, lige når en bølge har gjort stenene våde. Med tastatur: piletaster og mellemrum.</span><span class="spil-mobil">Tryk på det, du tror er et vættelys. Pinde og aflange sten kan narre dig. Farven ses bedst, lige når en bølge har gjort stenene våde.</span></p>
     <a class="spil-alle" href="spil.html">Alle spil</a>
   </div>
 
@@ -147,7 +147,7 @@
 </footer>
 
 <script src="spil-faelles.js?v=10"></script>
-<script src="vaettelysspil.js?v=6"></script>
+<script src="vaettelysspil.js?v=8"></script>
 <script>Mission.til || document.write('<script src="script.js?v=100"><\/script>')</script>
 </body>
 </html>

@@ -5,12 +5,12 @@
 <script src="laas.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="chrome" content="nointentdetection">
-<title>Lossepladsen · Askø & Lilleø</title>
+<title>Genbrugspladsen · Askø & Lilleø</title>
 <link rel="alternate" hreflang="da" href="https://askoe-lilleoe.dk/losseplads.html">
 <link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/losseplads.html">
 <link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/losseplads.html">
 <link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/losseplads.html">
-<meta name="description" content="En mission med Askør og Lilleør. Sortér affaldet på containerpladsen på Askø, før den sure mand bliver for sur.">
+<meta name="description" content="En mission med Askør og Lilleør. Kast affaldet i de rigtige containere på genbrugspladsen på Askø, før den sure mand bliver for sur.">
 <link rel="icon" href="images/favicon-96.png?v=2" sizes="96x96" type="image/png">
 <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -18,8 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Askø & Lilleø">
 <meta property="og:locale" content="da_DK">
-<meta property="og:title" content="Lossepladsen · Askø & Lilleø">
-<meta property="og:description" content="En mission med Askør og Lilleør. Sortér affaldet på containerpladsen på Askø, før den sure mand bliver for sur.">
+<meta property="og:title" content="Genbrugspladsen · Askø & Lilleø">
+<meta property="og:description" content="En mission med Askør og Lilleør. Kast affaldet i de rigtige containere på genbrugspladsen på Askø, før den sure mand bliver for sur.">
 <meta property="og:url" content="https://askoe-lilleoe.dk/losseplads.html">
 <meta property="og:image" content="https://askoe-lilleoe.dk/images/del/spil.jpg">
 <meta property="og:image:width" content="1200">
@@ -57,32 +57,32 @@
 </nav>
 
 <main>
-<div class="spil spil-losseplads" data-mission="losseplads" data-v="1" role="region" aria-label="Lossepladsen">
+<div class="spil spil-losseplads" data-mission="losseplads" data-v="2" role="region" aria-label="Genbrugspladsen">
   <canvas aria-hidden="true"></canvas>
-  <canvas tabindex="-1" aria-label="Lossepladsen"></canvas>
+  <canvas tabindex="-1" aria-label="Genbrugspladsen"></canvas>
 
   <div class="spil-hud" hidden>
-    <div class="spil-point" role="img" aria-label="Rigtigt sorteret"><img src="images/spil/losseplads/ikon.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
-    <div class="spil-tid" role="img" aria-label="Tid tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>120</b></div>
+    <div class="spil-point" role="img" aria-label="I den rigtige container"><img src="images/spil/losseplads/ikon.webp?v=2" alt="" width="160" height="160"><b>0</b></div>
+    <div class="spil-tid" role="img" aria-label="Tid tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
     <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
   <div class="spil-boble" aria-hidden="true" hidden></div>
 
   <div class="spil-panel spil-start">
-    <h1>Lossepladsen</h1>
-    <p>Traileren er fuld, og det hele skal i den rigtige container. Den sure mand holder øje med dig.</p>
+    <h1>Genbrugspladsen</h1>
+    <p>Traileren er fuld, og det hele skal kastes i den rigtige container. Den sure mand går rundt og holder øje.</p>
     <ul class="spil-regler spil-tegnet">
-      <li><img src="images/spil/losseplads/regel1.webp?v=1" alt="">Sortér tingene</li>
-      <li><img src="images/spil/losseplads/regel2.webp?v=1" alt="">Fejl gør ham sur</li>
-      <li><img src="images/spil/losseplads/regel3.webp?v=1" alt="">Helt sur? Så tager han et billede</li>
+      <li><img src="images/spil/losseplads/regel1.webp?v=2" alt="">Kast tingen i den rigtige container</li>
+      <li><img src="images/spil/losseplads/regel2.webp?v=2" alt="">Fejl gør ham sur</li>
+      <li><img src="images/spil/losseplads/regel3.webp?v=2" alt="">Helt sur? Så tager han et billede</li>
     </ul>
-    <p class="spil-hvem">Hvem skal sortere?</p>
+    <p class="spil-hvem">Hvem skal kaste?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Træk tingen hen til containeren med musen, eller klik på containeren. Du kan også bruge piletasterne og mellemrum.</span><span class="spil-mobil">Træk tingen hen til containeren med fingeren, eller tryk på containeren.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Træk tingen bagud med musen, sigt, og slip. Klik på det, der lander ved siden af. Du kan også sigte med piletasterne, kaste med mellemrum og samle op med X.</span><span class="spil-mobil">Træk tingen bagud med fingeren, sigt, og slip. Tryk på det, der lander ved siden af.</span></p>
     <a class="spil-alle" href="spil.html">Alle spil</a>
   </div>
 
@@ -147,7 +147,7 @@
 </footer>
 
 <script src="spil-faelles.js?v=10"></script>
-<script src="losseplads.js?v=1"></script>
+<script src="losseplads.js?v=4"></script>
 <script>Mission.til || document.write('<script src="script.js?v=100"><\/script>')</script>
 </body>
 </html>
