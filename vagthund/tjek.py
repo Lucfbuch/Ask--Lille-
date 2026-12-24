@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Vagthund: tjekker hver dag, at askoe-lilleoe.dk virker, og siger til på GitHub, når noget er i stykker.
 
-Den tjekker fire ting:
+Den tjekker fem ting:
   1. Siderne: svarer de alle, og er certifikatet (hængelåsen) gyldigt?
   2. Robotterne: har vejret og kalenderen kørt for nylig?
   3. Links: findes de sider, billeder og hjemmesider, vi henviser til?
   4. Sprog: har den engelske og den tyske side de samme afsnit som den danske?
+  5. Sortlister: står adressen på en liste over farlige hjemmesider? (sortlister.py)
 
 Finder den noget, opretter den en sag (issue) og nævner ejeren i den. GitHub sender så en mail.
 Der er højst én åben sag ad gangen. Nye fejl kommer som en kommentar, og sagen lukkes, når alt virker igen.
@@ -18,6 +19,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from html import unescape
 from pathlib import Path
+
+from sortlister import tjek_sortlister
 
 ROD = Path(__file__).resolve().parent.parent
 TILSTAND = ROD / "vagthund" / "tilstand.json"
@@ -204,11 +207,11 @@ def meld(fejl):
             github("PATCH", f"issues/{sag['number']}", {"state": "closed"})
         return
     liste = "\n".join("- " + t for t in fejl.values())
-    krop = (f"@{ejer} Vagthunden har fundet noget på askoe-lilleoe.dk, der ikke virker:\n\n{liste}\n\n"
+    krop = (f"@{ejer} Vagthunden har fundet noget på askoe-lilleoe.dk, der skal ses på:\n\n{liste}\n\n"
             "Du kan bede Claude om at rette det. Sagen lukker selv, når alt virker igen.\n\n"
             f"<!-- vagthund:{json.dumps(sorted(fejl))} -->")
     if not sag:
-        antal = "1 ting virker ikke" if len(fejl) == 1 else f"{len(fejl)} ting virker ikke"
+        antal = "1 ting skal ses på" if len(fejl) == 1 else f"{len(fejl)} ting skal ses på"
         github("POST", "issues", {"title": f"Hjemmesiden: {antal}", "body": krop, "labels": ["vagthund"]})
         return
     kendte = set(json.loads(re.search(r"<!-- vagthund:(.*?) -->", sag["body"]).group(1)))
@@ -269,6 +272,7 @@ def main():
         fejl.update(tjek_robotter())
     egne, ude = find_links(filer)
     fejl.update(egne)
+    fejl.update(tjek_sortlister())
     fejl.update(tjek_sprog(filer))
     print(f"Tjekker {len(filer)} sider og {len(ude)} fremmede links.")
     fejl.update(tjek_fremmede(ude))
