@@ -202,7 +202,7 @@ SIDE["index.html"] = [
  ('<strong><a class="s6-o-link" href="turist.html#se-plantager">Æbler og <em style="font-style:normal;white-space:nowrap">Lilleø-vin</em></a></strong><span>Blomstring i maj, høst i efteråret, og vin fra Lilleø i gårdbutikken.</span>', '<strong><a class="s6-o-link" href="turist.html#se-plantager">Apples and <em style="font-style:normal;white-space:nowrap">Lilleø wine</em></a></strong><span>Blossom in May, harvest in autumn, and wine from Lilleø in the farm shop.</span>', '<strong><a class="s6-o-link" href="turist.html#se-plantager">Äpfel und <em style="font-style:normal;white-space:nowrap">Lilleø-Wein</em></a></strong><span>Blüte im Mai, Ernte im Herbst, und Wein von Lilleø im Hofladen.</span>'),
  ('<b>Kan du ikke vente?</b> Besøg øerne i vores spilunivers', '<b>Can’t wait?</b> Visit the islands in our game world', '<b>Schon ungeduldig?</b> Besuch die Inseln in unserer Spielwelt'),
  ('alt="Askør og Lilleør" width="180"', 'alt="Askør and Lilleør" width="180"', 'alt="Askør und Lilleør" width="180"'),
- ('<title>Askø & Lilleø</title>', '<title>Askø & Lilleø · Two islands in Smålandsfarvandet, Denmark</title>', '<title>Askø & Lilleø · Zwei Inseln im Smålandsfahrwasser, Dänemark</title>'),
+ ('<title>Askø & Lilleø · To øer nord for Lolland</title>', '<title>Askø & Lilleø · Two islands in Smålandsfarvandet, Denmark</title>', '<title>Askø & Lilleø · Zwei Inseln im Smålandsfahrwasser, Dänemark</title>'),
  ('content="Askø og Lilleø i Smålandshavet: færge fra Kragenæs, æbleplantager, marsvin og ø-liv. Officiel side fra Askø/Lilleø Beboerforening."', 'content="Askø and Lilleø in Smålandsfarvandet, Denmark: ferry from Kragenæs, apple orchards, porpoises and island life. The official site of the islands\' residents\' association."', 'content="Askø und Lilleø im Smålandsfahrwasser, Dänemark: Fähre ab Kragenæs, Apfelplantagen, Schweinswale und Inselleben. Die offizielle Seite des Bewohnervereins der Inseln."'),
  ('alt="Luftfoto af Askø og Lilleø i Smålandshavet, forbundet af dæmningen"', 'alt="Aerial photo of Askø and Lilleø, joined by the causeway"', 'alt="Luftbild von Askø und Lilleø, verbunden durch den Damm"'),
  ('alt="Badebro i spejlblankt vand i den blå time"', 'alt="Bathing jetty in mirror-calm water at blue hour"', 'alt="Badesteg in spiegelglattem Wasser zur blauen Stunde"'),
@@ -242,7 +242,7 @@ SIDE["index.html"] = [
 ]
 
 SIDE["turist.html"] = [
- ('<title>Turist · Askø & Lilleø</title>', '<title>Visitors · Askø & Lilleø</title>', '<title>Besucher · Askø & Lilleø</title>'),
+ ('<title>Besøg Askø og Lilleø: færge, seværdigheder og overnatning</title>', '<title>Visit Askø and Lilleø: ferry, sights and places to stay</title>', '<title>Askø und Lilleø besuchen: Fähre, Sehenswertes und Unterkunft</title>'),
  ('content="Oplev to øer på én dag: tag morgenfærgen fra Kragenæs til Askø og Lilleø, cykl begge øer rundt og vær hjemme til aften. Dagsprogram, seværdigheder og alt det praktiske."',
   'content="Two islands in one day: take the morning ferry from Kragenæs to Askø and Lilleø, cycle around both islands and be home by evening. Day plan, sights and practical information."',
   'content="Zwei Inseln an einem Tag: mit der Morgenfähre von Kragenæs nach Askø und Lilleø, beide Inseln mit dem Rad umrunden und abends wieder zu Hause sein. Tagesplan, Sehenswürdigkeiten und Praktisches."'),
@@ -550,7 +550,7 @@ SIDE["turist.html"] = [
 ] + VV
 
 SIDE["sejlere.html"] = [
- ('<title>Sejlere · Askø & Lilleø</title>', '<title>Sailors · Askø harbour · Askø & Lilleø</title>', '<title>Segler · Hafen Askø · Askø & Lilleø</title>'),
+ ('<title>Askø Havn for sejlere: pladser, takster og faciliteter</title>', '<title>Askø harbour for sailors: berths, prices and facilities</title>', '<title>Hafen Askø für Segler: Liegeplätze, Preise und Ausstattung</title>'),
  ('content="Askø Havn for gæstesejlere: interaktivt havnekort, havnehus og cykler til øen. Sejl i havn og mærk roen i Smålandshavet."',
   'content="Askø harbour for visiting sailors: interactive harbour map, harbour house, prices and bikes for exploring the island. Sail in and feel the calm in Smålandsfarvandet, Denmark."',
   'content="Der Hafen von Askø für Gastsegler: interaktive Hafenkarte, Hafenhaus, Preise und Fahrräder für die Insel. Einlaufen und die Ruhe im Smålandsfahrwasser genießen."'),
