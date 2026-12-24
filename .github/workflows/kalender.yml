@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "kalender-robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kalender.json
+          git add data/kalender.json kalender.html en/kalender.html de/kalender.html
           if git diff --cached --quiet; then echo "Ingen ændringer"; exit 0; fi
           git commit -m "Kalender: opdateret fra Facebook-grupperne"
           # Andre kan have lagt noget ind imens, så hent det nyeste først.

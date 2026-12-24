@@ -809,7 +809,8 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     }
     tegn();
   }
-  function ingen(){ if (tom) tom.hidden = false; if (ark) tegnMaaned([]); }
+  // Teksten står i data-tekst, så søgemaskiner og AI ikke læser "ingen arrangementer", når der er nogen.
+  function ingen(){ liste.textContent = ''; if (tom) { tom.textContent = tom.getAttribute('data-tekst'); tom.hidden = false; } if (ark) tegnMaaned([]); }
   fetch(liste.getAttribute('data-kalender'), {cache: 'no-cache'}).then(function(r){ return r.json(); }).then(function(data){
     var nu = new Date(), idag = midnat(), punkter = [];
     // Slutter når sluttiden er gået; uden sluttid ved dagens udgang.
@@ -822,6 +823,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       return /^https:\/\/www\.facebook\.com\//.test(a.link) && slutter(a) > nu;
     });
     if (!alle.length) return ingen();
+    liste.textContent = ''; // robotten har skrevet samme liste ind i siden
     alle.sort(function(a, b){ return a.dato < b.dato ? -1 : a.dato > b.dato ? 1 : 0; });
     alle.forEach(function(a, i){
       var start = d(a.dato), li = el('li', 'kal-punkt' + (a.aflyst ? ' aflyst' : ''));
@@ -859,7 +861,7 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
       });
       liste.insertAdjacentElement('afterend', knap);
     }
-  }).catch(function(){ if (!liste.children.length) ingen(); });
+  }).catch(function(){ if (!liste.children.length) ingen(); else if (ark && !ark.children.length) ark.hidden = true; });
 })();
 
 // Øbo, Turist og Sejlere: undermenuen dukker op, når hopknapperne er rullet forbi, og viser, hvor man er.

@@ -426,3 +426,7 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Siderne rettes i hånden på alle tre sprog. Nævn ingen gårde eller personer ved navn uden et ja, og hæng ikke kommunen ud i teksten om roerne.
 - Kilder: lex.dk (Askø og Lilleø), VisitDenmark om Lilleø-vinen, Folketidende 10/8-2023 (afgrøder på Askø, kornhøsten på færgen) og 27/11-2024 (roerne er opgivet, frø dyrkes stadig).
 - Mejetærskeren (`images/mejetaersker.webp`) er Lisa Birgitte Mulvads billede fra Facebook-gruppen Askø & Lilleø. Lucas valgte 23/12-2026 at bruge det; fotografen er ikke spurgt. Kommer der et nej, så sæt `mosaik-hest-gaard` tilbage som det store billede. Der er ikke længere roer på Askø, så brug ikke roeoptageren.
+
+## Færgesiden og kalenderen for søgemaskiner og AI (24. dec 2026)
+- `faergen.html` (da/en/de) handler kun om færgen og bruger foreningssidernes klasser (`fo-*`) plus `.fa-top`/`.fa-intro` sidst i `styles.css`. Ingen sejlplan, priser eller telefonnumre: der henvises til Lolland Færgefart. Siderne er skrevet i hånden, ret dem direkte. Den står i footeren på alle sider, ikke i menuen.
+- `kalender-robot/skriv_html.py` skriver arrangementerne ind i `<ol data-kalender>` på kalender.html (da/en/de) hver nat. Ret aldrig listen i hånden. `script.js` tømmer den og tegner den igen fra `data/kalender.json`, så ændres udseendet af et punkt, skal det ændres begge steder. Teksten "ingen arrangementer" står i `data-tekst`, så den ikke læses, når der er nogen.
