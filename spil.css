@@ -40,6 +40,8 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-kort picture,.uni-kort img{display:block;width:100%;height:100%}
 .uni-ler{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .uni,.uni-spil{touch-action:pan-y}
+.uni-kort{isolation:isolate}.uni-kort .uni-spil{z-index:2}
+.uni-kort::before{z-index:1;content:"";position:absolute;left:0;right:0;top:0;height:44%;background:linear-gradient(rgba(10,58,88,.6),rgba(10,58,88,.48) 45%,rgba(10,58,88,0));pointer-events:none}
 .uni-tekst{position:absolute;z-index:1;left:0;right:0;top:clamp(20px,4.6vh,48px);text-align:center;padding:0 16px;color:#fff;pointer-events:none}
 .uni-tekst h1{margin:0;font:600 clamp(32px,4.3vw,60px)/1.08 'Source Serif 4',Georgia,serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 14px rgba(12,52,76,.4)}
 .uni-tekst p{margin:8px auto 0;max-width:none;font:500 clamp(17px,1.5vw,21px)/1.4 'Source Sans 3',system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px rgba(12,52,76,.55)}
@@ -58,6 +60,7 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-f{left:77%;top:26%;width:19%;height:22%}.uni-f span{bottom:103%}
 .uni-v{left:42%;top:68%;width:29%;height:13%}.uni-v span{top:112%}
 @media(max-aspect-ratio:1/1){
+.uni-kort::before{height:24%}
 .uni{height:auto;min-height:0;max-height:none}
 .uni-kort{position:relative;left:0;top:0;transform:none;width:100%;aspect-ratio:1100/1760}
 .uni-tekst{top:clamp(16px,3vw,44px)}
