@@ -62,7 +62,7 @@ def blokeret(navn, server):
         if kode == 0 and ip and "0.0.0.0" not in ip:
             return False
         if not slaa_op(navn, ALMINDELIG)[1]:
-            raise ValueError(f"{navn} findes ikke i øjeblikket")
+            return False  # adressen findes slet ikke, så det er ikke en blokering
         time.sleep(2 * forsoeg)
     return True
 

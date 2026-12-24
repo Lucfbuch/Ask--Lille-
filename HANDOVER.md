@@ -278,6 +278,10 @@ Den tegnede julemand, der fløj hen over alle sider (`julemand.js`), er fjernet 
 - Forhåndsvis bunden med `?maskot`, `?maskot=askoer` eller `?maskot=lilleoer`.
 - Fakta står i `maskot.js` på da/en/de, højst ca. 100 tegn hver. **Hver "Vidste du?" har altid en kilde med link** (Lucas' ønske): kildens navn står sammen med teksten, og linket står i `KILDER` i samme rækkefølge. Vagthunden tjekker linkene. Flere fakta med kilder ligger i dokumentet "30 nye Vidste du?". "Danmarks varmeste sted" passer ikke (DMI: Frederiksberg og Langeland).
 
+## Sortlister (24. dec 2026)
+- En besøgendes antivirus (TotalAV) blokerede kalenderen, fire dage efter at domænet var købt. Vagthunden tjekker derfor hver dag fem gratis kilder (`vagthund/sortlister.py`) og melder et træf som de andre fejl. Kør kun det tjek med `python3 vagthund/sortlister.py`.
+- Undgå ting, som sikkerhedsprogrammer kan reagere på: usynlig tekst, sider der viser noget andet til søgemaskiner end til mennesker, og scripts fra fremmede adresser.
+
 ## Æblespillet "Grib æblerne" (dec 2026)
 - `aeblespil.html` (også `en/` og `de/`): grib æblerne med kurven på ét minut. Rød og grøn giver 1 point, guld 5, rådden -3. Man vælger Askør eller Lilleør, og den anden hænger i træet. To kan spille sammen (A/D og piletaster, eller en finger hver). Bedste resultat huskes kun, mens siden er åben; intet gemmes på enheden, så `privatliv.html` passer stadig.
 - Link: spillet ligger nu på oversigten `spil.html` (se næste afsnit).
