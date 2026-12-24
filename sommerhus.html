@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://askoe-lilleoe.dk/en/sommerhus.html">
 <link rel="alternate" hreflang="de" href="https://askoe-lilleoe.dk/de/sommerhus.html">
 <link rel="alternate" hreflang="x-default" href="https://askoe-lilleoe.dk/sommerhus.html">
-<meta name="description" content="En mission med Askør og Lilleør. Det gamle sommerhus på Askø er til salg. Mal det, læg nyt tag og lav haven, som du vil have den.">
+<meta name="description" content="En mission med Askør og Lilleør. Det gamle sommerhus på Askø skal sættes i stand, før gæsterne kommer med færgen. Mal det, læg nyt tag og lav haven, som du vil have den.">
 <link rel="icon" href="images/favicon-96.png?v=2" sizes="96x96" type="image/png">
 <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Askø & Lilleø">
 <meta property="og:locale" content="da_DK">
 <meta property="og:title" content="Renovér et sommerhus · Askø & Lilleø">
-<meta property="og:description" content="En mission med Askør og Lilleør. Det gamle sommerhus på Askø er til salg. Mal det, læg nyt tag og lav haven, som du vil have den.">
+<meta property="og:description" content="En mission med Askør og Lilleør. Det gamle sommerhus på Askø skal sættes i stand, før gæsterne kommer med færgen. Mal det, læg nyt tag og lav haven, som du vil have den.">
 <meta property="og:url" content="https://askoe-lilleoe.dk/sommerhus.html">
 <meta property="og:image" content="https://askoe-lilleoe.dk/images/del/spil.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="styles.css?v=172">
 <link rel="stylesheet" href="aeblespil.css?v=2">
 <link rel="stylesheet" href="spil.css?v=9">
-<link rel="stylesheet" href="sommerhus.css?v=2">
+<link rel="stylesheet" href="sommerhus.css?v=3">
 <script src="mission.js?v=2"></script>
 </head>
 <body class="mag">
@@ -63,24 +63,25 @@
 
   <div class="spil-hud" hidden>
     <div class="spil-point" role="img" aria-label="Lavet"><img src="images/spil/sommerhus/ikon.webp?v=1" alt="" width="160" height="160"><b>0</b></div>
-    <button type="button" class="spil-lyd spil-skub" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <div class="spil-tid" role="img" aria-label="Tid til gæsterne kommer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2.5h5"/></svg><b>60</b></div>
+    <button type="button" class="spil-lyd" aria-pressed="false" aria-label="Slå lyden fra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="til" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="fra" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="spil-pauseknap" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
   </div>
   <div class="spil-boble" aria-hidden="true" hidden></div>
 
   <div class="spil-panel spil-start">
     <h1>Renovér et sommerhus</h1>
-    <p>Det gamle sommerhus bag diget er til salg. Gør det til dit eget.</p>
+    <p>Det gamle sommerhus bag diget skal sættes i stand, og gæsterne kommer med næste færge.</p>
     <ul class="spil-regler spil-tegnet">
       <li><img src="images/spil/sommerhus/regel1.webp?v=1" alt="">Huset er slidt</li>
-      <li><img src="images/spil/sommerhus/regel2.webp?v=1" alt="">Lav det, som du vil</li>
+      <li><img src="images/spil/sommerhus/regel2.webp?v=1" alt="">Gør det til dit eget</li>
     </ul>
     <p class="spil-hvem">Hvem flytter ind?</p>
     <div class="spil-valg">
       <button type="button" class="spil-knap" data-hvem="a">Askør</button>
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
-    <p class="spil-smaa"><span class="spil-pc">Vælg, hvad du vil lave om, og klik på ringene på huset, til det er lavet. Gæsterne kommer med næste færge, så hold øje med uret.</span><span class="spil-mobil">Vælg, hvad du vil lave om, og tryk på ringene på huset, til det er lavet. Gæsterne kommer med næste færge, så hold øje med uret.</span></p>
+    <p class="spil-smaa"><span class="spil-pc">Vælg i panelet, og gør arbejdet på huset med musen: mal i rolige strøg, ram sømmene, sæt vinduerne lige i. Sjusk kan ses. Med tastatur: 1 til 5 vælger arbejde, piletasterne flytter, og mellemrum slår.</span><span class="spil-mobil">Vælg i panelet, og gør arbejdet på huset med fingeren: mal i rolige strøg, ram sømmene, sæt vinduerne lige i. Sjusk kan ses.</span></p>
     <a class="spil-alle" href="spil.html">Alle spil</a>
   </div>
 
@@ -145,7 +146,7 @@
 </footer>
 
 <script src="spil-faelles.js?v=10"></script>
-<script src="sommerhus.js?v=3"></script>
+<script src="sommerhus.js?v=4"></script>
 <script>Mission.til || document.write('<script src="script.js?v=100"><\/script>')</script>
 </body>
 </html>

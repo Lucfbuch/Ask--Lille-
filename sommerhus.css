@@ -5,8 +5,10 @@
 .spil-sommerhus .spil-tegnet li{max-width:140px}
 .spil-sommerhus .spil-point img{border-radius:50%}
 .spil-sommerhus .spil-point b{min-width:1.9em}
-/* Panelet med valgene: under billedet på en telefon på højkant, til højre på en bred skærm */
-.sh-dok{position:absolute;left:0;right:0;bottom:0;height:var(--dok,300px);box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px 12px 14px;background:#FBF8F1;box-shadow:0 -3px 16px rgba(20,41,20,.22);color:#21352B;z-index:1}
+.spil-sommerhus .spil-tid{margin-left:0}
+.spil-sommerhus .spil-lyd{margin-left:auto}
+/* Panelet: under billedet på en telefon på højkant, til højre på en bred skærm. Øverst færgen (uret), så de fem arbejder, så valgene */
+.sh-dok{position:absolute;left:0;right:0;bottom:0;height:var(--dok,300px);box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px 12px 12px;background:#FBF8F1;box-shadow:0 -3px 16px rgba(20,41,20,.22);color:#21352B;z-index:1}
 .sh-dok[hidden]{display:none}
 .sh-tom>*{visibility:hidden}
 .sh-side .sh-dok{left:auto;top:0;width:var(--dok,330px);height:auto;padding:16px 16px 18px;gap:12px;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
@@ -16,37 +18,51 @@
 .spil.spil-sommerhus .spil-slut[hidden]{display:none}
 .spil.sh-side .spil-slut{left:auto;right:0;top:0;width:var(--dok,330px);min-height:0;box-shadow:-3px 0 16px rgba(20,41,20,.22)}
 @keyframes sh-ind{from{opacity:0}to{opacity:1}}
-.sh-faner{display:flex;justify-content:space-between;gap:4px}
-.sh-fane{position:relative;flex:0 1 46px;aspect-ratio:1;min-width:0;padding:0;border:2px solid #D9CDB4;border-radius:50%;background:#EFE6D3;color:#21352B;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}
+/* Færgen sejler hen over striben og lægger til ved kajen. Så går gæsten det sidste stykke hen til huset */
+.sh-rute{position:relative;flex:0 0 30px;border-radius:15px;overflow:hidden;background:linear-gradient(90deg,#8cc3df 0,#63a6cb 66%,#e7d9ad 66%,#efe3bd 100%);box-shadow:inset 0 0 0 1px rgba(33,53,43,.14)}
+.sh-rute::before{content:"";position:absolute;left:0;width:66%;bottom:0;height:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 9px,transparent 9px 18px);border-radius:0 0 0 15px}
+.sh-kaj{position:absolute;left:66%;top:9px;bottom:0;width:5px;margin-left:-2px;background:#8a6540;border-radius:2px 2px 0 0}
+.sh-faerge{position:absolute;left:calc(4px + var(--f,0)*(66% - 58px));bottom:4px;width:48px;height:24px;filter:drop-shadow(0 1px 1px rgba(20,41,20,.25))}
+.sh-gaest{position:absolute;left:calc(66% + 6px + var(--g,0)*(34% - 66px));bottom:1px;width:30px;height:27px;opacity:0;transition:opacity .3s}
+.sh-ankommet .sh-gaest{opacity:1;animation:sh-gaa .36s ease-in-out infinite alternate}
+.sh-maal{position:absolute;right:6px;bottom:3px;width:24px;height:24px}
+.sh-ankommet{box-shadow:inset 0 0 0 2px #B23425}
+@keyframes sh-gaa{to{transform:translateY(-2px) rotate(4deg)}}
+.sh-faner{display:flex;justify-content:space-between;gap:6px}
+.sh-fane{position:relative;flex:0 1 52px;aspect-ratio:1;min-width:0;padding:0;border:2px solid #D9CDB4;border-radius:50%;background:#EFE6D3;color:#21352B;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s;-webkit-tap-highlight-color:transparent}
 .sh-fane svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sh-fane[aria-selected=true]{background:#21352B;border-color:#21352B;color:#FBF8F1}
-.sh-fane.lavet::after{content:"";position:absolute;right:-4px;top:-4px;width:15px;height:15px;border-radius:50%;border:2px solid #FBF8F1;background:#3F6A2C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.5 2.5 5-5.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
-.sh-hoved{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px}
-.spil-sommerhus .sh-dok h2.sh-titel{margin:0;font:600 22px/1.1 'Source Serif 4',Georgia,serif;max-width:none;color:inherit}
-.sh-faerdig.spil-knap{margin:0;padding:8px 22px 9px;font-size:16px;min-height:42px}
-.sh-valg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 10px;align-content:start;flex:1;min-height:0}
+/* lavet: et grønt hak. Pænt lavet: en gul stjerne */
+.sh-fane.lavet::after{content:"";position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;border:2px solid #FBF8F1;background:#3F6A2C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.5 2.5 5-5.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.sh-fane.paen::after{width:21px;height:21px;right:-7px;top:-7px;background:#F2C230 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.600l-3.800 2 .7-4.3-3.100-3 4.300-.6z' fill='%2321352B'/%3E%3C/svg%3E") center/14px no-repeat;animation:sh-stjerne .4s ease-out}
+@keyframes sh-stjerne{from{transform:scale(.3) rotate(-40deg)}60%{transform:scale(1.25)}}
+.sh-valg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;align-content:start;flex:1;min-height:0}
 .sh-side .sh-valg{grid-template-columns:repeat(2,1fr);gap:14px 12px}.sh-side .sh-brik{font-size:15.5px;gap:5px}
-.sh-brik{width:100%;max-width:var(--bb,none);justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:none;color:inherit;font:600 14px/1.15 'Source Sans 3',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh-brik{width:100%;max-width:var(--bb,none);justify-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:0;border:0;background:none;color:inherit;font:600 14px/1.15 'Source Sans 3',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sh-bil{position:relative;display:block;width:100%;aspect-ratio:3/2;border-radius:11px;background:#EFE6D3 url(images/spil/sommerhus/valg.webp?v=1) 0 0/600% 300%;box-shadow:inset 0 0 0 1px rgba(33,53,43,.16);transition:transform .15s}
 .sh-farve .sh-bil{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 1px,transparent 1px 12%),linear-gradient(rgba(255,255,255,.14),rgba(0,0,0,.08));background-size:auto;background-color:var(--f)}
 .sh-brik[aria-pressed=true] .sh-bil{box-shadow:0 0 0 2px #FBF8F1,0 0 0 5px #B23425}
 .sh-brik[aria-pressed=true] .sh-bil::after{content:"";position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:#B23425 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.5 2.5 5-5.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
 .sh-brik span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* der skal vælges noget, før man kan gå i gang: valgene vipper på skift */
+.sh-vaelg .sh-bil{animation:sh-vaelg 1.5s ease-in-out infinite}
+.sh-vaelg .sh-brik:nth-child(3n+2) .sh-bil{animation-delay:.18s}.sh-vaelg .sh-brik:nth-child(3n) .sh-bil{animation-delay:.36s}
+@keyframes sh-vaelg{0%,55%,100%{transform:none}25%{transform:translateY(-4px) scale(1.04)}}
 .sh-fane:focus-visible,.sh-brik:focus-visible .sh-bil{outline:3px solid #1B5FA8;outline-offset:3px}
 .sh-brik:focus{outline:0}
 @media(hover:hover){.sh-fane:hover{transform:translateY(-2px)}.sh-brik:hover .sh-bil{transform:translateY(-2px)}}
+/* Færdig-knappen kommer først, når alle fem arbejder er lavet. Den ligger på billedet lige ved panelet */
+.sh-faerdig.spil-knap{position:absolute;right:12px;top:-58px;margin:0;padding:8px 24px 9px;font-size:17px;min-height:46px;box-shadow:0 3px 14px rgba(20,41,20,.3);animation:sh-ind .3s ease-out}
+.sh-faerdig[hidden]{display:none}
+.sh-side .sh-faerdig.spil-knap{right:calc(100% + 14px);top:auto;bottom:16px}
+.sh-ekstra{position:absolute;left:12px;top:-56px;padding:11px 16px;border:2px solid #21352B;border-radius:999px;background:#FBF8F1;color:#21352B;font:600 16px/1 'Source Sans 3',sans-serif;cursor:pointer;opacity:0;pointer-events:none;white-space:nowrap}
+.sh-ekstra:focus-visible,.sh-tast .sh-ekstra{opacity:1;pointer-events:auto}
+.sh-ekstra[hidden]{display:none}
+.sh-side .sh-ekstra{left:auto;right:calc(100% + 14px);top:auto;bottom:74px}
 @media(max-height:600px){.sh-side .sh-valg{grid-template-columns:repeat(3,1fr);gap:8px}.sh-side .sh-brik{font-size:13.5px;gap:3px}}
-@media(max-height:460px){.sh-side .sh-dok{padding:10px 12px;gap:7px}.sh-side .sh-valg{gap:6px 8px}.sh-brik{font-size:12.5px;gap:2px}.sh-titel{font-size:18px}.sh-hoved{min-height:32px}.sh-fane{flex-basis:36px}}
-@media(prefers-reduced-motion:reduce){.sh-fane,.sh-bil{transition:none}}
+@media(max-height:460px){.sh-side .sh-dok{padding:10px 12px;gap:7px}.sh-side .sh-valg{gap:6px 8px}.sh-brik{font-size:12.5px;gap:2px}.sh-fane{flex-basis:40px}.sh-rute{flex-basis:26px}}
+@media(max-width:340px){.sh-brik{font-size:13px}.sh-dok{padding:10px 10px 10px;gap:7px}.sh-fane{flex-basis:46px}}
+@media(prefers-reduced-motion:reduce){.sh-fane,.sh-bil{transition:none}.sh-vaelg .sh-bil,.sh-ankommet .sh-gaest,.sh-fane.paen::after{animation:none}}
 /* Lave skærme: slutskærmen strammes, så knapperne kan være der */
 @media(max-height:600px){.spil.spil-sommerhus .spil-slut{padding:10px 16px 12px;overflow-y:auto;max-height:100%}.spil.spil-sommerhus .spil-slut h2{font-size:23px}.spil.spil-sommerhus .spil-slut p{font-size:15.5px}.spil-sommerhus .spil-aebler{margin:5px 0 2px}.spil-sommerhus .spil-aebler img{width:38px;height:38px}
 .spil-sommerhus .spil-panel p.spil-vidste{margin-top:7px;padding-top:7px;font-size:14.5px;line-height:1.3}.spil.spil-sommerhus .spil-slut .spil-raekke{margin-top:9px;gap:8px}.spil.spil-sommerhus .spil-slut .spil-knap{min-height:42px;padding:7px 16px;font-size:16px}}
-.sh-ur{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font:600 17px/1 'Source Sans 3',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sh-ur svg{width:26px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-.sh-ur.sh-snart{font-weight:700;animation:sh-blink 1s steps(2,start) infinite}
-@keyframes sh-blink{50%{opacity:.45}}
-@media(prefers-reduced-motion:reduce){.sh-ur.sh-snart{animation:none}}
-.sh-ekstra{position:absolute;left:12px;top:-52px;padding:9px 16px;border:2px solid #21352B;border-radius:999px;background:#FBF8F1;color:#21352B;font:600 16px/1 'Source Sans 3',sans-serif;cursor:pointer;opacity:0;pointer-events:none}
-.sh-ekstra:focus-visible{opacity:1;pointer-events:auto}
-.sh-ekstra[hidden]{display:none}
-.sh-side .sh-ekstra{left:auto;right:calc(100% + 12px);top:auto;bottom:16px;white-space:nowrap}
