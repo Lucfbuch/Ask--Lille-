@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bygger spillene på da, en og de: spil.html (oversigten), aeblespil.html, faergespil.html og vaettelysspil.html,
+"""Bygger spillene på da, en og de: univers.html (kortet), spil.html (sender videre til kortet), aeblespil.html, faergespil.html og vaettelysspil.html,
 og de nye missioner til universet, som hver har sin egen fil i spil/missioner/ (se spil/missioner/LAESMIG.md).
 
 Menu, footer og versionsnumre tages fra billedarkiv.html, så byg igen, hvis de ændres:
@@ -11,25 +11,24 @@ from pathlib import Path
 
 ROD = Path(__file__).resolve().parent.parent
 V_JS, V_CSS = 4, 2  # aeblespil.js og aeblespil.css
-V_FAELLES, V_NYE, V_SPILCSS = 10, 8, 10  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
-V_UNI, V_KORT = 1, 3  # univers.js og billederne univers*.webp på oversigten
-V_MISSION = 2  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
+V_FAELLES, V_NYE, V_SPILCSS = 10, 8, 11  # spil-faelles.js, faergespil.js + vaettelysspil.js, spil.css
+V_MISSION = 3  # mission.js: leddet til universets kort, hentes i <head> på alle spil og missioner
 SPROG = {
     'da': dict(titel='Grib æblerne', beskr='Et lille spil med Askør og Lilleør. Grib æblerne fra træerne på Lilleø, før de rammer græsset.',
                ind='Askør og Lilleør plukker æbler på Lilleø. Grib så mange, du kan, på ét minut.', hvem='Hvem vil du være?', begge='Begge to (to spillere)',
                pc='Styr med musen eller piletasterne. Er I to, bruger Askør A og D, og Lilleør bruger pilene.', mobil='Træk med fingeren. Er I to, bruger I en finger hver.',
                regler='Point', igen='Spil igen', skift='Vælg en anden', pause='Pause', videre='Spil videre', stop='Stop spillet', lyd='Slå lyden fra', tid='Tid tilbage', point='Point',
-               fejl='Spillet kunne ikke hentes. Prøv at åbne siden igen.', bane='Æblespillet', alle='Alle spil', ens='Røde og grønne æbler', guld='Guldæbler', raad='Rådne æbler'),
+               fejl='Spillet kunne ikke hentes. Prøv at åbne siden igen.', bane='Æblespillet', alle='Til kortet', ens='Røde og grønne æbler', guld='Guldæbler', raad='Rådne æbler'),
     'en': dict(titel='Catch the apples', beskr='A little game with Askør and Lilleør. Catch the apples from the trees on Lilleø before they hit the grass.',
                ind='Askør and Lilleør are picking apples on Lilleø. Catch as many as you can in one minute.', hvem='Who do you want to be?', begge='Both (two players)',
                pc='Use the mouse or the arrow keys. With two players, Askør uses A and D, and Lilleør uses the arrows.', mobil='Drag with your finger. With two players, use one finger each.',
                regler='Points', igen='Play again', skift='Choose another', pause='Paused', videre='Carry on', stop='Stop the game', lyd='Turn sound off', tid='Time left', point='Points',
-               fejl='The game could not be loaded. Try opening the page again.', bane='The apple game', alle='All games', ens='Red and green apples', guld='Golden apples', raad='Rotten apples'),
+               fejl='The game could not be loaded. Try opening the page again.', bane='The apple game', alle='To the map', ens='Red and green apples', guld='Golden apples', raad='Rotten apples'),
     'de': dict(titel='Fang die Äpfel', beskr='Ein kleines Spiel mit Askør und Lilleør. Fang die Äpfel von den Bäumen auf Lilleø, bevor sie ins Gras fallen.',
                ind='Askør und Lilleør pflücken Äpfel auf Lilleø. Fang in einer Minute so viele, wie du kannst.', hvem='Wer möchtest du sein?', begge='Beide (zwei Spieler)',
                pc='Steuere mit der Maus oder den Pfeiltasten. Zu zweit nimmt Askør A und D, und Lilleør nimmt die Pfeile.', mobil='Zieh mit dem Finger. Zu zweit nimmt jeder einen Finger.',
                regler='Punkte', igen='Noch einmal', skift='Andere Figur', pause='Pause', videre='Weiterspielen', stop='Spiel beenden', lyd='Ton ausschalten', tid='Verbleibende Zeit', point='Punkte',
-               fejl='Das Spiel konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', bane='Das Apfelspiel', alle='Alle Spiele', ens='Rote und grüne Äpfel', guld='Goldene Äpfel', raad='Faule Äpfel'),
+               fejl='Das Spiel konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', bane='Das Apfelspiel', alle='Zur Karte', ens='Rote und grüne Äpfel', guld='Goldene Äpfel', raad='Faule Äpfel'),
 }
 
 
@@ -52,6 +51,8 @@ def hoved(sprog, fil, titel, beskr, css, js, del_billede=None, mission=True):
     s = en(s, r'(<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">)', r'\g<1>' + ''.join(f'\n<link rel="stylesheet" href="{p}{c}">' for c in css) + (f'\n<script src="{p}mission.js?v={V_MISSION}"></script>' if mission else ''))
     s = en(s, r'<script src="[^"]*billedarkiv\.js\?v=\d+"></script>\n?', ''.join(f'<script src="{p}{q}"></script>\n' for q in js))
     s = re.sub(r'<script src="[^"]*arkivsoeg\.js\?v=\d+"></script>\n?', '', s)  # arkivets søgning hører kun til billedarkiv.html
+    if mission:  # kun kortet skal findes i Google, ikke de enkelte missioner
+        s = en(s, r'(<meta name="viewport"[^>]*>)', r'\g<1>\n<meta name="robots" content="noindex">')
     if mission:  # menuen, søgningen og årstiderne ses ikke inde i universet, så der hentes script.js ikke, og ellers først efter spillet
         m = re.search(r'<script src="([^"]*script\.js\?v=\d+)"></script>\n', s)
         s = s.replace(m[0], '').replace('</body>', f"<script>Mission.til || document.write('<script src=\"{m[1]}\"><\\/script>')</script>\n</body>")
@@ -97,14 +98,14 @@ def byg(sprog):
       <button type="button" class="spil-knap lys" data-hvem="begge">{t['begge']}</button>
     </div>
     <p class="spil-smaa"><span class="spil-pc">{t['pc']}</span><span class="spil-mobil">{t['mobil']}</span></p>
-    <a class="spil-alle" href="spil.html">{t['alle']}</a>
+    <a class="spil-alle" href="univers.html">{t['alle']}</a>
   </div>
 
   <div class="spil-panel spil-slut" role="status" hidden>
     <h2></h2>
     <p></p>
     <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{t['igen']}</button><button type="button" class="spil-knap lys spil-skift">{t['skift']}</button></div>
-    <a class="spil-alle" href="spil.html">{t['alle']}</a>
+    <a class="spil-alle" href="univers.html">{t['alle']}</a>
   </div>
 
   <div class="spil-panel spil-pause" hidden>
@@ -196,13 +197,13 @@ def byg_ny(sprog, navn):
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
     <p class="spil-smaa"><span class="spil-pc">{t['pc']}</span><span class="spil-mobil">{t['mobil']}</span></p>
-    <a class="spil-alle" href="spil.html">{f['alle']}</a>
+    <a class="spil-alle" href="univers.html">{f['alle']}</a>
   </div>
 
   <div class="spil-panel spil-slut" role="status" hidden>
     <h2></h2>
     <p></p>{fakta}
-    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{f['igen']}</button><a class="spil-knap lys" href="spil.html">{f['alle']}</a></div>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{f['igen']}</button><a class="spil-knap lys" href="univers.html">{f['alle']}</a></div>
   </div>
 
   <div class="spil-panel spil-pause" hidden>
@@ -215,34 +216,25 @@ def byg_ny(sprog, navn):
     fil.write_text(ind(s, main))
 
 
-# ---------- Oversigten med de to øer
-UNI = {
-    'da': dict(titel='Askør og Lilleørs spil', beskr='Tre små spil om Askø og Lilleø: grib æblerne, sejl færgen til Bandholm og find vættelys på stranden.', ind='Tre små spil om øerne. Vælg et sted på kortet.', stor='Flyv ned over øerne, og vælg mellem otte missioner',
-               a=('Grib æblerne', 'I plantagen på Lilleø'), f=('Sejl til Bandholm', 'Uden om Kragenæs'), v=('Find vættelys', 'Mellem stenene på stranden')),
-    'en': dict(titel='Games with Askør and Lilleør', beskr='Three little games about Askø and Lilleø: catch the apples, sail the ferry to Bandholm and find belemnites on the beach.', ind='Three little island games. Pick a place on the map.', stor='Fly down over the islands and choose between eight missions',
-               a=('Catch the apples', 'In the orchard on Lilleø'), f=('Sail to Bandholm', 'Steer clear of Kragenæs'), v=('Find the belemnites', 'Among the stones on the beach')),
-    'de': dict(titel='Spiele mit Askør und Lilleør', beskr='Drei kleine Spiele über Askø und Lilleø: Äpfel fangen, mit der Fähre nach Bandholm fahren und Donnerkeile am Strand finden.', ind='Drei kleine Spiele über die Inseln. Wähl einen Ort auf der Karte.', stor='Flieg über die Inseln und wähl aus acht Missionen',
-               a=('Fang die Äpfel', 'In der Plantage auf Lilleø'), f=('Auf nach Bandholm', 'Vorbei an Kragenæs'), v=('Finde Donnerkeile', 'Zwischen den Steinen am Strand')),
-}
-
-
-def byg_uni(sprog):
-    t = UNI[sprog]
-    fil, p, s = hoved(sprog, 'spil', t['titel'], t['beskr'], CSS[1:], [f'spil-faelles.js?v={V_FAELLES}', f'univers.js?v={V_UNI}'], mission=False)
-    link = lambda k, h: f'<a class="uni-spil uni-{k}" href="{h}.html"><span><b>{t[k][0]}</b>{t[k][1]}</span></a>'
+# ---------- Den gamle oversigt med tre spil er væk (Lucas, 24. dec 2026). Adressen sender videre til universet, så gamle links virker.
+def byg_videre(sprog):
+    mappe, sti = (ROD, '') if sprog == 'da' else (ROD / sprog, sprog + '/')
     navn = re.search(sprog + r": '([^']*)'", (ROD / 'mission.js').read_text().split('const NAVN = {')[1].split('}')[0]).group(1)  # universets navn står kun i mission.js
-    u = f'{p}images/spil/univers'
-    fil.write_text(ind(s, f'''<main>
-<div class="uni">
-  <div class="uni-tekst"><h1>{t['titel']}</h1><p>{t['ind']}</p><a class="uni-stor" href="univers.html"><b>{navn}</b>{t['stor']}</a></div>
-  <div class="uni-kort">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="{u}-hoej.webp?v={V_KORT}" width="1100" height="1760"><img src="{u}.webp?v={V_KORT}" srcset="{u}-m.webp?v={V_KORT} 1200w, {u}.webp?v={V_KORT} 2200w" sizes="100vw" alt="" width="2200" height="1240" fetchpriority="high"></picture>
-    {link('a', 'aeblespil')}
-    {link('f', 'faergespil')}
-    {link('v', 'vaettelysspil')}
-  </div>
-</div>
-</main>'''))
+    (mappe / 'spil.html').write_text(f'''<!DOCTYPE html>
+<html lang="{sprog}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{navn} · Askø & Lilleø</title>
+<link rel="canonical" href="https://askoe-lilleoe.dk/{sti}univers.html">
+<meta property="og:title" content="{navn} · Askø & Lilleø">
+<meta property="og:image" content="https://askoe-lilleoe.dk/images/del/univers.jpg">
+<script>location.replace('univers.html')</script>
+<meta http-equiv="refresh" content="0;url=univers.html">
+</head>
+<body style="background:#F6EFE3"><p><a href="univers.html">{navn}</a></p></body>
+</html>
+''')
 
 
 # ---------- Nye missioner til universet: én fil pr. mission i spil/missioner/
@@ -260,7 +252,7 @@ def byg_mission(sprog, navn, M):
     """Den faste side om en mission. M er beskrevet i spil/missioner/LAESMIG.md."""
     f, t = SPROG[sprog], M[sprog]
     css = CSS + ([f"{navn}.css?v={M['v_css']}"] if M.get('v_css') else [])
-    fil, p, s = hoved(sprog, navn, t['titel'], t['beskr'], css, [f'spil-faelles.js?v={V_FAELLES}', f"{navn}.js?v={M['v_js']}"], del_billede=M.get('del', 'spil'))
+    fil, p, s = hoved(sprog, navn, t['titel'], t['beskr'], css, [f'spil-faelles.js?v={V_FAELLES}', f"{navn}.js?v={M['v_js']}"], del_billede=M.get('del', 'univers'))
     bil = lambda n: f'{p}images/spil/{n}.webp?v={M.get("v_billeder", 1)}'
     regler = ''.join(f'\n      <li><img src="{bil(i)}" alt="">{x}</li>' for i, x in t.get('regler', []))
     regler = f'\n    <ul class="spil-regler spil-tegnet">{regler}\n    </ul>' if regler else ''
@@ -286,13 +278,13 @@ def byg_mission(sprog, navn, M):
       <button type="button" class="spil-knap groen" data-hvem="l">Lilleør</button>
     </div>
     <p class="spil-smaa"><span class="spil-pc">{t['pc']}</span><span class="spil-mobil">{t['mobil']}</span></p>
-    <a class="spil-alle" href="spil.html">{f['alle']}</a>
+    <a class="spil-alle" href="univers.html">{f['alle']}</a>
   </div>
 
   <div class="spil-panel spil-slut" role="status" hidden>
     <h2></h2>
     <p></p>
-    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{f['igen']}</button><a class="spil-knap lys" href="spil.html">{f['alle']}</a></div>
+    <div class="spil-raekke"><button type="button" class="spil-knap spil-igen">{f['igen']}</button><a class="spil-knap lys" href="univers.html">{f['alle']}</a></div>
   </div>
 
   <div class="spil-panel spil-pause" hidden>
@@ -307,7 +299,7 @@ def byg_mission(sprog, navn, M):
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
 # Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
-V_KORTJS, V_KORTCSS = 19, 9  # universkort.js og univers.css
+V_KORTJS, V_KORTCSS = 19, 10  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',
                om='Askør og Lilleør er to æblegnomer. De bor i en hule under æbletræerne på Lilleø, og den er ved at falde sammen.',
@@ -381,9 +373,9 @@ def byg_kort(sprog):
     import json
     t, i = KORT[sprog], list(SPROG).index(sprog)
     navn = re.search(sprog + r": '([^']*)'", (ROD / 'mission.js').read_text().split('const NAVN = {')[1].split('}')[0]).group(1)  # universets navn står kun i mission.js
-    fil, p, s = hoved(sprog, 'univers', navn, t['beskr'], [f'univers.css?v={V_KORTCSS}'], [], del_billede='spil', mission=False)
+    fil, p, s = hoved(sprog, 'univers', navn, t['beskr'], [f'univers.css?v={V_KORTCSS}'], [], del_billede='univers', mission=False)
     s = en(s, r'<link rel="stylesheet" href="[^"]*styles\.css\?v=\d+">\n', '')
-    s = en(s, r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">\n<meta name="robots" content="noindex">')
+    s = en(s, r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">')
     fakta = maskot_fakta()[sprog]
     # Historierne til de røde prikker (spil/kort/historier.json, lavet af spil/kort/historier.py): tekst, kilder og billeder dengang og i dag
     hist, UKENDT = {}, dict(da='Fotograf ukendt', en='Photographer unknown', de='Fotograf unbekannt')
@@ -458,7 +450,7 @@ def byg_kort(sprog):
 MISSIONER = hent_missioner()
 for sprog in SPROG:
     byg(sprog)
-    byg_uni(sprog)
+    byg_videre(sprog)
     for navn in NYE:
         byg_ny(sprog, navn)
     for navn, M in MISSIONER.items():
