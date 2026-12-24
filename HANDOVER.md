@@ -438,3 +438,14 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Billeder på Turist, Øbo, forsiden, Sejlere, Cykel og Færgen har `sizes`, der passer til, hvor stort billedet faktisk vises, og nogle har en mellemudgave (`-l.webp`, 1160 px) eller en telefonudgave (`-m.webp`, 800 px). Telefoner får bevidst cirka dobbelt opløsning i stedet for tredobbelt; forskellen kan ikke ses.
 - "Godt at vide" på Turist svarer også på: uden bil, hund og kørestol. Tysk siger "du" på alle sider undtagen Privatliv.
 - Bus og tog står uden linjenummer og tider, fordi de skifter. Der henvises til Rejseplanen.
+
+## Gåturen gennem Askø by (24. december 2026)
+- `byvandring.html` (da/en/de) er en gåtur på 1 km med ni stop og gamle billeder. Der er link fra Historie ("Før og nu"), Turist (dagsprogrammet), Færgen og Cykel. Den står ikke i menuen.
+- Kortet er `images/bykort.*` (byen fra 3D-kortet, set skråt fra syd) med ruten som SVG ovenpå i samme udsnit (1370 x 940). Posthuset er med vilje ikke et stop, fordi det er privat og ligger for enden af en indkørsel.
+- Billederne kommer fra Askø Museum, Det Kgl. Bibliotek og Maribo Lokalhistoriske Arkiv, og hvert billede har sin kilde under sig. Vandmærket "arkivdk" skal blive, til arkivet sender scanningerne. Siden bygges af `gaa.py` i projektets filer (byvandring/kilde).
+
+## Pressesiden (24. december 2026)
+- `presse.html` (da/en/de) har tekster i tre længder med en knap, der kopierer dem, fakta, ting der tit skrives forkert, og billeder, kort og logo i `images/presse/`. Der er link fra bunden af alle sider.
+- Kun vores egne 3D-billeder må hentes frit. Læg aldrig folks fotografier ind her uden fotografens ja.
+- Indbyggertallet står ikke på siden, fordi det skifter hvert år: der er link til Lex.
+- `faergen.html` nævner Dodekalitten ved Kragenæs med link til VisitDenmark på hvert sprog.
