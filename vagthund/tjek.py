@@ -28,9 +28,9 @@ SITE = "https://askoe-lilleoe.dk/"
 DAGE_NEDE = 3
 # Robotterne: fil under .github/workflows, navn i mailen, hvor mange timer der højst må gå mellem to gode koersler.
 ROBOTTER = [("lige-nu.yml", "Vejret", 30), ("kalender.yml", "Kalenderen", 72)]
-# Facebook og Instagram viser robotter en loginside, så dem kan den ikke bedømme.
-# De tre sidste virker fint for mennesker, men svarer slet ikke GitHubs maskiner (tjekket 22. dec 2026).
-SPRING_OVER = ("facebook.com", "instagram.com", "fejoe.info", "oepas.dk", "bevarbandholm.dk")
+# Facebook, Instagram og LinkedIn afviser robotter, så dem kan den ikke bedømme.
+# De tre andre virker fint for mennesker, men svarer slet ikke GitHubs maskiner (tjekket 22. dec 2026).
+SPRING_OVER = ("facebook.com", "instagram.com", "fejoe.info", "oepas.dk", "bevarbandholm.dk", "linkedin.com")
 # Tegn på, at et domæne er solgt videre (det skete for askoe-museum.dk, som blev en casinoside).
 OVERTAGET = re.compile(r"casino|betting|domain (?:is )?for sale|domænet er til salg", re.I)
 HOVED = {"User-Agent": "Mozilla/5.0 (compatible; vagthund-linktjek/1.0)", "Accept-Language": "da,en;q=0.7"}
