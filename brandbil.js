@@ -20,7 +20,7 @@
   const TID = 60;                                   // hele missionen: kørsel og slukning
   let VMAX = 18, ACC = 8, BREMS = 19, SIDEGREB = 14, VEJ = 5.4, KANT = 9, RABAT = .5; // kørslen: topfart (m/s), gas og bremse i rabatten (m/s²), sideværts greb (m/s², lavere = skrider mere), vejens halve bredde, hvor langt ud man kan komme (m), og hvor meget rabatten sænker farten
   let KOER_MAX = 30, SKARP = .8, ZOOM = 390, FULD = 9, HOENS_SER = 40, HOENS_FART = 6.5, FREM = 20; // kørslen må højst vare KOER_MAX sekunder (kniber det, tager bilen selv over). SKARP: peger man mere end så mange radianer til siden, lettes der selv på gassen. FULD: så mange meter (plus 3) foran bilen skal fingeren være for fuld fart. Hønsene opdager bilen på HOENS_SER meter og løber HOENS_FART m/s
-  let TANK = 15, VAAD_TID = .8, SLUK_TID = 2, BRAND_TID = 7, GNIST_TOER = .3; // sekunders vand i tanken, tid til at gøre en balle våd, slukke en balle, brænde en balle af, og hvor meget en gnist tørrer
+  let TANK = 24, VAAD_TID = .8, SLUK_TID = 1.5, BRAND_TID = 10, GNIST_TOER = .3; // sekunders vand i tanken, tid til at gøre en balle våd, slukke en balle, brænde en balle af, og hvor meget en gnist tørrer
   let T_VIND = 9, T_VILD = 14, T_NED = 20, T_SLUT = 26; // slukningen: vinden tager til, er vildest, stakken brænder ned, og senest her er det slut
   let GRAENSE = [3, 5], FORSPRING = 3.4, TOM_NED = 1.8; // reddede baller (af 6) til 2 og 3 æbler. FORSPRING: sekunder før den første gnist, når man er hurtigt fremme. TOM_NED: så længe efter, tanken er tom, begynder stakken at brænde ned
 

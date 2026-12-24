@@ -1,6 +1,6 @@
 # Brandbilen: styr selv brandbilen gennem Askø by efter røgen, og red halmen, før gnisterne når den. Se LAESMIG.md. Teksterne i selve missionen står øverst i brandbil.js.
 M = dict(
-    v_js=7, v_css=2, v_billeder=5,
+    v_js=8, v_css=2, v_billeder=5,
     ikon='brandbil/balle',
     tid=60,
     da=dict(titel='Brandbilen', beskr='Alarmen går på Askø. Styr brandbilen gennem byen efter røgen, og red halmen, før gnisterne når den. En mission i Askør og Lilleørs univers.',
