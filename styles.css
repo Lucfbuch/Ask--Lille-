@@ -773,7 +773,9 @@ header.hero.hero--oeliv::before{background:
 /* ---------- Forside (magasin): collage, ankomst, oplevelser, dagstur, praktisk, fællesskab ---------- */
 .s6-ankomst{padding:96px 0 88px}
 .s6-ankomst-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
-.s6-ankomst .sek-lede{margin-bottom:26px}
+.s6-ankomst .sek-lede{margin-bottom:14px}
+.s6-laes{margin-bottom:26px}
+.s6-laes a{display:inline-block;padding:10px 0;font-weight:600;color:var(--tang);text-decoration:underline;text-underline-offset:4px}
 .s6-rute{display:flex;align-items:center;gap:12px;margin-bottom:30px;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;letter-spacing:0;text-transform:none;color:var(--tang)}
 .s6-rute i{flex:1;max-width:260px;height:0;border-top:2px dashed rgba(193,59,42,.55)}
 .s6-ankomst-foto{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:0 30px 60px rgba(20,41,76,.16)}

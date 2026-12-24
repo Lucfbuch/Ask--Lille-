@@ -46,11 +46,11 @@
       ens: ['food eat restaurant lunch café dinner coffee cake krukken', 'shop store grocery groceries supermarket shopping grocer', 'accommodation stay sleep overnight hotel tent shelter camping bed cottage', 'toilet wc shower bathroom restroom', 'ferry timetable departure crossing', 'bike bikes bicycle cycle cycling', 'doctor responders defibrillator emergency accident', 'children kids family playground', 'beach swim swimming bathing jetty', 'wifi internet fibre broadband', 'waste rubbish recycling garbage trash', 'event events calendar', 'association member membership', 'property house moving buy', 'price fees payment cost pay', 'berth harbour marina mooring', 'service church parish', 'photos pictures archive', 'fire engine', 'electricity power', 'flood storm surge', 'map route directions']
     },
     de: {
-      felt: 'Wonach suchen Sie?', luk: 'Suche schließen', ryd: 'Leeren', proevOverskrift: 'Zum Beispiel', forside: 'Startseite',
+      felt: 'Wonach suchst du?', luk: 'Suche schließen', ryd: 'Leeren', proevOverskrift: 'Zum Beispiel', forside: 'Startseite',
       henter: 'Einen Moment …', fejl: 'Die Suche konnte die Seiten nicht laden. Bitte gleich noch einmal versuchen.',
       antal: n => n === 1 ? '1 Ergebnis' : n + ' Ergebnisse', flere: n => n + ' weitere anzeigen',
       rettet: () => 'Ergebnisse für ', intet: o => 'Wir haben nichts zu „' + o + '“ gefunden.',
-      arkiv: o => 'Im Museumsarchiv nach „' + o + '“ suchen →', hjaelp: 'Versuchen Sie eines dieser Wörter, oder fragen Sie in der Facebook-Gruppe der Inseln.', spoerg: 'In der Facebook-Gruppe fragen →',
+      arkiv: o => 'Im Museumsarchiv nach „' + o + '“ suchen →', hjaelp: 'Versuch es mit einem dieser Wörter, oder frag in der Facebook-Gruppe der Inseln.', spoerg: 'In der Facebook-Gruppe fragen →',
       proev: {
         '': ['Fähre', 'Kaufmann', 'Übernachten', 'Fahrrad', 'Mittagessen', 'Kinder'],
         'sejlere.html': ['Toilette', 'Bezahlen', 'WLAN', 'Strom', 'Kaufmann', 'Fahrrad'],

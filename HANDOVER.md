@@ -433,3 +433,8 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Afstandene er målt på OpenStreetMaps veje fra cykelskuret ved havnen. Ruten følger kun navngivne veje og vender på Lilleø, hvor asfalten holder op. Ingen priser eller åbningstider: der linkes til købmanden og Krukken.
 - Kortet er `images/cykelkort.*` (øerne fra 3D-kortet set skråt fra syd). Ruten og tallene ligger ovenpå som SVG med samme udsnit (1370 x 940), så billedet og SVG'en skal skiftes sammen.
 - Billederne er de indsendte (Belinda, Bui, Kurt). Lejecyklerne har vi kun et Facebook-billede af, så det er ikke brugt her.
+
+## Lettere billeder og svar til gæster (24. december 2026)
+- Billeder på Turist, Øbo, forsiden, Sejlere, Cykel og Færgen har `sizes`, der passer til, hvor stort billedet faktisk vises, og nogle har en mellemudgave (`-l.webp`, 1160 px) eller en telefonudgave (`-m.webp`, 800 px). Telefoner får bevidst cirka dobbelt opløsning i stedet for tredobbelt; forskellen kan ikke ses.
+- "Godt at vide" på Turist svarer også på: uden bil, hund og kørestol. Tysk siger "du" på alle sider undtagen Privatliv.
+- Bus og tog står uden linjenummer og tider, fordi de skifter. Der henvises til Rejseplanen.
