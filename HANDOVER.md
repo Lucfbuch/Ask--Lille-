@@ -446,6 +446,6 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 
 ## Pressesiden (24. december 2026)
 - `presse.html` (da/en/de) har tekster i tre længder med en knap, der kopierer dem, fakta, ting der tit skrives forkert, og billeder, kort og logo i `images/presse/`. Der er link fra bunden af alle sider.
-- Kun vores egne 3D-billeder må hentes frit. Læg aldrig folks fotografier ind her uden fotografens ja.
+- Kun rigtige fotos (Lucas 25/12-2026: ingen 3D- eller spilbilleder her). Lucas' egne og færgen fra Wikimedia (CC BY 4.0, navn og licens SKAL stå under billedet). Kortet må gerne være tegnet. Læg aldrig andres fotografier ind uden fotografens ja til, at andre må bruge dem.
 - Indbyggertallet står ikke på siden, fordi det skifter hvert år: der er link til Lex.
 - `faergen.html` nævner Dodekalitten ved Kragenæs med link til VisitDenmark på hvert sprog.
