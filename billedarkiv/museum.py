@@ -126,6 +126,7 @@ def byg(fil, titel, lede, nr):
     s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel} · Askø & Lilleø')
     s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
     s = en(s, r'<link rel="alternate" hreflang="[^"]*"[^>]*>\n', '')  # siden findes kun på dansk
+    s = en(s, r'(<link rel="canonical" href="https://askoe-lilleoe\.dk/)billedarkiv\.html', rf'\g<1>museum-{fil}.html')
     s = en(s, r'(<meta property="og:url" content="https://askoe-lilleoe\.dk/)billedarkiv\.html', rf'\g<1>museum-{fil}.html')
     s = en(s, r'<script src="(?:billedarkiv|arkivsoeg)\.js[^>]*></script>\n?', '')
     (ROD / f'museum-{fil}.html').write_text(s)

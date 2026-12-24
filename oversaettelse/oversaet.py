@@ -102,6 +102,7 @@ def byg(fil, sprog):
     side = "" if fil == "index.html" else fil
     html = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{titel}">', html)
     html = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{BASE}{sprog}/{side}">', html)
+    html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{BASE}{sprog}/{side}">', html)
     html = html.replace('<meta property="og:locale" content="da_DK">', f'<meta property="og:locale" content="{"en_GB" if sprog == "en" else "de_DE"}">')
     ud = pathlib.Path(sprog) / fil
     ud.parent.mkdir(exist_ok=True)
