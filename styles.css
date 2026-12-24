@@ -2898,3 +2898,15 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 .pr-hist a,.pr-kontakt a,.pr-ind a{color:var(--hav);text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
 .fa-intro .fo-raekker dd a{font-weight:600}
 @media(max-width:860px){.pr{padding:48px 0;padding-top:48px!important}.pr--kant{padding-top:0!important}.pr-tekst{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.pr-hoved{flex-direction:row;justify-content:space-between;align-items:center}.pr-tekst>div>p{font-size:19px}.pr-fejl{grid-template-columns:minmax(0,1fr);gap:22px}.pr-bill,.pr-logoer{grid-template-columns:minmax(0,1fr);gap:28px}.pr-bill>figure:first-child img{aspect-ratio:auto}.pr-logo>a{padding:34px 26px}.pr-to{grid-template-columns:minmax(0,1fr);gap:44px}.pr--kant .wrap{padding-top:44px}}
+
+/* Løfterne på Turist: fem løfter fra gæsten, med Lilleør ved siden af */
+.loefter{padding:0!important}
+.loefter .wrap{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:60px;align-items:end;padding-top:8px}
+.loefter-t{padding-bottom:64px}
+.mag .loefter h2{margin-bottom:18px}
+.loefter ol{list-style:none;margin:0;padding:0;counter-reset:l;max-width:640px}
+.loefter li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:13px 0;font-size:20px;line-height:1.45;color:#3A4A4E}
+.loefter li+li{border-top:1px solid rgba(120,90,50,.16)}
+.loefter li::before{content:counter(l);font:600 24px/1 'Source Serif 4',Georgia,serif;color:#1D3B64}
+.loefter img{width:100%;height:auto;display:block;border-radius:0}
+@media(max-width:860px){.loefter .wrap{grid-template-columns:minmax(0,1fr) 104px;gap:14px;padding-top:0}.loefter-t{display:contents}.loefter-t>.sek-label,.loefter-t>h2{grid-column:1/-1;margin-bottom:0}.loefter ol{grid-column:1}.loefter li{grid-template-columns:28px 1fr;font-size:18px;padding:11px 0}.loefter li::before{font-size:20px}.loefter ol{padding-bottom:40px}}

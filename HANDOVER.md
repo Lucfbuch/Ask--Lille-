@@ -449,3 +449,6 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Kun vores egne 3D-billeder må hentes frit. Læg aldrig folks fotografier ind her uden fotografens ja.
 - Indbyggertallet står ikke på siden, fordi det skifter hvert år: der er link til Lex.
 - `faergen.html` nævner Dodekalitten ved Kragenæs med link til VisitDenmark på hvert sprog.
+
+### Fem løfter på Turist (24/12-2026)
+Afsnittet `#loefter` på `turist.html` (da/en/de) ligger mellem "Godt at vide" og Beredskab. Idéen kommer fra øen Palau, hvor gæster skriver under på et løfte ved ankomsten. Teksten er den samme som på postkortet "Løftet" (project-files `loeftet/`), så ret begge steder.
