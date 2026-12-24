@@ -2901,3 +2901,20 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 .pr-hist a,.pr-kontakt a,.pr-ind a{color:var(--hav);text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
 .fa-intro .fo-raekker dd a{font-weight:600}
 @media(max-width:860px){.pr{padding:48px 0;padding-top:48px!important}.pr--kant{padding-top:0!important}.pr-tekst{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.pr-hoved{flex-direction:row;justify-content:space-between;align-items:center}.pr-tekst>div>p{font-size:19px}.pr-fejl{grid-template-columns:minmax(0,1fr);gap:22px}.pr-bill,.pr-logoer{grid-template-columns:minmax(0,1fr);gap:28px}.pr-bill>figure,.pr-bill>.pr-hoej,.pr-logoer{grid-column:1/-1}.pr-bill>figure:first-child img{aspect-ratio:4/3}.pr-bill>.pr-hoej img{aspect-ratio:4/5}.pr-logo>a{padding:34px 26px}.pr-to{grid-template-columns:minmax(0,1fr);gap:44px}.pr--kant .wrap{padding-top:44px}}
+
+
+/* Pressepakken */
+.pr-pakke .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:64px;align-items:center}
+.pr-pakke img{display:block;width:100%;height:auto;border-radius:6px}
+.pr-pakke dl{margin:22px 0 0}.pr-pakke dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(120,90,50,.2)}
+.pr-pakke dt{font-weight:600;font-size:17px;color:var(--blaek)}.pr-pakke dd{margin:0;font-size:17px;color:#3A4A4E}
+.pr-hent{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}.pr-hent small{font-size:15px;color:var(--graa);font-weight:400}
+.pr-hent>a:not(.btn){color:var(--hav);font-weight:600;font-size:17px;text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
+.pr-lgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:30px}
+.pr-l{margin:0}.pr-l>div{height:230px;display:grid;place-items:center;border-radius:6px;background:#fff}.pr-l--moerk>div{background:#21352B}
+.pr-l img{width:min(330px,72%);height:auto}.pr-l:nth-child(3) img{width:200px}.pr-l:nth-child(4) img{width:104px}
+.pr-l figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;margin-top:6px;font-size:17px;color:var(--blaek)}
+.pr-fil{display:flex;gap:4px}.pr-fil a{padding:10px 8px;color:var(--hav);font-weight:600;text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}.pr-fil a:last-child{padding-right:0}
+.pr-bill>.pr-ark img{object-position:50% 0}
+@media(max-width:860px){.pr-pakke .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.pr-pakke dl div{grid-template-columns:104px minmax(0,1fr)}.pr-lgr{grid-template-columns:minmax(0,1fr);gap:22px}.pr-l>div{height:180px}}
+/* slut pressepakken */
