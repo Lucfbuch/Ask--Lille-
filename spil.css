@@ -64,6 +64,12 @@ a.spil-knap{display:inline-flex;align-items:center;justify-content:center;box-si
 .uni-a{left:0;top:15%;width:53%;height:27%}.uni-a span{top:84%}
 .uni-f{left:55%;top:32%;width:42%;height:16%}.uni-f span{top:98%;bottom:auto}
 .uni-v{left:14%;top:80%;width:72%;height:16%}.uni-v span{top:-10%}}
+/* Skærme der er næsten kvadratiske (fx iPad på langs): kortet er bredere end skærmen, så mærkaterne holdes inde ved kanten */
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2),(min-aspect-ratio:1/1) and (max-width:900px){
+.uni{--kb:max(100vw,calc((100svh - var(--nh,76px))*1.7742));--ud:calc((var(--kb) - 100vw)/2)}
+.uni-a span{left:max(0px,calc(var(--ud) - var(--kb)*.04 + 16px));transform:none}
+.uni-f span{left:auto;right:max(0px,calc(var(--ud) - var(--kb)*.04 + 16px));transform:none}
+.uni-spil:is(.uni-a,.uni-f):is(:hover,:focus-visible) span{transform:translateY(-4px)}}
 @media(max-width:620px){
 .uni-f{left:52%}
 .uni-stor{margin-top:10px;padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-stor b{font-size:19px}
@@ -121,3 +127,12 @@ html.i-univers .spil-panel p.spil-vidste{margin-top:6px;padding-top:6px;font-siz
 html.i-univers .spil-vidste b,html.i-univers .spil-kilde{display:inline;margin:0}html.i-univers .spil-kilde{margin-left:.35em}
 html.i-univers .spil-raekke{margin-top:8px}
 html.i-univers .spil-raekke .spil-knap{min-height:44px;padding:8px 18px}}
+/* Telefonen på langs: færgens mærkat under skibet, så den ikke rammer den røde knap */
+@media(min-aspect-ratio:1/1) and (max-width:950px) and (max-height:480px){
+.uni{min-height:480px}
+.uni-tekst{top:12px}.uni-tekst h1{font-size:28px}.uni-tekst p{font-size:16px;margin-top:2px}
+.uni-stor{margin-top:8px;padding:6px 14px 7px;font-size:14px;border-radius:12px}.uni-stor b{font-size:19px}
+.uni-spil span{padding:7px 14px 8px;font-size:14px;border-radius:12px}.uni-spil b{font-size:19px}
+.uni-f span{top:104%;bottom:auto}}
+@media(max-width:359px){.spil-strand .spil-regler li{white-space:normal}.spil-strand .spil-regler{gap:10px;flex-wrap:wrap}}
+.spil-regler img{object-fit:contain}
