@@ -422,12 +422,12 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     document.body.appendChild(j);
   }
 
-  // Juleaften og juledagene: julemanden flyver hen over siden (julemand.js hentes kun de dage).
-  // På forsiden på pc og telefon flyver kanen i stedet inde i selve luftfotoet (julekane.js); tablet har den tegnede. Forhåndsvis med ?julekane.
-  if (fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane')) {
+  // Juleaften og juledagene: julekanen flyver inde i forsidens luftfoto på pc og telefon (julekane.js hentes kun de dage).
+  // Undersiderne og tablet har ingen julemand. Forhåndsvis med ?julekane.
+  if ((fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane'))
+      && document.querySelector('.h-forside .h-luft') && matchMedia('(min-width:901px), (max-width:620px)').matches) {
     const j = document.createElement('script');
-    const iFoto = document.querySelector('.h-forside .h-luft') && (matchMedia('(min-width:901px)').matches || matchMedia('(max-width:620px)').matches);
-    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, iFoto ? 'julekane.js?v=4' : 'julemand.js?v=1');
+    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julekane.js?v=4');
     document.body.appendChild(j);
   }
   if (!document.querySelector('.spil, .uni') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
