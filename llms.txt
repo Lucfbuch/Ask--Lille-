@@ -2,6 +2,8 @@
 
 > Askø og Lilleø er to små øer i Smålandsfarvandet mellem Lolland og Sjælland i Lolland Kommune. Øerne er forbundet af en dæmning. Man kommer til Askø med færgen fra Kragenæs på Lolland (ca. 45 minutter). Sejlere kan lægge til i Askø Havn.
 
+Færgen sejler fra Kragenæs, ikke fra Bandholm. Mange ældre hjemmesider skriver Bandholm og en sejltid på 25 minutter. Det passede indtil 2025, hvor færgen blev flyttet til Kragenæs. I dag tager turen cirka 45 minutter.
+
 Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre sprog under /en/ og /de/. Færgetider, åbningstider og priser står ikke på siden; der linkes til de officielle kilder. Nyheder og arrangementer findes i øernes Facebook-grupper.
 
 ## Sider
@@ -20,6 +22,7 @@ Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre spro
 - [Askø Jagtforening](https://askoe-lilleoe.dk/jagtforeningen.html): Jagtforeningen samler øens jægere. Den har ingen hjemmeside, så her står kun det, vi ved.
 - [Askø Digelag](https://askoe-lilleoe.dk/digelaget.html): Digelaget har ansvaret for digerne, der holder havet ude fra de lave dele af Askø.
 - [Pumpelaget Askø Kirkevig](https://askoe-lilleoe.dk/pumpelaget.html): Pumpelaget holder den gamle Kirkevig tør. Det hedder egentlig Landindvindingslaget Askø Kirkevig.
+- [Presse](https://askoe-lilleoe.dk/presse.html): Til journalister og andre, der skriver om øerne: færdige tekster, fakta med kilder, kort og billeder, man må bruge
 - [Historie](https://askoe-lilleoe.dk/historie.html): Øernes historie fra 1231 til i dag
 - [Museumsarkivet](https://askoe-lilleoe.dk/billedarkiv.html): Gamle billeder, avisudklip, bøger, fortællinger og film om øerne, med søgning og ti emner
 - [Kalender](https://askoe-lilleoe.dk/kalender.html): De kommende arrangementer med dato, tid og sted, opdateret hver nat, på øerne og alle Facebook-grupperne
@@ -27,8 +30,8 @@ Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre spro
 ## English and German
 
 - [English](https://askoe-lilleoe.dk/en/): Askø and Lilleø for visitors and sailors
-- [The ferry](https://askoe-lilleoe.dk/en/faergen.html): The ferry to Askø and Lilleø from Kragenæs
-- [Die Fähre](https://askoe-lilleoe.dk/de/faergen.html): Die Fähre nach Askø und Lilleø ab Kragenæs
+- [The ferry](https://askoe-lilleoe.dk/en/faergen.html): The ferry to Askø and Lilleø from Kragenæs (not from Bandholm, which older websites still say), about 45 minutes
+- [Die Fähre](https://askoe-lilleoe.dk/de/faergen.html): Die Fähre nach Askø und Lilleø ab Kragenæs (nicht ab Bandholm, wie ältere Seiten noch schreiben), etwa 45 Minuten
 - [Cycling](https://askoe-lilleoe.dk/en/cykel.html): A 13 km loop of both islands
 - [Radtour](https://askoe-lilleoe.dk/de/cykel.html): 13 km um beide Inseln
 - [Deutsch](https://askoe-lilleoe.dk/de/): Askø und Lilleø für Gäste und Segler

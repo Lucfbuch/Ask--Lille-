@@ -66,7 +66,6 @@ FOOT["en"] = f'''<footer>
         <ul>
           <li><a href="kalender.html#grupper">Facebook groups</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
-          <li><a href="https://www.visitlolland-falster.com/island-holidays">Æbleøerne, the Apple Islands</a></li>
         </ul>
         <h2 class="foot-h foot-kontakt">Contact</h2>
         <ul>
@@ -111,7 +110,6 @@ FOOT["de"] = f'''<footer>
         <ul>
           <li><a href="kalender.html#grupper">Facebook-Gruppen</a></li>
           <li><a href="https://danske-smaaoer.dk">Danske Småøer</a></li>
-          <li><a href="https://www.visitlolland-falster.de/inselleben">Æbleøerne, die Apfelinseln</a></li>
         </ul>
         <h2 class="foot-h foot-kontakt">Kontakt</h2>
         <ul>
@@ -448,8 +446,6 @@ SIDE["turist.html"] = [
  ('"Askø og Lilleø er en del af Æbleøerne, som også omfatter Fejø og Femø. På Askø og Lilleø ligger plantagerne med æbler, pærer og blommer, og træerne sætter årets rytme: hvidt og lyserødt flor i maj og tunge grene i september og oktober.",\n        "Cykl over dæmningen fra 1914 og køb frugt, most og andre lokale varer ved vejboderne, når sæsonen er til det.",\n        "På Lilleø bliver der også lavet vin. Lilleø-vinen kan købes i gårdbutikken på Lilleø."',
   '"Askø and Lilleø are part of Æbleøerne, the Apple Islands, together with Fejø and Femø. The orchards on Askø and Lilleø grow apples, pears and plums, and the trees set the rhythm of the year: white and pink blossom in May and branches heavy with fruit in September and October.",\n        "Cycle across the causeway from 1914 and buy fruit, juice and other local produce at the roadside stalls when the season allows.",\n        "Wine is made on Lilleø too. You can buy Lilleø wine in the farm shop on Lilleø."',
   '"Askø und Lilleø gehören zu den Æbleøerne, den Apfelinseln, zu denen auch Fejø und Femø zählen. Auf Askø und Lilleø liegen die Plantagen mit Äpfeln, Birnen und Pflaumen, und die Bäume geben den Rhythmus des Jahres vor: weiße und rosa Blüte im Mai, schwer behangene Äste im September und Oktober.",\n        "Radeln Sie über den Damm von 1914 und kaufen Sie in der Saison Obst, Saft und andere regionale Produkte an den Verkaufsständen am Straßenrand.",\n        "Auf Lilleø wird auch Wein gemacht. Den Lilleø-Wein gibt es im Hofladen auf Lilleø."'),
- ('url: "https://www.visitlolland-falster.dk/oe-ferie-i-smaalandsfarvandet"', 'url: "https://www.visitlolland-falster.com/island-holidays"', 'url: "https://www.visitlolland-falster.de/inselleben"'),
- ('txt: "Læs om Æbleøerne →"', 'txt: "About the Apple Islands →"', 'txt: "Über die Apfelinseln →"'),
  ('img: "images/krukken.jpg", alt: "Værterne foran Café Askø-Krukkens gule gavl"', 'img: "images/krukken.jpg", alt: "The hosts in front of the yellow gable of Café Askø-Krukken"', 'img: "images/krukken.jpg", alt: "Die Gastgeber vor dem gelben Giebel des Café Askø-Krukken"'),
  ('"Øens café ligger på Askø Møllevej og serverer frokost, kaffe og hjemmebagt kage i hyggelige rammer. Værterne laver også deres egen marmelade og syltetøj, blandt andet figenmarmelade af figner fra deres egen plantage. Det kan du købe med hjem, og der er takeaway, hvis du hellere vil nyde det på en bænk med vandudsigt eller hjemme, eller skal nå en færge.",\n        "Åbningsdagene skifter med sæsonen. Tjek åbningstiderne på caféens hjemmeside, inden du lægger vejen forbi."',
   '"The island café is on Askø Møllevej and serves lunch, coffee and home-baked cake in cosy surroundings. The hosts also make their own jams and preserves to take home, including fig jam from their own fig trees. There is also takeaway if you would rather enjoy it on a bench with a sea view or at home, or have a ferry to catch.",\n        "Opening days change with the season. Check the opening hours on the café\'s website before you drop by."',
