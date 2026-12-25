@@ -2810,3 +2810,66 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 .cy-top img{object-position:50% 62%}
 @media(max-width:980px){.cy{padding-top:40px}.cy .wrap{grid-template-columns:minmax(0,1fr);gap:30px}.cy-kort{position:static}}
 @media(max-width:620px){.cy-kort g circle{r:30px}.cy-kort g text{font-size:36px}.cy-kort g text{transform:translateY(3px)}.cy-kant{stroke-width:17}.cy-rute{stroke-width:9}}
+
+/* Pressesiden (presse.html) */
+.pr-top img{object-position:50% 50%}
+.pr{padding:72px 0 72px;padding-top:72px!important;scroll-margin-top:70px}
+.mag .pr h2{margin:0 0 10px;max-width:none}
+.pr-ind{font-size:18px;line-height:1.55;color:#3A4A4E;max-width:42em;margin:0 0 28px}
+.pr-tekst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:48px;padding:30px 0;border-top:1px solid rgba(120,90,50,.2)}
+.pr-tekst:last-child{border-bottom:1px solid rgba(120,90,50,.2)}
+.pr-hoved{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.mag .pr-hoved h3{font-size:24px;margin:0}
+.pr-hoved h3 small{display:block;font:400 16px/1.4 'Source Sans 3',system-ui,sans-serif;color:var(--graa);margin-top:2px}
+.pr-hoved .btn{font-family:inherit;padding:9px 20px;font-size:16px;min-width:112px;justify-content:center;text-align:center}
+.pr-tekst>div>p{font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.55;color:var(--blaek);margin:0;max-width:36em}
+.pr-tekst>div>p+p{margin-top:14px}
+.pr--groen{background:#21352B;color:#fff}
+.mag .pr--groen h2{color:#fff;margin-bottom:24px}
+.pr-fejl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.pr-fejl dt{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:22px;margin-bottom:6px;color:#E2F2D6}
+.pr-fejl dd{margin:0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.88)}
+.pr-bill{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 32px}
+.pr-bill>figure{grid-column:span 3}.pr-bill>.pr-hoej{grid-column:span 2}
+.pr-bill figure{margin:0}
+.pr-bill>figure:first-child{grid-column:1/-1}
+.pr-bill>figure img{aspect-ratio:3/2;object-fit:cover}.pr-bill>.pr-hoej img{aspect-ratio:3/4}.pr-bill>figure:first-child img{aspect-ratio:2/1}
+.pr-bill img{display:block;width:100%;height:auto;border-radius:6px}
+.pr-bill figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:12px;font-size:17px;color:var(--blaek)}
+.pr-bill figcaption a{color:var(--hav);font-weight:600;text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
+.pr-bill figcaption small{font-size:15px;font-weight:400;color:var(--graa)}.pr-bill figcaption span small{display:block}.pr-bill figcaption span small a{font-weight:400;color:inherit}
+.pr-bill>figure:not(:first-child) figcaption{flex-direction:column}
+.pr-logoer{grid-column:span 3;display:grid;gap:24px}
+.pr-logo{display:flex;flex-direction:column}
+.pr-logo>a{flex:1;display:grid;place-items:center;border-radius:6px;padding:26px}
+.pr-logo--lys>a{background:#fff}
+.pr-logo--moerk>a{background:#21352B}
+.pr-logo img{width:min(300px,100%);border-radius:0}
+.pr--kant .wrap{border-top:1px solid rgba(120,90,50,.2);padding-top:64px}
+.pr--kant{padding-top:0!important}
+.pr-to{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:80px;align-items:start}
+.mag .pr-to h2{font-size:clamp(26px,2.5vw,34px);margin-bottom:18px}
+.pr-hist{list-style:none;margin:0;padding:0}
+.pr-hist li{padding:18px 0;border-top:1px solid rgba(120,90,50,.2)}
+.mag .pr-hist h3{font-size:21px;margin:0 0 4px}
+.pr-hist p,.pr-kontakt p{font-size:18px;line-height:1.6;color:#3A4A4E;margin:0}
+.pr-kontakt p+p{margin-top:14px}
+.pr-hist a,.pr-kontakt a,.pr-ind a{color:var(--hav);text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
+.fa-intro .fo-raekker dd a{font-weight:600}
+@media(max-width:860px){.pr{padding:48px 0;padding-top:48px!important}.pr--kant{padding-top:0!important}.pr-tekst{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.pr-hoved{flex-direction:row;justify-content:space-between;align-items:center}.pr-tekst>div>p{font-size:19px}.pr-fejl{grid-template-columns:minmax(0,1fr);gap:22px}.pr-bill,.pr-logoer{grid-template-columns:minmax(0,1fr);gap:28px}.pr-bill>figure,.pr-bill>.pr-hoej,.pr-logoer{grid-column:1/-1}.pr-bill>figure:first-child img{aspect-ratio:4/3}.pr-bill>.pr-hoej img{aspect-ratio:4/5}.pr-logo>a{padding:34px 26px}.pr-to{grid-template-columns:minmax(0,1fr);gap:44px}.pr--kant .wrap{padding-top:44px}}
+
+/* Pressepakken */
+.pr-pakke .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:64px;align-items:center}
+.pr-pakke img{display:block;width:100%;height:auto;border-radius:6px}
+.pr-pakke dl{margin:22px 0 0}.pr-pakke dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(120,90,50,.2)}
+.pr-pakke dt{font-weight:600;font-size:17px;color:var(--blaek)}.pr-pakke dd{margin:0;font-size:17px;color:#3A4A4E}
+.pr-hent{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}.pr-hent small{font-size:15px;color:var(--graa);font-weight:400}
+.pr-hent>a:not(.btn){color:var(--hav);font-weight:600;font-size:17px;text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
+.pr-lgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:30px}
+.pr-l{margin:0}.pr-l>div{height:230px;display:grid;place-items:center;border-radius:6px;background:#fff}.pr-l--moerk>div{background:#21352B}
+.pr-l img{width:min(330px,72%);height:auto}.pr-l:nth-child(3) img{width:200px}.pr-l:nth-child(4) img{width:104px}
+.pr-l figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;margin-top:6px;font-size:17px;color:var(--blaek)}
+.pr-fil{display:flex;gap:4px}.pr-fil a{padding:10px 8px;color:var(--hav);font-weight:600;text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}.pr-fil a:last-child{padding-right:0}
+.pr-bill>.pr-ark img{object-position:50% 0}
+@media(max-width:860px){.pr-pakke .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.pr-pakke dl div{grid-template-columns:104px minmax(0,1fr)}.pr-lgr{grid-template-columns:minmax(0,1fr);gap:22px}.pr-l>div{height:180px}}
+/* slut pressepakken */

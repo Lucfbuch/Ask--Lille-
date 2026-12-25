@@ -433,3 +433,10 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Afstandene er målt på OpenStreetMaps veje fra cykelskuret ved havnen. Ruten følger kun navngivne veje og vender på Lilleø, hvor asfalten holder op. Ingen priser eller åbningstider: der linkes til købmanden og Krukken.
 - Kortet er `images/cykelkort.*` (øerne fra 3D-kortet set skråt fra syd). Ruten og tallene ligger ovenpå som SVG med samme udsnit (1370 x 940), så billedet og SVG'en skal skiftes sammen.
 - Billederne er de indsendte (Belinda, Bui, Kurt). Lejecyklerne har vi kun et Facebook-billede af, så det er ikke brugt her.
+
+## Pressesiden (24. december 2026)
+- `presse.html` (da/en/de) har tekster i tre længder med en knap, der kopierer dem, fakta, ting der tit skrives forkert, og billeder og kort i `images/presse/`. Der er link fra bunden af alle sider.
+- Pressepakken ligger i `dokumenter/presse/`: ZIP med det hele, ZIP med logoet, logovejledning og faktaark på da/en/de og fire logoer som SVG, PDF og PNG. Alt bygges af scripts i projektets filer (pressemappe/pakke, se LAESMIG.md). Skifter en tekst, et foto eller logoet, så byg pakken igen, så siden og ZIP-filen passer sammen.
+- Logoet er tegnet som kurver efter `.aeble-o` i `styles.css`. Æblet er o'et i "og", aldrig ø'et i Askø. CMYK-værdierne er vejledende, indtil et trykkeri har lavet en prøve.
+- Kun rigtige fotos (Lucas 25/12-2026: ingen 3D- eller spilbilleder her). Lucas' egne og færgen fra Wikimedia (CC BY 4.0, navn og licens SKAL stå under billedet). Kortet må gerne være tegnet. Læg aldrig andres fotografier ind uden fotografens ja til, at andre må bruge dem.
+- Indbyggertallet står ikke på siden, fordi det skifter hvert år: der er link til Lex.
