@@ -422,18 +422,10 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     document.body.appendChild(j);
   }
 
-  // Juleaften og juledagene: julekanen flyver inde i forsidens luftfoto på pc og telefon (julekane.js hentes kun de dage).
-  // Undersiderne og tablet har ingen julemand. Forhåndsvis med ?julekane.
-  if ((fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane'))
-      && document.querySelector('.h-forside .h-luft') && matchMedia('(min-width:901px), (max-width:620px)').matches) {
-    const j = document.createElement('script');
-    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julekane.js?v=4');
-    document.body.appendChild(j);
-  }
   if (!document.querySelector('.spil') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
     // Askør og Lilleør, øernes æblegnomer. På computer og telefon, ikke på tablet og ikke på spilsiderne, hvor de selv er med.
     const m = document.createElement('script');
-    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=20');
+    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=21');
     document.body.appendChild(m);
   }
 
