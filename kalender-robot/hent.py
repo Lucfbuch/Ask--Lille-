@@ -402,6 +402,8 @@ def uden_aabningstider(nye):
 def rens(fundne, opslag):
     slaaet_op = {o["id"]: o["slaaet_op"] for o in opslag}
     begivenheder = {o["id"]: o["begivenhed"] for o in opslag if o.get("begivenhed")}
+    # Har begivenheden ingen beskrivelse, ville den korte tekst bare gentage titlen.
+    uden_tekst = {o["id"] for o in opslag if o.get("begivenhed") and not o["tekst"]}
     ud = []
     for a in fundne:
         a = {**a, **begivenheder.get(a.get("id"), {})}  # Facebooks egne tider vinder over modellens
@@ -419,7 +421,7 @@ def rens(fundne, opslag):
             "sluttid": sluttid,
             "titel": titel,
             "sted": tekst3(a.get("sted"), 60),
-            "kort": tekst3(a.get("kort"), 140),
+            "kort": None if a["id"] in uden_tekst else tekst3(a.get("kort"), 140),
             "aflyst": bool(a.get("aflyst")),
             "saerligt_aabent": a.get("saerligt_aabent") is True,
             "link": a["id"],
