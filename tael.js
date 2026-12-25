@@ -4,7 +4,7 @@
 // under Settings, Project, Web analytics). Teksten til gæsterne står på privatliv.html (da/en/de): ret den,
 // hvis der bliver sendt andet end det, der står her.
 (() => {
-  const NOEGLE = ''; // Projektets offentlige nøgle (phc_...). Den må gerne ligge her, for den kan kun sende tal ind.
+  const NOEGLE = 'phc_kVs8edoJ9ywRFL7DZKUA3tZedsbQKv93Num6fWKr5w6U'; // Projektets offentlige nøgle (phc_...). Den må gerne ligge her, for den kan kun sende tal ind.
   const n = navigator;
   // Tæller kun på den rigtige side, ikke for robotter og ikke for dem, der har bedt om ikke at blive talt.
   if (!NOEGLE || !/^(www\.)?askoe-lilleoe\.dk$/.test(location.hostname) || n.webdriver || n.globalPrivacyControl || n.doNotTrack === '1') return;
