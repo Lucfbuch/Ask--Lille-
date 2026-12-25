@@ -50,7 +50,7 @@
       henter: 'Einen Moment …', fejl: 'Die Suche konnte die Seiten nicht laden. Bitte gleich noch einmal versuchen.',
       antal: n => n === 1 ? '1 Ergebnis' : n + ' Ergebnisse', flere: n => n + ' weitere anzeigen',
       rettet: () => 'Ergebnisse für ', intet: o => 'Wir haben nichts zu „' + o + '“ gefunden.',
-      arkiv: o => 'Im Museumsarchiv nach „' + o + '“ suchen →', hjaelp: 'Versuch es mit einem dieser Wörter, oder frag in der Facebook-Gruppe der Inseln.', spoerg: 'In der Facebook-Gruppe fragen →',
+      arkiv: o => 'Im Museumsarchiv nach „' + o + '“ suchen →', hjaelp: 'Versuch eines dieser Wörter, oder frag in der Facebook-Gruppe der Inseln.', spoerg: 'In der Facebook-Gruppe fragen →',
       proev: {
         '': ['Fähre', 'Kaufmann', 'Übernachten', 'Fahrrad', 'Mittagessen', 'Kinder'],
         'sejlere.html': ['Toilette', 'Bezahlen', 'WLAN', 'Strom', 'Kaufmann', 'Fahrrad'],
@@ -128,7 +128,7 @@
     const grupper = await Promise.all(sider.map(async url => {
       let html; try { html = await tekst(url); } catch (e) { return null; }
       const dok = new DOMParser().parseFromString(html, 'text/html'), fil = filnavn(url);
-      const side = !fil ? TEKST.forside : menu[fil] || rens(dok.title.split(' · ')[0]);
+      const side = !fil ? TEKST.forside : menu[fil] || rens(dok.title.split(/[,:]| (?:på|on|auf|til|to|nach) Askø (?:og|and|und) Lilleø/)[0]);
       const her = new URL(url).pathname.replace(/index\.html$/, '') === denne, fund = steder(dok, url), emner = emneTekster(dok), ud = [];
       if (fil) ud.push({ navn: side, side, url, her, slags: 3, tekst: rens((dok.querySelector('meta[name=description]') || {}).content) });
       fund.forEach(s => {
