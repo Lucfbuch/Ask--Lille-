@@ -11,7 +11,7 @@ ASG = 'https://askoe-nyt.dk'
 SEJL = 'https://xn--ask-sejlklub-xjb.dk'
 KOEB = 'http://www.askoe-koebmand.dk'
 FB = 'https://www.facebook.com/groups/41350540776'
-MAIL = '<a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a>'
+MAIL = '<a href="mailto:kontakt@askoe-lilleoe.dk">kontakt@askoe-lilleoe.dk</a>'
 
 FORENINGER = [
     # ------------------------------------------------------------------ ALB
