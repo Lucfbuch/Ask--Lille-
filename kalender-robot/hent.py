@@ -21,7 +21,6 @@ from skriv_html import skriv
 GRUPPER = [
     "https://www.facebook.com/groups/41350540776",        # Askø & Lilleø
     "https://www.facebook.com/groups/2340616252724182",   # Askø Købmandshandel
-    "https://www.facebook.com/groups/581956602891388",    # Nyheder fra Askø og Lilleø (vises ikke længere på siden)
 ]
 # Grundejerforeningen (ASG) hentes for sig, så dens få opslag ikke bliver klemt ud af de travle grupper.
 ASG_GRUPPE = "https://www.facebook.com/groups/askoestrandviggrundejerforening"
