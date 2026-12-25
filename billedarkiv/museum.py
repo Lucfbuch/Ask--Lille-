@@ -39,6 +39,12 @@ KORT = [
 ]
 
 
+# Korte noter fra redaktionen øverst på en side, når museets tekst slutter før noget vigtigt. Museets egen tekst røres ikke.
+NOTER = {
+    'faergen': 'Museets tekst slutter før 2025. Det år blev færgen flyttet, så den i dag sejler mellem Askø og Kragenæs og ikke længere til Bandholm. <a href="faergen.html">Sådan kommer du til øerne i dag</a>',
+}
+
+
 def en(s, *a, **k):
     ny, n = re.subn(*a, s, **k)
     assert n, f'Fandt ikke: {a[0]}'
@@ -89,6 +95,7 @@ def byg(fil, titel, lede, nr):
     kredit = 'Teksten er skrevet af Askø Museum.' if fil != 'kort' else 'Kortene er samlet af Askø Museum.'
     if fil == 'kilder': kredit = 'Listen er samlet af Askø Museum.'
     if fil == 'bogen': kredit = 'Teksten er Bent Hansens og kommer fra Askø Museum.'
+    note = f'      <p class="mu-note">{NOTER[fil]}</p>\n' if fil in NOTER else ''
     klasse = ' mu--bred' if fil == 'kort' else ' mu--en mu--kilder' if fil == 'kilder' else '' if side else ' mu--en'
     main = f'''<main>
 <header class="h-mag h-sub h-arkiv">
@@ -106,7 +113,7 @@ def byg(fil, titel, lede, nr):
   <div class="wrap mu{klasse}">
     {f'<aside class="mu-side">{side}</aside>' if side else ''}
     <div class="mu-tekst">
-{krop.strip()}
+{note}{krop.strip()}
       <p class="mu-kredit">{kredit} <a href="billedarkiv.html#tak">Læs om museet og Bent Hansen</a></p>
     </div>
   </div>

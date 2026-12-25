@@ -196,9 +196,20 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 ## 11. Engelsk og tysk version (dec 2026)
 
 - `en/` og `de/` har oversatte udgaver af **index, turist og sejlere**. Øvrige sider findes kun på dansk; de engelske/tyske sider linker til dem med "(in Danish)" / "(auf Dänisch)".
-- Siderne **genereres** fra de danske filer: `python3 oversaettelse/oversaet.py` (kør fra repo-roden). Teksterne står i `oversaettelse/tekster.py` som (dansk, engelsk, tysk). Scriptet stopper med en fejl, hvis en dansk tekst ikke længere findes, så ret oversættelsen dér og kør igen. **Ret aldrig direkte i en/ eller de/**, det bliver overskrevet.
+- **Kør ikke `oversaettelse/oversaet.py` (25. dec 2026).** Siderne blev i starten dannet fra de danske filer med det script og teksterne i `oversaettelse/tekster.py`, men siden er der rettet direkte i `en/` og `de/`, og scriptet er ikke fulgt med. Kørt nu melder det en lang række tekster som "ikke fundet" og skriver ti engelske og tyske sider tilbage til en ældre udgave. Ret derfor engelsk og tysk i hånden i `en/` og `de/`, indtil nogen har bragt `tekster.py` på linje med siderne igen.
+- De andre byggescripts passer med siderne og kan køres: `foreninger/byg.py`, `billedarkiv/museum.py` og `aarstider/byg.py` giver ingen forskel. `spil/byg.py` og `billedarkiv/arkiv.py byg` giver små forskelle (rækkefølgen af `tael.js`, som mangler helt på `univers.html` efter et byg, og et versionsmærke på arkivets data), så se forskellen igennem, før du gemmer.
 - Kalender-teaseren på forsiden er erstattet af Facebook-grupperne på en/de (ingen datoer at vedligeholde).
 - Sprogskifter (`.sprog`) i navigationen på alle sider + hreflang-tags på de tre oversatte sider. På mobil (<560px) flytter "Book færgen" ind i burger-menuen for at give plads.
+
+## 11b. Gennemgangen 25. dec 2026
+
+- **Linket "Æbleøerne" i footeren bliver stående** (Lucas, 25. dec 2026), selv om Visit Lolland-Falsters side stadig skriver, at færgen sejler fra Bandholm. Det var taget ud i gennemgangen og er sat ind igen.
+- **Engelsk og tysk booking.** Lolland Færgefarts booking og sejlplan kan vises på engelsk og tysk, så alle links på `en/` slutter på `?lang=en-GB` og på `de/` på `?lang=de-DE`. Nye links skal have det samme. `tael.js` tæller efter værtsnavn og sti, så sproget i adressen ændrer ikke tallene.
+- **Museets tekster rettes ikke, men kan få en note.** `NOTER` i `billedarkiv/museum.py` sætter en kort note fra redaktionen øverst på en museumsside (`.mu-note`). Den bruges på "Færgen og havnen", hvor museets tekst slutter med ruten Bandholm-Askø.
+- **Mastekranen** er taget af havnen på 3D-kortet (`spil/kort/havn.js`); den findes ikke længere. De otte reservebilleder er ikke lavet om, for kranen fylder under tre billedpunkter på dem.
+- **Tysk siger "du" på hele siden.** Turist, Sejlere, privatlivssiden og søgefeltet sagde "Sie", mens resten sagde "du". Nu er de ens. Skriv "du" i nye tyske tekster.
+- **Helligdagshilsenen** (`.hilsen`, sat ind af `script.js`) står på sin egen linje på årstidssiderne og strækkes ikke længere i toppen af Museumsarkivet og museumssiderne. Prøv nye toppe med `?dato=2026-12-25`, før de lægges op.
+- Formandens mail på beboerforeningens side er nu den, Lucas bekræftede 22. dec 2026 (den samme som i skolens PDF'er). Den gamle havde et ø i adressen og kunne ikke virke.
 
 ## 12. Museumsarkivet (dec 2026)
 

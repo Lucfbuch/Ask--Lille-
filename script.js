@@ -314,7 +314,7 @@ document.querySelectorAll('[data-karrusel]').forEach((k, nr) => {
   const book = hoejre.querySelector('.nav-cta'), maal = () => { if (book && book.offsetWidth) hoejre.style.setProperty('--bookbredde', book.offsetWidth + 'px'); };
   maal(); addEventListener('resize', maal); if (document.fonts) document.fonts.ready.then(maal);
   const s = document.createElement('script');
-  s.src = mig.src.replace(/script\.js.*$/, 'soeg.js?v=2');
+  s.src = mig.src.replace(/script\.js.*$/, 'soeg.js?v=3');
   s.onload = () => k.removeEventListener('click', vent);
   document.body.appendChild(s);
 })();

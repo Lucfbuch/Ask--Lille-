@@ -1520,6 +1520,9 @@ footer .foot-kontakt{margin-top:28px}
   .h-arkiv .h-sub-tekst>*{grid-column:1}
   .h-arkiv h1{margin-bottom:0}
   .h-arkiv .hero-lede{grid-column:2;grid-row:3;align-self:end;margin:0}
+  /* På helligdage sætter script.js en hilsen ind over overskriften: den må ikke strækkes, og teksten til højre skal stadig stå ud for overskriften */
+  .h-arkiv .h-sub-tekst>.hilsen{justify-self:start}
+  .h-arkiv .h-sub-tekst:has(>.hilsen) .hero-lede{grid-row:4}
 }
 /* Søgefelt og de ti emner (både på Historie og i Arkivet) */
 .as-l{display:block;font-weight:600;font-size:16px;margin-bottom:8px}
@@ -1729,6 +1732,7 @@ section.tak-sek{background:#E9E1CF}
 .mu-dok a::after{content:"pdf";margin-left:9px;font-weight:400;font-size:14.5px;color:var(--graa)}
 .mu-dok a:hover{border-color:#2F5A3C}
 .mu-tekst .mu-kredit{margin-top:40px;padding-top:16px;border-top:1px solid rgba(120,90,50,.25);font-size:16px;color:var(--graa)}
+.mu-tekst .mu-note{margin:0 0 30px;padding:14px 18px;background:#FFFDF7;border:1px solid rgba(120,90,50,.25);border-radius:6px;font-size:17px;line-height:1.55}
 .mu-kort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
 .mu-tekst .mu-kort a{display:block;text-decoration:none;color:inherit}
 .mu-kort img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#EDE5D4;border-radius:4px;margin-bottom:10px}
@@ -1870,6 +1874,9 @@ body:has(.hop--5) section[id]:not(.moerk){scroll-margin-top:calc(var(--nb) + 74p
 .h-aar{padding-bottom:0}
 .aar-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
 .h-aar h1{margin:0}
+/* Helligdagshilsenen (script.js) står på sin egen linje, så overskriften ikke skubbes til højre */
+.aar-top>.hilsen{order:-2;margin-bottom:0}
+.aar-top:has(>.hilsen)::before{content:"";order:-1;flex-basis:100%;margin-top:-20px}
 .aar-valg{display:flex;gap:26px;padding-bottom:12px}
 .aar-valg a{font-family:'Source Serif 4',Georgia,serif;font-size:20px;color:#5F5848;text-decoration:none;padding:6px 0 4px;border-bottom:2px solid transparent}
 .aar-valg a:hover{color:var(--blaek);border-color:rgba(63,106,76,.35)}
@@ -2874,5 +2881,5 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 .pr-l figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;margin-top:6px;font-size:17px;color:var(--blaek)}
 .pr-fil{display:flex;gap:4px}.pr-fil a{padding:10px 8px;color:var(--hav);font-weight:600;text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}.pr-fil a:last-child{padding-right:0}
 .pr-bill>.pr-ark img{object-position:50% 0}
-@media(max-width:860px){.pr-pakke .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.pr-pakke dl div{grid-template-columns:104px minmax(0,1fr)}.pr-lgr{grid-template-columns:minmax(0,1fr);gap:22px}.pr-l>div{height:180px}}
+@media(max-width:860px){.pr-bill figcaption>a,.pr-hent>a:not(.btn){display:inline-block;padding:10px 0;margin:-10px 0}.pr-pakke .wrap{grid-template-columns:minmax(0,1fr);gap:26px}.pr-pakke dl div{grid-template-columns:104px minmax(0,1fr)}.pr-lgr{grid-template-columns:minmax(0,1fr);gap:22px}.pr-l>div{height:180px}}
 /* slut pressepakken */

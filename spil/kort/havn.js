@@ -35,7 +35,6 @@ export function bygHavn({ scene, mat, S, F, Samler, boks, tilfaeldig }) {
   boks(G.saet(f(0xc4c3bd)), -746.9, 1.13, 1423.2, 3.7, 0.14, 8.8, -0.02); // slæbestedet
   mur([[-718.2, 1484.2], [-700, 1481.9], [-697.8, 1491], [-695.6, 1501.4], [-687.8, 1500.2], [-685.8, 1503], [-678.8, 1549.5], [-675, 1552.4], [-666.5, 1550.6]], -0.8, 1.1, f(0x8b857b, 0.1), false); // kajens spuns
   for (const [x, z, r, h] of PAELE) boks(G.saet(TRAEM), x, h / 2 - 0.3, z, r * 2, h + 0.6, r * 2, 0);
-  boks(G.saet(f(0xe8e8e4, 0.1)), -705.6, 2.7, 1479.4, 0.35, 3.4, 0.35, 0); boks(G, -703.3, 4.3, 1479.2, 5, 0.3, 0.3, 0); // mastekranen
   for (const [x, z, L, v, mast] of BAADE) { // skroget er spidst for og lidt smallere agter
     const c = Math.cos(v), s = Math.sin(v), P = (u, w, y) => [x + u * c - w * s, y, z + u * s + w * c], b = L * 0.16, o = [[-0.5, 0], [-0.3, 0.72], [0, 1], [0.3, 0.92], [0.5, 0.62], [0.5, -0.62], [0.3, -0.92], [0, -1], [-0.3, -0.72]], y = L * 0.1 + 0.15, HV = f(0xf6f4ee, 0), DK = f(0xd9d0bd, 0.4);
     for (let i = 0; i < o.length; i++) { const A = o[i], B = o[(i + 1) % o.length]; G.saet(HV).firkant(P(A[0] * L * 0.92, A[1] * b * 0.7, -0.2), P(B[0] * L * 0.92, B[1] * b * 0.7, -0.2), P(B[0] * L, B[1] * b, y), P(A[0] * L, A[1] * b, y)); G.saet(DK).tri(P(0, 0, y + 0.02), P(A[0] * L, A[1] * b, y), P(B[0] * L, B[1] * b, y)); }
