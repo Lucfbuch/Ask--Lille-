@@ -440,3 +440,9 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Logoet er tegnet som kurver efter `.aeble-o` i `styles.css`. Æblet er o'et i "og", aldrig ø'et i Askø. CMYK-værdierne er vejledende, indtil et trykkeri har lavet en prøve.
 - Kun rigtige fotos (Lucas 25/12-2026: ingen 3D- eller spilbilleder her). Lucas' egne og færgen fra Wikimedia (CC BY 4.0, navn og licens SKAL stå under billedet). Kortet må gerne være tegnet. Læg aldrig andres fotografier ind uden fotografens ja til, at andre må bruge dem.
 - Indbyggertallet står ikke på siden, fordi det skifter hvert år: der er link til Lex.
+
+## Besøgstal med PostHog (25. dec 2026)
+- `tael.js` ligger nederst på alle sider (da/en/de) og sender tre slags tal til PostHog i EU: `$pageview`, `book_faergen` og `sejlplan`. Ingen cookies, intet gemt i browseren og ingen kode hentet udefra. Den tæller kun på askoe-lilleoe.dk, og ikke for gæster med Do Not Track eller Global Privacy Control.
+- Kræver, at "Enable cookieless tracking" er slået til i PostHog (Settings, Project, Web analytics). Ellers bliver tallene ikke talt med.
+- Skilte og opslag kan få `?utm_source=navn` på adressen, så man kan se, hvor gæsten kom fra.
+- Sender `tael.js` andet end i dag, skal `privatliv.html` rettes på alle tre sprog. Nye sider skal have linjen med `tael.js`.
