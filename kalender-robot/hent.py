@@ -3,6 +3,7 @@ sprogmodel (Google Gemini, gratis-niveauet) finde arrangementerne og skriver dat
 Bagefter skriver skriv_html.py dem direkte ind i kalender.html på da/en/de.
 
 Mange arrangementer står kun på en plakat, så opslagenes billeder sendes med til modellen.
+Er der oprettet en rigtig Facebook-begivenhed, hentes dens dato, tid og sted for sig (se hent_begivenheder).
 
 Køres hver nat af .github/workflows/kalender.yml. Kræver:
   APIFY_TOKEN   (repo-hemmelighed fra Lucas' gratis Apify-konto)
@@ -22,18 +23,24 @@ GRUPPER = [
     "https://www.facebook.com/groups/2340616252724182",   # Askø Købmandshandel
     "https://www.facebook.com/groups/581956602891388",    # Nyheder fra Askø og Lilleø (vises ikke længere på siden)
 ]
+# Grundejerforeningen (ASG) hentes for sig, så dens få opslag ikke bliver klemt ud af de travle grupper.
+ASG_GRUPPE = "https://www.facebook.com/groups/askoestrandviggrundejerforening"
 KRUKKENS_SIDE = "https://www.facebook.com/Askoe.Krukken/"
-# Holder forbruget under Apifys gratis 5 dollar om måneden. Regnet med 1 cent pr. opslag i grupperne og 0,7 cent
-# på Krukkens side bliver det højst ca. 4,9 dollar i en måned med fem mandage: hver nat læses kun de nyeste opslag, og om mandagen læses fem uger tilbage, så arrangementer,
-# der er slået op i god tid, også kommer med, og aflysninger i ældre opslag bliver set.
-NAT = {"dage": 5, "pr_gruppe": 8, "i_alt": 8, "side_dage": 2, "side": 2}
-BRED = {"dage": 35, "pr_gruppe": 25, "i_alt": 45, "side_dage": 35, "side": 6}
+# Holder forbruget under Apifys gratis 5 dollar om måneden. Målt i dec 2026: ca. 0,7 cent pr. opslag og 1,3 cent pr.
+# begivenhed. Rammes alle lofter hver gang, er opslagene ca. 4,4 dollar i en måned med fem mandage, og begivenheder
+# hentes kun, når nogen lige har oprettet eller delt en. Hver nat læses kun de nyeste opslag, og om mandagen læses fem
+# uger tilbage, så arrangementer, der er slået op i god tid, også kommer med, og aflysninger i ældre opslag bliver set.
+NAT = {"dage": 5, "pr_gruppe": 8, "i_alt": 8, "asg_dage": 3, "asg": 3, "side_dage": 2, "side": 2, "begivenhed_dage": 3}
+BRED = {"dage": 35, "pr_gruppe": 25, "i_alt": 45, "asg_dage": 35, "asg": 8, "side_dage": 35, "side": 6, "begivenhed_dage": 35}
+BEGIVENHEDER_PR_GRUPPE = 4  # Facebook viser også de overståede, og de koster det samme
+BEGIVENHEDER_I_ALT = 8
 # Billeder sendes direkte med i spørgsmålet; Gemini tager højst 20 MB i alt.
 BILLEDER_PR_OPSLAG = 3
 MAX_BILLEDE = 3_000_000
 MAX_BILLEDER_I_ALT = 12_000_000
 AKTOR_GRUPPER = "apify~facebook-groups-scraper"
 AKTOR_SIDER = "apify~facebook-posts-scraper"  # gruppe-aktøren kan ikke læse sider
+AKTOR_BEGIVENHEDER = "apify~facebook-events-scraper"
 # Gemini-navne skifter; prøv i rækkefølge, til én svarer.
 # Lite-modellerne først: de er hurtige og rigeligt gode til at læse opslag.
 MODELLER = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash"]
@@ -50,23 +57,76 @@ def http(url, data=None, headers=None, timeout=120):
 
 
 def hent_opslag(omfang):
-    opslag = koer_apify(AKTOR_GRUPPER, {
-        "startUrls": [{"url": u} for u in GRUPPER],
-        "resultsLimit": omfang["pr_gruppe"],
-        "viewOption": "CHRONOLOGICAL",
-        "onlyPostsNewerThan": f"{omfang['dage']} days",
-    }, omfang["i_alt"])
-    try:
-        side = koer_apify(AKTOR_SIDER, {
+    def grupper(urls, dage, pr_gruppe, i_alt):
+        return koer_apify(AKTOR_GRUPPER, {
+            "startUrls": [{"url": u} for u in urls],
+            "resultsLimit": pr_gruppe,
+            "viewOption": "CHRONOLOGICAL",
+            "onlyPostsNewerThan": f"{dage} days",
+        }, i_alt)
+
+    def krukken():
+        return koer_apify(AKTOR_SIDER, {
             "startUrls": [{"url": KRUKKENS_SIDE}],
             "resultsLimit": omfang["side"],
             "onlyPostsNewerThan": f"{omfang['side_dage']} days",
         }, omfang["side"])
-        print(f"{len(side)} opslag fra Askø-Krukkens side")
-        opslag += side
-    except (RuntimeError, OSError, ValueError, KeyError) as e:  # grupperne skal med, selv om siden driller
-        print(f"::warning::Askø-Krukkens side kunne ikke læses: {e}")
+
+    opslag = grupper(GRUPPER, omfang["dage"], omfang["pr_gruppe"], omfang["i_alt"])
+    # De store grupper skal med, selv om en af de andre kilder driller.
+    for navn, hent in (("grundejerforeningens gruppe", lambda: grupper([ASG_GRUPPE], omfang["asg_dage"], omfang["asg"], omfang["asg"])),
+                       ("Askø-Krukkens side", krukken),
+                       ("Facebook-begivenheder", lambda: hent_begivenheder(opslag, omfang["begivenhed_dage"]))):
+        try:
+            nye = hent()
+            print(f"{len(nye)} fra {navn}")
+            opslag += nye
+        except (RuntimeError, OSError, ValueError, KeyError) as e:
+            print(f"::warning::{navn} kunne ikke læses: {e}")
     return opslag
+
+
+def er_begivenhedsopslag(o):
+    """Opretter man en begivenhed i en gruppe, får vi kun et opslag uden tekst og med forsidebilledet: hverken
+    titel, dato eller link. Billedet har så en anden type end et almindeligt foto."""
+    return not (o.get("text") or "").strip() and any(
+        isinstance(b, dict) and b.get("__typename") == "ProfilePicAttachmentMedia" for b in o.get("attachments") or [])
+
+
+def begivenheds_links(opslag, dage):
+    """De Facebook-sider, hvor opslagenes begivenheder kan læses: begivenheden selv, når der er et link til den,
+    ellers listen over gruppens begivenheder."""
+    fra = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=dage)).isoformat()
+    links = {}
+    for o in opslag:
+        if (o.get("time") or "") < fra:
+            continue
+        for nr in re.findall(r"facebook\.com/events/(\d{8,})", json.dumps([o.get(f) for f in ("text", "link", "attachments", "sharedPost")])):
+            links[f"https://www.facebook.com/events/{nr}"] = 1
+        gruppe = str(o.get("facebookUrl") or o.get("inputUrl") or "").split("?")[0].rstrip("/")
+        if er_begivenhedsopslag(o) and gruppe.startswith("https://www.facebook.com/groups/"):
+            links[gruppe + "/events"] = 1
+    return list(links)
+
+
+def hent_begivenheder(opslag, dage):
+    links = begivenheds_links(opslag, dage)
+    if not links:
+        return []
+    fundet = koer_apify(AKTOR_BEGIVENHEDER, {"startUrls": links, "maxEvents": BEGIVENHEDER_PR_GRUPPE}, BEGIVENHEDER_I_ALT)
+    return [b for b in fundet if b.get("utcStartDate") and not b.get("isPast")]
+
+
+def begivenheds_tid(b):
+    """Dato og klokkeslæt i dansk tid. Længden står som fx "3 hr", "2 hr 30 min" eller "2 days"."""
+    start = dt.datetime.fromisoformat(b["utcStartDate"].replace("Z", "+00:00"))
+    laengde = {enhed: int(tal) for tal, enhed in re.findall(r"(\d+)\s*(day|hr|min)", b.get("duration") or "")}
+    slut = start + dt.timedelta(days=laengde.get("day", 0), hours=laengde.get("hr", 0), minutes=laengde.get("min", 0))
+    start, slut = start.astimezone(TZ), slut.astimezone(TZ)
+    # En fest til kl. 2 om natten er stadig én dag.
+    flere_dage = (slut - dt.timedelta(hours=6)).date() > start.date()
+    return {"dato": start.date().isoformat(), "slut": slut.date().isoformat() if flere_dage else None,
+            "tid": start.strftime("%H:%M"), "sluttid": slut.strftime("%H:%M") if slut > start and not flere_dage else None}
 
 
 def koer_apify(aktoer, indhold, maks):
@@ -87,6 +147,11 @@ def koer_apify(aktoer, indhold, maks):
 def forenkl(opslag):
     ud = []
     for o in opslag:
+        if o.get("utcStartDate"):
+            ud.append(forenkl_begivenhed(o))
+            continue
+        if er_begivenhedsopslag(o):
+            continue  # selve begivenheden er hentet for sig
         url = o.get("url") or o.get("postUrl") or ""
         # Opslag på en side: linket med tal er det samme hver gang, "pfbid"-linket kan skifte.
         if "/groups/" not in url and str(o.get("topLevelUrl") or "").startswith("https://www.facebook.com/"):
@@ -108,6 +173,20 @@ def forenkl(opslag):
             "billeder": billeder,
         })
     return ud
+
+
+def forenkl_begivenhed(b):
+    tid = begivenheds_tid(b)
+    sted = b.get("location") or {}
+    return {
+        "id": f"https://www.facebook.com/events/{b['id']}/",
+        "begivenhed": {**tid, "aflyst": bool(b.get("isCanceled"))},
+        "slaaet_op": "",
+        "titel": (b.get("name") or "")[:200],
+        "sted": (sted.get("name") or b.get("address") or "")[:200],
+        "tekst": (b.get("description") or "")[:2500],
+        "billeder": [],
+    }
 
 
 def billed_links(o):
@@ -197,6 +276,9 @@ Alle andre steders almindelige åbningstider (fx købmandens) hører ikke til i 
 åbent på en særlig dag, hvor der normalt er lukket (fx en time juleaftensdag, nytårsaften eller en helligdag), så tag det med og sæt
 "saerligt_aabent": true og en titel som "Købmanden har åbent juleaftensdag" / "The grocery store is open on Christmas Eve" /
 "Der Kaufmann hat an Heiligabend geöffnet". Er du i tvivl, så spring det over.
+Har et punkt feltet "begivenhed", er det en rigtig Facebook-begivenhed. Dato, tid og aflysning er sikre: brug dem præcis, og lav
+ét arrangement. Tag den med, hvis den foregår på eller omkring øerne. ASG er Askø Strandvig Grundejerforening, og ASV er Askø
+Strandvig Vandværk: skriv det ud, så alle forstår titlen, fx "Generalforsamling i grundejerforeningen og vandværket".
 Nævner et opslag flere datoer, så lav et arrangement for hver eneste dato med samme id, også datoerne på plakaten.
 Kig også i kommentarerne: er det aflyst, så sæt "aflyst": true.
 Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dato som et arrangement for sig.
@@ -319,8 +401,10 @@ def uden_aabningstider(nye):
 
 def rens(fundne, opslag):
     slaaet_op = {o["id"]: o["slaaet_op"] for o in opslag}
+    begivenheder = {o["id"]: o["begivenhed"] for o in opslag if o.get("begivenhed")}
     ud = []
     for a in fundne:
+        a = {**a, **begivenheder.get(a.get("id"), {})}  # Facebooks egne tider vinder over modellens
         d = dato(a.get("dato"))
         titel = tekst3(a.get("titel"), 70)
         if a.get("id") not in slaaet_op or not d or not titel:
@@ -429,7 +513,9 @@ def flet(gamle, nye, idag):
     # Et arrangement, der først er fundet, forsvinder aldrig, bare fordi modellen overser det en dag: det rettes kun,
     # når modellen melder samme opslag og dato igen (fx aflyst eller nyt klokkeslæt), og ryger ud, når dagen er gået.
     fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
-    alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet] + nye
+    # En Facebook-begivenhed har kun én dato. Er den flyttet, skal den gamle dato væk.
+    begivenheder = {a["link"] for a in nye if "/events/" in a["link"]}
+    alle = [a for a in gamle if (opslags_nr(a["link"]), a["dato"]) not in fundet and a["link"] not in begivenheder] + nye
     alle = [a for a in alle if dato(a.get("slut") or a["dato"]) and dato(a.get("slut") or a["dato"]) >= idag]
     unikke = {(opslags_nr(a["link"]), a["dato"], a["tid"]): a for a in saml_ens(saml_krukken(alle))}
     return sorted(unikke.values(), key=lambda a: (a["dato"], a["tid"] or "", a["titel"]["da"]))
