@@ -88,8 +88,10 @@ def byg(sprog, f):
     s = (mappe / 'privatliv.html').read_text()
     titel = html.escape(navn, quote=False)
     beskr = html.escape(f['lede'][sprog])
-    s = en(s, r'<title>.*?</title>', f'<title>{titel} · Askø & Lilleø</title>')
-    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel} · Askø & Lilleø')
+    # Fanens titel: øernes navne sættes bagpå, medmindre foreningens navn allerede har dem med
+    fane = titel if 'Askø' in titel and 'Lilleø' in titel else titel + ', ' + {'da': 'Askø og Lilleø', 'en': 'Askø and Lilleø', 'de': 'Askø und Lilleø'}[sprog]
+    s = en(s, r'<title>.*?</title>', f'<title>{fane}</title>')
+    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{fane}')
     s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
     s = en(s, r'images/del/[a-z-]+\.jpg', 'images/del/oebo.jpg')
     s = s.replace('privatliv.html', f'{side}.html')

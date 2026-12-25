@@ -457,3 +457,7 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Kræver, at "Enable cookieless tracking" er slået til i PostHog (Settings, Project, Web analytics). Ellers bliver tallene ikke talt med.
 - Skilte og opslag kan få `?utm_source=navn` på adressen, så man kan se, hvor gæsten kom fra.
 - Sender `tael.js` andet end i dag, skal `privatliv.html` rettes på alle tre sprog. Nye sider skal have linjen med `tael.js`.
+
+## Sidernes titler i Google og ved deling (25. dec 2026)
+- Ingen prik (·) eller andre særtegn i `<title>` og `og:title` (Lucas: det ligner AI). Skriv det som almindelig tekst: forsiden hedder kun "Askø og Lilleø" (Lucas), "Efterår på Askø og Lilleø", "Brandbilen, et spil fra Askø og Lilleø". Skriv "og", ikke "&".
+- `soeg.js` bruger titlen frem til første komma, kolon eller "på/til Askø og Lilleø" som sidens navn i søgningen, så navnet skal stå først og må ikke selv indeholde komma.

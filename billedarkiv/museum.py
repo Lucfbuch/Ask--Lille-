@@ -129,8 +129,8 @@ def byg(fil, titel, lede, nr):
 </main>'''
     s = s[:s.index('<main>')] + main + s[s.index('</main>') + 7:]
     beskr = html.escape(lede)
-    s = en(s, r'<title>.*?</title>', f'<title>{titel} · Museumsarkivet · Askø & Lilleø</title>')
-    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel} · Askø & Lilleø')
+    s = en(s, r'<title>.*?</title>', f'<title>{titel}, Museumsarkivet for Askø og Lilleø</title>')
+    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel}, Askø og Lilleø')
     s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
     s = en(s, r'<link rel="alternate" hreflang="[^"]*"[^>]*>\n', '')  # siden findes kun på dansk
     s = en(s, r'(<link rel="canonical" href="https://askoe-lilleoe\.dk/)billedarkiv\.html', rf'\g<1>museum-{fil}.html')

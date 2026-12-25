@@ -31,6 +31,8 @@ SPROG = {
                fejl='Das Spiel konnte nicht geladen werden. Bitte öffne die Seite noch einmal.', bane='Das Apfelspiel', alle='Zur Karte', ens='Rote und grüne Äpfel', guld='Goldene Äpfel', raad='Faule Äpfel'),
 }
 
+FRA = {'da': 'et spil fra Askø og Lilleø', 'en': 'a game from Askø and Lilleø', 'de': 'ein Spiel von Askø und Lilleø'}  # bag på sidens titel i Google og ved deling
+
 
 def en(s, *a, **k):
     ny, n = re.subn(*a, s, **k)
@@ -42,8 +44,8 @@ def hoved(sprog, fil, titel, beskr, css, js, del_billede=None, mission=True):
     """Menu, hoved og footer fra billedarkiv.html, klar til et nyt <main>."""
     mappe, p = (ROD, '') if sprog == 'da' else (ROD / sprog, '../')
     s = (mappe / 'billedarkiv.html').read_text()
-    s = en(s, r'<title>.*?</title>', f'<title>{titel} · Askø & Lilleø</title>')
-    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel} · Askø & Lilleø')
+    s = en(s, r'<title>.*?</title>', f'<title>{titel}, {FRA[sprog]}</title>')
+    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{titel}, {FRA[sprog]}')
     s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
     s = en(s, r'images/del/[a-z-]+\.jpg', f'images/del/{del_billede or fil}.jpg')
     s = s.replace('billedarkiv.html', fil + '.html')
@@ -225,9 +227,9 @@ def byg_videre(sprog):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{navn} · Askø & Lilleø</title>
+<title>{navn}, {FRA[sprog]}</title>
 <link rel="canonical" href="https://askoe-lilleoe.dk/{sti}univers.html">
-<meta property="og:title" content="{navn} · Askø & Lilleø">
+<meta property="og:title" content="{navn}, {FRA[sprog]}">
 <meta property="og:image" content="https://askoe-lilleoe.dk/images/del/univers.jpg">
 <script>location.replace('univers.html')</script>
 <meta http-equiv="refresh" content="0;url=univers.html">
