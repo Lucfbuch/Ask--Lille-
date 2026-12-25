@@ -7,6 +7,11 @@ on:
     - cron: "7 3 * 1-3,11,12 *"   # vintertid
     - cron: "7 2 * 4-10 *"        # sommertid
   workflow_dispatch:
+    inputs:
+      bred:
+        description: Læs fem uger tilbage (koster mere af Apifys gratis kvote)
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -28,8 +33,8 @@ jobs:
         run: |
           if [ -z "$APIFY_TOKEN" ]; then echo "APIFY_TOKEN mangler under Settings → Secrets → Actions"; exit 1; fi
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY mangler under Settings → Secrets → Actions"; exit 1; fi
-          # Startet i hånden læser den fem uger tilbage, ellers kun de nyeste opslag (fem uger om mandagen).
-          python3 kalender-robot/hent.py ${{ github.event_name == 'workflow_dispatch' && '--bred' || '' }}
+          # Startet i hånden læser den fem uger tilbage, hvis man ikke slår det fra, ellers kun de nyeste opslag (fem uger om mandagen).
+          python3 kalender-robot/hent.py ${{ inputs.bred && '--bred' || '' }}
       - name: Gem kalenderen
         run: |
           git config user.name "kalender-robot"
