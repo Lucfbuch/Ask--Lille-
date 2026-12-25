@@ -203,7 +203,7 @@ Tilladelser ligger i `.claude/settings.local.json` (gitignored) — `acceptEdits
 
 ## 11b. Gennemgangen 25. dec 2026
 
-- **Linket "Æbleøerne" er taget ud af footeren** på alle sider og ud af vinduet "Lilleøs plantager" på Turist. Det pegede på Visit Lolland-Falsters side om ø-ferie (dansk, engelsk og tysk), som stadig skriver, at færgen til Askø sejler fra Bandholm på 25 minutter. Sæt det først ind igen, når de har rettet siden. Teksten om, at øerne hører til Æbleøerne, står der stadig.
+- **Linket "Æbleøerne" i footeren bliver stående** (Lucas, 25. dec 2026), selv om Visit Lolland-Falsters side stadig skriver, at færgen sejler fra Bandholm. Det var taget ud i gennemgangen og er sat ind igen.
 - **Engelsk og tysk booking.** Lolland Færgefarts booking og sejlplan kan vises på engelsk og tysk, så alle links på `en/` slutter på `?lang=en-GB` og på `de/` på `?lang=de-DE`. Nye links skal have det samme. `tael.js` tæller efter værtsnavn og sti, så sproget i adressen ændrer ikke tallene.
 - **Museets tekster rettes ikke, men kan få en note.** `NOTER` i `billedarkiv/museum.py` sætter en kort note fra redaktionen øverst på en museumsside (`.mu-note`). Den bruges på "Færgen og havnen", hvor museets tekst slutter med ruten Bandholm-Askø.
 - **Mastekranen** er taget af havnen på 3D-kortet (`spil/kort/havn.js`); den findes ikke længere. De otte reservebilleder er ikke lavet om, for kranen fylder under tre billedpunkter på dem.
