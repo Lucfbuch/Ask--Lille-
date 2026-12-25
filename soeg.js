@@ -128,7 +128,7 @@
     const grupper = await Promise.all(sider.map(async url => {
       let html; try { html = await tekst(url); } catch (e) { return null; }
       const dok = new DOMParser().parseFromString(html, 'text/html'), fil = filnavn(url);
-      const side = !fil ? TEKST.forside : menu[fil] || rens(dok.title.split(' · ')[0]);
+      const side = !fil ? TEKST.forside : menu[fil] || rens(dok.title.split(/[,:]| (?:på|on|auf|til|to|nach) Askø (?:og|and|und) Lilleø/)[0]);
       const her = new URL(url).pathname.replace(/index\.html$/, '') === denne, fund = steder(dok, url), emner = emneTekster(dok), ud = [];
       if (fil) ud.push({ navn: side, side, url, her, slags: 3, tekst: rens((dok.querySelector('meta[name=description]') || {}).content) });
       fund.forEach(s => {

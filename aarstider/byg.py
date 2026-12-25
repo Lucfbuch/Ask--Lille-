@@ -13,13 +13,13 @@ ROD = Path(__file__).resolve().parent.parent
 BILLEDER = json.loads((ROD / 'aarstider/billeder.json').read_text())
 RAEKKE = ['foraar', 'sommer', 'efteraar', 'vinter']
 SPROG = {
-    'da': dict(navne=['Forår', 'Sommer', 'Efterår', 'Vinter'], forside='Forside', oebo='Øbo', natur='Naturen',
+    'da': dict(oeerne='på Askø og Lilleø', navne=['Forår', 'Sommer', 'Efterår', 'Vinter'], forside='Forside', oebo='Øbo', natur='Naturen',
                linje='Billeder fra Askø og Lilleø, taget af folk på øerne.', beskr='{} på Askø og Lilleø i billeder, taget af folk på øerne.',
                vaelg='Vælg årstid', naeste='Se også', galleri='Billeder', forrige='Forrige billede', frem='Næste billede', luk='Luk'),
-    'en': dict(navne=['Spring', 'Summer', 'Autumn', 'Winter'], forside='Home', oebo='Islander', natur='Nature',
+    'en': dict(oeerne='on Askø and Lilleø', navne=['Spring', 'Summer', 'Autumn', 'Winter'], forside='Home', oebo='Islander', natur='Nature',
                linje='Pictures from Askø and Lilleø, taken by people on the islands.', beskr='{} on Askø and Lilleø in pictures, taken by people on the islands.',
                vaelg='Choose a season', naeste='See also', galleri='Pictures', forrige='Previous picture', frem='Next picture', luk='Close'),
-    'de': dict(navne=['Frühling', 'Sommer', 'Herbst', 'Winter'], forside='Startseite', oebo='Bewohner', natur='Natur',
+    'de': dict(oeerne='auf Askø und Lilleø', navne=['Frühling', 'Sommer', 'Herbst', 'Winter'], forside='Startseite', oebo='Bewohner', natur='Natur',
                linje='Bilder von Askø und Lilleø, aufgenommen von Menschen auf den Inseln.', beskr='{} auf Askø und Lilleø in Bildern, aufgenommen von Menschen auf den Inseln.',
                vaelg='Jahreszeit wählen', naeste='Siehe auch', galleri='Bilder', forrige='Vorheriges Bild', frem='Nächstes Bild', luk='Schließen'),
 }
@@ -37,9 +37,10 @@ def byg(sprog, nr):
     p = '' if sprog == 'da' else '../'
     s = (mappe / 'billedarkiv.html').read_text()
     beskr = t['beskr'].format(navn)
+    fane = f'{navn} {t["oeerne"]}'
     # Hoved
-    s = en(s, r'<title>.*?</title>', f'<title>{navn} · Askø & Lilleø</title>')
-    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{navn} · Askø & Lilleø')
+    s = en(s, r'<title>.*?</title>', f'<title>{fane}</title>')
+    s = en(s, r'(<meta property="og:title" content=")[^"]*', rf'\g<1>{fane}')
     s = en(s, r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf'\g<1>{beskr}')
     s = en(s, r'images/del/[a-z-]+\.jpg', f'images/del/{side}.jpg')
     s = s.replace('billedarkiv.html', f'{side}.html')
