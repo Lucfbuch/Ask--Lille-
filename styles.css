@@ -1255,7 +1255,8 @@ html[data-aarstid=efteraar] .gren .aeble{fill-opacity:.9}
 
   /* Footer: to kolonner og luft mellem links */
   footer{padding:48px 0 32px}
-  footer .foot-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 16px;margin-bottom:32px}
+  footer .foot-grid{grid-template-columns:minmax(0,1.25fr) minmax(min-content,1fr);gap:28px 16px;margin-bottom:32px}
+  footer .foot-grid a[href^="mailto:"]{white-space:nowrap}
   footer .foot-grid>:first-child{grid-column:1/-1}
   footer li{margin:0}
   footer li a{display:block;padding:7px 0}
@@ -2486,8 +2487,10 @@ section:has(>.wrap>.bogreol) .gren{display:none}
   .lucas-mere{display:none}
   .lucas-liste>div{grid-template-columns:132px minmax(0,1fr);gap:12px;padding:12px 0}
   .lucas-liste dd{font-size:18px}
+  .lucas-liste a[href^="mailto:"]{font-size:17px}
   .lucas-liste dt{gap:9px}
 }
+@media(max-width:389px){.lucas-liste>div{grid-template-columns:118px minmax(0,1fr);gap:10px}.lucas-liste a[href^="mailto:"]{font-size:4.15vw}}
 .lucas-liste a[href*="facebook.com"]::before{display:none!important}
 /* Foreningernes undersider (foreninger/byg.py) og listen på Øbo, hvor hver forening er et link */
 .fold-a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 20px;gap:4px 28px;align-items:center;padding:19px 0;text-decoration:none;color:inherit}

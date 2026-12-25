@@ -131,7 +131,7 @@
       ? `${top}<h2 id="sj-titel">${T.vTitel}</h2></div><div class="sj-ind"><p class="sj-t">${T.vTekst}</p><p class="sj-t sj-vnavn"></p></div>`
       : `${top}<p class="sj-nr">${T.nummer([1, 2, 4, 3, 5][nr])}</p><h2 id="sj-titel">${T.titel}</h2></div>
 <div class="sj-ind"><p class="sj-ordl">${T.ord}</p><p class="sj-ord"></p>
-<div class="sj-laes"><p class="sj-laes-h">${T.laes}</p><p class="sj-t">${T.regler} <a class="sj-mail" href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a>.</p><p class="sj-t">${T.praemie}</p></div><p class="sj-t sj-slut">${T.slut}</p></div>`;
+<div class="sj-laes"><p class="sj-laes-h">${T.laes}</p><p class="sj-t">${T.regler} <a class="sj-mail" href="mailto:kontakt@askoe-lilleoe.dk">kontakt@askoe-lilleoe.dk</a>.</p><p class="sj-t">${T.praemie}</p></div><p class="sj-t sj-slut">${T.slut}</p></div>`;
     const vn = boks.querySelector('.sj-vnavn');
     if (vn) { if (typeof VINDER === 'string') vn.textContent = T.vNavn(VINDER); else vn.remove(); }
     const o = boks.querySelector('.sj-ord');

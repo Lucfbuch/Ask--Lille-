@@ -70,7 +70,7 @@ FOOT["en"] = f'''<footer>
         </ul>
         <h2 class="foot-h foot-kontakt">Contact</h2>
         <ul>
-          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
+          <li><a href="mailto:kontakt@askoe-lilleoe.dk">kontakt@askoe-lilleoe.dk</a></li>
         </ul>
       </div>
     </div>
@@ -115,7 +115,7 @@ FOOT["de"] = f'''<footer>
         </ul>
         <h2 class="foot-h foot-kontakt">Kontakt</h2>
         <ul>
-          <li><a href="mailto:lucfbuch@gmail.com">lucfbuch@gmail.com</a></li>
+          <li><a href="mailto:kontakt@askoe-lilleoe.dk">kontakt@askoe-lilleoe.dk</a></li>
         </ul>
       </div>
     </div>
