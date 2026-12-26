@@ -310,6 +310,7 @@ a.p-kort:hover{border-color:var(--hav)}
 /* FAQ / info-liste */
 .info-liste{max-width:720px}
 .info-punkt{border-bottom:1px solid var(--linje);padding:22px 0}
+.info-punkt[id]{scroll-margin-top:90px}
 .info-punkt h3{font-size:19px;margin-bottom:6px}
 .info-punkt p{font-size:16px;color:var(--graa)}
 .info-punkt a{color:var(--aeble);font-weight:500}
@@ -773,7 +774,9 @@ header.hero.hero--oeliv::before{background:
 /* ---------- Forside (magasin): collage, ankomst, oplevelser, dagstur, praktisk, fællesskab ---------- */
 .s6-ankomst{padding:96px 0 88px}
 .s6-ankomst-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
-.s6-ankomst .sek-lede{margin-bottom:26px}
+.s6-ankomst .sek-lede{margin-bottom:14px}
+.s6-laes{margin-bottom:26px}
+.s6-laes a{display:inline-block;padding:10px 0;font-weight:600;color:var(--tang);text-decoration:underline;text-underline-offset:4px}
 .s6-rute{display:flex;align-items:center;gap:12px;margin-bottom:30px;font-family:'Source Sans 3',system-ui,sans-serif;font-size:14px;letter-spacing:0;text-transform:none;color:var(--tang)}
 .s6-rute i{flex:1;max-width:260px;height:0;border-top:2px dashed rgba(193,59,42,.55)}
 .s6-ankomst-foto{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:0 30px 60px rgba(20,41,76,.16)}
@@ -2821,6 +2824,47 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 @media(max-width:980px){.cy{padding-top:40px}.cy .wrap{grid-template-columns:minmax(0,1fr);gap:30px}.cy-kort{position:static}}
 @media(max-width:620px){.cy-kort g circle{r:30px}.cy-kort g text{font-size:36px}.cy-kort g text{transform:translateY(3px)}.cy-kant{stroke-width:17}.cy-rute{stroke-width:9}}
 
+/* Gåturen gennem Askø by (byvandring.html): kortet er cykelsidens .cy, stoppene er .gt */
+.gt-top img{object-position:46% 60%}
+.gt-liste li{align-items:center;padding:11px 0}
+.mag .gt-liste h3{margin:0}
+.gt-liste h3 a{color:inherit;text-decoration:underline;text-decoration-color:rgba(33,53,43,.28);text-underline-offset:4px}
+.gt-liste h3 a:hover{text-decoration-color:currentColor}
+.gt-liste .cy-km{padding-top:0}
+.gt{padding:40px 0 72px}
+.gt-stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:72px;align-items:start;padding:64px 0;border-top:1px solid rgba(120,90,50,.2);scroll-margin-top:84px}
+.gt-tekst{position:sticky;top:120px}
+.gt-tekst .cy-nr{display:block;margin-bottom:18px}
+.mag .gt-tekst h2{font-size:clamp(28px,2.8vw,40px);line-height:1.1;margin:0 0 16px;max-width:none;text-wrap:balance}
+.gt-tekst p,.gt-kilder p{font-size:18px;line-height:1.65;color:#3A4A4E;margin:0}
+.gt-tekst p+p,.gt-kilder p+p{margin-top:14px}
+.gt-tekst p a,.gt-kilder a{color:var(--hav);text-decoration:underline;text-decoration-color:rgba(29,59,100,.35);text-underline-offset:3px}
+.gt-tekst p a:hover,.gt-kilder a:hover{text-decoration-color:var(--hav)}
+.gt-bill{display:grid;gap:36px}
+.gt-bill figure{margin:0}
+.gt-bill img{display:block;width:100%;height:auto;border-radius:6px;background:#E6DECF}
+.gt-bill figcaption{margin-top:12px;font-size:16px;line-height:1.45;color:#3A4A4E}
+.gt-bill figcaption b{color:var(--blaek);font-weight:700;margin-right:6px}
+.gt-bill figcaption span{display:block;font-size:14.5px;color:#6A6156}
+.gt-bill figcaption a{color:inherit;text-underline-offset:3px;text-decoration-color:rgba(106,97,86,.5)}
+.gt-bill--to figure+figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:end}
+.gt-bill--to figure+figure img{order:2}
+.gt-bill--to figure+figure figcaption{margin:0;text-align:right}
+.gt-stop--tekst{grid-template-columns:minmax(0,1fr)}
+.gt-stop--tekst .gt-tekst{position:static;max-width:40em}
+.gt-stop--extra{background:#21352B;border:0;border-radius:18px;padding:56px;margin:24px 0 0;gap:56px;align-items:center}
+.gt-stop--extra .gt-tekst{position:static}
+.mag .gt-stop--extra h2{color:#fff}
+.gt-stop--extra .gt-tekst p,.gt-stop--extra figcaption{color:rgba(255,255,255,.88)}
+.gt-stop--extra figcaption b{color:#fff}
+.gt-stop--extra figcaption span{color:rgba(255,255,255,.7)}
+.gt-kilder{max-width:44em;padding:56px 0 0}
+.mag .gt-kilder h2{font-size:26px;margin:0 0 12px}
+.gt-kilder p{font-size:17px}
+@media(max-width:860px){.gt{padding:20px 0 48px}.gt-stop{grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0}.gt-tekst{position:static}.gt-tekst .cy-nr{margin-bottom:14px}.gt-bill{gap:26px}
+.gt-bill--to figure+figure{display:block}.gt-bill--to figure+figure figcaption{text-align:left;margin-top:12px}
+.gt-stop--extra{padding:32px 22px;margin-left:-6px;margin-right:-6px;border-radius:16px}.gt-kilder{padding-top:40px}}
+
 /* Pressesiden (presse.html) */
 .pr-top img{object-position:50% 50%}
 .pr{padding:72px 0 72px;padding-top:72px!important;scroll-margin-top:70px}
@@ -2867,6 +2911,7 @@ body:has(.ubar) section.dyrk[id]{scroll-margin-top:calc(var(--nb) + 48px)}
 .pr-hist a,.pr-kontakt a,.pr-ind a{color:var(--hav);text-underline-offset:3px;text-decoration-color:rgba(29,59,100,.35)}
 .fa-intro .fo-raekker dd a{font-weight:600}
 @media(max-width:860px){.pr{padding:48px 0;padding-top:48px!important}.pr--kant{padding-top:0!important}.pr-tekst{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.pr-hoved{flex-direction:row;justify-content:space-between;align-items:center}.pr-tekst>div>p{font-size:19px}.pr-fejl{grid-template-columns:minmax(0,1fr);gap:22px}.pr-bill,.pr-logoer{grid-template-columns:minmax(0,1fr);gap:28px}.pr-bill>figure,.pr-bill>.pr-hoej,.pr-logoer{grid-column:1/-1}.pr-bill>figure:first-child img{aspect-ratio:4/3}.pr-bill>.pr-hoej img{aspect-ratio:4/5}.pr-logo>a{padding:34px 26px}.pr-to{grid-template-columns:minmax(0,1fr);gap:44px}.pr--kant .wrap{padding-top:44px}}
+
 
 /* Pressepakken */
 .pr-pakke .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:64px;align-items:center}

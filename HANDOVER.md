@@ -439,12 +439,23 @@ Forstørrelsesglasset ved "Book færgen" (på telefon ved siden af menuknappen).
 - Kortet er `images/cykelkort.*` (øerne fra 3D-kortet set skråt fra syd). Ruten og tallene ligger ovenpå som SVG med samme udsnit (1370 x 940), så billedet og SVG'en skal skiftes sammen.
 - Billederne er de indsendte (Belinda, Bui, Kurt). Lejecyklerne har vi kun et Facebook-billede af, så det er ikke brugt her.
 
+## Lettere billeder og svar til gæster (24. december 2026)
+- Billeder på Turist, Øbo, forsiden, Sejlere, Cykel og Færgen har `sizes`, der passer til, hvor stort billedet faktisk vises, og nogle har en mellemudgave (`-l.webp`, 1160 px) eller en telefonudgave (`-m.webp`, 800 px). Telefoner får bevidst cirka dobbelt opløsning i stedet for tredobbelt; forskellen kan ikke ses.
+- "Godt at vide" på Turist svarer også på: uden bil, hund og kørestol. Tysk siger "du" på alle sider undtagen Privatliv.
+- Bus og tog står uden linjenummer og tider, fordi de skifter. Der henvises til Rejseplanen.
+
+## Gåturen gennem Askø by (24. december 2026)
+- `byvandring.html` (da/en/de) er en gåtur på 1 km med ni stop og gamle billeder. Der er link fra Historie ("Før og nu"), Turist (dagsprogrammet), Færgen og Cykel. Den står ikke i menuen.
+- Kortet er `images/bykort.*` (byen fra 3D-kortet, set skråt fra syd) med ruten som SVG ovenpå i samme udsnit (1370 x 940). Posthuset er med vilje ikke et stop, fordi det er privat og ligger for enden af en indkørsel.
+- Billederne kommer fra Askø Museum, Det Kgl. Bibliotek og Maribo Lokalhistoriske Arkiv, og hvert billede har sin kilde under sig. Vandmærket "arkivdk" skal blive, til arkivet sender scanningerne. Siden bygges af `gaa.py` i projektets filer (byvandring/kilde).
+
 ## Pressesiden (24. december 2026)
 - `presse.html` (da/en/de) har tekster i tre længder med en knap, der kopierer dem, fakta, ting der tit skrives forkert, og billeder og kort i `images/presse/`. Der er link fra bunden af alle sider.
 - Pressepakken ligger i `dokumenter/presse/`: ZIP med det hele, ZIP med logoet, logovejledning og faktaark på da/en/de og fire logoer som SVG, PDF og PNG. Alt bygges af scripts i projektets filer (pressemappe/pakke, se LAESMIG.md). Skifter en tekst, et foto eller logoet, så byg pakken igen, så siden og ZIP-filen passer sammen.
 - Logoet er tegnet som kurver efter `.aeble-o` i `styles.css`. Æblet er o'et i "og", aldrig ø'et i Askø. CMYK-værdierne er vejledende, indtil et trykkeri har lavet en prøve.
 - Kun rigtige fotos (Lucas 25/12-2026: ingen 3D- eller spilbilleder her). Lucas' egne og færgen fra Wikimedia (CC BY 4.0, navn og licens SKAL stå under billedet). Kortet må gerne være tegnet. Læg aldrig andres fotografier ind uden fotografens ja til, at andre må bruge dem.
 - Indbyggertallet står ikke på siden, fordi det skifter hvert år: der er link til Lex.
+- `faergen.html` nævner Dodekalitten ved Kragenæs med link til VisitDenmark på hvert sprog.
 
 ## Besøgstal med PostHog (25. dec 2026)
 - `tael.js` ligger nederst på alle sider (da/en/de) og sender tre slags tal til PostHog i EU: `$pageview`, `book_faergen` og `sejlplan`. Ingen cookies, intet gemt i browseren og ingen kode hentet udefra. Den tæller kun på askoe-lilleoe.dk, og ikke for gæster med Do Not Track eller Global Privacy Control.
