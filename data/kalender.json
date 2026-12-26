@@ -103,8 +103,8 @@
    "sluttid": "12:00",
    "titel": {
     "da": "Generalforsamling i grundejerforeningen og vandværket",
-    "en": "General meeting of the homeowners association and waterworks",
-    "de": "Mitgliederversammlung des Grundstückseigentümervereins und Wasserwerks"
+    "en": "General meeting for homeowners and waterworks",
+    "de": "Mitgliederversammlung der Eigentümergemeinschaft und des Wasserwerks"
    },
    "sted": {
     "da": "Askø Skolevej 6",
@@ -115,6 +115,30 @@
    "aflyst": false,
    "link": "https://www.facebook.com/events/2949702168762973/",
    "slaaet_op": ""
+  },
+  {
+   "dato": "2027-06-26",
+   "slut": null,
+   "tid": "10:00",
+   "sluttid": null,
+   "titel": {
+    "da": "Fælles arbejdsdag på legepladsen",
+    "en": "Joint work day at the playground",
+    "de": "Gemeinsamer Arbeitstag auf dem Spielplatz"
+   },
+   "sted": {
+    "da": "Legepladsen",
+    "en": "The playground",
+    "de": "Der Spielplatz"
+   },
+   "kort": {
+    "da": "Vi mødes til arbejdsdag på legepladsen og spiser frikadeller sammen.",
+    "en": "We meet for a work day at the playground and eat meatballs together.",
+    "de": "Wir treffen uns zum Arbeitstag auf dem Spielplatz und essen gemeinsam Frikadellen."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/groups/askoestrandviggrundejerforening/permalink/4670805303160907/",
+   "slaaet_op": "2026-12-25T15:52:57.000Z"
   }
  ]
 }
