@@ -307,9 +307,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     if (besoeg) bunden();
     if (bund) undervejs();
   };
-  // Ligger julegaven (gave.js) over siden, venter de, til den er pakket op
-  if (document.querySelector('.gave')) document.addEventListener('gave-aabnet', start, { once: true });
-  else start();
+  start();
 
   // Er der tekst, billeder eller knapper i feltet?
   function tomt(a, el){
@@ -520,7 +518,7 @@ body.menu-aaben :is(.maskot-top,.askoer){display:none}
     const kanter = () => [...document.querySelectorAll('body img, body section, body article, body div, body figure, body aside')].filter(e => {
       const q = e.getBoundingClientRect();
       if (q.width < 200 || q.height < 110 || q.bottom < 130 || q.top > innerHeight - 60 || vist.has(e)) return false;
-      if (e.closest('nav,footer,.maskot,.askoer,.gave,.julemand,[role=dialog],[aria-hidden=true]')) return false;
+      if (e.closest('nav,footer,.maskot,.askoer,[role=dialog],[aria-hidden=true]')) return false;
       if (!e.matches('img')) {
         const c = getComputedStyle(e);
         if (c.backgroundColor === 'rgba(0, 0, 0, 0)' && !c.backgroundImage.includes('url(')) return false;

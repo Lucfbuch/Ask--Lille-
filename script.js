@@ -422,18 +422,10 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
     document.body.appendChild(j);
   }
 
-  // Juleaften og juledagene: julekanen flyver inde i forsidens luftfoto på pc og telefon (julekane.js hentes kun de dage).
-  // Undersiderne og tablet har ingen julemand. Forhåndsvis med ?julekane.
-  if ((fest === 'juleaften' || fest === 'jul' || q.has('gave') || q.has('julekane'))
-      && document.querySelector('.h-forside .h-luft') && matchMedia('(min-width:901px), (max-width:620px)').matches) {
-    const j = document.createElement('script');
-    j.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'julekane.js?v=4');
-    document.body.appendChild(j);
-  }
   if (!document.querySelector('.spil') && matchMedia('(max-width:699px), (min-width:1024px) and (hover:hover) and (pointer:fine)').matches) {
     // Askør og Lilleør, øernes æblegnomer. På computer og telefon, ikke på tablet og ikke på spilsiderne, hvor de selv er med.
     const m = document.createElement('script');
-    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=20');
+    m.src = document.querySelector('script[src*="script.js"]').src.replace(/script\.js.*/, 'maskot.js?v=21');
     document.body.appendChild(m);
   }
 
@@ -871,6 +863,15 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   const bar=document.querySelector('.ubar'),hop=document.querySelector('.hop'),nav=document.querySelector('nav.top');
   function op(){
     document.documentElement.style.setProperty('--nb',Math.round(nav.getBoundingClientRect().bottom)+'px');
+    // I tidslinjen på Historie tager "hop til en tid" undermenuens plads
+    const tid=document.querySelector('.aar-hop');
+    if(tid){
+      const r=tid.parentElement.getBoundingClientRect(),nb=nav.getBoundingClientRect().bottom;
+      bar.classList.toggle('gemt',r.top<=nb+2&&r.bottom>nb+60);
+      let m=null;const tl=[...tid.querySelectorAll('a:not(.aar-hop-ud)')];
+      tl.forEach(a=>{if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<nb+120)m=a});
+      tl.forEach(a=>{const her=a===m;if(her&&!a.classList.contains('her')){const k=a.parentElement;k.scrollTo({left:a.offsetLeft-k.offsetLeft-24,behavior:'smooth'})}a.classList.toggle('her',her)});
+    }
     bar.classList.toggle('vis',hop.getBoundingClientRect().bottom<nav.getBoundingClientRect().bottom);
     let n=-1;sek.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
     links.forEach((a,i)=>{const her=i===n;if(her&&!a.classList.contains('her')){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.offsetLeft-24,behavior:'smooth'})}a.classList.toggle('her',her)});

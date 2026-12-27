@@ -1,6 +1,30 @@
 {
  "arrangementer": [
   {
+   "dato": "2026-12-27",
+   "slut": null,
+   "tid": "09:00",
+   "sluttid": "11:00",
+   "titel": {
+    "da": "Åbent hos købmanden",
+    "en": "Open at the grocery store",
+    "de": "Geöffnet im Kaufmannsladen"
+   },
+   "sted": {
+    "da": "Købmanden",
+    "en": "The grocery store",
+    "de": "Der Kaufmannsladen"
+   },
+   "kort": {
+    "da": "Købmanden har ekstraordinært åbent.",
+    "en": "The grocery store is exceptionally open.",
+    "de": "Der Kaufmannsladen hat ausnahmsweise geöffnet."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29712692918423146/",
+   "slaaet_op": "2026-12-27T06:34:14.000Z"
+  },
+  {
    "dato": "2026-12-29",
    "slut": null,
    "tid": "13:00",
@@ -95,6 +119,74 @@
    "aflyst": false,
    "link": "https://www.facebook.com/100064760108751/posts/1638876018281053",
    "slaaet_op": "2026-12-18T09:12:35.000Z"
+  },
+  {
+   "dato": "2027-04-10",
+   "slut": null,
+   "tid": "09:00",
+   "sluttid": "12:00",
+   "titel": {
+    "da": "Generalforsamling for grundejerforening og vandværk",
+    "en": "General meeting for homeowners and water utility",
+    "de": "Mitgliederversammlung für Grundstückseigentümer und Wasserwerk"
+   },
+   "sted": {
+    "da": "Askø Skolevej 6",
+    "en": "Askø Skolevej 6",
+    "de": "Askø Skolevej 6"
+   },
+   "kort": null,
+   "aflyst": false,
+   "link": "https://www.facebook.com/events/2949702168762973/",
+   "slaaet_op": ""
+  },
+  {
+   "dato": "2027-06-26",
+   "slut": null,
+   "tid": "10:00",
+   "sluttid": null,
+   "titel": {
+    "da": "Fælles arbejdsdag på legepladsen",
+    "en": "Joint working day at the playground",
+    "de": "Gemeinsamer Arbeitstag am Spielplatz"
+   },
+   "sted": {
+    "da": "Legepladsen",
+    "en": "The playground",
+    "de": "Der Spielplatz"
+   },
+   "kort": {
+    "da": "Vi mødes til fælles arbejdsdag og får frokost bagefter.",
+    "en": "We meet for a joint working day and have lunch afterwards.",
+    "de": "Wir treffen uns zu einem gemeinsamen Arbeitstag und essen danach zu Mittag."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/groups/askoestrandviggrundejerforening/permalink/4670805303160907/",
+   "slaaet_op": "2026-12-25T15:52:57.000Z"
+  },
+  {
+   "dato": "2027-07-24",
+   "slut": null,
+   "tid": "13:00",
+   "sluttid": "23:00",
+   "titel": {
+    "da": "60 års jubilæum for grundejerforeningen",
+    "en": "60th anniversary of the homeowners association",
+    "de": "60-jähriges Jubiläum des Grundstückseigentümervereins"
+   },
+   "sted": {
+    "da": "Askø Strandvig Boldbane",
+    "en": "Askø Strandvig Sports Ground",
+    "de": "Askø Strandvig Sportplatz"
+   },
+   "kort": {
+    "da": "Fejring af grundejerforeningens jubilæum med mad og musik.",
+    "en": "Celebration of the association anniversary with food and music.",
+    "de": "Feier des Vereinsjubiläums mit Essen und Musik."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/events/1373813254813342/",
+   "slaaet_op": ""
   }
  ]
 }
