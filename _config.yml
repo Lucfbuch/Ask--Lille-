@@ -1,0 +1,11 @@
+# Filer til arbejdet med siden, som ikke skal ligge på selve hjemmesiden
+exclude:
+  - "*.md"
+  - "*.py"
+  - "*.sh"
+  - "led-proeve.html"
+  - "spil/proevekort.html"
+  - "node_modules"
+  - "vendor"
+  - "Gemfile"
+  - "Gemfile.lock"
