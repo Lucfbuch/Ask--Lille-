@@ -300,7 +300,7 @@ def byg_mission(sprog, navn, M):
 
 
 # ---------- Kortet i universet (univers.html): en side uden menu og bund, hvor 3D-kortet fylder hele skærmen.
-# Koden ligger i spil/kort/ og pakkes til universkort.js (se HANDOVER.md). Her står alt, man kan læse på kortet.
+# Koden ligger i spil/kort/ og pakkes til universkort.js. Her står alt, man kan læse på kortet.
 V_KORTJS, V_KORTCSS = 20, 10  # universkort.js og univers.css
 KORT = {
     'da': dict(beskr='Flyv ned gennem skyerne til Askø og Lilleø, tryk på stederne, og hjælp Askør og Lilleør med otte små missioner.',

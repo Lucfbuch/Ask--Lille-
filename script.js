@@ -863,6 +863,15 @@ document.querySelectorAll('[data-kopier]').forEach(k => {
   const bar=document.querySelector('.ubar'),hop=document.querySelector('.hop'),nav=document.querySelector('nav.top');
   function op(){
     document.documentElement.style.setProperty('--nb',Math.round(nav.getBoundingClientRect().bottom)+'px');
+    // I tidslinjen på Historie tager "hop til en tid" undermenuens plads
+    const tid=document.querySelector('.aar-hop');
+    if(tid){
+      const r=tid.parentElement.getBoundingClientRect(),nb=nav.getBoundingClientRect().bottom;
+      bar.classList.toggle('gemt',r.top<=nb+2&&r.bottom>nb+60);
+      let m=null;const tl=[...tid.querySelectorAll('a:not(.aar-hop-ud)')];
+      tl.forEach(a=>{if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<nb+120)m=a});
+      tl.forEach(a=>{const her=a===m;if(her&&!a.classList.contains('her')){const k=a.parentElement;k.scrollTo({left:a.offsetLeft-k.offsetLeft-24,behavior:'smooth'})}a.classList.toggle('her',her)});
+    }
     bar.classList.toggle('vis',hop.getBoundingClientRect().bottom<nav.getBoundingClientRect().bottom);
     let n=-1;sek.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)n=i});
     links.forEach((a,i)=>{const her=i===n;if(her&&!a.classList.contains('her')){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.offsetLeft-24,behavior:'smooth'})}a.classList.toggle('her',her)});
