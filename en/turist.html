@@ -95,6 +95,17 @@
   <div class="wrap">
     <p class="sek-label reveal">Sights</p>
     <h2 class="reveal">What to see and do</h2>
+    <style>
+    /* Geocaching: lav stribe under kortene. På telefon er det et almindeligt kort i rækken. */
+    @media(min-width:621px){
+      .grid-sev .fk-smal{grid-column:1/-1}
+      .grid-sev .fk-smal .fk-billede{flex:0 0 200px;min-height:132px}
+      .grid-sev .fk-smal .fk-tekst{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:4px 32px;padding:18px 28px}
+      .grid-sev .fk-smal .fk-tekst h3{font-size:22px}
+      .grid-sev .fk-smal .fk-tekst p{grid-column:1;max-width:62ch}
+      .grid-sev .fk-smal .fk-tekst .pil{grid-column:2;grid-row:1/3;margin:0;white-space:nowrap}
+    }
+    </style>
     <div class="grid-3 grid-sev" style="margin-top:44px;gap:20px">
       <button type="button" class="foto-kort reveal" data-emne="kirke">
         <div class="fk-billede"><picture style="display:contents"><source srcset="../images/kirke-m.webp 800w, ../images/kirke.webp 1600w" sizes="(max-width:620px) 92vw, 50vw" type="image/webp"><img src="../images/kirke.jpg" alt="Askø Church with its stepped gables, seen across the field" loading="lazy"></picture></div>
@@ -173,6 +184,14 @@
         <div class="fk-tekst">
           <h3>Askø Museum</h3>
           <p>Old photos, tools and stories from the island, collected by volunteers. Only open a few days a year.</p>
+          <span class="pil">Read more →</span>
+        </div>
+      </button>
+      <button type="button" class="foto-kort foto-kort--bred fk-smal reveal" data-emne="geocaching">
+        <div class="fk-billede"><picture style="display:contents"><source srcset="../images/aarstider/sommer-23-m.webp 800w, ../images/aarstider/sommer-23.webp 1700w" sizes="(max-width:620px) 92vw, 54vw" type="image/webp"><img src="../images/aarstider/sommer-23.webp" alt="Driftwood in the tall grass by the beach" loading="lazy" style="position:absolute;inset:0"></picture></div>
+        <div class="fk-tekst">
+          <h3>Geocaching</h3>
+          <p>Go on a treasure hunt with your phone. Small containers are hidden around the islands, and you can find them with the help of a map.</p>
           <span class="pil">Read more →</span>
         </div>
       </button>
@@ -742,6 +761,15 @@
         "The harbour has a floating jetty for canoes and kayaks, so launching is easy. Watch out for the ferry when entering and leaving the harbour."
       ],
       link: { url: "sejlere.html", txt: "About the harbour →" }
+    },
+    geocaching: {
+      titel: "Geocaching",
+      img: "../images/aarstider/sommer-23.webp", alt: "Driftwood in the tall grass by the beach",
+      tekst: [
+        "Geocaching is a treasure hunt where you use your phone to find small containers that other people have hidden. There are several around the islands.",
+        "The map is on the Geocaching website, and you need to create a free account to see it. When you find a container, write your name in the little logbook and put it back exactly where it was. Bring your own pen."
+      ],
+      link: { url: "https://www.geocaching.com/play/map?lat=54.9&lng=11.5&zoom=13", txt: "See the map of the islands →" }
     },
     vejboder: {
       titel: "Roadside stalls and flea markets",
