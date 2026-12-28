@@ -1,30 +1,6 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-27",
-   "slut": null,
-   "tid": "09:00",
-   "sluttid": "11:00",
-   "titel": {
-    "da": "Åbent hos købmanden",
-    "en": "Open at the grocery store",
-    "de": "Geöffnet im Kaufmannsladen"
-   },
-   "sted": {
-    "da": "Købmanden",
-    "en": "The grocery store",
-    "de": "Der Kaufmannsladen"
-   },
-   "kort": {
-    "da": "Købmanden har ekstraordinært åbent.",
-    "en": "The grocery store is exceptionally open.",
-    "de": "Der Kaufmannsladen hat ausnahmsweise geöffnet."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29712692918423146/",
-   "slaaet_op": "2026-12-27T06:34:14.000Z"
-  },
-  {
    "dato": "2026-12-29",
    "slut": null,
    "tid": "13:00",
@@ -40,9 +16,9 @@
     "de": "Askø-Krukken"
    },
    "kort": {
-    "da": "Caféen serverer gløgg og æbleskiver samt et begrænset udvalg af menuer.",
-    "en": "The café serves mulled wine, æbleskiver, and a limited menu.",
-    "de": "Das Café serviert Gløgg, Æbleskiver und eine begrenzte Speisekarte."
+    "da": "Der serveres gløgg, æbleskiver og et begrænset menukort.",
+    "en": "Gløgg, æbleskiver and a limited menu are served.",
+    "de": "Gløgg, Æbleskiver und eine kleine Speisekarte werden serviert."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
@@ -64,9 +40,9 @@
     "de": "Askø-Krukken"
    },
    "kort": {
-    "da": "Caféen serverer gløgg og æbleskiver samt et begrænset udvalg af menuer.",
-    "en": "The café serves mulled wine, æbleskiver, and a limited menu.",
-    "de": "Das Café serviert Gløgg, Æbleskiver und eine begrenzte Speisekarte."
+    "da": "Der serveres gløgg, æbleskiver og et begrænset menukort.",
+    "en": "Gløgg, æbleskiver and a limited menu are served.",
+    "de": "Gløgg, Æbleskiver und eine kleine Speisekarte werden serviert."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
@@ -126,9 +102,9 @@
    "tid": "09:00",
    "sluttid": "12:00",
    "titel": {
-    "da": "Generalforsamling for grundejerforening og vandværk",
-    "en": "General meeting for homeowners and water utility",
-    "de": "Mitgliederversammlung für Grundstückseigentümer und Wasserwerk"
+    "da": "Generalforsamling i grundejerforeningen og vandværket",
+    "en": "General meeting in the homeowners association and waterworks",
+    "de": "Mitgliederversammlung im Grundstückseigentümerverein und Wasserwerk"
    },
    "sted": {
     "da": "Askø Skolevej 6",
@@ -146,9 +122,9 @@
    "tid": "10:00",
    "sluttid": null,
    "titel": {
-    "da": "Fælles arbejdsdag på legepladsen",
-    "en": "Joint working day at the playground",
-    "de": "Gemeinsamer Arbeitstag am Spielplatz"
+    "da": "Fælles arbejdsdag i grundejerforeningen",
+    "en": "Joint working day in the homeowners association",
+    "de": "Gemeinsamer Arbeitstag im Grundstückseigentümerverein"
    },
    "sted": {
     "da": "Legepladsen",
@@ -156,9 +132,9 @@
     "de": "Der Spielplatz"
    },
    "kort": {
-    "da": "Vi mødes til fælles arbejdsdag og får frokost bagefter.",
-    "en": "We meet for a joint working day and have lunch afterwards.",
-    "de": "Wir treffen uns zu einem gemeinsamen Arbeitstag und essen danach zu Mittag."
+    "da": "Vi mødes og giver foreningens fællesarealer et løft.",
+    "en": "We meet and improve the association's common areas.",
+    "de": "Wir treffen uns und bringen die Gemeinschaftsflächen in Ordnung."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/groups/askoestrandviggrundejerforening/permalink/4670805303160907/",
@@ -170,19 +146,19 @@
    "tid": "13:00",
    "sluttid": "23:00",
    "titel": {
-    "da": "60 års jubilæum for grundejerforeningen",
-    "en": "60th anniversary of the homeowners association",
-    "de": "60-jähriges Jubiläum des Grundstückseigentümervereins"
+    "da": "60 års jubilæum for Askø Strandvig Grundejerforening",
+    "en": "60th anniversary for Askø Strandvig Homeowners Association",
+    "de": "60-jähriges Jubiläum des Askø Strandvig Grundstückseigentümervereins"
    },
    "sted": {
     "da": "Askø Strandvig Boldbane",
-    "en": "Askø Strandvig Sports Ground",
-    "de": "Askø Strandvig Sportplatz"
+    "en": "Askø Strandvig Boldbane",
+    "de": "Askø Strandvig Boldbane"
    },
    "kort": {
-    "da": "Fejring af grundejerforeningens jubilæum med mad og musik.",
-    "en": "Celebration of the association anniversary with food and music.",
-    "de": "Feier des Vereinsjubiläums mit Essen und Musik."
+    "da": "Jubilæumsfest med helstegt pattegris, musik og dans.",
+    "en": "Anniversary party with roast pig, music and dancing.",
+    "de": "Jubiläumsfeier mit Spanferkel, Musik und Tanz."
    },
    "aflyst": false,
    "link": "https://www.facebook.com/events/1373813254813342/",
