@@ -1,30 +1,6 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-29",
-   "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
-   "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
-   },
-   "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
-   },
-   "kort": {
-    "da": "Der serveres gløgg, æbleskiver og et begrænset menukort.",
-    "en": "Gløgg, æbleskiver and a limited menu are served.",
-    "de": "Gløgg, Æbleskiver und eine kleine Speisekarte werden serviert."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
-   "slaaet_op": "2026-12-22T15:57:05.000Z"
-  },
-  {
    "dato": "2026-12-30",
    "slut": null,
    "tid": "13:00",
@@ -40,13 +16,13 @@
     "de": "Askø-Krukken"
    },
    "kort": {
-    "da": "Der serveres gløgg, æbleskiver og et begrænset menukort.",
-    "en": "Gløgg, æbleskiver and a limited menu are served.",
-    "de": "Gløgg, Æbleskiver und eine kleine Speisekarte werden serviert."
+    "da": "Cafeen har åbent.",
+    "en": "The cafe is open.",
+    "de": "Das Café ist geöffnet."
    },
    "aflyst": false,
-   "link": "https://www.facebook.com/100064760108751/posts/1643788987789756",
-   "slaaet_op": "2026-12-22T15:57:05.000Z"
+   "link": "https://www.facebook.com/groups/41350540776/permalink/10163964048415777/",
+   "slaaet_op": "2026-12-29T12:33:23.000Z"
   },
   {
    "dato": "2027-01-02",
