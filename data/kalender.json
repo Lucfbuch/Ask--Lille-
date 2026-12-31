@@ -1,28 +1,28 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-30",
+   "dato": "2026-12-31",
    "slut": null,
-   "tid": "13:00",
-   "sluttid": "17:00",
+   "tid": "15:00",
+   "sluttid": null,
    "titel": {
-    "da": "Åbent på Askø-Krukken",
-    "en": "Askø-Krukken is open",
-    "de": "Askø-Krukken hat geöffnet"
+    "da": "Samvær hos købmanden",
+    "en": "Social gathering at the grocery store",
+    "de": "Beisammensein im Dorfladen"
    },
    "sted": {
-    "da": "Askø-Krukken",
-    "en": "Askø-Krukken",
-    "de": "Askø-Krukken"
+    "da": "Købmanden",
+    "en": "The grocery store",
+    "de": "Der Dorfladen"
    },
    "kort": {
-    "da": "Cafeen har åbent.",
-    "en": "The cafe is open.",
-    "de": "Das Café ist geöffnet."
+    "da": "Kig forbi til samvær.",
+    "en": "Drop by for a social time.",
+    "de": "Schau vorbei zum Beisammensein."
    },
    "aflyst": false,
-   "link": "https://www.facebook.com/groups/41350540776/permalink/10163964048415777/",
-   "slaaet_op": "2026-12-29T12:33:23.000Z"
+   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29747936691565435/",
+   "slaaet_op": "2026-12-30T16:03:56.000Z"
   },
   {
    "dato": "2027-01-02",
