@@ -1,30 +1,6 @@
 {
  "arrangementer": [
   {
-   "dato": "2026-12-31",
-   "slut": null,
-   "tid": "15:00",
-   "sluttid": null,
-   "titel": {
-    "da": "Samvær hos købmanden",
-    "en": "Social gathering at the grocery store",
-    "de": "Beisammensein im Dorfladen"
-   },
-   "sted": {
-    "da": "Købmanden",
-    "en": "The grocery store",
-    "de": "Der Dorfladen"
-   },
-   "kort": {
-    "da": "Kig forbi til samvær.",
-    "en": "Drop by for a social time.",
-    "de": "Schau vorbei zum Beisammensein."
-   },
-   "aflyst": false,
-   "link": "https://www.facebook.com/groups/2340616252724182/permalink/29747936691565435/",
-   "slaaet_op": "2026-12-30T16:03:56.000Z"
-  },
-  {
    "dato": "2027-01-02",
    "slut": null,
    "tid": "13:00",
@@ -71,6 +47,26 @@
    "aflyst": false,
    "link": "https://www.facebook.com/100064760108751/posts/1638876018281053",
    "slaaet_op": "2026-12-18T09:12:35.000Z"
+  },
+  {
+   "dato": "2027-01-20",
+   "slut": null,
+   "tid": "18:00",
+   "sluttid": null,
+   "titel": {
+    "da": "Mad og mænd",
+    "en": "Food and men",
+    "de": "Essen und Männer"
+   },
+   "sted": null,
+   "kort": {
+    "da": "Fælles spisning for mænd.",
+    "en": "Common dining for men.",
+    "de": "Gemeinsames Essen für Männer."
+   },
+   "aflyst": false,
+   "link": "https://www.facebook.com/groups/41350540776/permalink/10163981753905777/",
+   "slaaet_op": "2027-01-01T09:38:14.000Z"
   },
   {
    "dato": "2027-04-10",
