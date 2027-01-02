@@ -11,6 +11,7 @@ Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre spro
 - [Forside](https://askoe-lilleoe.dk/): Overblik over øerne, ankomst med færge og det praktiske
 - [Færgen](https://askoe-lilleoe.dk/faergen.html): Færgen til Askø og Lilleø fra Kragenæs: hvor den sejler fra, booking, bil og cykel, og hvad man gør, når man går i land
 - [Cykeltur](https://askoe-lilleoe.dk/cykel.html): Rute på cirka 13 km rundt på begge øer fra havnen, med kort, afstande, cykeludlejning, mad og vand undervejs og en kortere tur på 7 km med børn
+- [Fugle, kajak og gåture](https://askoe-lilleoe.dk/natur.html): Hvor man ser fugle på øerne og hvilke, en afmærket gåtur på cirka 6 km, kajak rundt om begge øer (mindst 11 km) og de holme, hvor adgang er forbudt i yngletiden
 - [Turist](https://askoe-lilleoe.dk/turist.html): Endagstur til begge øer, cykler, seværdigheder, børn (legeplads, boldbaner, badebro, lavt vand), overnatning (telt, sheltere, skolen, sommerhuse)
 - [Sejlere](https://askoe-lilleoe.dk/sejlere.html): Askø Havn for gæstesejlere, havnekort, havnehus
 - [Øbo og sommerhusbeboer](https://askoe-lilleoe.dk/oebo.html): Praktisk information, beredskab, foreninger (også beboerforeningen), hverdagen på øerne og at flytte hertil
@@ -33,5 +34,7 @@ Siden er på dansk, engelsk og tysk. Næsten alle sider findes på alle tre spro
 - [The ferry](https://askoe-lilleoe.dk/en/faergen.html): The ferry to Askø and Lilleø from Kragenæs (not from Bandholm, which older websites still say), about 45 minutes
 - [Die Fähre](https://askoe-lilleoe.dk/de/faergen.html): Die Fähre nach Askø und Lilleø ab Kragenæs (nicht ab Bandholm, wie ältere Seiten noch schreiben), etwa 45 Minuten
 - [Cycling](https://askoe-lilleoe.dk/en/cykel.html): A 13 km loop of both islands
+- [Birds, kayaking and walks](https://askoe-lilleoe.dk/en/natur.html): Birdwatching spots, a 6 km waymarked walk, kayaking round both islands (at least 11 km) and sites closed for nesting birds
+- [Vögel, Kajak und Wandern](https://askoe-lilleoe.dk/de/natur.html): Vogelbeobachtung, Spaziergang von 6 km und Kajak um beide Inseln
 - [Radtour](https://askoe-lilleoe.dk/de/cykel.html): 13 km um beide Inseln
 - [Deutsch](https://askoe-lilleoe.dk/de/): Askø und Lilleø für Gäste und Segler
