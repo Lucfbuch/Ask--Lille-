@@ -1,384 +1,384 @@
 {
  "kilde": "DMI, CC BY 4.0",
- "hentet": "2027-01-01T22:18:41Z",
+ "hentet": "2027-01-02T02:48:28Z",
  "timer": {
-  "2027-01-01T22": {
-   "luft": 3.3,
-   "himmel": "skyet",
-   "vind": 5.8,
-   "retning": 93,
-   "hav": 4.1
-  },
-  "2027-01-01T23": {
-   "luft": 3.4,
-   "himmel": "skyet",
-   "vind": 5.6,
-   "retning": 86,
-   "hav": 4.1
-  },
-  "2027-01-02T00": {
-   "luft": 3.5,
-   "himmel": "skyet",
-   "vind": 5.4,
-   "retning": 89,
-   "hav": 4.1
-  },
-  "2027-01-02T01": {
-   "luft": 3.8,
-   "himmel": "skyet",
-   "vind": 5.5,
-   "retning": 67,
-   "hav": 4.1
-  },
   "2027-01-02T02": {
-   "luft": 3.9,
+   "luft": 4.0,
    "himmel": "regn",
-   "vind": 6.0,
-   "retning": 51,
+   "vind": 5.8,
+   "retning": 63,
    "hav": 4.0
   },
   "2027-01-02T03": {
-   "luft": 4.0,
+   "luft": 3.8,
    "himmel": "regn",
-   "vind": 6.1,
-   "retning": 39,
+   "vind": 5.9,
+   "retning": 59,
    "hav": 4.0
   },
   "2027-01-02T04": {
    "luft": 3.7,
    "himmel": "regn",
-   "vind": 6.2,
-   "retning": 30,
+   "vind": 5.4,
+   "retning": 41,
    "hav": 4.0
   },
   "2027-01-02T05": {
-   "luft": 2.6,
+   "luft": 3.7,
    "himmel": "regn",
-   "vind": 6.6,
-   "retning": 46,
+   "vind": 5.9,
+   "retning": 30,
    "hav": 4.0
   },
   "2027-01-02T06": {
-   "luft": 3.7,
+   "luft": 3.5,
    "himmel": "regn",
-   "vind": 5.4,
-   "retning": 7,
+   "vind": 6.7,
+   "retning": 3,
    "hav": 3.9
   },
   "2027-01-02T07": {
-   "luft": 3.1,
+   "luft": 3.5,
    "himmel": "skyet",
-   "vind": 4.1,
-   "retning": 357,
+   "vind": 5.8,
+   "retning": 2,
    "hav": 3.9
   },
   "2027-01-02T08": {
-   "luft": 3.4,
+   "luft": 3.7,
    "himmel": "skyet",
-   "vind": 5.4,
+   "vind": 5.7,
    "retning": 344,
    "hav": 3.9
   },
   "2027-01-02T09": {
-   "luft": 3.5,
+   "luft": 3.7,
    "himmel": "skyet",
-   "vind": 5.7,
-   "retning": 325,
+   "vind": 5.5,
+   "retning": 330,
    "hav": 3.9
   },
   "2027-01-02T10": {
-   "luft": 3.6,
+   "luft": 3.8,
    "himmel": "skyet",
-   "vind": 6.3,
+   "vind": 6.7,
    "retning": 313,
    "hav": 3.9
   },
   "2027-01-02T11": {
-   "luft": 3.5,
+   "luft": 4.1,
    "himmel": "skyet",
-   "vind": 7.4,
-   "retning": 327,
+   "vind": 7.3,
+   "retning": 311,
    "hav": 3.9
   },
   "2027-01-02T12": {
-   "luft": 4.0,
+   "luft": 4.2,
    "himmel": "skyet",
-   "vind": 7.1,
-   "retning": 315,
+   "vind": 7.4,
+   "retning": 308,
    "hav": 3.9
   },
   "2027-01-02T13": {
    "luft": 4.0,
    "himmel": "skyet",
-   "vind": 7.0,
-   "retning": 303,
+   "vind": 7.8,
+   "retning": 314,
    "hav": 3.9
   },
   "2027-01-02T14": {
-   "luft": 3.9,
+   "luft": 4.1,
    "himmel": "skyet",
-   "vind": 6.2,
-   "retning": 303,
+   "vind": 6.4,
+   "retning": 318,
    "hav": 3.9
   },
   "2027-01-02T15": {
-   "luft": 3.6,
+   "luft": 4.0,
    "himmel": "skyet",
-   "vind": 4.7,
-   "retning": 281,
+   "vind": 5.2,
+   "retning": 307,
    "hav": 3.9
   },
   "2027-01-02T16": {
-   "luft": 3.2,
+   "luft": 3.5,
    "himmel": "skyet",
-   "vind": 3.7,
-   "retning": 268,
+   "vind": 4.8,
+   "retning": 274,
    "hav": 3.9
   },
   "2027-01-02T17": {
-   "luft": 3.3,
-   "himmel": "skyet",
-   "vind": 3.4,
-   "retning": 270,
+   "luft": 3.2,
+   "himmel": "klart",
+   "vind": 3.9,
+   "retning": 269,
    "hav": 3.9
   },
   "2027-01-02T18": {
-   "luft": 3.1,
+   "luft": 2.9,
    "himmel": "skyet",
-   "vind": 2.8,
+   "vind": 3.4,
    "retning": 251,
    "hav": 3.9
   },
   "2027-01-02T19": {
-   "luft": 3.5,
-   "himmel": "skyet",
-   "vind": 2.1,
-   "retning": 312,
+   "luft": 2.9,
+   "himmel": "regn",
+   "vind": 2.6,
+   "retning": 225,
    "hav": 3.8
   },
   "2027-01-02T20": {
-   "luft": 3.2,
+   "luft": 1.2,
    "himmel": "regn",
-   "vind": 2.7,
-   "retning": 205,
+   "vind": 4.0,
+   "retning": 244,
    "hav": 3.8
   },
   "2027-01-02T21": {
-   "luft": 3.4,
-   "himmel": "skyet",
-   "vind": 3.1,
-   "retning": 256,
+   "luft": 1.0,
+   "himmel": "taage",
+   "vind": 1.1,
+   "retning": 264,
    "hav": 3.8
   },
   "2027-01-02T22": {
-   "luft": 3.4,
+   "luft": 2.4,
    "himmel": "skyet",
-   "vind": 3.6,
-   "retning": 247,
+   "vind": 2.2,
+   "retning": 252,
    "hav": 3.8
   },
   "2027-01-02T23": {
-   "luft": 3.5,
-   "himmel": "regn",
-   "vind": 2.7,
-   "retning": 244,
+   "luft": 2.7,
+   "himmel": "skyet",
+   "vind": 3.1,
+   "retning": 242,
    "hav": 3.8
   },
   "2027-01-03T00": {
-   "luft": 3.6,
-   "himmel": "regn",
-   "vind": 4.8,
-   "retning": 256,
+   "luft": 2.9,
+   "himmel": "skyet",
+   "vind": 2.4,
+   "retning": 220,
    "hav": 3.8
   },
   "2027-01-03T01": {
-   "luft": 3.5,
+   "luft": 3.1,
    "himmel": "skyet",
-   "vind": 4.7,
-   "retning": 256,
+   "vind": 3.4,
+   "retning": 249,
    "hav": 3.8
   },
   "2027-01-03T02": {
-   "luft": 3.3,
-   "himmel": "skyet",
-   "vind": 4.3,
-   "retning": 253,
+   "luft": 3.2,
+   "himmel": "regn",
+   "vind": 3.1,
+   "retning": 220,
    "hav": 3.8
   },
   "2027-01-03T03": {
-   "luft": 3.0,
+   "luft": 3.1,
    "himmel": "skyet",
-   "vind": 5.0,
-   "retning": 244,
+   "vind": 3.7,
+   "retning": 229,
    "hav": 3.8
   },
   "2027-01-03T04": {
-   "luft": 2.9,
+   "luft": 2.4,
    "himmel": "skyet",
-   "vind": 5.4,
-   "retning": 257,
+   "vind": 5.2,
+   "retning": 247,
    "hav": 3.8
   },
   "2027-01-03T05": {
-   "luft": 2.6,
+   "luft": 2.4,
    "himmel": "skyet",
-   "vind": 5.6,
-   "retning": 262,
+   "vind": 4.9,
+   "retning": 261,
    "hav": 3.8
   },
   "2027-01-03T06": {
-   "luft": 2.3,
+   "luft": 2.2,
    "himmel": "skyet",
-   "vind": 5.6,
-   "retning": 263,
+   "vind": 3.3,
+   "retning": 300,
    "hav": 3.7
   },
   "2027-01-03T07": {
-   "luft": 1.2,
-   "himmel": "skyet",
-   "vind": 5.8,
+   "luft": 2.3,
+   "himmel": "letskyet",
+   "vind": 3.2,
    "retning": 290,
    "hav": 3.7
   },
   "2027-01-03T08": {
-   "luft": 0.9,
+   "luft": 3.0,
    "himmel": "skyet",
-   "vind": 3.2,
-   "retning": 317,
+   "vind": 3.1,
+   "retning": 343,
    "hav": 3.7
   },
   "2027-01-03T09": {
-   "luft": 1.5,
-   "himmel": "regn",
-   "vind": 1.3,
-   "retning": 184,
+   "luft": 3.2,
+   "himmel": "slud",
+   "vind": 3.5,
+   "retning": 344,
    "hav": 3.7
   },
   "2027-01-03T10": {
-   "luft": 1.4,
-   "himmel": "regn",
-   "vind": 3.3,
-   "retning": 209,
+   "luft": 3.2,
+   "himmel": "skyet",
+   "vind": 2.7,
+   "retning": 343,
    "hav": 3.7
   },
   "2027-01-03T11": {
-   "luft": 1.4,
-   "himmel": "skyet",
-   "vind": 4.0,
-   "retning": 233,
+   "luft": 3.1,
+   "himmel": "klart",
+   "vind": 3.0,
+   "retning": 350,
    "hav": 3.7
   },
   "2027-01-03T12": {
-   "luft": 1.8,
-   "himmel": "skyet",
-   "vind": 4.2,
-   "retning": 264,
+   "luft": 3.6,
+   "himmel": "klart",
+   "vind": 5.4,
+   "retning": 312,
    "hav": 3.7
   },
   "2027-01-03T13": {
-   "luft": 2.2,
-   "himmel": "skyet",
-   "vind": 4.8,
-   "retning": 263,
+   "luft": 3.4,
+   "himmel": "klart",
+   "vind": 5.4,
+   "retning": 281,
    "hav": 3.7
   },
   "2027-01-03T14": {
-   "luft": 2.4,
-   "himmel": "klart",
-   "vind": 5.9,
-   "retning": 277,
+   "luft": 3.2,
+   "himmel": "skyet",
+   "vind": 5.6,
+   "retning": 276,
    "hav": 3.7
   },
   "2027-01-03T15": {
-   "luft": 2.0,
+   "luft": 2.4,
    "himmel": "skyet",
-   "vind": 6.3,
-   "retning": 273,
+   "vind": 5.6,
+   "retning": 271,
    "hav": 3.6
   },
   "2027-01-03T16": {
-   "luft": 1.8,
-   "himmel": "klart",
-   "vind": 4.8,
-   "retning": 255,
+   "luft": 2.0,
+   "himmel": "skyet",
+   "vind": 4.7,
+   "retning": 264,
    "hav": 3.6
   },
   "2027-01-03T17": {
-   "luft": 1.5,
+   "luft": 1.8,
    "himmel": "skyet",
-   "vind": 3.4,
-   "retning": 253,
+   "vind": 4.3,
+   "retning": 260,
    "hav": 3.6
   },
   "2027-01-03T18": {
-   "luft": 1.7,
-   "himmel": "skyet",
-   "vind": 3.8,
-   "retning": 234,
+   "luft": 1.3,
+   "himmel": "taage",
+   "vind": 4.1,
+   "retning": 255,
    "hav": 3.6
   },
   "2027-01-03T19": {
-   "luft": 1.2,
+   "luft": 1.4,
    "himmel": "taage",
-   "vind": 3.9,
-   "retning": 228,
+   "vind": 2.4,
+   "retning": 238,
    "hav": 3.5
   },
   "2027-01-03T20": {
-   "luft": 1.5,
-   "himmel": "taage",
-   "vind": 3.8,
-   "retning": 219,
+   "luft": 1.4,
+   "himmel": "skyet",
+   "vind": 2.9,
+   "retning": 222,
    "hav": 3.5
   },
   "2027-01-03T21": {
-   "luft": 1.5,
+   "luft": 1.6,
    "himmel": "taage",
-   "vind": 4.7,
-   "retning": 193,
+   "vind": 3.6,
+   "retning": 186,
    "hav": 3.5
   },
   "2027-01-03T22": {
-   "luft": 1.6,
-   "himmel": "regn",
-   "vind": 3.7,
-   "retning": 178,
+   "luft": 2.0,
+   "himmel": "taage",
+   "vind": 5.2,
+   "retning": 181,
    "hav": 3.5
   },
   "2027-01-03T23": {
-   "luft": 1.8,
+   "luft": 2.0,
    "himmel": "skyet",
-   "vind": 4.1,
-   "retning": 187,
+   "vind": 4.9,
+   "retning": 206,
    "hav": 3.5
   },
   "2027-01-04T00": {
    "luft": 1.8,
-   "himmel": "taage",
-   "vind": 5.2,
-   "retning": 196,
+   "himmel": "skyet",
+   "vind": 4.3,
+   "retning": 215,
    "hav": 3.5
   },
   "2027-01-04T01": {
-   "luft": 2.2,
+   "luft": 0.9,
    "himmel": "skyet",
-   "vind": 4.5,
-   "retning": 197,
+   "vind": 3.5,
+   "retning": 212,
    "hav": 3.5
   },
   "2027-01-04T02": {
-   "luft": 2.0,
-   "himmel": "skyet",
-   "vind": 4.4,
-   "retning": 186,
+   "luft": 0.3,
+   "himmel": "taage",
+   "vind": 3.0,
+   "retning": 192,
    "hav": 3.4
   },
   "2027-01-04T03": {
-   "luft": 1.8,
-   "himmel": "skyet",
-   "vind": 5.0,
-   "retning": 187,
+   "luft": 0.2,
+   "himmel": "taage",
+   "vind": 4.7,
+   "retning": 160,
    "hav": 3.4
+  },
+  "2027-01-04T04": {
+   "luft": 0.5,
+   "himmel": "taage",
+   "vind": 5.2,
+   "retning": 155,
+   "hav": 3.4
+  },
+  "2027-01-04T05": {
+   "luft": 2.0,
+   "himmel": "klart",
+   "vind": 5.8,
+   "retning": 171,
+   "hav": 3.4
+  },
+  "2027-01-04T06": {
+   "luft": 2.0,
+   "himmel": "klart",
+   "vind": 5.9,
+   "retning": 185,
+   "hav": 3.3
+  },
+  "2027-01-04T07": {
+   "luft": 1.6,
+   "himmel": "klart",
+   "vind": 5.2,
+   "retning": 202,
+   "hav": 3.3
   }
  }
 }
