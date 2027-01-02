@@ -167,6 +167,7 @@ def forenkl(opslag):
             "slaaet_op_af": ((o.get("user") or {}).get("name") or "")[:80],
             "ekstra": ekstra_tekst(o),
             "slaaet_op": o.get("time") or "",
+            "slaaet_op_ugedag": UGEDAGE[slaaet.weekday()] if (slaaet := slaaet_op_dag(o.get("time"))) else "",
             "tekst": tekst[:2500],
             "kommentarer": [k[:300] for k in kommentarer[:8]],
             "billeder": billeder,
@@ -262,7 +263,9 @@ I dag er det {idag} (dansk tid). Nedenfor står nye opslag fra øernes Facebook-
 Find de opslag, der annoncerer et arrangement med en bestemt dato, som folk på eller omkring øerne kan komme til:
 fx fællesspisning, koncert, foredrag, loppemarked, generalforsamling, gudstjeneste, café-dag, banko, arbejdsdag, udflugt.
 Spring over: køb og salg, bortløbne dyr, spørgsmål, debat, nyheder uden arrangement, almindelige åbningstider (undtagen Askø-Krukkens, se nedenfor),
-og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på lørdag") ud fra hvornår opslaget blev slået op.
+og alt hvor datoen ikke kan bestemmes. Regn relative datoer ("i morgen", "på lørdag") ud fra, hvornår opslaget
+blev slået op ("slaaet_op" og "slaaet_op_ugedag"), aldrig ud fra i dag. En ugedag uden dato er den første af slagsen efter opslaget,
+også selv om den dag for længst er gået. Flyt den aldrig til en senere uge.
 Mange opslag har en plakat som billede: læs den, for datoer og klokkeslæt står ofte kun dér. Billederne følger efter opslagene,
 hver med id'et på det opslag, det hører til. Brug kun tekst på billedet, og gæt aldrig ud fra selve motivet.
 Åbningstider: Caféen Askø-Krukkens åbningsdage SKAL med. Lav ét arrangement for hver dag, caféen skriver, den har åbent (også "i dag"
@@ -285,6 +288,7 @@ Er det flyttet, så skriv både den gamle dato med "aflyst": true og den nye dat
 Svar KUN med JSON i denne form:
 {{"arrangementer": [{{
   "id": "opslagets id præcis som givet",
+  "datotekst": "de ord i opslaget eller på plakaten, der siger hvilken dag det er, ordret, med dato hvis den står der, men uden klokkeslæt, fx 'på lørdag' eller 'lørdag d. 2. januar'",
   "dato": "YYYY-MM-DD",
   "slut": "YYYY-MM-DD eller null hvis kun én dag",
   "tid": "HH:MM eller null (starttidspunkt)",
@@ -347,6 +351,36 @@ def dato(s):
         return None
 
 
+UGEDAGE = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"]
+MAANEDER = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
+KUN_UGEDAG = re.compile(r"(?:(?:nu|her|på|førstkommende|kommende|denne)\s+)*(" + "|".join(UGEDAGE) + r")", re.I)
+
+
+def slaaet_op_dag(s):
+    """Den danske dag, et opslag blev slået op (Facebook giver tiden i UTC)."""
+    try:
+        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).astimezone(TZ).date()
+    except ValueError:
+        return None
+
+
+def ret_ugedag(d, datotekst, opslag):
+    """Står der kun en ugedag ("på lørdag"), er det den første efter opslaget. Modellen har flyttet den til en senere
+    uge (Krukkens gløgg 19. dec 2026 blev til 2. jan), så den dato regnes ud her og ikke af modellen."""
+    m = KUN_UGEDAG.fullmatch(re.sub(r"[\s,.!:]+", " ", str(datotekst or "")).strip())
+    slaaet = slaaet_op_dag(opslag.get("slaaet_op"))
+    if not m or not slaaet:
+        return d
+    # Nævner opslaget selv modellens dato ("d. 2. jan", "2/1"), har modellen bare glemt den i "datotekst".
+    if re.search(rf"(?<!\d)0?{d.day}(?:\.\s*|\s*/\s*|\s+)(?:0?{d.month}(?!\d)|{MAANEDER[d.month - 1]})|\b(?:d\.|den)\s*0?{d.day}(?!\d)",
+                 opslag.get("tekst") or "", re.I):
+        return d
+    frem = (UGEDAGE.index(m[1].lower()) - slaaet.weekday()) % 7
+    if not frem and (d - slaaet).days in (0, 7):
+        return d  # "lørdag" skrevet på en lørdag kan være begge dele
+    return slaaet + dt.timedelta(days=frem)
+
+
 def klokke(v):
     if isinstance(v, str) and len(v) == 5 and v[2] == ":" and v[:2].isdigit() and v[3:].isdigit():
         return v
@@ -400,6 +434,7 @@ def uden_aabningstider(nye):
 
 def rens(fundne, opslag):
     slaaet_op = {o["id"]: o["slaaet_op"] for o in opslag}
+    efter_id = {o["id"]: o for o in opslag}
     begivenheder = {o["id"]: o["begivenhed"] for o in opslag if o.get("begivenhed")}
     # Har begivenheden ingen beskrivelse, ville den korte tekst bare gentage titlen.
     uden_tekst = {o["id"] for o in opslag if o.get("begivenhed") and not o["tekst"]}
@@ -410,6 +445,12 @@ def rens(fundne, opslag):
         titel = tekst3(a.get("titel"), 70)
         if a.get("id") not in slaaet_op or not d or not titel:
             continue
+        if a["id"] not in begivenheder:
+            rigtig = ret_ugedag(d, a.get("datotekst"), efter_id[a["id"]])
+            print(f"  dato: {a.get('datotekst')!r} i opslag fra {slaaet_op[a['id']][:10]} -> {rigtig}"
+                  + (f" (modellen sagde {d})" if rigtig != d else ""))
+            if rigtig != d:
+                a["slut"], d = None, rigtig
         slut = dato(a.get("slut"))
         tid = klokke(a.get("tid"))
         sluttid = klokke(a.get("sluttid"))
