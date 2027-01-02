@@ -392,6 +392,8 @@ KRUKKEN = re.compile(r"\baskø[\s\-–]*krukken", re.I)
 
 
 def tekst3(v, maks):
+    if isinstance(v, str):  # modellen skriver nogle gange et stednavn som ren tekst i stedet for på tre sprog
+        v = {"da": v if v.strip().lower() not in ("null", "none") else ""}
     if not isinstance(v, dict):
         return None
     ud = {k: KRUKKEN.sub("Askø-Krukken", str(v.get(k) or "")).strip()[:maks] for k in ("da", "en", "de")}
@@ -552,6 +554,10 @@ def flet(gamle, nye, idag):
             for g in gamle:
                 if g["dato"] == a["dato"] and paa_krukken(g) and er_aabningstid(g) and g["tid"]:
                     a["tid"], a["sluttid"] = g["tid"], g["sluttid"]
+    # Har modellen denne gang glemt stedet, beholdes det, der blev fundet før i samme opslag.
+    steder = {(opslags_nr(g["link"]), g["dato"]): g["sted"] for g in gamle if g["sted"]}
+    for a in nye:
+        a["sted"] = a["sted"] or steder.get((opslags_nr(a["link"]), a["dato"]))
     # Et arrangement, der først er fundet, forsvinder aldrig, bare fordi modellen overser det en dag: det rettes kun,
     # når modellen melder samme opslag og dato igen (fx aflyst eller nyt klokkeslæt), og ryger ud, når dagen er gået.
     fundet = {(opslags_nr(a["link"]), a["dato"]) for a in nye}
